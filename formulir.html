@@ -765,10 +765,15 @@ footer{background:#f5f5f7;color:#6e6e73}.notice{width:min(1180px,calc(100% - 40p
     {id:'folder-11', number:'11', short:'Internasional & GloBE', title:'11. Pajak Internasional, P3B, dan GloBE', category:'internasional-globe'},
     {id:'folder-12', number:'12', short:'Fasilitas & Insentif', title:'12. Fasilitas dan Insentif Pajak', category:'fasilitas-insentif'},
     {id:'folder-13', number:'13', short:'Bayar & Kembali', title:'13. Pembayaran, Penagihan, dan Pengembalian Pajak', category:'pembayaran-pengembalian'},
-    {id:'folder-14', number:'14', short:'PSA', title:'14. Program Penghapusan Sanksi Administrasi (PSA)', category:'program-penghapusan-sanksi-administrasi'}
+    {id:'folder-14', number:'14', short:'PSA', title:'14. Program Penghapusan Sanksi Administrasi (PSA)', category:'program-penghapusan-sanksi-administrasi'},
+    {id:'folder-15', number:'15', short:'Akses Informasi Keuangan', title:'15. Akses Informasi Keuangan (EOI)', category:'akses-informasi-keuangan'}
   ];
 
   const extensionRecords = [
+    // Akses Informasi Keuangan (EOI) — PDF lokal dalam repositori.
+    {"folder": "folder-15", "title": "Formulir Pendaftaran Lembaga Keuangan Pelapor dan Lembaga Keuangan Nonpelapor", "aliases": ["Pendaftaran LJK", "Perubahan Data Lembaga Keuangan", "EOI", "AEoI", "CRS"], "files": [{"type": "pdf", "name": "formulir-pendaftaran-lembaga-keuangan.pdf", "url": "assets/pdf/formulir-pendaftaran-lembaga-keuangan.pdf", "download": true}]},
+    {"folder": "folder-15", "title": "Surat Permohonan Pencabutan Status Terdaftar sebagai Lembaga Keuangan Pelapor atau Lembaga Keuangan Nonpelapor", "aliases": ["Pencabutan Status Lembaga Keuangan", "Pencabutan LJK", "EOI", "AEoI", "CRS"], "files": [{"type": "pdf", "name": "permohonan-pencabutan-status-terdaftar-lembaga-keuangan.pdf", "url": "assets/pdf/permohonan-pencabutan-status-terdaftar-lembaga-keuangan.pdf", "download": true}]},
+    {"folder": "folder-15", "title": "Surat Pernyataan Penyampaian Laporan yang Berisi Informasi Keuangan", "aliases": ["Laporan Informasi Keuangan", "Pelaporan Lembaga Keuangan", "Laporan Nihil", "EOI", "AEoI", "CRS"], "files": [{"type": "pdf", "name": "surat-pernyataan-penyampaian-laporan-informasi-keuangan.pdf", "url": "assets/pdf/surat-pernyataan-penyampaian-laporan-informasi-keuangan.pdf", "download": true}]},
     {folder:'folder-11', title:'Format Dan Petunjuk Pengisian Notifikasi', files:[
       {type:'pdf', name:'format-dan-petunjuk-pengisian-notifikasi.pdf', url:'https://1drv.ms/b/c/256ee627553633e2/IQDD9G_MFWCsRZ-y9H9rCgArAXM82oJfZTf_YGMFC6U5vjM?e=9gaChM&download=1'}
     ]},
@@ -956,6 +961,7 @@ footer{background:#f5f5f7;color:#6e6e73}.notice{width:min(1180px,calc(100% - 40p
     const button = document.createElement('a');
     button.className = `file-button file-button-${file.type}`;
     button.href = file.url;
+    if(file.download) button.download = file.name;
     button.target = '_blank';
     button.rel = 'noopener noreferrer';
     button.setAttribute('aria-label', `Unduh ${label} ${title}`);
