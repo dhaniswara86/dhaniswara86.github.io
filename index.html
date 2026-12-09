@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>document.documentElement.classList.replace("no-js","js");</script>
+<script>document.documentElement.classList.replace("no-js","js");(()=>{let t;try{t=localStorage.getItem("kabayan-theme")}catch(e){} document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")})();</script>
 <title>Kabayan — Urusan Pajak. Satu Tempat.</title>
 <meta name="description" content="Jelajahi formulir, kalkulator pajak, converter XML Coretax, buku digital, aplikasi, artikel, Hot News, dan Saung Kabayan.">
 <meta name="author" content="Angga Sukma Dhaniswara">
@@ -238,39 +238,140 @@ footer{background:#f5f7fa;color:#6f7781}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}.hero-title,.hero-description,.hero-actions,.hero-stage{opacity:1;clip-path:none;transform:none}
 }
+
+/* Kabayan — floating navigation */
+:root{--nav-height:86px}
+.site-nav,.site-nav.is-scrolled{padding:8px max(12px,env(safe-area-inset-right)) 10px max(12px,env(safe-area-inset-left));padding-top:calc(8px + env(safe-area-inset-top));background:linear-gradient(120deg,#e3ebfa,#f3f6fc);border:0;box-shadow:none;backdrop-filter:none}
+.nav-frame{width:min(var(--wide),100%);margin:auto}
+
+
+.nav-inner{width:100%;min-height:68px;margin:0;padding:0 clamp(16px,2.5vw,38px);gap:clamp(16px,2.5vw,38px);background:white;border:1px solid #e4e8f0;border-radius:13px;box-shadow:0 8px 24px #202b5910}
+.site-nav.is-scrolled .nav-inner{box-shadow:0 8px 24px #202b5920}
+.nav-brand{font-size:19px;color:#202b59;gap:12px}.brand-logo{height:35px}.nav-brand span{border-left:1px solid #cbd2df;padding-left:12px}
+.desktop-menu{gap:clamp(14px,2vw,32px);margin-left:auto}.desktop-menu a{font-size:14px;font-weight:700;color:#202534;padding:23px 0}.desktop-menu a::after{bottom:12px;background:#202b59}
+
+.nav-cta{border:1px solid #202b59;border-radius:10px;background:white;color:#202b59;font-size:14px;font-weight:750;min-height:44px;padding:10px 15px;box-shadow:none;white-space:nowrap}.nav-cta span{color:#202b59}.nav-cta:hover,.nav-cta:focus-visible{background:#202b59;color:white;box-shadow:none}.nav-cta:hover span,.nav-cta:focus-visible span{color:white}
+@media(max-width:1050px){.desktop-menu{gap:14px}.desktop-menu a{font-size:12px}.nav-inner{gap:16px;padding:0 16px}.nav-brand{font-size:17px}.nav-cta{font-size:12px}}
+@media(max-width:900px){:root{--nav-height:80px}.nav-inner{min-height:62px}.nav-brand span:last-child{display:inline}.menu-toggle{border:1px solid #202b59;border-radius:10px;color:#202b59}.mobile-menu{background:#fff}}
+@media(max-width:440px){.nav-brand{font-size:17px}.brand-logo{height:30px}}
+
+
+/* Modern Floating Header */
+.site-nav,.site-nav.is-scrolled{background:radial-gradient(ellipse at 95% 0%,#c4d9f8 0%,transparent 65%),linear-gradient(120deg,#e9f1ff,#f8fbff);}
+.nav-inner{background:#fff;border:1px solid #e2e9f4;border-radius:30px;box-shadow:0 10px 28px #18366b20;gap:clamp(12px,1.5vw,24px);padding:0 clamp(14px,2vw,30px)}
+.nav-brand{color:#172c59;gap:10px}.brand-logo{height:36px}.nav-brand span{border-color:#dce3ef;padding-left:10px}
+.desktop-menu{gap:clamp(10px,1.3vw,22px);margin-left:auto}.desktop-menu a{display:inline-flex;align-items:center;gap:7px;color:#172c59;font-size:clamp(12px,1vw,15px);font-weight:650;padding:14px 5px;border-radius:24px}.desktop-menu a svg{width:19px;height:19px;flex:none}.desktop-menu a::after{background:#f58a16;bottom:4px;left:12px;right:12px}.desktop-menu a:hover,.desktop-menu a:focus-visible,.desktop-menu a[aria-current="page"]{color:#b65a00;background:#fff3e6}.desktop-menu a[aria-current="page"]::after{transform:scaleX(1)}.nav-hotnews-dot{background:#f47b20}
+@media(min-width:901px){.nav-actions{display:none}}
+@media(max-width:1100px) and (min-width:901px){.desktop-menu{gap:7px}.desktop-menu a{font-size:12px;gap:4px;padding-inline:3px}.desktop-menu a svg{width:15px;height:15px}.nav-brand{font-size:16px}.nav-inner{padding:0 14px;gap:12px}}
+@media(max-width:900px){.nav-inner{border-radius:24px}.menu-toggle{background:#172c59;color:#fff;border:0;border-radius:50%}.menu-toggle:hover{background:#294779;color:#fff}.nav-brand{color:#172c59}}
+
+
+/* Minimalist modern — plain white */
+:root{--nav-height:92px}
+.site-nav,.site-nav.is-scrolled{padding:calc(12px + env(safe-area-inset-top)) 16px 12px;background:#fff;border:0;box-shadow:none;backdrop-filter:none;overflow:visible}
+.site-nav::before,.site-nav::after{content:none}
+.nav-frame{width:min(1480px,100%);margin:auto}
+.nav-inner{min-height:68px;border-radius:36px;background:#fff;border:1px solid #edf0f5;box-shadow:0 8px 26px rgba(23,44,89,.09);justify-content:space-between;gap:18px}
+.nav-brand{font-size:20px;letter-spacing:-.04em}.brand-logo{height:34px}.nav-brand span{padding-left:8px}
+.desktop-menu{margin-left:auto;gap:clamp(5px,1vw,16px)}.desktop-menu a{padding:12px 9px;font-size:13px;white-space:nowrap}.desktop-menu a[aria-current="page"]{background:#fff2e6;color:#172c59}.desktop-menu a[aria-current="page"] svg{color:#e87912}.desktop-menu a::after{bottom:3px}
+@media(max-width:1100px) and (min-width:901px){.desktop-menu{gap:3px}.desktop-menu a{font-size:12px;padding:10px 5px;gap:4px}.nav-inner{gap:8px;padding-inline:14px}.nav-brand{font-size:16px}}
+@media(max-width:900px){:root{--nav-height:80px}.site-nav,.site-nav.is-scrolled{padding:calc(9px + env(safe-area-inset-top)) 12px 9px}.nav-inner{min-height:62px;border-radius:32px}.nav-brand{font-size:18px}.nav-brand span:last-child{display:inline}.desktop-menu{display:none}}
+
+/* Kabayan editorial — warm paper, bold image-filled lettering */
+:root{--nav-height:84px;--paper:#f5f3ed;}
+.site-nav,.site-nav.is-scrolled{background:var(--paper);padding:0 24px;padding-top:env(safe-area-inset-top);border:0;box-shadow:none}
+.site-nav.is-scrolled{border-bottom:1px solid #ddd9d0}
+.nav-frame{width:min(1480px,100%)}
+.nav-inner,.site-nav.is-scrolled .nav-inner{min-height:84px;border:0;border-radius:0;background:transparent;box-shadow:none;padding:0;gap:18px}
+.nav-brand{color:#182b45;font-size:23px;letter-spacing:-.065em;text-transform:uppercase}.nav-brand span{border:0;padding:0}.brand-logo{height:31px}
+.desktop-menu{gap:clamp(8px,1.9vw,28px)}.desktop-menu a{padding:14px 2px;font-size:13px;text-transform:uppercase;color:#26384c;letter-spacing:.015em;font-weight:700;border-radius:0}
+.desktop-menu a[aria-current="page"],.desktop-menu a:hover,.desktop-menu a:focus-visible{background:transparent;color:#be4f24}.desktop-menu a::after{background:#d96f34;bottom:7px;left:0;right:0}
+.editorial-hero{background:var(--paper);display:grid;place-items:center;min-height:calc(100svh - var(--nav-offset));padding:clamp(30px,5vw,70px) 0 60px}
+.editorial-shell{width:min(1120px,calc(100% - 64px));margin:auto}
+.editorial-kicker{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:750;letter-spacing:.15em;color:#25374b;margin-bottom:22px}.editorial-kicker span{width:8px;height:8px;border-radius:50%;background:#d96f34}.editorial-kicker small{font-size:inherit;color:#837b70}
+.editorial-heading{margin:0;line-height:0}.editorial-title{display:block;width:100%;height:auto;max-height:58svh}
+.editorial-bottom{display:flex;align-items:center;justify-content:space-between;gap:30px;margin-top:30px;border-top:1px solid #d9d5cb;padding-top:24px}.editorial-bottom p{margin:0;max-width:400px;color:#3e4651;font-size:clamp(14px,1.2vw,17px);line-height:1.55}.editorial-actions{display:flex;gap:10px;flex-wrap:wrap}.editorial-actions a{min-height:52px;padding:14px 24px;font-size:13px;font-weight:700;white-space:nowrap}.editorial-actions .hero-primary{background:#c85025;border:1px solid #c85025;color:white;box-shadow:none}.editorial-actions .hero-secondary{background:transparent;border:1px solid #24364a;color:#24364a}
+@media(max-width:900px){:root{--nav-height:72px}.site-nav,.site-nav.is-scrolled{padding:env(safe-area-inset-top) 18px 0}.nav-inner,.site-nav.is-scrolled .nav-inner{min-height:72px}.nav-brand{font-size:20px}.editorial-shell{width:calc(100% - 36px)}.editorial-bottom{align-items:flex-start;flex-direction:column;gap:20px}.editorial-title{max-height:none}.editorial-hero{min-height:0;padding:48px 0}.editorial-kicker{font-size:9px;letter-spacing:.08em}}
+@media(max-width:480px){.editorial-actions{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:8px}.editorial-actions a{padding:12px 8px;font-size:11px}.editorial-hero{padding:36px 0}.editorial-kicker small{display:none}.editorial-bottom{margin-top:20px;padding-top:18px}}
+
+
+/* Dual-theme floating navigation */
+:root{--nav-height:92px;--nav-surface:#fff;--nav-text:#20252d;--nav-border:#e5e7eb;--nav-hover:#eef0f3}
+.site-nav,.site-nav.is-scrolled{padding:12px 24px; padding-top:calc(12px + env(safe-area-inset-top));background:var(--paper);border:0;box-shadow:none}
+.nav-frame{width:min(1260px,100%)}
+.nav-inner,.site-nav.is-scrolled .nav-inner{min-height:68px;background:var(--nav-surface);border:1px solid var(--nav-border);border-radius:40px;box-shadow:0 8px 26px #0000000c;padding:0 22px;gap:22px}
+.nav-brand{color:var(--nav-text);font-size:20px;text-transform:none;letter-spacing:-.04em}
+.desktop-menu{margin:auto;gap:clamp(5px,1.1vw,16px)}
+.desktop-menu a{color:var(--nav-text);font-size:13px;text-transform:none;font-weight:600;letter-spacing:0;border-radius:24px;padding:12px 9px}
+.desktop-menu a[aria-current="page"],.desktop-menu a:hover,.desktop-menu a:focus-visible{background:var(--nav-hover);color:var(--nav-text)}
+.desktop-menu a::after{display:none}
+.nav-actions{display:flex;gap:6px;margin-left:0;flex:none}
+.nav-icon{display:grid;place-items:center;width:38px;height:38px;border:0;border-radius:50%;background:transparent;color:var(--nav-text);cursor:pointer}
+.nav-icon:hover,.nav-icon:focus-visible{background:var(--nav-hover)}
+.theme-switch{background:var(--nav-hover)}.theme-switch span{display:grid;place-items:center}.theme-switch .sun-icon{display:none}
+[data-theme=dark] .theme-switch .sun-icon{display:grid}[data-theme=dark] .theme-switch .moon-icon{display:none}
+#navSearch{width:min(480px,calc(100% - 32px));max-height:75vh;padding:22px;border:1px solid var(--nav-border);border-radius:20px;background:var(--nav-surface);color:var(--nav-text);box-shadow:0 18px 70px #0004}
+#navSearch::backdrop{background:#0006;backdrop-filter:blur(4px)}.search-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}.search-head button{border:0;background:var(--nav-hover);color:inherit;border-radius:50%;width:34px;height:34px;cursor:pointer}
+#navQuery{width:100%;padding:12px;border:1px solid var(--nav-border);border-radius:12px;background:var(--nav-hover);color:var(--nav-text)}
+#navResults{margin-top:12px}#navResults a{display:block;padding:12px;border-bottom:1px solid var(--nav-border);text-decoration:none}#navResults a:hover{background:var(--nav-hover)}
+[data-theme=dark]{color-scheme:dark;--paper:#151719;--near:#f0f1f3;--blue:#8abaff;--line:#363a41;--nav-surface:#242629;--nav-text:#f1f2f3;--nav-border:#3c3f44;--nav-hover:#393c41}
+[data-theme=dark] body,[data-theme=dark] .rooms,[data-theme=dark] .goals,[data-theme=dark] .learning,[data-theme=dark] .about,[data-theme=dark] footer{background:#151719;color:#f0f1f3}
+[data-theme=dark] .room-card,[data-theme=dark] .chapter:not(.chapter-tools){background:#242629; border-color:#3b3e44;color:#f0f1f3}
+[data-theme=dark] .room-name,[data-theme=dark] .rooms-head h2,[data-theme=dark] .goals-head h2,[data-theme=dark] .chapter h3,[data-theme=dark] .disclaimer strong,[data-theme=dark] .editorial-kicker,[data-theme=dark] .learning-features span{color:#f0f1f3}
+[data-theme=dark] .room-note,[data-theme=dark] .rooms-head p,[data-theme=dark] .goals-head p,[data-theme=dark] .chapter p,[data-theme=dark] .learning p,[data-theme=dark] .about p,[data-theme=dark] .editorial-bottom p,[data-theme=dark] footer,[data-theme=dark] .footer-links a,[data-theme=dark] .about-kicker,[data-theme=dark] .editorial-kicker small{color:#b9bec8}
+[data-theme=dark] .room-index,[data-theme=dark] .chapter-links a,[data-theme=dark] .room-card::after{background:#343941;color:#c2d9ff;border-color:#494c54}
+[data-theme=dark] .editorial-bottom,[data-theme=dark] .disclaimer{border-color:#393c41}
+[data-theme=dark] .editorial-actions .hero-secondary{color:#f0f1f3;border-color:#858b95}
+[data-theme=dark] .mobile-menu{background:#202225;color:#f0f1f3}[data-theme=dark] .mobile-menu>a:not(.mobile-menu-cta){color:#f0f1f3;border-color:#393c41}
+[data-theme=dark] .brand-logo{background:#fff;padding:3px;border-radius:6px}
+@media(max-width:1100px) and (min-width:901px){.nav-inner,.site-nav.is-scrolled .nav-inner{padding:0 14px;gap:10px}.desktop-menu{gap:3px}.desktop-menu a{font-size:12px;padding:12px 5px}.nav-brand{font-size:17px}}
+@media(max-width:900px){:root{--nav-height:80px}.site-nav,.site-nav.is-scrolled{padding:8px 12px;padding-top:calc(8px + env(safe-area-inset-top))}.nav-inner,.site-nav.is-scrolled .nav-inner{min-height:64px;padding:0 13px;gap:8px}.nav-actions{margin-left:auto;gap:2px}.nav-icon{width:34px;height:34px}.menu-toggle{background:var(--nav-hover);color:var(--nav-text);width:38px;height:38px}.desktop-menu{display:none}}
+@media(max-width:360px){.nav-brand{font-size:17px}.brand-logo{height:24px}.nav-inner,.site-nav.is-scrolled .nav-inner{padding:0 9px}}
 </style>
 </head>
 <body id="top">
 <a class="skip-link" href="#mainContent">Lewati ke konten utama</a>
 <div class="scroll-progress" id="scrollProgress"></div>
 <header class="site-nav" id="siteNav">
+  <div class="nav-frame">
   <div class="nav-inner">
     <a class="nav-brand" href="index.html"><img class="brand-logo" src="images/LogoASD.svg" width="96" height="64" decoding="async" alt="Logo dhaniswara86"><span><strong>Kabayan</strong></span></a>
     <nav class="desktop-menu" aria-label="Navigasi utama">
-      <a href="buku.html">Buku</a><a href="formulir.html">Formulir</a><a href="kalkulator.html">Kalkulator</a><a href="aplikasi.html">Aplikasi</a><a href="artikel.html">Artikel</a><a class="nav-hotnews" href="hotnews.html"><i class="nav-hotnews-dot" aria-hidden="true"></i>Hot News</a>
+      <a href="index.html" aria-current="page">Beranda</a>
+      <a href="buku.html">Buku</a><a href="formulir.html">Formulir</a><a href="kalkulator.html">Kalkulator</a><a href="aplikasi.html">Aplikasi</a><a href="artikel.html">Artikel</a><a class="nav-hotnews" href="hotnews.html">Hot News</a>
     </nav>
-    <div class="nav-actions"><a class="nav-cta" href="https://dhaniswara86.id/saung-kabayan/">Saung Kabayan <span aria-hidden="true">↗</span></a><button aria-controls="mobileMenu" aria-expanded="false" aria-label="Buka menu" class="menu-toggle" id="menuToggle" type="button"><span class="menu-icon-open" aria-hidden="true">☰</span><span class="menu-icon-close" aria-hidden="true">×</span></button></div>
+    <div class="nav-actions"><button type="button" class="nav-icon" id="searchToggle" aria-label="Cari menu"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg></button><button type="button" class="nav-icon theme-switch" id="themeToggle" aria-label="Ganti tema"><span class="sun-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></span><span class="moon-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 15.1A9 9 0 0 1 8.9 3.2 9 9 0 1 0 20.8 15.1Z"/></svg></span></button><button aria-controls="mobileMenu" aria-expanded="false" aria-label="Buka menu" class="menu-toggle" id="menuToggle" type="button"><span class="menu-icon-open" aria-hidden="true">☰</span><span class="menu-icon-close" aria-hidden="true">×</span></button></div>
+  </div>
   </div>
 </header>
+<dialog id="navSearch" aria-labelledby="searchTitle"><div class="search-head"><strong id="searchTitle">Cari di Kabayan</strong><button type="button" id="closeSearch" aria-label="Tutup pencarian">×</button></div><input id="navQuery" type="search" placeholder="Cari menu atau ruang..." aria-label="Cari menu atau ruang"><div id="navResults" aria-live="polite"></div></dialog>
 <nav class="mobile-menu" id="mobileMenu" aria-label="Navigasi mobile" hidden>
   <div class="mobile-menu-head">Jelajahi Kabayan</div>
+  <a href="index.html"><span>00</span>Beranda</a>
   <a href="buku.html"><span>01</span>Buku</a><a href="formulir.html"><span>02</span>Formulir</a><a href="kalkulator.html"><span>03</span>Kalkulator</a><a href="aplikasi.html"><span>04</span>Aplikasi</a><a href="artikel.html"><span>05</span>Artikel</a><a href="hotnews.html"><span>06</span>Hot News</a>
-  <a class="mobile-menu-cta" href="https://dhaniswara86.id/saung-kabayan/"><b>Saung Kabayan</b><span aria-hidden="true">↗</span></a>
+  
 </nav>
 <main id="mainContent">
-<section class="hero">
-  <div class="hero-shell">
-    <div class="hero-copy">
-      <h1 class="hero-title"><span class="hero-line">Urusan Pajak.</span><span class="hero-line"><span class="accent">Satu Tempat.</span></span></h1>
-      <p class="hero-description">Cari yang dibutuhkan, pahami langkahnya, lalu selesaikan urusan pajak dengan lebih mudah.</p>
-      <div class="hero-actions"><a class="hero-primary" href="#ruang">Pilih Ruang <span aria-hidden="true">↓</span></a><a class="hero-secondary" href="#tujuan">Mulai dari Tujuan <span aria-hidden="true">↘</span></a></div>
-    </div>
-    <div class="hero-stage" aria-hidden="true">
-      <div class="hero-cloud"></div>
-      <div class="hero-mascot-wrap"><img class="hero-mascot" src="assets/img/kabayan-pengetahuan-minimal.webp" width="1198" height="1313" decoding="async" fetchpriority="high" alt=""></div>
+<section class="hero editorial-hero">
+  <div class="editorial-shell">
+    <div class="editorial-kicker"><span></span> KATALOG BAHAN PELAYANAN <small> / KABAYAN</small></div>
+    <h1 class="editorial-heading"><svg class="editorial-title" viewBox="0 0 1000 446" role="img" aria-labelledby="headlineLabel" xmlns="http://www.w3.org/2000/svg">
+<title id="headlineLabel">Urusan Pajak. Satu Tempat.</title>
+<defs><clipPath id="kabayanLetterClip"><g transform="translate(12 215) scale(0.08276095989146104 -0.10761154855643044) translate(0 422)"><path transform="translate(0 0)" d="M1028 1462V516Q1028 255 910.0 117.5Q792 -20 569 -20Q351 -20 237.0 116.5Q123 253 123 520V1462H393V500Q393 221 578 221Q664 221 711.0 292.0Q758 363 758 494V1462Z"/><path transform="translate(1151 0)" d="M401 569V0H129V1462H485Q711 1462 818.5 1355.0Q926 1248 926 1028Q926 751 739 641L1020 0H729L498 569ZM401 803H471Q567 803 609.0 857.5Q651 912 651 1020Q651 1132 606.5 1179.5Q562 1227 469 1227H401Z"/><path transform="translate(2175 0)" d="M1028 1462V516Q1028 255 910.0 117.5Q792 -20 569 -20Q351 -20 237.0 116.5Q123 253 123 520V1462H393V500Q393 221 578 221Q664 221 711.0 292.0Q758 363 758 494V1462Z"/><path transform="translate(3326 0)" d="M795 403Q795 198 691.5 89.0Q588 -20 393 -20Q202 -20 68 55V324Q232 217 369 217Q447 217 486.5 260.0Q526 303 526 377Q526 450 479.0 510.5Q432 571 324 645Q230 710 181.5 769.5Q133 829 106.5 903.0Q80 977 80 1075Q80 1263 184.5 1373.0Q289 1483 465 1483Q633 1483 788 1389L698 1171Q650 1199 597.5 1221.0Q545 1243 485 1243Q419 1243 383.5 1199.5Q348 1156 348 1081Q348 1007 390.5 952.0Q433 897 539 827Q682 731 738.5 631.0Q795 531 795 403Z"/><path transform="translate(4172 0)" d="M821 0 737 369H356L272 0H0L362 1468H731L1094 0ZM686 610 608 950Q601 981 576.5 1105.5Q552 1230 547 1272Q534 1186 514.0 1082.5Q494 979 410 610Z"/><path transform="translate(5266 0)" d="M1153 0H821L369 1059H356Q381 938 381 799V0H129V1462H463L911 414H922Q903 519 903 664V1462H1153Z"/><path transform="translate(6548 0)" d=""/><path transform="translate(7054 0)" d="M926 1012Q926 779 808.5 654.5Q691 530 469 530H401V0H129V1462H500Q926 1462 926 1012ZM401 766H453Q553 766 602.0 821.0Q651 876 651 1001Q651 1116 606.0 1171.5Q561 1227 467 1227H401Z"/><path transform="translate(8035 0)" d="M821 0 737 369H356L272 0H0L362 1468H731L1094 0ZM686 610 608 950Q601 981 576.5 1105.5Q552 1230 547 1272Q534 1186 514.0 1082.5Q494 979 410 610Z"/><path transform="translate(9129 0)" d="M14 -422Q-92 -422 -154 -397V-160Q-89 -180 -31 -180Q52 -180 90.5 -127.0Q129 -74 129 31V1462H401V45Q401 -99 352.5 -205.0Q304 -311 215.5 -366.5Q127 -422 14 -422Z"/><path transform="translate(9659 0)" d="M821 0 737 369H356L272 0H0L362 1468H731L1094 0ZM686 610 608 950Q601 981 576.5 1105.5Q552 1230 547 1272Q534 1186 514.0 1082.5Q494 979 410 610Z"/><path transform="translate(10753 0)" d="M1040 0H750L510 625L401 516V0H129V1462H401V737L496 956L745 1462H1036L698 829Z"/></g><g transform="translate(12 436) scale(0.0903285515964831 -0.13639387890884896) translate(0 20)"><path transform="translate(0 0)" d="M795 403Q795 198 691.5 89.0Q588 -20 393 -20Q202 -20 68 55V324Q232 217 369 217Q447 217 486.5 260.0Q526 303 526 377Q526 450 479.0 510.5Q432 571 324 645Q230 710 181.5 769.5Q133 829 106.5 903.0Q80 977 80 1075Q80 1263 184.5 1373.0Q289 1483 465 1483Q633 1483 788 1389L698 1171Q650 1199 597.5 1221.0Q545 1243 485 1243Q419 1243 383.5 1199.5Q348 1156 348 1081Q348 1007 390.5 952.0Q433 897 539 827Q682 731 738.5 631.0Q795 531 795 403Z"/><path transform="translate(846 0)" d="M821 0 737 369H356L272 0H0L362 1468H731L1094 0ZM686 610 608 950Q601 981 576.5 1105.5Q552 1230 547 1272Q534 1186 514.0 1082.5Q494 979 410 610Z"/><path transform="translate(1940 0)" d="M578 0H307V1223H27V1462H858V1223H578Z"/><path transform="translate(2825 0)" d="M1028 1462V516Q1028 255 910.0 117.5Q792 -20 569 -20Q351 -20 237.0 116.5Q123 253 123 520V1462H393V500Q393 221 578 221Q664 221 711.0 292.0Q758 363 758 494V1462Z"/><path transform="translate(3976 0)" d=""/><path transform="translate(4482 0)" d="M578 0H307V1223H27V1462H858V1223H578Z"/><path transform="translate(5367 0)" d="M788 0H129V1462H788V1227H401V879H760V643H401V238H788Z"/><path transform="translate(6239 0)" d="M651 0 373 1245H362Q381 1101 381 981V0H129V1462H547L797 313H805L1053 1462H1477V0H1219V991Q1219 1114 1233 1243H1225L948 0Z"/><path transform="translate(7845 0)" d="M926 1012Q926 779 808.5 654.5Q691 530 469 530H401V0H129V1462H500Q926 1462 926 1012ZM401 766H453Q553 766 602.0 821.0Q651 876 651 1001Q651 1116 606.0 1171.5Q561 1227 467 1227H401Z"/><path transform="translate(8826 0)" d="M821 0 737 369H356L272 0H0L362 1468H731L1094 0ZM686 610 608 950Q601 981 576.5 1105.5Q552 1230 547 1272Q534 1186 514.0 1082.5Q494 979 410 610Z"/><path transform="translate(9920 0)" d="M578 0H307V1223H27V1462H858V1223H578Z"/></g></clipPath><linearGradient id="letterBase" x2="1" y2="1"><stop offset="0" stop-color="#12284e"/><stop offset=".58" stop-color="#245788"/><stop offset="1" stop-color="#d97230"/></linearGradient></defs>
+<g clip-path="url(#kabayanLetterClip)">
+<rect width="1000" height="446" fill="url(#letterBase)"/>
+<path d="M0 310Q260 60 570 310T1000 100V446H0Z" fill="#d96f34"/>
+<path d="M0 420Q280 150 590 390T1000 200V446H0Z" fill="#17395e"/>
+<image href="assets/img/mega-mendung-cirebon.webp" x="0" y="0" width="1000" height="446" preserveAspectRatio="xMidYMid slice" opacity=".25"/>
+<image href="assets/img/kabayan-buku.webp" x="-70" y="-12" width="410" height="470" preserveAspectRatio="xMidYMid meet"/>
+<image href="assets/img/kabayan-pengetahuan-minimal.webp" x="250" y="-75" width="500" height="590" preserveAspectRatio="xMidYMid meet"/>
+<image href="assets/img/kabayan-kalkulator.webp" x="710" y="-10" width="350" height="470" preserveAspectRatio="xMidYMid meet"/>
+</g></svg></h1>
+    <div class="editorial-bottom">
+      <p>Cari yang dibutuhkan, pahami langkahnya, lalu selesaikan urusan pajak dengan lebih mudah.</p>
+      <div class="editorial-actions"><a class="hero-primary" href="#ruang">Jelajahi Ruang <span aria-hidden="true">↓</span></a><a class="hero-secondary" href="#tujuan">Mulai dari Tujuan <span aria-hidden="true">↗</span></a></div>
     </div>
   </div>
-  <a class="hero-scroll" href="#ruang"><span>Jelajahi Kabayan</span><span aria-hidden="true">↓</span></a>
 </section>
 
 <section class="rooms" id="ruang">
@@ -454,5 +555,13 @@ footer{background:#f5f7fa;color:#6f7781}
   }
 })();
 </script>
-</body>
+<script>
+(()=>{const root=document.documentElement,theme=document.getElementById('themeToggle'),dialog=document.getElementById('navSearch'),query=document.getElementById('navQuery'),results=document.getElementById('navResults');
+function sync(){theme.setAttribute('aria-label',root.dataset.theme==='dark'?'Aktifkan Light Mode':'Aktifkan Dark Mode');theme.setAttribute('aria-pressed',String(root.dataset.theme==='dark'))}sync();
+theme.addEventListener('click',()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('kabayan-theme',root.dataset.theme)}catch(e){}sync()});
+const items=Array.from(document.querySelectorAll('.desktop-menu a,.room-card')).map(a=>({href:a.getAttribute('href'),label:a.querySelector('.room-name')?.textContent||a.textContent.trim(),terms:a.textContent.toLowerCase()}));
+function render(){results.replaceChildren();const used=new Set();for(const item of items){if(!item.terms.includes(query.value.toLowerCase().trim())||used.has(item.href))continue;used.add(item.href);const a=document.createElement('a');a.href=item.href;a.textContent=item.label;results.append(a)}if(!results.children.length)results.textContent='Tidak ada menu yang cocok.'}
+document.getElementById('searchToggle').addEventListener('click',()=>{query.value='';render();dialog.showModal();query.focus()});document.getElementById('closeSearch').addEventListener('click',()=>dialog.close());query.addEventListener('input',render);dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
+})();
+</script></body>
 </html>
