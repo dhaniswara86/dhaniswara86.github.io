@@ -1,135 +1,458 @@
-<!doctype html>
-<html lang="id">
+<!DOCTYPE html>
+<html class="no-js" lang="id">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kabayan — Pusat Pengetahuan Pajak</title>
-<meta name="description" content="Temukan formulir, kalkulator pajak, converter XML Coretax, buku digital, artikel, aplikasi, Hot News dan Saung Kabayan.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>document.documentElement.classList.replace("no-js","js");</script>
+<title>Kabayan — Urusan Pajak. Satu Tempat.</title>
+<meta name="description" content="Jelajahi formulir, kalkulator pajak, converter XML Coretax, buku digital, aplikasi, artikel, Hot News, dan Saung Kabayan.">
 <meta name="author" content="Angga Sukma Dhaniswara">
-<meta name="theme-color" content="#101c32">
+<meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="https://dhaniswara86.id/">
-<meta property="og:title" content="Kabayan — Pusat Pengetahuan Pajak">
-<meta property="og:description" content="Katalog bahan pelayanan dan edukasi perpajakan independen.">
 <meta property="og:type" content="website">
+<meta property="og:title" content="Kabayan — Urusan Pajak. Satu Tempat.">
+<meta property="og:description" content="Temukan formulir, kalkulator, converter, referensi, aplikasi, dan materi perpajakan Kabayan.">
 <meta property="og:url" content="https://dhaniswara86.id/">
-<link rel="stylesheet" href="assets/css/kabayan-visual-v5.css?v=5.4">
-<link rel="stylesheet" href="assets/css/kabayan-home-v5.css?v=5.6">
-<script src="assets/js/kabayan-theme-v5.js?v=5.2"></script>
+<link rel="preload" as="image" href="assets/img/kabayan-pengetahuan-minimal.webp" type="image/webp" fetchpriority="high">
+<style>
+:root{
+  --ink:#0b0d12;
+  --near:#15181e;
+  --muted:#6f7783;
+  --blue:#0a66ff;
+  --blue-dark:#073f98;
+  --red:#ff3b30;
+  --yellow:#f4c542;
+  --soft:#f5f7fa;
+  --line:#e7ebf0;
+  --white:#fff;
+  --nav-height:64px;
+  --nav-offset:calc(var(--nav-height) + env(safe-area-inset-top));
+  --max:1240px;
+  --wide:1480px;
+  --ease:cubic-bezier(.22,1,.36,1);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Segoe UI",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-offset) + 16px)}
+body{margin:0;background:#fff;color:var(--near);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body.nav-open{overflow:hidden}
+a{color:inherit}
+img{display:block;max-width:100%;height:auto}
+button,input{font:inherit}
+.skip-link{position:fixed;z-index:2000;top:calc(8px + env(safe-area-inset-top));left:max(12px,env(safe-area-inset-left));padding:10px 14px;border-radius:10px;background:#0b0d12;color:#fff;font-size:13px;font-weight:700;text-decoration:none;transform:translateY(-180%);transition:transform .2s ease}
+.skip-link:focus{transform:none}
+a:focus-visible,button:focus-visible{outline:3px solid rgba(10,102,255,.38);outline-offset:3px}
+[id]{scroll-margin-top:calc(var(--nav-offset) + 16px)}
+.scroll-progress{position:fixed;z-index:1600;top:0;left:0;width:100%;height:2px;background:var(--blue);transform:scaleX(0);transform-origin:left;pointer-events:none}
+.site-nav{position:fixed;z-index:1300;top:0;right:0;left:0;min-height:var(--nav-offset);padding-top:env(safe-area-inset-top);border-bottom:1px solid rgba(17,31,54,.07);background:rgba(255,255,255,.94);box-shadow:0 4px 18px rgba(25,44,72,.025);backdrop-filter:saturate(160%) blur(18px);-webkit-backdrop-filter:saturate(160%) blur(18px);transition:box-shadow .25s ease,background .25s ease,border-color .25s ease}
+.site-nav.is-scrolled{border-color:rgba(17,31,54,.1);background:rgba(255,255,255,.975);box-shadow:0 1px 0 rgba(12,18,28,.05),0 10px 32px rgba(21,35,57,.075)}
+.nav-inner{width:min(var(--max),calc(100% - 48px));min-height:var(--nav-height);display:flex;align-items:center;gap:32px;margin:0 auto}
+.nav-brand{display:inline-flex;align-items:center;gap:9px;flex-shrink:0;color:#111318;font-family:Roboto,"Segoe UI",Arial,sans-serif;font-size:13px;font-weight:650;letter-spacing:-.02em;text-decoration:none}
+.brand-logo{width:auto;height:19px;max-width:none}
+.desktop-menu{display:flex;align-items:center;gap:clamp(20px,2.2vw,34px);margin-left:auto}
+.desktop-menu a{position:relative;padding:22px 0 20px;color:#4f5866;font-family:Roboto,"Segoe UI",Arial,sans-serif;font-size:12px;font-weight:540;line-height:1;text-decoration:none;white-space:nowrap;transition:color .22s ease}
+.desktop-menu a::after{content:"";position:absolute;right:0;bottom:14px;left:0;height:1.5px;border-radius:99px;background:var(--blue);transform:scaleX(0);transform-origin:right;transition:transform .26s var(--ease)}
+.desktop-menu a:hover,.desktop-menu a:focus-visible{color:#101722}
+.desktop-menu a:hover::after,.desktop-menu a:focus-visible::after{transform:scaleX(1);transform-origin:left}
+.nav-hotnews{display:inline-flex!important;align-items:center;gap:6px}
+.nav-hotnews-dot{position:relative;width:6px;height:6px;flex:0 0 auto;border-radius:50%;background:#ff5148}
+.nav-hotnews-dot::after{content:"";position:absolute;inset:-4px;border-radius:50%;background:rgba(255,81,72,.18);animation:hotPulse 2.2s ease-out infinite}
+@keyframes hotPulse{0%{opacity:.75;transform:scale(.55)}70%,100%{opacity:0;transform:scale(1.45)}}
+.nav-actions{display:flex;align-items:center;gap:10px}
+.nav-cta{min-height:38px;display:inline-flex;align-items:center;gap:7px;padding:9px 15px;border:1px solid #0759df;border-radius:999px;background:#0759df;color:#fff;font-family:Roboto,"Segoe UI",Arial,sans-serif;font-size:11px;font-weight:650;text-decoration:none;box-shadow:0 7px 17px rgba(7,89,223,.14);transition:transform .22s ease,box-shadow .22s ease,background .22s ease}
+.nav-cta span{color:var(--yellow);font-size:12px;line-height:1}
+.nav-cta:hover,.nav-cta:focus-visible{background:#064fc7;transform:translateY(-1px);box-shadow:0 12px 26px rgba(7,89,223,.24)}
+.menu-toggle{width:38px;height:38px;display:none;place-items:center;padding:0;border:1px solid transparent;border-radius:50%;background:transparent;color:#111318;font-size:18px;user-select:none;touch-action:manipulation;cursor:pointer}
+.menu-toggle:hover{border-color:#e2e7ee;background:#f6f8fb}
+.menu-icon-close{display:none}
+.menu-toggle[aria-expanded="true"] .menu-icon-open{display:none}
+.menu-toggle[aria-expanded="true"] .menu-icon-close{display:block}
+.mobile-menu{position:fixed;z-index:1250;top:var(--nav-offset);right:0;bottom:0;left:0;height:calc(100vh - var(--nav-offset));height:calc(100dvh - var(--nav-offset));display:block;overflow-y:auto;overscroll-behavior:contain;padding:22px 24px 30px;padding:22px max(24px,env(safe-area-inset-right)) max(30px,env(safe-area-inset-bottom)) max(24px,env(safe-area-inset-left));background:rgba(255,255,255,.992);visibility:hidden;opacity:0;pointer-events:none;transform:translateY(-8px);transition:opacity .22s ease,transform .28s var(--ease),visibility .22s ease;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
+.mobile-menu[hidden]{display:none}
+.mobile-menu.is-open{visibility:visible;opacity:1;pointer-events:auto;transform:none}
+.mobile-menu-head{padding:9px 0 18px;border-bottom:1px solid #eceef2;color:#5f6976;font-size:10px;font-weight:750;letter-spacing:.12em;text-transform:uppercase}
+.mobile-menu>a:not(.mobile-menu-cta){display:grid;grid-template-columns:34px 1fr;align-items:center;padding:17px 0;border-bottom:1px solid #eceef2;color:#111318;font-size:clamp(27px,8vw,38px);font-weight:680;letter-spacing:-.05em;line-height:1;text-decoration:none}
+.mobile-menu>a:not(.mobile-menu-cta)>span{color:#606b79;font-size:10px;font-weight:720}
+.mobile-menu-cta{min-height:50px;display:flex!important;align-items:center;justify-content:space-between;margin-top:22px;padding:12px 18px!important;border:0!important;border-radius:999px;background:#0759df;color:#fff!important;font-size:14px!important;font-weight:650!important;letter-spacing:-.015em!important;text-decoration:none;box-shadow:0 10px 24px rgba(7,89,223,.18)}
+.mobile-menu-cta>span{color:var(--yellow);font-size:17px}
+.mobile-menu-cta b{font-weight:550}
+main{padding-top:var(--nav-offset)}
+
+.hero{position:relative;overflow:hidden;min-height:calc(100vh - var(--nav-offset));min-height:calc(100svh - var(--nav-offset));background:linear-gradient(180deg,#fff 0%,#fff 73%,#f5f8fc 100%)}
+.hero-shell{position:relative;z-index:2;width:min(var(--wide),calc(100% - 48px));min-height:calc(100vh - var(--nav-offset));min-height:calc(100svh - var(--nav-offset));margin:0 auto;display:grid;grid-template-columns:minmax(0,1.03fr) minmax(0,.97fr);align-items:center;gap:2vw;padding:clamp(20px,4svh,54px) 0 clamp(30px,6svh,76px)}
+.hero-copy{padding-left:clamp(0px,2vw,28px)}
+.hero-title{max-width:830px;margin:0;color:#080b11;font-size:clamp(64px,7.2vw,116px);font-weight:800;letter-spacing:-.078em;line-height:.89}
+.hero-title .hero-line{display:block}
+.hero-title .accent{display:inline-block;line-height:1;padding-bottom:.14em;margin-bottom:-.14em;background:linear-gradient(90deg,#0f4ca9 0%,#0d68db 37%,#1597df 67%,#a69b34 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero-description{max-width:650px;margin:30px 0 0;color:#5c6571;font-size:clamp(17px,1.3vw,20px);line-height:1.68}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.hero-primary,.hero-secondary{min-height:47px;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:11px 18px;border-radius:999px;font-size:13px;font-weight:650;text-decoration:none}
+.hero-primary{border:1px solid #e2ae22;background:linear-gradient(135deg,#ffdb69 0%,#f4c542 58%,#e9b72f 100%);color:#17140b;box-shadow:0 10px 25px rgba(199,146,14,.2);transition:transform .22s var(--ease),box-shadow .22s ease,filter .22s ease}
+.hero-primary:hover{transform:translateY(-2px);box-shadow:0 15px 32px rgba(199,146,14,.27);filter:saturate(1.04)}
+.hero-secondary{border:1px solid #dbe1e9;background:#fff;color:#222831}
+.hero-stage{position:relative;height:clamp(230px,calc(100vh - var(--nav-offset) - 130px),650px);height:clamp(230px,calc(100svh - var(--nav-offset) - 130px),650px);min-height:0;display:grid;place-items:center;isolation:isolate}
+.hero-cloud{position:absolute;z-index:-2;width:min(58vw,790px);height:min(47vw,95%);background:url("assets/img/mega-mendung-cirebon.webp") center/contain no-repeat;opacity:.72;animation:cloudDrift 12s ease-in-out infinite}
+@keyframes cloudDrift{0%,100%{transform:translate3d(-6px,0,0) scale(1)}50%{transform:translate3d(8px,-6px,0) scale(1.015)}}
+.hero-mascot-wrap{position:relative;width:min(39vw,560px);height:min(620px,100%);display:flex;align-items:flex-end;justify-content:center}
+.hero-mascot{position:absolute;inset:0;z-index:3;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 28px 24px rgba(27,47,80,.14));user-select:none}
+.hero-scroll{position:absolute;z-index:4;left:50%;bottom:22px;display:flex;align-items:center;gap:8px;color:#596373;font-size:11px;font-weight:650;text-decoration:none;transform:translateX(-50%);animation:scrollCue 2.2s ease-in-out infinite;will-change:transform,opacity}
+.hero-scroll span:last-child{color:#d49e0a;font-size:15px}
+@keyframes scrollCue{0%,100%{opacity:.72;transform:translate(-50%,0)}50%{opacity:1;transform:translate(-50%,7px)}}
+.hero.is-paused .hero-cloud,.hero.is-paused .hero-mascot-wrap,.hero.is-paused .hero-scroll{animation-play-state:paused}
+
+.rooms{padding:110px 24px 118px;background:#f4f8fd}
+.section-inner{width:min(var(--max),100%);margin:0 auto}
+.section-kicker{margin-bottom:17px;color:var(--blue);font-size:11px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+.rooms-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,480px);align-items:end;gap:50px;margin-bottom:54px}
+.rooms-head h2,.goals-head h2{margin:0;color:#0a0c11;font-size:clamp(56px,6vw,88px);font-weight:800;letter-spacing:-.07em;line-height:.92}
+.rooms-head p,.goals-head p{margin:0;color:#69717c;font-size:17px;line-height:1.65}
+.room-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.room-card{position:relative;min-height:330px;padding:24px 24px 66px;border:1px solid rgba(117,142,176,.2);border-radius:24px;background:#fff;box-shadow:0 12px 34px rgba(45,82,127,.055);text-decoration:none;overflow:hidden;transition:border-color .25s ease,box-shadow .3s ease,transform .3s var(--ease)}
+.room-card::after{content:"↗";position:absolute;right:20px;bottom:19px;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;background:#edf5ff;color:#0759df;font-size:20px;font-weight:700;line-height:1;transition:background .25s ease,color .25s ease,transform .3s var(--ease)}
+.room-card:hover{z-index:2;border-color:rgba(10,102,255,.32);box-shadow:0 20px 46px rgba(45,82,127,.12);transform:translateY(-6px)}
+.room-card:hover::after{background:var(--blue);color:#fff;transform:translate(2px,-2px)}
+.room-card:focus-visible{outline:3px solid rgba(10,102,255,.28);outline-offset:3px;border-color:rgba(10,102,255,.4)}
+.room-index{min-height:28px;display:inline-flex;align-items:center;padding:6px 11px;border-radius:999px;background:#f0f6fd;color:#536980;font-size:10px;font-weight:780;letter-spacing:.1em}
+.room-visual{height:155px;display:grid;place-items:center}
+.room-visual img{width:118px;height:118px;object-fit:contain;filter:drop-shadow(0 14px 18px rgba(26,51,84,.1));transition:transform .35s var(--ease)}
+.room-card:hover .room-visual img{transform:translateY(-5px) scale(1.035)}
+.room-name{display:block;color:#111318;font-size:22px;font-weight:740;letter-spacing:-.04em}
+.room-note{display:block;margin-top:7px;padding-right:30px;color:#5f6b79;font-size:12px;line-height:1.45}
+.room-card.hot{border-color:rgba(226,71,60,.18);background:linear-gradient(145deg,#fff 48%,#fff8f7 100%)}
+.room-card.hot .room-index{background:#fff0ee;color:#b83229}
+.room-card.hot .room-note{color:#b83229}
+.room-card.hot::after{background:#fff0ee;color:#df4439}
+.room-card.hot:hover{border-color:rgba(226,71,60,.35)}
+.room-card.hot:hover::after{background:#df4439;color:#fff}
+
+.goals{content-visibility:auto;contain-intrinsic-size:auto 1400px}
+.converter{content-visibility:auto;contain-intrinsic-size:auto 850px}
+.learning{content-visibility:auto;contain-intrinsic-size:auto 760px}
+.about{content-visibility:auto;contain-intrinsic-size:auto 560px}
+
+.goals{padding:120px 24px 32px;background:#f6f8fb}
+.goals-continued{padding-top:30px}
+.goals-head{width:min(var(--max),100%);margin:0 auto 58px;display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,470px);align-items:end;gap:50px}
+.chapter{width:min(var(--max),100%);min-height:620px;margin:0 auto 24px;display:grid;grid-template-columns:1fr 1fr;align-items:stretch;overflow:hidden;border-radius:34px;background:#fff}
+.chapter-copy{display:flex;flex-direction:column;justify-content:center;padding:70px clamp(34px,5vw,78px)}
+.chapter-number{margin-bottom:28px;color:var(--blue);font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.chapter h3{max-width:610px;margin:0;color:#0a0c11;font-size:clamp(48px,5.4vw,78px);font-weight:800;letter-spacing:-.07em;line-height:.93}
+.chapter p{max-width:560px;margin:24px 0 0;color:#656d78;font-size:16px;line-height:1.7}
+.chapter-links{display:flex;flex-wrap:wrap;gap:9px;margin-top:30px}
+.chapter-links a{min-height:39px;display:inline-flex;align-items:center;padding:8px 14px;border:1px solid #dfe4eb;border-radius:999px;background:#fff;color:#1c2735;font-size:12px;font-weight:650;text-decoration:none}
+.chapter-links a:hover{border-color:#111318;background:#111318;color:#fff}
+.chapter-visual{position:relative;min-height:620px;display:grid;place-items:center;overflow:hidden}
+.chapter-visual::before{content:"";position:absolute;inset:0;background:url("assets/img/mega-mendung-cirebon.webp") center/82% no-repeat;opacity:.22}
+.chapter-visual img{position:relative;z-index:2;max-width:72%;max-height:520px;object-fit:contain;filter:drop-shadow(0 28px 24px rgba(27,47,80,.13))}
+.chapter-admin .chapter-visual{background:linear-gradient(145deg,#edf5ff,#dcecff)}
+.chapter-tools{background:#0a1830;color:#fff}
+.chapter-tools .chapter-copy{background:linear-gradient(155deg,#09172d,#0b315d)}
+.chapter-tools .chapter-number,.chapter-tools h3{color:#fff}
+.chapter-tools p{color:rgba(255,255,255,.7)}
+.chapter-tools .chapter-links a{border-color:rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff}
+.chapter-tools .chapter-links a:hover{background:#fff;color:#10213b}
+.chapter-tools .chapter-visual{background:linear-gradient(145deg,#0d2c51,#0f6094)}
+.tools-stack{position:relative;z-index:2;width:80%;display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:15px}
+.tools-stack img:first-child{max-width:100%;transform:translateY(28px)}
+.tools-stack img:last-child{max-width:75%;justify-self:end;transform:translateY(8px)}
+.chapter-learn .chapter-visual{background:linear-gradient(145deg,#fff5d8,#ffe5a1)}
+.chapter-update .chapter-visual{background:linear-gradient(145deg,#fff1ef,#ffe3e0)}
+
+.converter{margin-top:30px;padding:120px 24px;background:#07101f;color:#fff}
+.converter-inner{width:min(var(--max),100%);margin:0 auto;display:grid;grid-template-columns:.9fr 1.1fr;align-items:center;gap:75px}
+.converter-kicker{margin-bottom:21px;color:#72b7ff;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.converter h2{margin:0;font-size:clamp(58px,7vw,100px);font-weight:800;letter-spacing:-.075em;line-height:.9}
+.converter h2 span{display:block;color:#69c2ff}
+.converter p{max-width:560px;margin:28px 0 0;color:#aab9cb;font-size:16px;line-height:1.7}
+.converter-link{display:inline-flex;align-items:center;gap:8px;margin-top:30px;color:#fff;font-size:14px;font-weight:700;text-decoration:none}
+.converter-visual{position:relative;min-height:520px;display:grid;place-items:center}
+.converter-flow{position:absolute;inset:8% 0 auto;display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:10px;color:#fff}
+.flow-node{min-height:105px;display:grid;place-items:center;padding:16px;border:1px solid rgba(255,255,255,.14);border-radius:23px;background:rgba(255,255,255,.06);font-size:16px;font-weight:750;letter-spacing:-.025em;text-align:center}
+.flow-arrow{color:#64baff;font-size:29px}
+.converter-visual>img{position:relative;z-index:2;width:min(560px,90%);margin-top:145px;filter:drop-shadow(0 30px 30px rgba(0,0,0,.28))}
+
+.learning{padding:120px 24px;background:#fff}
+.learning-inner{width:min(var(--max),100%);min-height:630px;margin:0 auto;display:grid;grid-template-columns:1fr .9fr;align-items:center;gap:60px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.learning-copy{padding:70px 0}
+.learning-kicker{margin-bottom:21px;color:var(--blue);font-size:11px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+.learning h2{margin:0;font-size:clamp(58px,6.4vw,92px);font-weight:800;letter-spacing:-.075em;line-height:.9}
+.learning p{max-width:610px;margin:27px 0 0;color:#68717d;font-size:16px;line-height:1.7}
+.learning-features{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin-top:34px;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.learning-features span{padding:18px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);color:#272d35;font-size:13px;font-weight:680}
+.learning-link{display:inline-flex;align-items:center;gap:7px;margin-top:28px;color:var(--blue);font-size:14px;font-weight:700;text-decoration:none}
+.learning-visual{position:relative;min-height:560px;display:grid;place-items:end center;overflow:hidden;background:linear-gradient(180deg,#f7fbff,#e6f2ff);border-radius:32px}
+.learning-visual::before{content:"";position:absolute;inset:4%;background:url("assets/img/mega-mendung-cirebon.webp") center/contain no-repeat;opacity:.3}
+.learning-visual img{position:relative;z-index:2;max-height:520px;object-fit:contain;filter:drop-shadow(0 28px 24px rgba(27,47,80,.13))}
+
+.about{position:relative;overflow:hidden;padding:130px 24px;background:#f5f7fa}
+.about::after{content:"";position:absolute;right:-120px;bottom:-170px;width:640px;height:520px;background:url("assets/img/mega-mendung-cirebon.webp") center/contain no-repeat;opacity:.11;transform:rotate(-5deg)}
+.about-inner{position:relative;z-index:2;width:min(var(--max),100%);margin:0 auto}
+.about-kicker{margin-bottom:20px;color:#717a86;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.about h2{max-width:950px;margin:0;font-size:clamp(64px,8vw,118px);font-weight:820;letter-spacing:-.08em;line-height:.84}
+.about p{max-width:700px;margin:34px 0 0;color:#68717d;font-size:17px;line-height:1.7}
+.about-link{display:inline-flex;align-items:center;gap:7px;margin-top:30px;color:var(--blue);font-size:14px;font-weight:700;text-decoration:none}
+footer{background:#f5f7fa;color:#6f7781}
+.disclaimer{width:min(var(--max),calc(100% - 40px));margin:0 auto;padding:29px 0;border-top:1px solid #dce1e8;border-bottom:1px solid #dce1e8;font-size:12px;line-height:1.6}
+.disclaimer strong{color:#373d45}
+.footer-inner{width:min(var(--max),calc(100% - 40px));display:flex;align-items:center;justify-content:space-between;gap:20px;margin:0 auto;padding:23px 0 30px;font-size:12px}
+.footer-inner p{margin:0}.footer-links{display:flex;flex-wrap:wrap;gap:18px}.footer-links a{color:#424951;text-decoration:none}
+
+.reveal{opacity:1;transform:none}
+.js .reveal{opacity:0;transform:translateY(34px);transition:opacity .75s ease,transform .9s var(--ease)}
+.js .reveal.is-visible{opacity:1;transform:none}
+.hero-title{opacity:0;transform:translateY(30px);animation:titleReveal 1s var(--ease) .16s forwards}
+.hero-description,.hero-actions{opacity:0;transform:translateY(22px);animation:heroRise .75s var(--ease) forwards}
+.hero-description{animation-delay:.38s}.hero-actions{animation-delay:.48s}
+.hero-stage{opacity:0;transform:translateY(38px) scale(.97);animation:stageIn 1s var(--ease) .25s forwards}
+.hero-mascot-wrap{animation:mascotFloat 5s ease-in-out 1.3s infinite}
+@keyframes heroRise{to{opacity:1;transform:none}}@keyframes titleReveal{to{opacity:1;transform:none}}@keyframes stageIn{to{opacity:1;transform:none}}@keyframes mascotFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+@media(max-width:1050px){
+  .room-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .chapter{grid-template-columns:1fr}.chapter-copy{min-height:500px}.chapter-visual{min-height:520px}
+  .converter-inner,.learning-inner{grid-template-columns:1fr}.converter-visual{min-height:480px}.learning-inner{padding:0 0 80px}.learning-visual{min-height:520px}
+}
+@media(max-width:900px){
+  .desktop-menu,.nav-cta{display:none}.menu-toggle{width:44px;height:44px;display:grid}.nav-inner{width:min(100% - 28px,var(--max));justify-content:space-between}.nav-actions{margin-left:auto}
+  .hero,.hero-shell{min-height:calc(100vh - var(--nav-offset));min-height:calc(100svh - var(--nav-offset))}.hero-shell{grid-template-columns:minmax(0,1fr);gap:clamp(8px,2svh,18px);padding:clamp(20px,3.5svh,38px) 0 clamp(38px,5svh,58px)}.hero-copy{padding:0 8px}.hero-title{max-width:760px;font-size:clamp(52px,8vw,68px);letter-spacing:-.068em;line-height:.91}.hero-description{margin-top:23px}.hero-stage{height:clamp(165px,calc(100vh - var(--nav-offset) - 355px),480px);height:clamp(165px,calc(100svh - var(--nav-offset) - 355px),480px);min-height:0}.hero-mascot-wrap{width:min(68vw,460px);height:100%}.hero-cloud{width:min(86vw,640px);height:min(70vw,95%)}
+  .rooms-head,.goals-head{grid-template-columns:1fr;gap:22px}.rooms-head p,.goals-head p{max-width:650px}
+}
+@media(max-width:640px){
+  :root{--nav-height:58px}
+  .site-nav,.mobile-menu{backdrop-filter:none;-webkit-backdrop-filter:none}.site-nav{background:rgba(255,255,255,.985)}
+  .hero-shell{width:calc(100% - 34px);padding-top:clamp(14px,3svh,34px);padding-bottom:clamp(34px,5svh,70px)}.hero-title{font-size:clamp(36px,12vw,58px);letter-spacing:-.062em;line-height:.92}.hero-description{font-size:clamp(14px,3.8vw,16px)}.hero-stage{height:clamp(115px,calc(100vh - var(--nav-offset) - 365px),370px);height:clamp(115px,calc(100svh - var(--nav-offset) - 365px),370px);min-height:0}.hero-mascot-wrap{width:min(80vw,380px);height:100%}.hero-cloud{width:96vw;height:min(90vw,95%);opacity:.58}.hero-scroll{bottom:12px}
+  .rooms{padding:88px 18px 96px}.rooms-head h2,.goals-head h2{font-size:clamp(42px,14vw,56px)}.room-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.room-card{min-height:270px;padding:14px 14px 58px;border-radius:19px}.room-card::after{right:14px;bottom:14px;width:36px;height:36px;font-size:18px}.room-index{min-height:25px;padding:5px 8px;font-size:8px}.room-visual{height:115px}.room-visual img{width:90px;height:90px}.room-name{font-size:18px}.room-note{padding-right:0;font-size:11px}
+  .goals{padding:92px 14px 18px}.goals-head{margin-bottom:38px;padding:0 6px}.chapter{margin-bottom:14px;border-radius:26px}.chapter-copy{min-height:auto;padding:58px 28px}.chapter h3{font-size:clamp(40px,12vw,55px);overflow-wrap:anywhere}.chapter-visual{min-height:410px}.chapter-visual img{max-height:370px}.tools-stack{width:92%}
+  .converter{padding:92px 18px}.converter-inner{gap:42px}.converter h2{font-size:clamp(48px,15vw,64px);overflow-wrap:anywhere}.converter-visual{min-height:430px}.converter-flow{grid-template-columns:1fr;position:relative;inset:auto;gap:8px}.flow-node{min-height:72px}.flow-arrow{transform:rotate(90deg);justify-self:center}.converter-visual>img{margin-top:26px;width:100%}
+  .learning{padding:90px 18px}.learning-inner{gap:10px}.learning h2{font-size:clamp(46px,14vw,62px);overflow-wrap:anywhere}.learning-copy{padding:38px 0 52px}.learning-features{grid-template-columns:1fr 1fr}.learning-visual{min-height:400px}.learning-visual img{max-height:390px}
+  .about{padding:100px 18px}.about h2{font-size:clamp(48px,15vw,68px);overflow-wrap:anywhere}.footer-inner{align-items:flex-start;flex-direction:column}.mobile-menu>a:not(.mobile-menu-cta){font-size:clamp(27px,8vw,31px)}
+}
+@media(max-width:440px){
+  .nav-brand span:last-child{display:none}.room-grid{grid-template-columns:1fr;gap:14px}.room-card{min-height:270px;padding:18px 18px 62px}.room-index{font-size:9px}.room-visual{height:120px}.room-visual img{width:98px;height:98px}.room-name{font-size:21px}.room-note{font-size:12px}.chapter-visual{min-height:360px}.chapter-visual img{max-height:330px}.learning-features{grid-template-columns:1fr}
+}
+@media(max-width:900px) and (max-height:650px){
+  .hero,.hero-shell{min-height:auto}.hero-shell{padding-top:28px;padding-bottom:36px}.hero-stage{height:240px}.hero-scroll{display:none}
+}
+@media(min-width:901px){.mobile-menu{display:none!important}}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}.hero-title,.hero-description,.hero-actions,.hero-stage{opacity:1;clip-path:none;transform:none}
+}
+</style>
 </head>
 <body id="top">
-<a class="skip" href="#mainContent">Lewati ke konten utama</a>
-<header class="header">
-  <div class="nav-shell">
-    <a class="brand" href="index.html"><img src="images/LogoASD.svg" alt="" width="38" height="32"><span>Kabayan<span class="brand-dot">.</span><small>PUSAT PENGETAHUAN PAJAK</small></span></a>
-    <button class="menu-toggle" id="menuToggle" aria-controls="mobileMenu" aria-expanded="false" aria-label="Buka menu" type="button">☰</button>
-    <nav class="nav" aria-label="Navigasi utama" id="mobileMenu">
-      <a href="buku.html">Buku</a><a href="formulir.html">Formulir</a><a href="kalkulator.html">Kalkulator</a><a href="aplikasi.html">Aplikasi</a><a href="artikel.html">Artikel</a><a class="news-nav" href="hotnews.html"><span></span>Hot News</a>
+<a class="skip-link" href="#mainContent">Lewati ke konten utama</a>
+<div class="scroll-progress" id="scrollProgress"></div>
+<header class="site-nav" id="siteNav">
+  <div class="nav-inner">
+    <a class="nav-brand" href="index.html"><img class="brand-logo" src="images/LogoASD.svg" width="96" height="64" decoding="async" alt="Logo dhaniswara86"><span><strong>Kabayan</strong></span></a>
+    <nav class="desktop-menu" aria-label="Navigasi utama">
+      <a href="buku.html">Buku</a><a href="formulir.html">Formulir</a><a href="kalkulator.html">Kalkulator</a><a href="aplikasi.html">Aplikasi</a><a href="artikel.html">Artikel</a><a class="nav-hotnews" href="hotnews.html"><i class="nav-hotnews-dot" aria-hidden="true"></i>Hot News</a>
     </nav>
-    <div class="nav-tools">
-      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Aktifkan mode gelap" title="Ubah mode tampilan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 15.2A9 9 0 0 1 8.8 3.2 9 9 0 1 0 20.8 15.2Z"/></svg></button>
-      <a class="saung-link" href="saung-kabayan/">Saung Kabayan <span aria-hidden="true"><svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span></a>
-    </div>
+    <div class="nav-actions"><a class="nav-cta" href="https://dhaniswara86.id/saung-kabayan/">Saung Kabayan <span aria-hidden="true">↗</span></a><button aria-controls="mobileMenu" aria-expanded="false" aria-label="Buka menu" class="menu-toggle" id="menuToggle" type="button"><span class="menu-icon-open" aria-hidden="true">☰</span><span class="menu-icon-close" aria-hidden="true">×</span></button></div>
   </div>
 </header>
+<nav class="mobile-menu" id="mobileMenu" aria-label="Navigasi mobile" hidden>
+  <div class="mobile-menu-head">Jelajahi Kabayan</div>
+  <a href="buku.html"><span>01</span>Buku</a><a href="formulir.html"><span>02</span>Formulir</a><a href="kalkulator.html"><span>03</span>Kalkulator</a><a href="aplikasi.html"><span>04</span>Aplikasi</a><a href="artikel.html"><span>05</span>Artikel</a><a href="hotnews.html"><span>06</span>Hot News</a>
+  <a class="mobile-menu-cta" href="https://dhaniswara86.id/saung-kabayan/"><b>Saung Kabayan</b><span aria-hidden="true">↗</span></a>
+</nav>
 <main id="mainContent">
-  <section class="hero" aria-labelledby="heroTitle"><div class="hero-inner">
+<section class="hero">
+  <div class="hero-shell">
     <div class="hero-copy">
-      <div class="hero-kicker"><span class="dot"></span><span>Ruang pengetahuan pajak independen</span></div>
-      <h1 id="heroTitle">Pajak.<br>Lebih dekat.<span>Lebih mudah.</span></h1>
-      <p class="hero-description">Dari belajar sampai menyelesaikan urusan pajak. Temukan alat, panduan, dan informasi yang Anda butuhkan.</p>
-      <div class="search-wrap">
-        <form class="search-form" id="globalSearch" role="search">
-          <label class="sr-only" for="searchInput">Cari di Kabayan</label>
-          <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
-          <input id="searchInput" name="q" type="search" placeholder="Cari apa saja tentang pajak…" autocomplete="off" aria-controls="liveSearch" aria-expanded="false" aria-describedby="searchHelp">
-          <kbd class="shortcut" id="searchHelp">Ctrl K</kbd>
-          <button type="submit" class="primary">Cari <span aria-hidden="true"><svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span></button>
-        </form>
-        <div class="live-search" id="liveSearch" hidden aria-label="Saran pencarian">
-          <div class="live-heading"><strong>Saran pencarian</strong><span id="liveStatus" role="status" aria-live="polite"></span></div>
-          <div id="liveList"></div>
-          <button class="live-all" id="liveAll" type="button">Lihat semua hasil <span aria-hidden="true">→</span></button>
-        </div>
-      </div>
-      <div class="quick-topics"><span>Mulai dari:</span><button type="button" data-query="PPh 21">PPh 21</button><button type="button" data-query="Coretax">Coretax</button><button type="button" data-query="Formulir">Formulir</button><button type="button" data-query="XML">XML</button></div>
-      <noscript><p>Aktifkan JavaScript untuk pencarian, atau pilih layanan di bawah.</p></noscript>
+      <h1 class="hero-title"><span class="hero-line">Urusan Pajak.</span><span class="hero-line"><span class="accent">Satu Tempat.</span></span></h1>
+      <p class="hero-description">Cari yang dibutuhkan, pahami langkahnya, lalu selesaikan urusan pajak dengan lebih mudah.</p>
+      <div class="hero-actions"><a class="hero-primary" href="#ruang">Pilih Ruang <span aria-hidden="true">↓</span></a><a class="hero-secondary" href="#tujuan">Mulai dari Tujuan <span aria-hidden="true">↘</span></a></div>
     </div>
-    <div class="hero-poster">
-      <img class="poster-pattern" src="assets/img/mega-mendung-cirebon.webp" alt="" aria-hidden="true" width="1448" height="1086">
-      <img class="poster-mascot" src="assets/img/kabayan-pengetahuan-minimal.webp" alt="Maskot Kabayan" width="1198" height="1313" fetchpriority="high">
-      
+    <div class="hero-stage" aria-hidden="true">
+      <div class="hero-cloud"></div>
+      <div class="hero-mascot-wrap"><img class="hero-mascot" src="assets/img/kabayan-pengetahuan-minimal.webp" width="1198" height="1313" decoding="async" fetchpriority="high" alt=""></div>
     </div>
-  </div></section>
-  <div class="hero-bottom"><span>Belajar · Hitung · Praktik</span><a href="#tujuan">Jelajahi layanan <svg viewBox="0 0 24 24"><path d="M12 4v16m-6-6 6 6 6-6"/></svg></a></div>
-
-  <section class="search-results shell" id="searchResults" hidden aria-labelledby="searchHeading">
-    <div class="section-top"><div><span class="eyebrow">HASIL PENCARIAN</span><h2 id="searchHeading">Temukan jawaban.</h2><p id="resultStatus" role="status" aria-live="polite"></p></div><button class="text-button" id="clearSearch" type="button">Tutup hasil ×</button></div>
-    <div class="filters" id="searchFilters" aria-label="Filter hasil pencarian"></div>
-    <div class="result-list" id="resultList"></div>
-    <button class="outline" id="moreResults" hidden type="button">Tampilkan lebih banyak ↓</button>
-  </section>
-
-  <section class="shell directory" id="tujuan" aria-labelledby="collectionTitle">
-    <div class="section-top directory-heading">
-      <div><span class="chapter">01 / RUANG KABAYAN</span><h2 id="collectionTitle">Dari tahu, jadi bisa.</h2><p>Pilih layanan sesuai kebutuhan Anda.</p></div>
-      <div class="directory-controls" aria-label="Filter layanan">
-        <button class="directory-filter" type="button" data-group-filter="all" aria-pressed="true">Semua</button>
-        <button class="directory-filter" type="button" data-group-filter="tools" aria-pressed="false">Alat bantu</button>
-        <button class="directory-filter" type="button" data-group-filter="learn" aria-pressed="false">Belajar</button>
-        <button class="directory-filter" type="button" data-group-filter="news" aria-pressed="false">Update</button>
-      </div>
-    </div>
-    <p id="directoryStatus" class="sr-only" role="status" aria-live="polite">8 layanan tersedia.</p>
-    <div class="directory-grid" id="ruang">
-      <a class="directory-card" data-group="tools" href="formulir.html"><span class="card-num">01 / ALAT BANTU</span><div class="tile-icon"><img src="images/jelajahi-formulir.webp" width="320" height="320" alt="" loading="lazy"></div><div class="card-copy"><h3>Formulir</h3><p>Siapkan dokumen, PDF, Excel, dan formulir interaktif.</p></div><span class="tile-arrow" aria-hidden="true"><svg class="arrow-icon" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg></span></a>
-      <a class="directory-card" data-group="tools" href="kalkulator.html"><span class="card-num">02 / SIMULASI</span><div class="tile-icon"><img src="images/jelajahi-kalkulator.webp" width="320" height="320" alt="" loading="lazy"></div><div class="card-copy"><h3>Kalkulator</h3><p>Hitung dan petakan kewajiban perpajakan Anda.</p></div><span class="tile-arrow" aria-hidden="true"><svg class="arrow-icon" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg></span></a>
-      <a class="directory-card" data-group="tools" href="converter-xml-coretax.html">
-        <div class="tile-icon"><img src="assets/img/icon-ruang-converter-320.webp" width="100" height="100" alt="" loading="lazy"></div><div class="card-copy"><h3>Converter XML</h3><p>Excel menjadi XML Coretax.</p></div><span class="tile-arrow" aria-hidden="true"><svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span>
-      </a>
-      <a class="directory-card" data-group="learn" href="buku.html">
-        <div class="tile-icon"><img src="assets/img/icon-ruang-buku-digital-320.webp" width="100" height="100" alt="" loading="lazy"></div><div class="card-copy"><h3>Buku Digital</h3><p>Modul, e-book, dan panduan.</p></div><span class="tile-arrow" aria-hidden="true"><svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span>
-      </a>
-      <a class="directory-card" data-group="tools" href="aplikasi.html">
-        <div class="tile-icon"><img src="assets/img/icon-ruang-aplikasi-320.webp" width="100" height="100" alt="" loading="lazy"></div><div class="card-copy"><h3>Aplikasi</h3><p>Installer dan alat bantu pajak.</p></div><span class="tile-arrow" aria-hidden="true"><svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span>
-      </a>
-      <a class="directory-card" data-group="learn" href="artikel.html">
-        <div class="tile-icon"><img src="assets/img/icon-ruang-artikel-320.webp" width="100" height="100" alt="" loading="lazy"></div><div class="card-copy"><h3>Artikel</h3><p>Memahami aturan dan prosedur.</p></div><span class="tile-arrow" aria-hidden="true"><svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span>
-      </a>
-      <a class="directory-card" data-group="news" href="hotnews.html">
-        <div class="tile-icon"><img src="assets/img/icon-ruang-hot-news-320.webp" width="100" height="100" alt="" loading="lazy"></div><div class="card-copy"><h3>Hot News</h3><p>Ikuti perkembangan perpajakan.</p></div><span class="tile-arrow" aria-hidden="true"><svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span>
-      </a>
-      <a class="directory-card" data-group="learn" href="saung-kabayan/">
-        <div class="tile-icon"><img src="assets/img/icon-ruang-saung-kabayan-320.webp" width="100" height="100" alt="" loading="lazy"></div><div class="card-copy"><h3>Saung Kabayan</h3><p>Materi, video, dan sertifikat.</p></div><span class="tile-arrow" aria-hidden="true"><svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span>
-      </a>
-    </div>
-  </section>
-
-  <section class="news-section" aria-labelledby="newsTitle">
-    <div class="shell">
-      <div class="section-top"><div><span class="chapter">02 / KABAYAN UPDATE</span><h2 id="newsTitle">Jangan ketinggalan.</h2><p>Ikuti perkembangan regulasi dan administrasi perpajakan.</p></div><a class="text-link" href="hotnews.html">Semua Hot News <span aria-hidden="true"><svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span></a></div>
-      <div id="newsGrid" class="news-grid">
-        <a class="news-feature" href="hotnews.html"><span class="news-badge">KABAYAN UPDATE</span><div><h3>Informasi perpajakan dalam satu tempat.</h3><p>Baca pembaruan peraturan dan administrasi perpajakan.</p></div><span class="news-action">Baca Hot News <svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span></a>
-        <div class="news-side"><a class="news-row" href="artikel.html"><div><small>REFERENSI</small><h3>Jelajahi artikel perpajakan</h3></div><b><svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></b></a><a class="news-row" href="hotnews-arsip.html"><div><small>ARSIP</small><h3>Lihat riwayat Hot News</h3></div><b><svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></b></a></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="shell learning-section" aria-labelledby="learningTitle">
-    <div class="learning-banner">
-      <div class="learning-copy"><span class="eyebrow">03 / SAUNG KABAYAN</span><h2 id="learningTitle">Belajar pajak.<br><span>Tanpa batas.</span></h2><p>Materi, video, latihan dan sertifikat dalam satu ruang belajar yang terarah.</p><a class="primary" href="saung-kabayan/">Jelajahi Saung Kabayan <span aria-hidden="true"><svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span></a></div>
-      <div class="learning-art"><img class="learning-pattern" src="assets/img/mega-mendung-cirebon.webp" alt="" aria-hidden="true" width="1448" height="1086" loading="lazy"><img src="assets/img/kabayan-membaca.webp" width="1254" height="1254" alt="Maskot Kabayan sedang membaca" loading="lazy"></div>
-    </div>
-  </section>
-</main>
-<footer class="footer" id="tentang">
-  <div class="shell footer-grid">
-    <div><a href="index.html" class="footer-brand">Kabayan<span class="brand-dot">.</span></a><p>Urusan pajak. Satu tempat.</p><a class="footer-about" href="tentang.html">Tentang Kabayan <svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div>
-    <div class="footer-disclaimer"><strong>Media edukasi perpajakan independen.</strong><p>Kabayan bukan situs resmi Direktorat Jenderal Pajak atau instansi pemerintah. Materi dan aplikasi harus diperiksa kembali dengan ketentuan perpajakan terbaru sebelum digunakan.</p></div>
   </div>
-  <div class="shell footer-bottom"><span>© <span id="currentYear">2026</span> Angga Sukma Dhaniswara.</span><a href="#top">Kembali ke atas ↑</a></div>
+  <a class="hero-scroll" href="#ruang"><span>Jelajahi Kabayan</span><span aria-hidden="true">↓</span></a>
+</section>
+
+<section class="rooms" id="ruang">
+  <div class="section-inner">
+    <div class="rooms-head reveal">
+      <div><div class="section-kicker">PILIH RUANG</div><h2>Masuk dari<br>mana saja.</h2></div>
+      <p>Delapan ruang utama Kabayan dirancang untuk kebutuhan yang berbeda. Pilih langsung bila Anda sudah tahu yang dicari, atau lanjutkan ke bagian tujuan bila belum yakin harus mulai dari mana.</p>
+    </div>
+    <div class="room-grid reveal">
+      <a class="room-card" href="formulir.html"><span class="room-index">01 / ADMINISTRASI</span><div class="room-visual"><img src="assets/img/icon-ruang-formulir.webp" width="320" height="320" loading="lazy" decoding="async" alt="Ikon Formulir"></div><strong class="room-name">Formulir</strong><span class="room-note">Dokumen, PDF, Excel, dan form interaktif.</span></a>
+      <a class="room-card" href="kalkulator.html"><span class="room-index">02 / HITUNG</span><div class="room-visual"><img src="assets/img/icon-ruang-kalkulator.webp" width="320" height="320" loading="lazy" decoding="async" alt="Ikon Kalkulator"></div><strong class="room-name">Kalkulator</strong><span class="room-note">Hitung dan petakan kewajiban pajak.</span></a>
+      <a class="room-card" href="converter-xml-coretax.html"><span class="room-index">03 / CORETAX</span><div class="room-visual"><img src="assets/img/icon-ruang-converter.webp" width="320" height="320" loading="lazy" decoding="async" alt="Ikon Converter XML"></div><strong class="room-name">Converter</strong><span class="room-note">Excel menjadi XML Coretax.</span></a>
+      <a class="room-card" href="buku.html"><span class="room-index">04 / REFERENSI</span><div class="room-visual"><img src="assets/img/icon-ruang-buku-digital.webp" width="320" height="320" loading="lazy" decoding="async" alt="Ikon Buku Digital"></div><strong class="room-name">Buku Digital</strong><span class="room-note">Modul, e-book, dan petunjuk teknis.</span></a>
+      <a class="room-card" href="aplikasi.html"><span class="room-index">05 / PERANGKAT</span><div class="room-visual"><img src="assets/img/icon-ruang-aplikasi.webp" width="320" height="320" loading="lazy" decoding="async" alt="Ikon Aplikasi"></div><strong class="room-name">Aplikasi</strong><span class="room-note">Installer dan perangkat pendukung.</span></a>
+      <a class="room-card" href="artikel.html"><span class="room-index">06 / PENJELASAN</span><div class="room-visual"><img src="assets/img/icon-ruang-artikel.webp" width="320" height="320" loading="lazy" decoding="async" alt="Ikon Artikel"></div><strong class="room-name">Artikel</strong><span class="room-note">Regulasi dan prosedur yang lebih mudah dipahami.</span></a>
+      <a class="room-card hot" href="hotnews.html"><span class="room-index">07 / UPDATE</span><div class="room-visual"><img src="assets/img/icon-ruang-hot-news.webp" width="320" height="320" loading="lazy" decoding="async" alt="Ikon Hot News"></div><strong class="room-name">Hot News</strong><span class="room-note">Pembaruan perpajakan terbaru.</span></a>
+      <a class="room-card" href="https://dhaniswara86.id/saung-kabayan/"><span class="room-index">08 / SAUNG</span><div class="room-visual"><img src="assets/img/icon-ruang-saung-kabayan.webp" width="320" height="320" loading="lazy" decoding="async" alt="Ikon Saung Kabayan"></div><strong class="room-name">Saung Kabayan</strong><span class="room-note">Materi, video, checkpoint, dan sertifikat.</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="goals" id="tujuan">
+  <div class="goals-head reveal">
+    <div><div class="section-kicker">MULAI DARI TUJUAN</div><h2>Apa yang ingin<br>Anda selesaikan?</h2></div>
+    <p>Tidak perlu menghafal nama menu. Mulai dari kebutuhan Anda, kemudian pilih ruang Kabayan yang paling relevan.</p>
+  </div>
+
+  <article class="chapter chapter-admin reveal">
+    <div class="chapter-copy"><div class="chapter-number">01 / ADMINISTRASI</div><h3>Selesaikan urusan pajak.</h3><p>Temukan formulir, alat hitung, dan converter untuk membantu menyiapkan dokumen serta data perpajakan dengan lebih praktis.</p><div class="chapter-links"><a href="formulir.html">Formulir</a><a href="kalkulator.html">Kalkulator</a><a href="converter-xml-coretax.html">Converter XML</a></div></div>
+    <div class="chapter-visual"><img src="assets/img/kabayan-formulir.webp" width="1122" height="1402" loading="lazy" decoding="async" alt="Kabayan Formulir"></div>
+  </article>
+
+  <article class="chapter chapter-tools reveal">
+    <div class="chapter-copy"><div class="chapter-number">02 / TOOLS</div><h3>Hitung. Validasi. Siapkan.</h3><p>Kalkulator, converter, dan aplikasi membantu pekerjaan teknis ketika data harus dihitung, diperiksa, atau disiapkan untuk sistem perpajakan.</p><div class="chapter-links"><a href="kalkulator.html">Kalkulator Pajak</a><a href="converter-xml-coretax.html">Converter XML</a><a href="aplikasi.html">Aplikasi</a></div></div>
+    <div class="chapter-visual"><div class="tools-stack"><img src="images/jelajahi-lineup-converter.webp" width="1254" height="1254" loading="lazy" decoding="async" alt="Visual Converter XML"><img src="assets/img/kabayan-kalkulator.webp" width="1122" height="1402" loading="lazy" decoding="async" alt="Kabayan Kalkulator"></div></div>
+  </article>
+</section>
+
+<section class="converter">
+  <div class="converter-inner">
+    <div class="reveal"><div class="converter-kicker">KABAYAN / CORETAX</div><h2>Excel.<span>Validasi.</span>XML.</h2><p>Salah satu alat khas Kabayan: siapkan data dari Excel, periksa struktur dan isinya, lalu bentuk file XML untuk kebutuhan Coretax tanpa memulai dari nol.</p><a class="converter-link" href="converter-xml-coretax.html">Buka Converter XML <span aria-hidden="true">↗</span></a></div>
+    <div class="converter-visual reveal"><div class="converter-flow"><div class="flow-node">Excel</div><div class="flow-arrow">→</div><div class="flow-node">Validasi</div><div class="flow-arrow">→</div><div class="flow-node">XML</div></div><img src="images/jelajahi-lineup-converter.webp" width="1254" height="1254" loading="lazy" decoding="async" alt="Mockup Converter XML Coretax"></div>
+  </div>
+</section>
+
+<section class="goals goals-continued">
+  <article class="chapter chapter-learn reveal">
+    <div class="chapter-copy"><div class="chapter-number">03 / BELAJAR</div><h3>Belajar dan pahami.</h3><p>Mulai dari buku digital dan artikel, lalu lanjutkan ke Saung Kabayan ketika membutuhkan materi yang lebih terstruktur.</p><div class="chapter-links"><a href="buku.html">Buku Digital</a><a href="artikel.html">Artikel</a><a href="https://dhaniswara86.id/saung-kabayan/">Saung Kabayan</a></div></div>
+    <div class="chapter-visual"><img src="assets/img/kabayan-buku.webp" width="1122" height="1402" loading="lazy" decoding="async" alt="Kabayan Buku"></div>
+  </article>
+
+  <article class="chapter chapter-update reveal">
+    <div class="chapter-copy"><div class="chapter-number">04 / UPDATE</div><h3>Ikuti perkembangan.</h3><p>Ketahui pembaruan Coretax, regulasi, layanan, dan isu perpajakan yang perlu segera diperhatikan tanpa harus mencari dari banyak tempat.</p><div class="chapter-links"><a href="hotnews.html">Hot News</a><a href="artikel.html">Artikel terbaru</a></div></div>
+    <div class="chapter-visual"><img src="assets/img/kabayan-berita.webp" width="1122" height="1402" loading="lazy" decoding="async" alt="Kabayan Berita"></div>
+  </article>
+</section>
+
+<section class="learning">
+  <div class="learning-inner">
+    <div class="learning-copy reveal"><div class="learning-kicker">SAUNG KABAYAN</div><h2>Belajar tidak harus sendirian.</h2><p>Masuk ke Saung Kabayan untuk pengalaman belajar yang lebih terarah dengan materi, video, checkpoint, dan sertifikat dalam satu ruang.</p><div class="learning-features"><span>Materi</span><span>Video</span><span>Checkpoint</span><span>Sertifikat</span></div><a class="learning-link" href="https://dhaniswara86.id/saung-kabayan/">Masuk Saung Kabayan <span aria-hidden="true">↗</span></a></div>
+    <div class="learning-visual reveal"><img src="assets/img/kabayan-pengetahuan.webp" width="1122" height="1402" loading="lazy" decoding="async" alt="Kabayan di Saung Kabayan"></div>
+  </div>
+</section>
+
+<section class="about" id="tentang">
+  <div class="about-inner reveal"><div class="about-kicker">KABAYAN / KATALOG BAHAN PELAYANAN</div><h2>Kabayan.<br>Dibuat untuk<br>berbagi.</h2><p>Katalog Bahan Pelayanan mengumpulkan bahan belajar, formulir, aplikasi, dan alat bantu perpajakan agar lebih mudah ditemukan, dipahami, dan digunakan.</p><a class="about-link" href="tentang.html">Tentang Kabayan <span aria-hidden="true">↗</span></a></div>
+</section>
+</main>
+<footer>
+  <div class="disclaimer"><strong>Disclaimer:</strong> Kabayan merupakan situs edukasi perpajakan pribadi dan bukan situs resmi Direktorat Jenderal Pajak atau instansi pemerintah. Materi dan aplikasi harus diperiksa kembali dengan ketentuan perpajakan terbaru sebelum digunakan.</div>
+  <div class="footer-inner"><p>© <span id="currentYear"></span> Angga Sukma Dhaniswara.</p><div class="footer-links"><a href="index.html">Beranda</a><a href="#top">Kembali ke atas</a></div></div>
 </footer>
-<script src="assets/js/kabayan-home-index.js"></script>
-<script src="assets/js/kabayan-home-v2.js?v=5.2"></script>
-<script src="assets/js/kabayan-motion-v5.js"></script>
+<script>
+(() => {
+  "use strict";
+  const nav = document.getElementById("siteNav");
+  const progress = document.getElementById("scrollProgress");
+  const year = document.getElementById("currentYear");
+  const menuToggle = document.getElementById("menuToggle");
+  const mobileMenu = document.getElementById("mobileMenu");
+  const main = document.getElementById("mainContent");
+  const footer = document.querySelector("footer");
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  let menuCloseTimer = 0;
+  const setMenuOpen = (open, restoreFocus = false) => {
+    if (!menuToggle || !mobileMenu) return;
+    window.clearTimeout(menuCloseTimer);
+    menuToggle.setAttribute("aria-expanded", String(open));
+    menuToggle.setAttribute("aria-label", open ? "Tutup menu" : "Buka menu");
+    document.body.classList.toggle("nav-open", open);
+    if (main) main.inert = open;
+    if (footer) footer.inert = open;
+
+    if (open) {
+      mobileMenu.hidden = false;
+      window.requestAnimationFrame(() => {
+        mobileMenu.classList.add("is-open");
+        mobileMenu.querySelector("a")?.focus({ preventScroll: true });
+      });
+    } else {
+      mobileMenu.classList.remove("is-open");
+      menuCloseTimer = window.setTimeout(() => {
+        if (menuToggle.getAttribute("aria-expanded") === "false") mobileMenu.hidden = true;
+      }, reduceMotion ? 0 : 280);
+      if (restoreFocus) menuToggle.focus({ preventScroll: true });
+    }
+  };
+
+  if (menuToggle && mobileMenu) {
+    menuToggle.addEventListener("click", () => {
+      setMenuOpen(menuToggle.getAttribute("aria-expanded") !== "true");
+    });
+    mobileMenu.addEventListener("click", (event) => {
+      if (event.target.closest("a")) setMenuOpen(false);
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && menuToggle.getAttribute("aria-expanded") === "true") {
+        setMenuOpen(false, true);
+      }
+    });
+    const desktopQuery = window.matchMedia("(min-width: 901px)");
+    const closeOnDesktop = (event) => {
+      if (event.matches) setMenuOpen(false);
+    };
+    if (desktopQuery.addEventListener) desktopQuery.addEventListener("change", closeOnDesktop);
+    else desktopQuery.addListener?.(closeOnDesktop);
+    window.addEventListener("pageshow", () => setMenuOpen(false));
+  }
+
+  const updateScroll = () => {
+    const y = window.scrollY || document.documentElement.scrollTop;
+    if (nav) nav.classList.toggle("is-scrolled", y > 8);
+    if (progress) {
+      const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      progress.style.transform = `scaleX(${Math.min(1, y / max)})`;
+    }
+  };
+
+  let scrollFrame = 0;
+  const scheduleScrollUpdate = () => {
+    if (scrollFrame) return;
+    scrollFrame = window.requestAnimationFrame(() => {
+      updateScroll();
+      scrollFrame = 0;
+    });
+  };
+
+  updateScroll();
+  window.addEventListener("scroll", scheduleScrollUpdate, { passive: true });
+  window.addEventListener("resize", scheduleScrollUpdate, { passive: true });
+  if (year) year.textContent = new Date().getFullYear();
+
+  const hero = document.querySelector(".hero");
+  if (hero && !reduceMotion && "IntersectionObserver" in window) {
+    let heroVisible = true;
+    const updateHeroAnimation = () => {
+      hero.classList.toggle("is-paused", document.hidden || !heroVisible);
+    };
+    const heroObserver = new IntersectionObserver(([entry]) => {
+      heroVisible = entry.isIntersecting;
+      updateHeroAnimation();
+    }, { threshold: 0.01 });
+    heroObserver.observe(hero);
+    document.addEventListener("visibilitychange", updateHeroAnimation);
+  }
+
+  const revealItems = Array.from(document.querySelectorAll(".reveal"));
+  if (reduceMotion || !("IntersectionObserver" in window)) {
+    revealItems.forEach((item) => item.classList.add("is-visible"));
+  } else {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -7% 0px" });
+    revealItems.forEach((item) => observer.observe(item));
+  }
+})();
+</script>
 </body>
 </html>
