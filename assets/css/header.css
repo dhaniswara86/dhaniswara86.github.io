@@ -1,0 +1,111 @@
+/* Kabayan — standar header untuk seluruh halaman.
+   Tinggi termasuk border bawah; --nav-offset juga mencakup safe area (notch). */
+:root {
+  --nav-height: 64px;
+  --nav-offset: calc(var(--nav-height) + env(safe-area-inset-top, 0px));
+  --nav-max: 1240px;
+  --nav-font: Roboto, "Segoe UI", Arial, sans-serif;
+  --nav-bg: rgba(255,255,255,.94);
+  --nav-bg-scrolled: rgba(255,255,255,.975);
+  --nav-bg-mobile: rgba(255,255,255,.985);
+  --nav-border: rgba(17,31,54,.07);
+  --nav-border-scrolled: rgba(17,31,54,.1);
+  --nav-shadow: 0 4px 18px rgba(25,44,72,.025);
+  --nav-shadow-scrolled: 0 1px 0 rgba(12,18,28,.05),0 10px 32px rgba(21,35,57,.075);
+  --nav-text: #111318;
+  --nav-muted: #4f5866;
+  --nav-emphasis: #101722;
+  --nav-accent: #0a66ff;
+  --nav-menu-bg: rgba(255,255,255,.992);
+  --nav-menu-border: #eceef2;
+  --nav-menu-label: #5f6976;
+  --nav-menu-number: #606b79;
+  --nav-hover-bg: #f6f8fb;
+  --nav-hover-border: #e2e7ee;
+}
+html{scroll-padding-top:calc(var(--nav-offset) + 16px)}
+.site-nav{
+  box-sizing:border-box;position:fixed;z-index:1300;top:0;right:0;left:0;
+  height:var(--nav-offset);min-height:var(--nav-offset);
+  padding-top:env(safe-area-inset-top,0px);
+  border-bottom:1px solid var(--nav-border);background:var(--nav-bg);
+  box-shadow:var(--nav-shadow);backdrop-filter:saturate(160%) blur(18px);
+  -webkit-backdrop-filter:saturate(160%) blur(18px);
+  transition:box-shadow .25s ease,background .25s ease,border-color .25s ease;
+}
+.site-nav.is-scrolled{border-color:var(--nav-border-scrolled);background:var(--nav-bg-scrolled);box-shadow:var(--nav-shadow-scrolled)}
+.nav-inner{
+  width:min(var(--nav-max),calc(100% - 48px));height:calc(var(--nav-height) - 1px);
+  min-height:0;display:flex;align-items:center;gap:32px;margin:0 auto;
+}
+.nav-brand{display:inline-flex;align-items:center;gap:9px;flex-shrink:0;color:var(--nav-text);font-family:var(--nav-font);font-size:13px;font-weight:650;letter-spacing:-.02em;text-decoration:none}
+.nav-brand .brand-logo{display:block;width:auto;height:35px;max-width:100%;object-fit:contain;flex-shrink:0}
+.nav-brand .brand-logo-dark{display:none}
+.desktop-menu{display:flex;align-items:center;gap:clamp(20px,2.2vw,34px);margin-left:auto}
+.desktop-menu a{position:relative;padding:22px 0 20px;color:var(--nav-muted);font-family:var(--nav-font);font-size:12px;font-weight:540;line-height:1;text-decoration:none;white-space:nowrap;transition:color .22s ease}
+.desktop-menu a::after{content:"";position:absolute;right:0;bottom:14px;left:0;height:1.5px;border-radius:99px;background:var(--nav-accent);transform:scaleX(0);transform-origin:right;transition:transform .26s cubic-bezier(.22,1,.36,1)}
+.desktop-menu a:hover,.desktop-menu a:focus-visible,.desktop-menu a[aria-current="page"]{color:var(--nav-emphasis)}
+.desktop-menu a:hover::after,.desktop-menu a:focus-visible::after,.desktop-menu a[aria-current="page"]::after{transform:scaleX(1);transform-origin:left}
+.nav-hotnews{display:inline-flex!important;align-items:center;gap:6px}
+.nav-hotnews-dot{position:relative;width:6px;height:6px;flex:0 0 auto;border-radius:50%;background:#ff5148}
+.nav-hotnews-dot::after{content:"";position:absolute;inset:-4px;border-radius:50%;background:rgba(255,81,72,.18);animation:kabayanHeaderPulse 2.2s ease-out infinite}
+@keyframes kabayanHeaderPulse{0%{opacity:.75;transform:scale(.55)}70%,100%{opacity:0;transform:scale(1.45)}}
+.nav-actions{display:none;align-items:center;gap:10px;flex-shrink:0}
+.menu-toggle{width:44px;height:44px;display:none;place-items:center;padding:0;border:1px solid transparent;border-radius:50%;background:transparent;color:var(--nav-text);font-family:var(--nav-font);font-size:18px;user-select:none;touch-action:manipulation;cursor:pointer}
+.menu-toggle:hover{border-color:var(--nav-hover-border);background:var(--nav-hover-bg)}
+.menu-icon-close{display:none}
+/* Dua mekanisme menu yang sudah ada: tombol JS di index, checkbox di aplikasi. */
+.menu-toggle[aria-expanded="true"] .menu-icon-open,#mobileNavToggle:checked~.site-nav .menu-icon-open{display:none}
+.menu-toggle[aria-expanded="true"] .menu-icon-close,#mobileNavToggle:checked~.site-nav .menu-icon-close{display:block}
+.mobile-nav-checkbox{position:fixed;width:1px;height:1px;margin:0;padding:0;opacity:0;pointer-events:none}
+.mobile-menu{position:fixed;z-index:1250;top:var(--nav-offset);right:0;bottom:0;left:0;height:calc(100vh - var(--nav-offset));height:calc(100dvh - var(--nav-offset));display:block;overflow-y:auto;overscroll-behavior:contain;padding:22px 24px 30px;padding:22px max(24px,env(safe-area-inset-right)) max(30px,env(safe-area-inset-bottom)) max(24px,env(safe-area-inset-left));background:var(--nav-menu-bg);visibility:hidden;opacity:0;pointer-events:none;transform:translateY(-8px);transition:opacity .22s ease,transform .28s cubic-bezier(.22,1,.36,1),visibility .22s ease;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);font-family:var(--nav-font)}
+.mobile-menu[hidden]{display:none}
+.mobile-menu.is-open,#mobileNavToggle:checked~.mobile-menu{visibility:visible;opacity:1;pointer-events:auto;transform:none}
+.mobile-menu-head{padding:9px 0 18px;border-bottom:1px solid var(--nav-menu-border);color:var(--nav-menu-label);font-size:10px;font-weight:750;letter-spacing:.12em;text-transform:uppercase}
+.mobile-menu>a{display:grid;grid-template-columns:34px 1fr;align-items:center;padding:17px 0;border-bottom:1px solid var(--nav-menu-border);color:var(--nav-text);font-size:clamp(27px,8vw,38px);font-weight:680;letter-spacing:-.05em;line-height:1;text-decoration:none}
+.mobile-menu>a>span{color:var(--nav-menu-number);font-size:10px;font-weight:720}
+.mobile-menu>a[aria-current="page"]{color:var(--nav-accent)}
+@media(min-width:901px) and (max-width:1100px){
+  .nav-inner{gap:14px}
+  .desktop-menu{gap:16px}
+  .nav-brand .brand-logo{height:31px}
+}
+@media(max-width:900px){
+  .desktop-menu{display:none}
+  .nav-inner{width:min(var(--nav-max),calc(100% - 28px));justify-content:space-between;gap:12px}
+  .nav-actions{display:flex;margin-left:auto}
+  .menu-toggle{display:grid}
+  .nav-brand .brand-logo{height:34px}
+}
+@media(max-width:640px){
+  :root{--nav-height:58px}
+  .site-nav,.mobile-menu{backdrop-filter:none;-webkit-backdrop-filter:none}
+  .site-nav:not(.is-scrolled){background:var(--nav-bg-mobile)}
+  .mobile-menu>a{font-size:clamp(27px,8vw,31px)}
+}
+@media(max-width:440px){.nav-brand .brand-logo{height:30px}}
+@media(min-width:901px){.mobile-menu{display:none!important}}
+@media(prefers-reduced-motion:reduce){.nav-hotnews-dot::after{animation:none}.site-nav,.desktop-menu a::after,.mobile-menu{transition:none}}
+/* Skema warna bersama: pilihan manual atau preferensi perangkat. */
+:root[data-theme="dark"]{
+  --nav-bg:rgba(16,21,30,.96);--nav-bg-scrolled:rgba(16,21,30,.98);
+  --nav-bg-mobile:rgba(16,21,30,.98);--nav-border:#293443;--nav-border-scrolled:#374354;
+  --nav-shadow:0 4px 18px #0002;--nav-shadow-scrolled:0 1px 0 #303a48,0 10px 32px #0004;
+  --nav-text:#f6f3ec;--nav-muted:#b4bfce;--nav-emphasis:#fff;--nav-accent:#83b5ff;
+  --nav-menu-bg:rgba(16,21,30,.99);--nav-menu-border:#374354;--nav-menu-label:#b4bfce;
+  --nav-menu-number:#b4bfce;--nav-hover-bg:#202a38;--nav-hover-border:#374354;
+}
+:root[data-theme="dark"] .nav-brand .brand-logo-light{display:none}
+:root[data-theme="dark"] .nav-brand .brand-logo-dark{display:block}
+@media(prefers-color-scheme:dark){
+  :root.no-js{
+    --nav-bg:rgba(16,21,30,.96);--nav-bg-scrolled:rgba(16,21,30,.98);
+    --nav-bg-mobile:rgba(16,21,30,.98);--nav-border:#293443;--nav-border-scrolled:#374354;
+    --nav-shadow:0 4px 18px #0002;--nav-shadow-scrolled:0 1px 0 #303a48,0 10px 32px #0004;
+    --nav-text:#f6f3ec;--nav-muted:#b4bfce;--nav-emphasis:#fff;--nav-accent:#83b5ff;
+    --nav-menu-bg:rgba(16,21,30,.99);--nav-menu-border:#374354;--nav-menu-label:#b4bfce;
+    --nav-menu-number:#b4bfce;--nav-hover-bg:#202a38;--nav-hover-border:#374354;
+  }
+  :root.no-js .nav-brand .brand-logo-light{display:none}
+  :root.no-js .nav-brand .brand-logo-dark{display:block}
+}
