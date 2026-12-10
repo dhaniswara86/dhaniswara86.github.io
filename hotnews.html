@@ -507,7 +507,7 @@ permalink: /hotnews.html
       width: min(var(--max), 100%);
       min-height: 360px;
       display: grid;
-      grid-template-columns: 1fr .48fr;
+      grid-template-columns: minmax(0,1fr) minmax(0,.48fr);
       align-items: center;
       gap: 30px;
       margin: 0 auto;
@@ -515,7 +515,19 @@ permalink: /hotnews.html
     .closing-copy p { margin: 0 0 12px; color: rgba(255,255,255,.7); font-size: 12px; font-weight: 750; letter-spacing: .13em; text-transform: uppercase; }
     .closing-copy h2 { max-width: 850px; margin: 0; font-size: clamp(52px, 7vw, 94px); font-weight: 800; letter-spacing: -.075em; line-height: .9; }
     .closing-copy a { display: inline-flex; margin-top: 28px; color: #fff; font-size: 14px; font-weight: 650; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,.5); padding-bottom: 4px; }
-    .closing-mascot { align-self: end; max-height: 330px; margin: 0 auto -92px; filter: drop-shadow(0 22px 24px rgba(3, 35, 85, .22)); }
+    /* Preserve intrinsic image proportions at every viewport width. */
+    .closing-mascot {
+      align-self: end;
+      justify-self: center;
+      width: auto;
+      height: auto;
+      max-width: 100%;
+      max-height: clamp(300px, 32vw, 420px);
+      object-fit: contain;
+      object-position: center bottom;
+      margin: 0 auto -92px;
+      filter: drop-shadow(0 22px 24px rgba(3, 35, 85, .22));
+    }
 
     /* FOOTER */
     footer { background: #f5f7fa; color: #6e7681; }
