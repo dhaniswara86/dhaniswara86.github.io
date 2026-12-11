@@ -466,3 +466,367 @@
   .article-body .npn-definition-box p,
   .article-body .npn-definition-box strong { color: #082a52 !important; }
 }
+
+
+/* =========================================================
+   PANDUAN VISUAL PENONAKTIFAN NPWP
+   Slideshow 16:9 dari PDF Tata Cara Penonaktifan NPWP
+   (komponen sama dengan panduan visual NPPN).
+   ========================================================= */
+
+.npn-visual-guide,
+.npn-visual-guide * {
+  box-sizing: border-box;
+}
+
+.npn-visual-guide {
+  width: 100%;
+  margin: 28px 0 20px;
+  overflow: hidden;
+  border: 1px solid var(--npn-border, #e3e7ed);
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 18px 46px rgba(20, 43, 76, .08);
+}
+
+.npn-visual-guide:focus-visible {
+  outline: 3px solid rgba(10, 132, 255, .25);
+  outline-offset: 4px;
+}
+
+.npn-visual-guide-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 18px 20px 16px;
+  border-bottom: 1px solid #ededf0;
+  background: #fff;
+}
+
+.npn-visual-guide-head > div:first-child {
+  min-width: 0;
+}
+
+.npn-visual-guide-label {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--blue);
+  font-size: 9.5px;
+  font-weight: 780;
+  letter-spacing: .075em;
+  text-transform: uppercase;
+}
+
+.npn-visual-guide-head strong {
+  display: block;
+  overflow: hidden;
+  color: var(--near-black);
+  font-size: 14px;
+  font-weight: 720;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.npn-visual-guide-counter {
+  display: flex;
+  flex: 0 0 auto;
+  min-width: 65px;
+  min-height: 38px;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 7px 10px;
+  border-radius: 12px;
+  background: #f2f2f4;
+  color: #515154;
+  font-size: 11px;
+  font-weight: 760;
+  font-variant-numeric: tabular-nums;
+}
+
+.npn-visual-guide-divider {
+  color: #a1a1a6;
+  font-weight: 500;
+}
+
+.npn-visual-guide-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #f5f5f7;
+  touch-action: pan-y;
+}
+
+.article-body .npn-visual-guide-frame img,
+.npn-visual-guide-frame img {
+  margin: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #f5f5f7;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.npn-slide-arrow {
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 1px solid rgba(0, 0, 0, .08);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .92);
+  color: #111113;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, .12);
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition:
+    opacity .16s ease,
+    transform .16s ease,
+    background .16s ease;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.npn-slide-arrow:hover:not(:disabled) {
+  background: #fff;
+  transform: translateY(-50%) scale(1.04);
+}
+
+.npn-slide-arrow:disabled {
+  opacity: .24;
+  cursor: default;
+}
+
+.npn-slide-arrow svg {
+  width: 19px;
+  height: 19px;
+}
+
+.npn-slide-arrow-prev {
+  left: 14px;
+}
+
+.npn-slide-arrow-next {
+  right: 14px;
+}
+
+.npn-visual-guide-progress {
+  height: 4px;
+  overflow: hidden;
+  background: #e9e9ec;
+}
+
+.npn-visual-guide-progress > span {
+  display: block;
+  width: calc(100% / 20);
+  height: 100%;
+  border-radius: 0 999px 999px 0;
+  background: var(--blue);
+  transition: width .24s ease;
+}
+
+.npn-visual-guide-footer {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 14px 20px 17px;
+  background: #fff;
+}
+
+.article-body .npn-visual-guide-footer p {
+  max-width: 630px;
+  margin: 0 !important;
+  color: #515154 !important;
+  font-size: 11.5px !important;
+  line-height: 1.5 !important;
+}
+
+.npn-visual-guide-hint {
+  flex: 0 0 auto;
+  color: #86868b;
+  font-size: 9.5px;
+  font-weight: 620;
+  line-height: 1.45;
+  text-align: right;
+}
+
+.npn-visual-guide-note {
+  margin-top: 20px;
+}
+
+@media (max-width: 700px) {
+.npn-visual-guide {
+    margin-top: 22px;
+    border-radius: 18px;
+  }
+.npn-visual-guide-head {
+    padding: 13px 14px 12px;
+    gap: 10px;
+  }
+.npn-visual-guide-label {
+    font-size: 8.5px;
+  }
+.npn-visual-guide-head strong {
+    font-size: 12px;
+  }
+.npn-visual-guide-counter {
+    min-width: 55px;
+    min-height: 34px;
+    padding: 6px 8px;
+    border-radius: 10px;
+    font-size: 10px;
+  }
+.npn-slide-arrow {
+    width: 36px;
+    height: 36px;
+  }
+.npn-slide-arrow-prev {
+    left: 8px;
+  }
+.npn-slide-arrow-next {
+    right: 8px;
+  }
+.npn-slide-arrow svg {
+    width: 17px;
+    height: 17px;
+  }
+.npn-visual-guide-footer {
+    display: block;
+    padding: 12px 14px 14px;
+  }
+.article-body .npn-visual-guide-footer p {
+    font-size: 10.5px !important;
+  }
+.npn-visual-guide-hint {
+    display: block;
+    margin-top: 5px;
+    font-size: 9px;
+    text-align: left;
+  }
+}
+
+@media (max-width: 420px) {
+.npn-visual-guide-head strong {
+    max-width: 220px;
+  }
+.npn-slide-arrow {
+    width: 32px;
+    height: 32px;
+    background: rgba(255, 255, 255, .88);
+  }
+.npn-slide-arrow-prev {
+    left: 6px;
+  }
+.npn-slide-arrow-next {
+    right: 6px;
+  }
+}
+
+@media print {
+.npn-slide-arrow,
+  .npn-visual-guide-progress,
+  .npn-visual-guide-hint {
+    display: none !important;
+  }
+}
+
+/* =========================================================
+   DOWNLOAD PDF PANDUAN
+   ========================================================= */
+
+.npn-visual-guide-footer {
+  align-items: center;
+}
+
+.npn-visual-guide-footer-main {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.npn-pdf-download {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid #d9d9de;
+  border-radius: 13px;
+  background: #fff;
+  color: var(--near-black) !important;
+  text-decoration: none !important;
+  transition:
+    background .16s ease,
+    border-color .16s ease,
+    transform .16s ease;
+}
+
+.npn-pdf-download:hover {
+  border-color: #c8c8ce;
+  background: #f7f7f9;
+  transform: translateY(-1px);
+}
+
+.npn-pdf-download:focus-visible {
+  outline: 3px solid rgba(10, 132, 255, .25);
+  outline-offset: 3px;
+}
+
+.npn-pdf-download svg {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 auto;
+  color: var(--blue);
+}
+
+.npn-pdf-download span {
+  display: grid;
+  gap: 1px;
+  text-align: left;
+}
+
+.npn-pdf-download small {
+  color: #86868b;
+  font-size: 8.5px;
+  font-weight: 650;
+  line-height: 1.15;
+}
+
+.npn-pdf-download strong {
+  color: var(--near-black);
+  font-size: 11px;
+  font-weight: 760;
+  line-height: 1.2;
+}
+
+@media (max-width: 700px) {
+.npn-visual-guide-footer {
+    display: grid;
+    gap: 11px;
+  }
+.npn-visual-guide-footer-main {
+    width: 100%;
+  }
+.npn-pdf-download {
+    width: 100%;
+    justify-content: center;
+    min-height: 46px;
+  }
+}
+
+@media print {
+.npn-pdf-download {
+    display: none !important;
+  }
+}
