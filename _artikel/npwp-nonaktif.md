@@ -50,7 +50,7 @@ hero_stats:
 sidebar_note: "Nonaktif bukan berarti dihapus. NPWP tetap ada dan bisa diaktifkan kembali kapan saja Wajib Pajak kembali memenuhi syarat."
 
 custom_css:
-  - /assets/css/jasakonstruksi.css?v=20260818-1
+  - /assets/css/jasakonstruksi.css?v=20261211-1
   - /assets/css/npwp-nonaktif.css?v=20261211-3
 
 custom_js:
