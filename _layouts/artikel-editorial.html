@@ -1,7 +1,7 @@
 ---
 ---
 <!DOCTYPE html>
-<html lang="id">
+<html class="no-js" lang="id">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,7 +11,52 @@
   <meta name="description" content="{{ meta_description | strip_html | normalize_whitespace | escape }}">
   <meta name="author" content="{{ page.author | default: site.author.name | default: 'Angga Sukma Dhaniswara' | escape }}">
   <meta name="robots" content="index, follow">
+  <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#ffffff">
+  <script>
+(() => {
+  const root = document.documentElement;
+  const key = "kabayan-theme";
+  const system = window.matchMedia("(prefers-color-scheme: dark)");
+  const valid = value => value === "light" || value === "dark" ? value : "auto";
+  let choice = "auto";
+  try { choice = valid(localStorage.getItem(key)); } catch (_) {}
+  root.classList.replace("no-js", "js");
+  function apply() {
+    const effective = choice === "auto" ? (system.matches ? "dark" : "light") : choice;
+    root.dataset.theme = effective;
+    root.dataset.themeChoice = choice;
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.content = effective === "dark" ? "#10151e" : "#ffffff";
+    document.querySelectorAll("[data-theme-option]").forEach(button => {
+      button.setAttribute("aria-pressed", String(button.dataset.themeOption === choice));
+    });
+  }
+  function setChoice(next) {
+    choice = valid(next);
+    try {
+      if (choice === "auto") localStorage.removeItem(key);
+      else localStorage.setItem(key, choice);
+    } catch (_) {}
+    apply();
+  }
+  if (system.addEventListener) system.addEventListener("change", apply);
+  else if (system.addListener) system.addListener(apply);
+  window.addEventListener("storage", event => {
+    if (event.key === key || event.key === null) {
+      try { choice = valid(localStorage.getItem(key)); } catch (_) { choice = "auto"; }
+      apply();
+    }
+  });
+  apply();
+  document.addEventListener("DOMContentLoaded", () => {
+    apply();
+    document.querySelectorAll("[data-theme-option]").forEach(button => {
+      button.addEventListener("click", () => setChoice(button.dataset.themeOption));
+    });
+  });
+})();
+</script>
   <link rel="canonical" href="{{ page.url | absolute_url }}">
 
   <meta property="og:type" content="article">
@@ -83,160 +128,6 @@
       height:2px;
       background:var(--blue);
       pointer-events:none;
-    }
-
-    /* HEADER */
-    .mobile-nav-checkbox{
-      position:fixed;
-      width:1px;height:1px;
-      overflow:hidden;
-      clip:rect(0 0 0 0);
-      clip-path:inset(50%);
-      white-space:nowrap;
-    }
-    .site-nav{
-      position:fixed;
-      z-index:1500;
-      top:0;right:0;left:0;
-      min-height:var(--nav-h);
-      border-bottom:1px solid rgba(0,0,0,.055);
-      background:rgba(255,255,255,.90);
-      backdrop-filter:saturate(180%) blur(18px);
-      -webkit-backdrop-filter:saturate(180%) blur(18px);
-    }
-    .nav-inner{
-      width:min(var(--max),calc(100% - 36px));
-      min-height:var(--nav-h);
-      margin:0 auto;
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      gap:28px;
-    }
-    .nav-brand{
-      display:inline-flex;
-      flex:0 0 auto;
-      align-items:center;
-      gap:8px;
-      color:#1d1d1f;
-      font-size:13px;
-      font-weight:750;
-      text-decoration:none;
-      white-space:nowrap;
-    }
-    .brand-logo{width:auto;height:20px;object-fit:contain}
-    .desktop-menu{
-      display:flex;
-      flex:1 1 auto;
-      justify-content:center;
-      align-items:center;
-      gap:27px;
-    }
-    .desktop-menu a{
-      position:relative;
-      min-height:var(--nav-h);
-      display:inline-flex;
-      align-items:center;
-      color:#515154;
-      font-size:12px;
-      font-weight:560;
-      text-decoration:none;
-      white-space:nowrap;
-    }
-    .desktop-menu a::after{
-      position:absolute;
-      right:0;bottom:10px;left:0;
-      height:1.5px;
-      background:#111;
-      content:"";
-      opacity:0;
-      transform:scaleX(.35);
-      transition:opacity .2s ease,transform .2s ease;
-    }
-    .desktop-menu a:hover,.desktop-menu a[aria-current="page"]{color:#000}
-    .desktop-menu a:hover::after,.desktop-menu a[aria-current="page"]::after{opacity:1;transform:scaleX(1)}
-    .nav-hotnews{gap:7px!important}
-    .nav-hotnews-dot{
-      width:7px;height:7px;flex:0 0 7px;border-radius:50%;
-      background:var(--red);
-      box-shadow:0 0 0 0 rgba(255,59,48,.34);
-      animation:hotPulse 2.1s ease-out infinite;
-    }
-    @keyframes hotPulse{
-      0%{box-shadow:0 0 0 0 rgba(255,59,48,.34)}
-      60%,100%{box-shadow:0 0 0 7px rgba(255,59,48,0)}
-    }
-    .nav-actions{display:flex;align-items:center;gap:8px}
-    .nav-cta{
-      min-height:36px;
-      display:inline-flex;
-      align-items:center;
-      justify-content:center;
-      padding:8px 15px;
-      border-radius:999px;
-      background:#000;
-      color:#fff;
-      font-size:12px;
-      font-weight:680;
-      line-height:1;
-      text-decoration:none;
-      white-space:nowrap;
-    }
-    .nav-cta:hover{background:#272729}
-    .menu-toggle{
-      width:38px;height:38px;
-      display:none;
-      place-items:center;
-      border:0;border-radius:50%;
-      background:transparent;
-      color:#1d1d1f;
-      cursor:pointer;
-      font-size:22px;
-      line-height:1;
-    }
-    .menu-icon-close{display:none}
-    .mobile-menu{
-      position:fixed;
-      z-index:1450;
-      top:var(--nav-h);right:0;bottom:0;left:0;
-      height:calc(100vh - var(--nav-h));
-      height:calc(100dvh - var(--nav-h));
-      display:block;
-      overflow-y:auto;
-      padding:26px 24px 44px;
-      background:rgba(255,255,255,.985);
-      visibility:hidden;
-      opacity:0;
-      pointer-events:none;
-      transform:translateY(-8px);
-      transition:opacity .2s ease,transform .2s ease,visibility .2s ease;
-    }
-    #mobileNavToggle:checked~.mobile-menu{
-      visibility:visible;opacity:1;pointer-events:auto;transform:translateY(0);
-    }
-    #mobileNavToggle:checked~.site-nav .menu-icon-open{display:none}
-    #mobileNavToggle:checked~.site-nav .menu-icon-close{display:block}
-    .mobile-menu a{
-      display:grid;
-      grid-template-columns:42px minmax(0,1fr) auto;
-      align-items:center;
-      gap:8px;
-      padding:15px 0;
-      border-bottom:1px solid #ededf0;
-      color:#1d1d1f;
-      font-size:clamp(24px,7vw,34px);
-      font-weight:720;
-      letter-spacing:-.045em;
-      line-height:1.05;
-      text-decoration:none;
-    }
-    .mobile-menu a[aria-current="page"]{color:var(--blue)}
-    .mobile-menu-index{color:#a1a1a6;font-size:11px;font-weight:800;letter-spacing:.08em}
-    .mobile-menu .mobile-hot-dot{width:8px;height:8px;justify-self:end;border-radius:50%;background:var(--red)}
-    .mobile-menu .mobile-menu-cta{
-      grid-template-columns:minmax(0,1fr) auto;
-      margin-top:22px;padding:17px 19px;border:0;border-radius:18px;
-      background:#000;color:#fff;font-size:18px;letter-spacing:-.025em;
     }
 
     /* HERO */
@@ -772,9 +663,6 @@
     .reveal.is-visible{opacity:1;transform:none}
 
     @media(max-width:960px){
-      .desktop-menu,.nav-cta{display:none}
-      .menu-toggle{display:grid}
-      .nav-inner{width:calc(100% - 28px)}
       .hero-grid{
         min-height:0;
         grid-template-columns:1fr;
@@ -1190,24 +1078,6 @@
       background:#ffe36d !important;
     }
 
-    /* Header: sedikit lebih tegas */
-    .site-nav{
-      border-bottom-color:#dfe3e8 !important;
-      background:rgba(255,255,255,.94) !important;
-    }
-
-    .nav-brand{
-      color:#101012 !important;
-    }
-
-    .nav-cta{
-      background:var(--navy) !important;
-    }
-
-    .nav-cta:hover{
-      background:#061f3d !important;
-    }
-
     @media(max-width:680px){
       .summary-section{
         padding:36px 18px !important;
@@ -1310,7 +1180,6 @@
       --red-soft:#fff0ee;
       --purple:#8944ab;
       --purple-soft:#f5eff9;
-      --nav-height:var(--nav-h);
       --max-width:var(--max);
       --article-width:var(--article);
     }
@@ -1640,7 +1509,7 @@
     }
 
     .site-nav {
-      background: rgba(255,255,255,.985) !important;
+      background: var(--nav-bg-scrolled) !important;
       backdrop-filter: none !important;
       -webkit-backdrop-filter: none !important;
       transform: none !important;
@@ -1648,7 +1517,7 @@
     }
 
     .mobile-menu {
-      background: #ffffff !important;
+      background: var(--nav-menu-bg) !important;
       backdrop-filter: none !important;
       -webkit-backdrop-filter: none !important;
       will-change: auto !important;
@@ -1689,7 +1558,7 @@
     transform: none !important;
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
-    background: #ffffff !important;
+    background: var(--nav-bg-scrolled) !important;
   }
 
   .article-render-safe .article-hero {
@@ -1908,6 +1777,151 @@
   }
 </style>
 
+  <style id="kabayanThemeLayer">
+    /* =========================================================
+       Kabayan — tema terang/gelap untuk layout artikel.
+       Mengikuti palet index.html, formulir.html, dan artikel.html.
+       Header memakai /assets/css/header.css (dimuat paling akhir).
+       ========================================================= */
+    :root{--nav-h:var(--nav-offset,64px)}
+    body{padding-top:var(--nav-offset,64px)}
+    .article-render-safe{padding-top:0!important}
+
+    /* Pemilih tema di footer */
+    .footer-inner{flex-wrap:wrap}
+    .theme-selector{display:none}
+    .js .theme-selector{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+    .theme-label{font-weight:650;white-space:nowrap}
+    .theme-options{display:inline-flex;gap:3px;padding:4px;border:1px solid #dce1e8;background:#eaf0f6;border-radius:999px}
+    .theme-option{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:34px;padding:6px 11px;border:1px solid transparent;border-radius:999px;background:transparent;color:#505c6e;font:inherit;font-weight:650;cursor:pointer;white-space:nowrap}
+    .theme-option svg{width:14px;height:14px;flex-shrink:0}
+    .theme-option[aria-pressed="true"]{background:#fff;color:#121923;border-color:#dce1e8;box-shadow:0 2px 5px #0001}
+    .theme-option:hover:not([aria-pressed="true"]){background:#dbe5f1}
+    @media(max-width:640px){.theme-option{min-height:42px;padding-inline:10px}}
+    @media print{.theme-selector{display:none!important}}
+
+    @media screen{
+    /* ---------- MODE GELAP ---------- */
+    :root[data-theme="dark"]{
+      color-scheme:dark;
+      --ink:#f6f3ec;--muted:#b4bfce;--line:#374354;--soft:#1c2634;
+      --sky:#203850;--sky-2:#29466b;--paper:#10151e;--blue:#83b5ff;--blue-2:#a8cbff;
+    }
+    :root[data-theme="dark"] body{background:#10151e!important;color:#f6f3ec}
+    :root[data-theme="dark"] .reading-progress{background:#83b5ff}
+
+    /* Hero */
+    :root[data-theme="dark"] .article-hero{
+      background:radial-gradient(circle at 82% 18%,rgba(255,201,27,.10),transparent 24%),linear-gradient(135deg,#10151e 0%,#151d29 58%,#1b2638 100%)!important;
+      border-bottom:1px solid #293443!important;
+    }
+    :root[data-theme="dark"] .hero-cloud{
+      background:linear-gradient(90deg,rgba(16,21,30,.98),rgba(16,21,30,.25)),url("{{ '/assets/img/mega-mendung-cirebon.webp' | relative_url }}") center/cover no-repeat!important;
+      opacity:.2!important;
+    }
+    :root[data-theme="dark"] .hero-index{color:#b8cce5!important}
+    :root[data-theme="dark"] .hero-index::before{background:#83b5ff!important}
+    :root[data-theme="dark"] .hero-title{color:#f6f3ec!important}
+    :root[data-theme="dark"] .hero-accent{color:#83b5ff!important}
+    :root[data-theme="dark"] .hero-lead{color:#c9d3e0!important}
+    :root[data-theme="dark"] .hero-meta{color:#aebbd0!important}
+    :root[data-theme="dark"] .hero-meta span+span::before,:root[data-theme="dark"] .hero-meta time+span::before{color:#52617a}
+    :root[data-theme="dark"] .button{background:#1c2634;border-color:#47566c!important;color:#f6f3ec}
+    :root[data-theme="dark"] .button:hover{border-color:#83b5ff!important}
+    :root[data-theme="dark"] .button-primary{background:#83b5ff!important;border-color:#83b5ff!important;color:#10151e}
+    :root[data-theme="dark"] .button-primary:hover{background:#a8cbff!important;color:#10151e}
+    :root[data-theme="dark"] .hero-companion::before,
+    :root[data-theme="dark"] .hero-companion-reading::before{
+      background:radial-gradient(circle at 36% 35%,rgba(255,255,255,.06) 0 17%,transparent 18%),linear-gradient(145deg,#4a3d12 0%,#2b3446 52%,#203850 100%)!important;
+      box-shadow:0 24px 56px #0005!important;
+    }
+    :root[data-theme="dark"] .hero-kabayan,:root[data-theme="dark"] .closing-kabayan{filter:drop-shadow(0 20px 26px #0006)}
+    :root[data-theme="dark"] .hero-note{background:#1c2634!important;border-color:#374354!important;border-top-color:#83b5ff!important;color:#d9e3f2;box-shadow:0 18px 42px #0005!important}
+    :root[data-theme="dark"] .hero-note small{color:#83b5ff!important}
+    :root[data-theme="dark"] .hero-facts{background:rgba(131,181,255,.10);border-color:#374354}
+    :root[data-theme="dark"] .hero-fact{background:#1c2634}
+    :root[data-theme="dark"] .hero-fact strong{color:#f6f3ec}
+    :root[data-theme="dark"] .hero-fact span{color:#b4bfce}
+    :root[data-theme="dark"] .hero-page-image{background:#1c2634;border-color:#374354;box-shadow:0 24px 48px #0005}
+
+    /* Ringkasan: kartu kuning tetap menjadi ciri Kabayan */
+    :root[data-theme="dark"] .summary-section,
+    :root[data-theme="dark"] .article-render-safe .summary-section{background:#10151e!important}
+    :root[data-theme="dark"] .summary-wrap{box-shadow:0 20px 50px #0006!important}
+
+    /* Isi artikel */
+    :root[data-theme="dark"] .article-shell,
+    :root[data-theme="dark"] .article-render-safe .article-shell{background:#10151e!important}
+    :root[data-theme="dark"] .article-body{color:#d9e1ec}
+    :root[data-theme="dark"] .article-body :is(h2,h4):not(.kb-keep-light *){color:#f6f3ec!important}
+    :root[data-theme="dark"] .article-body h3:not(.kb-keep-light *){color:#a8cbff!important}
+    :root[data-theme="dark"] .article-body h2:not(.kb-keep-light *){border-top-color:#c9d3e0!important}
+    :root[data-theme="dark"] .article-body h2:not(.kb-keep-light *)::before{color:#83b5ff!important}
+    :root[data-theme="dark"] .article-body a:not(.kb-keep-light *):not([class]){color:#8fc0ff}
+    :root[data-theme="dark"] .article-body strong:not(.kb-keep-light *){color:#f6f3ec}
+    :root[data-theme="dark"] .article-body figcaption:not(.kb-keep-light *){color:#aebbd0}
+    :root[data-theme="dark"] .article-body hr{border-color:#374354}
+    :root[data-theme="dark"] .article-body code:not(pre code):not(.kb-keep-light *){background:#202a38;color:#f6f3ec}
+    :root[data-theme="dark"] .article-body blockquote:not(.kb-keep-light *){background:linear-gradient(135deg,#172a44,#1a2639)!important;border-left-color:#83b5ff!important;color:#d6e4f5!important;box-shadow:none!important}
+    :root[data-theme="dark"] .article-body blockquote:not(.kb-keep-light *)::before{color:#83b5ff!important}
+    :root[data-theme="dark"] .article-body .callout-warning:not(.kb-keep-light *){background:linear-gradient(135deg,#3a3214,#2c2817)!important;border-left-color:#d6a800!important;color:#f3e3a6!important}
+    :root[data-theme="dark"] .article-body .callout-warning:not(.kb-keep-light *)::before{color:#ffc91b!important}
+    :root[data-theme="dark"] .article-body .callout-example:not(.kb-keep-light *){background:#1c2634!important;border-left-color:#b4bfce!important;color:#d9e1ec!important}
+    :root[data-theme="dark"] .article-body .callout-example:not(.kb-keep-light *)::before{color:#f6f3ec!important}
+    :root[data-theme="dark"] .article-body .callout-update:not(.kb-keep-light *){background:linear-gradient(135deg,#3a1f22,#2b1e25)!important;border-left-color:#ff6b61!important;color:#ffd6d2!important}
+    :root[data-theme="dark"] .article-body .callout-update:not(.kb-keep-light *)::before{color:#ff8a80!important}
+    :root[data-theme="dark"] .article-body :is(.legal-basis,.dasar-hukum){box-shadow:0 20px 45px #0006!important;outline:1px solid #29466b}
+    :root[data-theme="dark"] .article-body th:not(.kb-keep-light *){background:#203850!important;color:#fff!important}
+    :root[data-theme="dark"] .article-body td:not(.kb-keep-light *){border-bottom-color:#374354!important}
+    :root[data-theme="dark"] .article-body tr:nth-child(even) td:not(.kb-keep-light *){background:#161f2c!important}
+
+    /* Sidebar / daftar isi */
+    :root[data-theme="dark"] .toc-kicker{color:#aebbd0}
+    :root[data-theme="dark"] #articleToc{border-top-color:#374354!important}
+    :root[data-theme="dark"] #articleToc a{border-bottom-color:#2a3444!important;color:#aebbd0!important}
+    :root[data-theme="dark"] #articleToc a::before{color:#6b7a90}
+    :root[data-theme="dark"] #articleToc a:hover{color:#f6f3ec!important}
+    :root[data-theme="dark"] #articleToc a.is-active,
+    :root[data-theme="dark"] #articleToc a.active{color:#fff!important;background:#203850!important;border-left-color:#83b5ff!important}
+    :root[data-theme="dark"] #articleToc a.is-active::before,
+    :root[data-theme="dark"] #articleToc a.active::before{color:#83b5ff!important}
+    :root[data-theme="dark"] .article-sidebar{border-bottom-color:#374354}
+    :root[data-theme="dark"] .sidebar-note:not(.kb-keep-light){color:#aebbd0!important}
+    :root[data-theme="dark"] .sidebar-note{border-top-color:#374354}
+    :root[data-theme="dark"] .article-tags{border-top-color:#374354}
+    :root[data-theme="dark"] .article-tag{background:#203850!important;color:#b7d3ff!important}
+    :root[data-theme="dark"] .article-updated{color:#aebbd0}
+
+    /* Penulis & penutup */
+    :root[data-theme="dark"] .author-signature{background:linear-gradient(180deg,#10151e,#151d29)!important;border-top-color:#293443}
+    :root[data-theme="dark"] .author-logo{background:#f6f3ec;border-color:#374354!important;box-shadow:0 10px 24px #0004}
+    :root[data-theme="dark"] .author-kicker{color:#8f9bb0}
+    :root[data-theme="dark"] .author-copy strong{color:#f6f3ec}
+    :root[data-theme="dark"] .author-copy p{color:#b4bfce}
+    :root[data-theme="dark"] .author-link{color:#83b5ff!important}
+    :root[data-theme="dark"] .article-closing{background:#0b1a30!important;border-top:1px solid #1f2b3b}
+
+    /* Footer */
+    :root[data-theme="dark"] .site-footer{background:#0c1118;color:#aebacb}
+    :root[data-theme="dark"] .disclaimer{border-bottom-color:#293443}
+    :root[data-theme="dark"] .disclaimer strong,:root[data-theme="dark"] .footer-links a{color:#d9e3f2}
+    :root[data-theme="dark"] .theme-options{background:#202a38;border-color:#374354}
+    :root[data-theme="dark"] .theme-option{color:#b4bfce}
+    :root[data-theme="dark"] .theme-option[aria-pressed="true"]{background:#f4c542;border-color:#f4c542;color:#17140b;box-shadow:none}
+    :root[data-theme="dark"] .theme-option:hover:not([aria-pressed="true"]){background:#374354}
+
+    /* Pengaman kontras untuk komponen interaktif artikel (custom_css).
+       Kelas di bawah ini dipasang otomatis oleh script kabayanThemeContrastGuard. */
+    :root[data-theme="dark"] .kb-keep-light{
+      color-scheme:light;color:#1d1d1f;
+      --ink:#101012;--muted:#6e6e73;--line:#dfe3e8;--soft:#f5f5f7;--sky:#eaf3ff;--sky-2:#dcecff;
+      --paper:#fff;--blue:#0866d8;--blue-2:#0f79f2;
+    }
+    :root[data-theme="dark"] .kb-fix-text{color:#e3e9f2!important}
+
+    }
+  </style>
+  <link rel="stylesheet" href="{{ '/assets/css/header.css' | relative_url }}">
 </head>
 
 <body
@@ -1932,46 +1946,19 @@
 
   <header class="site-nav">
     <div class="nav-inner">
-      <a class="nav-brand" href="{{ '/' | relative_url }}" aria-label="Kabayan — Kembali ke beranda">
-        <img class="brand-logo" src="{{ '/assets/img/LogoASD.svg' | relative_url }}" alt="Logo Kabayan">
-        <span>Kabayan</span>
+      <a class="nav-brand" href="{{ '/' | relative_url }}" aria-label="Kabayan — Beranda">
+        <img class="brand-logo brand-logo-light" src="{{ '/assets/img/kabayan-logo-light.svg' | relative_url }}" width="355" height="104" alt="">
+        <img class="brand-logo brand-logo-dark" src="{{ '/assets/img/kabayan-logo-dark.svg' | relative_url }}" width="355" height="104" alt="">
       </a>
-
       <nav class="desktop-menu" aria-label="Navigasi utama">
-        <a href="{{ '/buku.html' | relative_url }}">Buku</a>
-        <a href="{{ '/formulir.html' | relative_url }}">Formulir</a>
-        <a href="{{ '/kalkulator.html' | relative_url }}">Kalkulator</a>
-        <a href="{{ '/aplikasi.html' | relative_url }}">Aplikasi</a>
-        <a href="{{ '/artikel.html' | relative_url }}" aria-current="page">Artikel</a>
-        <a class="nav-hotnews" href="{{ '/hotnews.html' | relative_url }}">
-          <span class="nav-hotnews-dot" aria-hidden="true"></span>
-          <span>Hot News</span>
-        </a>
+        <a href="{{ '/buku.html' | relative_url }}">Buku</a><a href="{{ '/formulir.html' | relative_url }}">Formulir</a><a href="{{ '/kalkulator.html' | relative_url }}">Kalkulator</a><a href="{{ '/aplikasi.html' | relative_url }}">Aplikasi</a><a aria-current="page" href="{{ '/artikel.html' | relative_url }}">Artikel</a><a class="nav-hotnews" href="{{ '/hotnews.html' | relative_url }}"><span aria-hidden="true" class="nav-hotnews-dot"></span><span>Hot News</span></a>
       </nav>
-
-      <div class="nav-actions">
-        <a class="nav-cta" href="{{ '/artikel.html' | relative_url }}">Jelajahi Artikel ↗</a>
-        <label class="menu-toggle" for="mobileNavToggle" aria-label="Buka atau tutup menu">
-          <span class="menu-icon-open" aria-hidden="true">☰</span>
-          <span class="menu-icon-close" aria-hidden="true">×</span>
-        </label>
-      </div>
+      <div class="nav-actions"><label aria-label="Buka atau tutup menu" class="menu-toggle" for="mobileNavToggle"><span class="menu-icon-open" aria-hidden="true">☰</span><span class="menu-icon-close" aria-hidden="true">×</span></label></div>
     </div>
   </header>
-
-  <nav class="mobile-menu" aria-label="Navigasi mobile">
-    <a href="{{ '/' | relative_url }}"><span class="mobile-menu-index">00</span><span>Beranda</span></a>
-    <a href="{{ '/buku.html' | relative_url }}"><span class="mobile-menu-index">01</span><span>Buku</span></a>
-    <a href="{{ '/formulir.html' | relative_url }}"><span class="mobile-menu-index">02</span><span>Formulir</span></a>
-    <a href="{{ '/kalkulator.html' | relative_url }}"><span class="mobile-menu-index">03</span><span>Kalkulator</span></a>
-    <a href="{{ '/aplikasi.html' | relative_url }}"><span class="mobile-menu-index">04</span><span>Aplikasi</span></a>
-    <a href="{{ '/artikel.html' | relative_url }}" aria-current="page"><span class="mobile-menu-index">05</span><span>Artikel</span></a>
-    <a href="{{ '/hotnews.html' | relative_url }}">
-      <span class="mobile-menu-index">06</span><span>Hot News</span><span class="mobile-hot-dot" aria-hidden="true"></span>
-    </a>
-    <a class="mobile-menu-cta" href="{{ '/artikel.html' | relative_url }}">
-      <span>Jelajahi Artikel</span><span aria-hidden="true">↗</span>
-    </a>
+  <nav aria-label="Navigasi mobile" class="mobile-menu">
+    <div class="mobile-menu-head">Jelajahi Kabayan</div>
+    <a href="{{ '/buku.html' | relative_url }}"><span>01</span>Buku</a><a href="{{ '/formulir.html' | relative_url }}"><span>02</span>Formulir</a><a href="{{ '/kalkulator.html' | relative_url }}"><span>03</span>Kalkulator</a><a href="{{ '/aplikasi.html' | relative_url }}"><span>04</span>Aplikasi</a><a aria-current="page" href="{{ '/artikel.html' | relative_url }}"><span>05</span>Artikel</a><a href="{{ '/hotnews.html' | relative_url }}"><span>06</span>Hot News</a>
   </nav>
 
   <main>
@@ -2132,6 +2119,14 @@
         <a href="{{ '/hotnews.html' | relative_url }}">Hot News</a>
         <a href="#top">Kembali ke atas</a>
       </div>
+      <div class="theme-selector" role="group" aria-label="Pengaturan tema">
+      <span class="theme-label">Tampilan</span>
+      <div class="theme-options">
+        <button class="theme-option" type="button" data-theme-option="auto" aria-pressed="true" title="Ikuti tema perangkat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>Otomatis</button>
+        <button class="theme-option" type="button" data-theme-option="light" aria-pressed="false" title="Mode terang"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19m0-14-1.5 1.5m-11 11L5 19"/></svg>Terang</button>
+        <button class="theme-option" type="button" data-theme-option="dark" aria-pressed="false" title="Mode gelap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 14.2A9 9 0 0 1 9.8 3.2 9 9 0 1 0 20.8 14.2Z"/></svg>Gelap</button>
+      </div>
+    </div>
     </div>
   </footer>
 
@@ -2454,5 +2449,107 @@
   })();
   </script>
 
+  <script id="kabayanThemeContrastGuard">
+  /* Mode gelap: komponen artikel dari custom_css yang masih berlatar terang
+     ditandai .kb-keep-light (teks tetap gelap), dan teks gelap yang jatuh di
+     latar gelap ditandai .kb-fix-text (teks dibuat terang). */
+  (function () {
+    "use strict";
+    var root = document.documentElement;
+    var body = document.getElementById("articleBody");
+    var scope = (body && body.closest(".article-layout")) || body;
+    if (!scope || !window.getComputedStyle) return;
+
+    var SKIP = { IMG: 1, PICTURE: 1, SOURCE: 1, VIDEO: 1, CANVAS: 1, IFRAME: 1, svg: 1, SVG: 1, SCRIPT: 1, STYLE: 1, BR: 1, HR: 1 };
+    var timer = 0;
+    var observer = null;
+
+    function parseColors(text) {
+      var out = [];
+      var re = /rgba?\(([^)]+)\)/g, m;
+      while ((m = re.exec(text))) {
+        var p = m[1].split(/[\s,\/]+/).filter(Boolean).map(parseFloat);
+        if (p.length >= 3) out.push([p[0], p[1], p[2], p.length > 3 ? p[3] : 1]);
+      }
+      return out;
+    }
+    function lum(c) {
+      var v = [c[0], c[1], c[2]].map(function (x) {
+        x /= 255;
+        return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4);
+      });
+      return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2];
+    }
+    function background(cs) {
+      var base = parseColors(cs.backgroundColor)[0];
+      if (base && base[3] >= 0.6) return base;
+      if (cs.backgroundImage && cs.backgroundImage.indexOf("gradient") > -1) {
+        var stops = parseColors(cs.backgroundImage).filter(function (c) { return c[3] >= 0.5; });
+        if (stops.length) {
+          var sum = [0, 0, 0];
+          stops.forEach(function (c) { sum[0] += c[0]; sum[1] += c[1]; sum[2] += c[2]; });
+          return [sum[0] / stops.length, sum[1] / stops.length, sum[2] / stops.length, 1];
+        }
+      }
+      return null;
+    }
+    function hasOwnText(el) {
+      for (var n = el.firstChild; n; n = n.nextSibling) {
+        if (n.nodeType === 3 && n.nodeValue.trim()) return true;
+      }
+      return false;
+    }
+    function effectiveBackground(el) {
+      for (var node = el; node && node.nodeType === 1; node = node.parentElement) {
+        var bg = background(getComputedStyle(node));
+        if (bg) return bg;
+      }
+      return [16, 21, 30, 1];
+    }
+
+    function run() {
+      if (observer) observer.disconnect();
+      Array.prototype.forEach.call(scope.querySelectorAll(".kb-keep-light,.kb-fix-text"), function (el) {
+        el.classList.remove("kb-keep-light", "kb-fix-text");
+      });
+
+      if (root.dataset.theme === "dark") {
+        var all = Array.prototype.filter.call(scope.querySelectorAll("*"), function (el) {
+          return !SKIP[el.tagName] && !(el.ownerSVGElement);
+        });
+
+        var light = all.filter(function (el) {
+          var bg = background(getComputedStyle(el));
+          return bg && lum(bg) > 0.5;
+        });
+        light.forEach(function (el) { el.classList.add("kb-keep-light"); });
+
+        var fix = all.filter(function (el) {
+          if (el.closest(".kb-keep-light") || !hasOwnText(el)) return false;
+          var color = parseColors(getComputedStyle(el).color)[0];
+          if (!color || lum(color) > 0.2) return false;
+          return lum(effectiveBackground(el)) < 0.35;
+        });
+        fix.forEach(function (el) { el.classList.add("kb-fix-text"); });
+      }
+
+      if (observer) {
+        observer.observe(scope, { subtree: true, childList: true, attributes: true, attributeFilter: ["class", "style", "open", "hidden"] });
+      }
+    }
+    function schedule() {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(run, 120);
+    }
+
+    if (window.MutationObserver) {
+      observer = new MutationObserver(schedule);
+      new MutationObserver(schedule).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+    }
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", schedule);
+    else schedule();
+    window.addEventListener("load", schedule);
+  })();
+  </script>
 </body>
 </html>
