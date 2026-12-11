@@ -51,7 +51,7 @@ sidebar_note: "Nonaktif bukan berarti dihapus. NPWP tetap ada dan bisa diaktifka
 
 custom_css:
   - /assets/css/jasakonstruksi.css?v=20260818-1
-  - /assets/css/npwp-nonaktif.css?v=20261211-1
+  - /assets/css/npwp-nonaktif.css?v=20261211-2
 
 custom_js:
   - /assets/js/npwp-nonaktif.js?v=20261211-1
