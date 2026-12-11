@@ -51,10 +51,10 @@ sidebar_note: "Nonaktif bukan berarti dihapus. NPWP tetap ada dan bisa diaktifka
 
 custom_css:
   - /assets/css/jasakonstruksi.css?v=20260818-1
-  - /assets/css/npwp-nonaktif.css?v=20261211-2
+  - /assets/css/npwp-nonaktif.css?v=20261211-3
 
 custom_js:
-  - /assets/js/npwp-nonaktif.js?v=20261211-1
+  - /assets/js/npwp-nonaktif.js?v=20261211-2
 ---
 
 <div class="jk-article npn-article">
@@ -285,34 +285,81 @@ Di luar penonaktifan massal di atas, DJP menegaskan bahwa NPWP istri baru menjad
 Permohonan diajukan secara elektronik melalui Coretax DJP. Jika tidak memungkinkan, permohonan dapat diajukan secara luring, langsung ke KPP/KP2KP atau melalui pos, perusahaan jasa ekspedisi, atau kurir.
 </p>
 
-<div class="jk-steps">
-<article class="jk-step">
-<strong>Login ke Coretax DJP</strong>
-<p>Masuk ke akun Wajib Pajak yang akan dinonaktifkan.</p>
-</article>
-<article class="jk-step">
-<strong>Buka menu perubahan status</strong>
-<p>Pilih <strong>Portal Saya → Perubahan Status → Penetapan Wajib Pajak Nonaktif</strong>.</p>
-</article>
-<article class="jk-step">
-<strong>Isi formulir dan pilih alasan</strong>
-<p>Pilih alasan yang sesuai dengan kriteria. Contohnya, istri yang bergabung dengan suami memilih alasan wanita kawin yang memilih menggabungkan penghitungan pajak dengan suami.</p>
-</article>
-<article class="jk-step">
-<strong>Unggah dokumen pendukung</strong>
-<p>Sesuaikan dengan alasan. Untuk penggabungan dengan suami, contoh dokumennya KTP suami, KTP istri, dan Kartu Keluarga.</p>
-</article>
-<article class="jk-step">
-<strong>Centang pernyataan, lalu kirim</strong>
-<p>Baca pernyataan, centang, dan klik <strong>Kirim</strong>.</p>
-</article>
-<article class="jk-step">
-<strong>Pantau prosesnya</strong>
-<p>Lihat status di <strong>Portal Saya → Kasus Saya</strong>. Keputusan diterbitkan paling lama 5 hari kerja.</p>
-</article>
+<p>
+Ikuti panduan visual berikut untuk melihat langkah lengkapnya di Coretax DJP, mulai dari login, memilih menu <strong>Portal Saya → Perubahan Status → Penetapan Wajib Pajak Nonaktif</strong>, mengisi alasan dan mengunggah dokumen, hingga memantau status kasus dan memeriksa status NPWP.
+</p>
+
+<div class="npn-visual-guide" id="npnVisualGuide" data-slide-base="/assets/img/npwp-nonaktif/panduan/" tabindex="0" aria-roledescription="slideshow" aria-label="Panduan visual penonaktifan NPWP di Coretax">
+<div class="npn-visual-guide-head">
+<div>
+<span class="npn-visual-guide-label">Panduan visual Coretax</span>
+<strong id="npnVisualGuideTitle">Tata Cara Penonaktifan NPWP</strong>
+</div>
+<div class="npn-visual-guide-counter" aria-live="polite">
+<span id="npnVisualGuideCurrent">1</span>
+<span class="npn-visual-guide-divider">/</span>
+<span id="npnVisualGuideTotal">20</span>
+</div>
 </div>
 
-<!-- KONSEP: bila tersedia, ganti jk-steps dengan slideshow panduan visual Coretax seperti di artikel NPPN (komponen nppn-visual-guide). -->
+<div class="npn-visual-guide-frame">
+<button type="button" class="npn-slide-arrow npn-slide-arrow-prev" id="npnSlidePrev" aria-label="Slide sebelumnya" disabled>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="m15 18-6-6 6-6"></path>
+</svg>
+</button>
+
+<img
+id="npnVisualGuideImage"
+src="/assets/img/npwp-nonaktif/panduan/npn-slide-01.webp"
+alt="Slide 1 dari 20: Tata Cara Penonaktifan NPWP"
+width="1600"
+height="900"
+loading="lazy"
+decoding="async"
+/>
+
+<button type="button" class="npn-slide-arrow npn-slide-arrow-next" id="npnSlideNext" aria-label="Slide berikutnya">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="m9 18 6-6-6-6"></path>
+</svg>
+</button>
+</div>
+
+<div class="npn-visual-guide-progress" aria-hidden="true">
+<span id="npnVisualGuideProgress"></span>
+</div>
+
+<div class="npn-visual-guide-footer">
+<div class="npn-visual-guide-footer-main">
+<p id="npnVisualGuideCaption">Tutorial ini untuk Wajib Pajak orang pribadi penduduk yang NIK-nya sudah teraktivasi sebagai NPWP.</p>
+<span class="npn-visual-guide-hint">Gunakan tombol panah atau geser slide di HP.</span>
+</div>
+
+<a
+class="npn-pdf-download"
+href="/assets/pdf/Tata-Cara-Penonaktifan-NPWP.pdf"
+download
+aria-label="Unduh PDF Tata Cara Penonaktifan NPWP">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M12 3v12"></path>
+<path d="m7 10 5 5 5-5"></path>
+<path d="M5 21h14"></path>
+</svg>
+<span>
+<small>Panduan lengkap</small>
+<strong>Unduh PDF</strong>
+</span>
+</a>
+</div>
+</div>
+
+<div class="jk-callout jk-callout-blue npn-visual-guide-note">
+<strong>Siapkan dokumen pendukung sebelum mulai</strong>
+<p>
+Dokumen diunggah dalam format PDF dan harus sesuai dengan alasan yang dipilih. Untuk istri yang bergabung dengan suami, contohnya Kartu Keluarga, Buku Nikah, atau dokumen lain yang menunjukkan hubungan suami-istri. Setelah terkirim, pantau prosesnya di <strong>Portal Saya → Kasus Saya</strong>. Keputusan terbit paling lama 5 hari kerja.
+</p>
+</div>
 </section>
 
 <section id="akibat">
