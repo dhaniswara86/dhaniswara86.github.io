@@ -221,12 +221,12 @@
 
 .article-body .npn-condition-list li {
   counter-increment: npn;
-  display: grid;
-  grid-template-columns: 34px minmax(0, 1fr);
-  gap: 12px;
-  align-items: center;
+  position: relative;
+  display: block;
+  min-height: 60px;
   margin: 0 !important;
-  padding: 13px 15px;
+  /* Nomor diletakkan absolut agar <strong> dan teks biasa tetap mengalir dalam satu paragraf. */
+  padding: 18px 15px 18px 61px;
   border: 1px solid var(--npn-border);
   border-radius: 15px;
   background: #fff;
@@ -236,6 +236,10 @@
 }
 
 .article-body .npn-condition-list li::before {
+  position: absolute;
+  top: 50%;
+  left: 15px;
+  transform: translateY(-50%);
   width: 34px;
   height: 34px;
   display: grid;
