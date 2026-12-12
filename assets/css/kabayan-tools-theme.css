@@ -1,0 +1,47 @@
+/* Tema bersama untuk halaman alat di bawah Tools Pajak (header baru + pemilih tema + dasar mode gelap). */
+:root[data-theme="dark"]{color-scheme:dark}
+:root[data-theme="dark"] body{background:#10151e;color:#e6edf5}
+
+/* Logo footer terang/gelap */
+.kt-logo{height:28px;width:auto;display:block}
+.kt-logo-dark{display:none}
+:root[data-theme="dark"] .kt-logo-light{display:none}
+:root[data-theme="dark"] .kt-logo-dark{display:block}
+
+/* Baris pemilih tema di footer */
+.kt-theme-row{width:min(1220px,100%);margin:18px auto 0;padding-top:16px;border-top:1px solid rgba(17,31,54,.1);display:flex;justify-content:flex-end}
+:root[data-theme="dark"] .kt-theme-row{border-color:#374354}
+.theme-selector{display:none;font-size:12px}
+.js .theme-selector{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.theme-label{font-weight:650;white-space:nowrap}
+.theme-options{display:inline-flex;gap:3px;padding:4px;border:1px solid #dce1e8;background:#eaf0f6;border-radius:999px}
+.theme-option{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:34px;padding:6px 11px;border:1px solid transparent;border-radius:999px;background:transparent;color:#505c6e;font:inherit;font-weight:650;cursor:pointer;white-space:nowrap}
+.theme-option svg{width:14px;height:14px;flex-shrink:0}
+.theme-option[aria-pressed="true"]{background:#fff;color:#121923;border-color:#dce1e8;box-shadow:0 2px 5px #0001}
+.theme-option:hover:not([aria-pressed="true"]){background:#dbe5f1}
+:root[data-theme="dark"] .theme-options{background:#202a38!important;border-color:#374354!important}
+:root[data-theme="dark"] .theme-option{color:#b4bfce!important}
+:root[data-theme="dark"] .theme-option[aria-pressed="true"]{background:#f4c542!important;border-color:#f4c542!important;color:#17140b!important;box-shadow:none}
+:root[data-theme="dark"] .theme-label{color:#d9e3f2}
+@media(max-width:640px){.kt-theme-row{justify-content:flex-start}.theme-option{min-height:42px;padding-inline:10px}}
+@media print{.kt-theme-row{display:none!important}}
+
+/* Penguat header baru di atas CSS lama halaman alat */
+.site-nav{background:var(--nav-bg)!important;border-bottom-color:var(--nav-border)!important}
+.site-nav.is-scrolled{background:var(--nav-bg-scrolled)!important}
+.site-nav .nav-brand{display:flex!important;align-items:center}
+.site-nav .nav-brand .brand-logo{display:block!important;height:35px!important;width:auto!important;max-width:none!important}
+.site-nav .nav-brand .brand-logo-dark{display:none!important}
+:root[data-theme="dark"] .site-nav .nav-brand .brand-logo-light{display:none!important}
+:root[data-theme="dark"] .site-nav .nav-brand .brand-logo-dark{display:block!important}
+.site-nav .desktop-menu a{color:var(--nav-muted)!important}
+.site-nav .desktop-menu a[aria-current="page"]{color:var(--nav-emphasis)!important}
+.site-nav .menu-toggle{color:var(--nav-emphasis)!important}
+.mobile-menu{display:block!important;background:var(--nav-menu-bg)!important}
+#mobileNavToggle:checked~.mobile-menu{visibility:visible!important;opacity:1!important;pointer-events:auto!important;transform:none!important}
+.mobile-menu a{color:var(--nav-emphasis)!important}
+.mobile-menu a[aria-current="page"]{color:var(--nav-accent)!important}
+.mobile-menu a span{color:var(--nav-menu-number)!important}
+@media(min-width:901px){.mobile-menu{display:none!important}}
+@media(max-width:640px){.site-nav .nav-brand .brand-logo{height:30px!important}}
+@media print{.site-nav,.mobile-menu,.mobile-nav-checkbox{display:none!important}}
