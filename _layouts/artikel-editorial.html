@@ -1859,38 +1859,6 @@
     }
     @media print{.kb-hero{background:#fff;padding:0 0 18px}.kb-hero-actions,.kb-hero-tools,.kb-glance-mascot{display:none!important}.kb-hero-inner{display:block}.kb-glance{box-shadow:none;margin-top:16px}}
 
-    /* Baca juga di kluster ini (Opsi A: kartu grid) */
-    .kr{margin:48px 0 0;display:flex;flex-direction:column;gap:16px;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Segoe UI",Arial,sans-serif;color:#101012}
-    .kr-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px}
-    .kr-head-text{display:flex;flex-direction:column;gap:4px}
-    .kr-kicker{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#6e6e73}
-    .kr-title{font-size:26px;line-height:1.2;font-weight:800;letter-spacing:-.03em;color:#101012}
-    .article-body a.kr-all{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;color:#0866d8;text-decoration:none;white-space:nowrap}
-    .article-body a.kr-all:hover{text-decoration:underline}
-    .article-body a.kr-start{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 24px;align-items:center;padding:24px;border-radius:22px;background:#fff6d6;border:1px solid #f5e3a1;color:#101012;text-decoration:none;transition:transform .15s,box-shadow .15s}
-    .article-body a.kr-start:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(107,78,0,.12)}
-    .kr-start-main{display:flex;flex-direction:column;gap:8px;min-width:0}
-    .kr-chip{align-self:flex-start;padding:4px 10px;border-radius:999px;background:#ffd84a;color:#4a3700;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
-    .kr-start-title{font-size:21px;line-height:1.3;font-weight:800;letter-spacing:-.02em;color:#101012}
-    .kr-start-desc{font-size:14px;line-height:1.5;color:#5b5440}
-    .kr-start-cta{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:999px;background:#101012;color:#fff;font-size:14px;font-weight:700;white-space:nowrap}
-    .kr-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-    .article-body a.kr-card{display:flex;flex-direction:column;justify-content:space-between;gap:18px;min-height:150px;padding:18px 18px 16px;border-radius:18px;border:1px solid #e6e9ee;background:#fff;color:#101012;text-decoration:none;transition:border-color .15s,transform .15s}
-    .article-body a.kr-card:hover{border-color:#101012;transform:translateY(-2px)}
-    .kr-card-title{font-size:17px;line-height:1.35;font-weight:700;letter-spacing:-.01em;color:#101012}
-    .kr-card-meta{display:flex;align-items:center;justify-content:space-between;font-size:13px;color:#6e6e73}
-    .kr-card-arrow{display:inline-flex;color:#101012}
-    @media(max-width:640px){
-      .kr-head{flex-direction:column;align-items:flex-start;gap:6px}
-      .kr-title{font-size:22px}
-      .article-body a.kr-start{grid-template-columns:1fr;padding:20px}
-      .kr-start-title{font-size:18px}
-      .kr-start-cta{padding:0;background:none;color:#101012}
-      .kr-grid{grid-template-columns:1fr}
-      .article-body a.kr-card{min-height:0}
-      .kr-card-title{font-size:16px}
-    }
-    @media print{.kr{display:none!important}}
 
     /* ---------- MODE GELAP ---------- */
     :root[data-theme="dark"]{
@@ -1994,22 +1962,6 @@
     :root[data-theme="dark"] .kb-glance-legal span{color:#8f9bb0}
     :root[data-theme="dark"] .kb-glance-legal p{color:#d9e1ec}
 
-    /* Baca juga di kluster ini (Opsi A) */
-    :root[data-theme="dark"] .kr{color:#f6f3ec}
-    :root[data-theme="dark"] .kr-kicker{color:#aebbd0}
-    :root[data-theme="dark"] .kr-title{color:#f6f3ec}
-    :root[data-theme="dark"] .article-body a.kr-all{color:#83b5ff}
-    :root[data-theme="dark"] .article-body a.kr-start{background:#2b2612;border-color:#5a4a17;color:#f6f3ec}
-    :root[data-theme="dark"] .kr-chip{background:#ffd84a;color:#2b2200}
-    :root[data-theme="dark"] .kr-start-title{color:#fff4cc}
-    :root[data-theme="dark"] .kr-start-desc{color:#d8ccA6}
-    :root[data-theme="dark"] .kr-start-cta{background:#ffd84a;color:#1a1400}
-    :root[data-theme="dark"] .article-body a.kr-card{background:#1c2634;border-color:#323e50;color:#f6f3ec}
-    :root[data-theme="dark"] .article-body a.kr-card:hover{border-color:#83b5ff}
-    :root[data-theme="dark"] .kr-card-title{color:#f6f3ec}
-    :root[data-theme="dark"] .kr-card-meta{color:#aebbd0}
-    :root[data-theme="dark"] .kr-card-arrow{color:#f6f3ec}
-    @media(max-width:640px){:root[data-theme="dark"] .kr-start-cta{background:none;color:#ffd84a}}
 
     /* Sidebar / daftar isi */
     :root[data-theme="dark"] .toc-kicker{color:#aebbd0}
@@ -2222,50 +2174,6 @@
               </div>
             {% endif %}
 
-            {% comment %} Baca juga di kluster ini: diisi otomatis dari artikel dengan category yang sama (lihat _data/kluster.yml). {% endcomment %}
-            {% assign kluster_now = site.data.kluster | where: "name", page.category | first %}
-            {% if kluster_now %}
-              {% assign kluster_docs = site.artikel | where: "category", page.category | sort: "date" | reverse %}
-              {% assign kluster_shown = 0 %}
-              {% if kluster_docs.size > 1 %}
-                <nav class="kr" aria-label="Artikel lain di kluster {{ kluster_now.name }}">
-                  <div class="kr-head">
-                    <div class="kr-head-text">
-                      <span class="kr-kicker">Lanjut baca</span>
-                      <span class="kr-title">Masih seputar {{ kluster_now.name }}</span>
-                    </div>
-                    <a class="kr-all" href="{{ '/artikel.html' | relative_url }}#{{ kluster_now.slug }}">Lihat semua ({{ kluster_docs.size }}) <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></a>
-                  </div>
-
-                  {% for doc in kluster_docs %}
-                    {% if doc.slug == kluster_now.pintu_masuk and doc.url != page.url %}
-                      <a class="kr-start" href="{{ doc.url | relative_url }}">
-                        <span class="kr-start-main">
-                          <span class="kr-chip">Mulai di sini</span>
-                          <span class="kr-start-title">{{ doc.title }}</span>
-                          {% assign kr_desc = doc.excerpt | default: doc.description | strip_html | normalize_whitespace | truncatewords: 24 %}
-                          {% if kr_desc != "" %}<span class="kr-start-desc">{{ kr_desc }}</span>{% endif %}
-                        </span>
-                        <span class="kr-start-cta">{{ doc.reading_time | default: "Baca artikel" }} <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span>
-                      </a>
-                    {% endif %}
-                  {% endfor %}
-
-                  <div class="kr-grid">
-                    {% for doc in kluster_docs %}
-                      {% if kluster_shown >= 4 %}{% break %}{% endif %}
-                      {% if doc.url != page.url and doc.slug != kluster_now.pintu_masuk %}
-                        <a class="kr-card" href="{{ doc.url | relative_url }}">
-                          <span class="kr-card-title">{{ doc.title }}</span>
-                          <span class="kr-card-meta">{{ doc.reading_time | default: "Baca artikel" }}<span class="kr-card-arrow"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span></span>
-                        </a>
-                        {% assign kluster_shown = kluster_shown | plus: 1 %}
-                      {% endif %}
-                    {% endfor %}
-                  </div>
-                </nav>
-              {% endif %}
-            {% endif %}
           </div>
 
           <aside class="article-sidebar" id="articleSidebar">
