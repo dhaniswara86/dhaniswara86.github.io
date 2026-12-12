@@ -3,6 +3,7 @@ layout: post
 title: "Program Pengurangan Sanksi Administrasi (PSA) — Tabel Interaktif"
 category: "Layanan, Pembayaran & Sanksi"
 date: 2026-10-12
+sembunyikan_dari_terbaru: true
 permalink: /program-pengurangan-sanksi-tabel/
 description: "Tabel kebijakan PSA berbasis materi PowerPoint dengan filter kelompok, ruang lingkup, besaran pengurangan, dan pencarian."
 ---
