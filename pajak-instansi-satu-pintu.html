@@ -1,7 +1,53 @@
 <!DOCTYPE html>
 
-<html lang="id">
+<html class="no-js" lang="id">
 <head>
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff">
+  <script>
+  (() => {
+    const root = document.documentElement;
+    const key = "kabayan-theme";
+    const system = window.matchMedia("(prefers-color-scheme: dark)");
+    const valid = value => value === "light" || value === "dark" ? value : "auto";
+    let choice = "auto";
+    try { choice = valid(localStorage.getItem(key)); } catch (_) {}
+    root.classList.replace("no-js", "js");
+    function apply() {
+      const effective = choice === "auto" ? (system.matches ? "dark" : "light") : choice;
+      root.dataset.theme = effective;
+      root.dataset.themeChoice = choice;
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.content = effective === "dark" ? "#10151e" : "#ffffff";
+      document.querySelectorAll("[data-theme-option]").forEach(button => {
+        button.setAttribute("aria-pressed", String(button.dataset.themeOption === choice));
+      });
+    }
+    function setChoice(next) {
+      choice = valid(next);
+      try {
+        if (choice === "auto") localStorage.removeItem(key);
+        else localStorage.setItem(key, choice);
+      } catch (_) {}
+      apply();
+    }
+    if (system.addEventListener) system.addEventListener("change", apply);
+    else if (system.addListener) system.addListener(apply);
+    window.addEventListener("storage", event => {
+      if (event.key === key || event.key === null) {
+        try { choice = valid(localStorage.getItem(key)); } catch (_) { choice = "auto"; }
+        apply();
+      }
+    });
+    apply();
+    document.addEventListener("DOMContentLoaded", () => {
+      apply();
+      document.querySelectorAll("[data-theme-option]").forEach(button => {
+        button.addEventListener("click", () => setChoice(button.dataset.themeOption));
+      });
+    });
+  })();
+  </script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <meta content="Kalkulator Kabayan yang menentukan PPN dan PPh secara otomatis dari satu rangkaian data transaksi instansi pemerintah." name="description"/>
@@ -3044,52 +3090,163 @@ footer{
 }
 </style>
 
+<link rel="stylesheet" href="assets/css/header.css">
+<link rel="stylesheet" href="assets/css/kabayan-tools-theme.css?v=20261212-3">
+<style id="kabayan-ui-20261212">
+/* ===== UI/UX Pajak Instansi — 12 Desember 2026 ===== */
+
+/* Hero: latar mega mendung tanpa kotak terang, lebih ringkas di HP */
+.hero::before{
+  background:url("assets/img/mega-mendung-cirebon.webp") center/cover no-repeat!important;
+  -webkit-mask-image:radial-gradient(ellipse at 60% 45%,#000 25%,transparent 72%);
+  mask-image:radial-gradient(ellipse at 60% 45%,#000 25%,transparent 72%);
+  opacity:.08!important;
+}
+:root[data-theme="dark"] .hero::before{opacity:.06!important}
+@media(max-width:640px){
+  .hero{padding:30px 18px 34px!important}
+  .kabayan-instansi-hero{gap:14px!important}
+  .hero-actions{gap:10px!important}
+  .hero-pills{flex-direction:row!important;align-items:center!important;flex-wrap:wrap!important;margin-top:16px!important}
+  .hero-pill{width:auto!important}
+  .hero-visual{justify-self:center!important;width:auto!important}
+  .hero-kabayan{width:min(220px,62vw)!important}
+}
+
+/* Stepper tahap: menggantikan ilustrasi dekoratif dan bar persentase */
+.kx-stepper{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:20px 0 18px;padding:0;list-style:none}
+.kx-step{appearance:none;display:flex;align-items:center;gap:10px;min-width:0;padding:10px 12px;border:1px solid #dfe5ec;border-radius:14px;background:#fff;color:#5f6b7a;font:inherit;font-size:13px;font-weight:650;text-align:left;cursor:pointer;transition:border-color .15s,background .15s,color .15s}
+.kx-step:disabled{cursor:default;opacity:.62}
+.kx-step-num{flex:0 0 26px;width:26px;height:26px;display:grid;place-items:center;border-radius:50%;background:#eef2f7;color:#5f6b7a;font-size:12px;font-weight:750}
+.kx-step-label{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kx-step.is-active{border-color:var(--kab-blue,#0b5bd3);background:#eef5ff;color:#0b2f5e}
+.kx-step.is-active .kx-step-num{background:var(--kab-blue,#0b5bd3);color:#fff}
+.kx-step.is-complete{color:#1d4f2f;border-color:#cfe7d8;background:#f3faf5}
+.kx-step.is-complete .kx-step-num{background:#2f9e5b;color:#fff;font-size:0}
+.kx-step.is-complete .kx-step-num::after{content:"✓";font-size:13px}
+.kx-step:not(:disabled):not(.is-active):hover{border-color:#b9c8da}
+:root[data-theme="dark"] .kx-step{background:#18202c;border-color:#334155;color:#9aa8bb}
+:root[data-theme="dark"] .kx-step-num{background:#263142;color:#c3cedc}
+:root[data-theme="dark"] .kx-step.is-active{background:#14284a;border-color:#4d8ef7;color:#e6edf5}
+:root[data-theme="dark"] .kx-step.is-complete{background:#13271c;border-color:#2c5a3d;color:#bfe5cc}
+@media(max-width:640px){
+  .kx-stepper{gap:6px;margin:14px 0}
+  .kx-step{flex-direction:column;gap:6px;padding:9px 4px;font-size:11px;text-align:center;justify-content:center}
+  .kx-step-label{white-space:normal;line-height:1.2}
+}
+#vatForm .wizard-percentage-head,#vatForm .wizard-percentage-track{display:none!important}
+#hasil .wizard-result-complete{display:none!important}
+
+/* Kepala tiap tahap: tanpa gambar placeholder */
+.wizard-stage-visual{display:none!important}
+.wizard-stage-head{grid-template-columns:1fr!important}
+
+/* Tombol navigasi di HP */
+@media(max-width:640px){
+  .action-row{display:flex!important;flex-wrap:wrap!important;gap:10px!important}
+  .action-row .wizard-next,.action-row .wizard-submit{order:1;flex:1 1 100%!important}
+  .action-row .wizard-back{order:2;flex:1 1 calc(50% - 5px)!important}
+  .action-row .button-tertiary,.action-row #resetButton{order:3;flex:1 1 calc(50% - 5px)!important}
+}
+
+/* Kartu info samping: ikon di kiri, lebih ringkas */
+.info-card .info-icon svg{width:18px;height:18px}
+@media(max-width:900px){
+  .info-column{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))!important;gap:10px!important}
+  .info-card{display:grid!important;grid-template-columns:40px minmax(0,1fr);column-gap:12px;align-items:start;padding:14px 16px!important}
+  .info-card .info-icon{grid-row:1/span 3;margin:0!important}
+  .info-card h3{margin:2px 0 4px!important}
+  .info-card p,.info-card details{grid-column:2}
+}
+
+/* Cara kerja: rata dengan judul, ringkas di HP */
+.guide-inner .logic-flow{width:100%!important;max-width:none!important;margin-left:0!important;margin-right:0!important}
+@media(max-width:700px){
+  .logic-step{display:grid!important;grid-template-columns:36px minmax(0,1fr);column-gap:12px;align-items:start;padding:14px 16px!important}
+  .logic-step .logic-number{grid-row:1/span 2;margin:0!important}
+  .logic-step h3{margin:2px 0 2px!important}
+  .logic-step p{grid-column:2;margin:0!important}
+  .logic-flow{gap:8px!important}
+}
+
+/* Ringkasan pembayaran pada hasil */
+.kx-paysum{margin:0 0 18px;padding:20px;border:1px solid #dbe3ec;border-radius:22px;background:#fff}
+.kx-paysum-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px;margin-bottom:14px}
+.kx-paysum-head h3{margin:0;font-size:18px;color:#111}
+.kx-paysum-head span{font-size:12px;color:#6b7684}
+.kx-paysum-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.kx-paysum-item{padding:12px 14px;border-radius:14px;background:#f4f7fb}
+.kx-paysum-item span{display:block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#6b7684}
+.kx-paysum-item strong{display:block;margin-top:4px;font-size:18px;color:#111;font-variant-numeric:tabular-nums}
+.kx-paysum-item.is-net{background:#0b2f5e}
+.kx-paysum-item.is-net span{color:#b9cde8}
+.kx-paysum-item.is-net strong{color:#fff}
+.kx-paysum-note{margin:12px 0 0;font-size:12px;line-height:1.5;color:#6b7684}
+:root[data-theme="dark"] .kx-paysum{background:#18202c;border-color:#334155}
+:root[data-theme="dark"] .kx-paysum-head h3{color:#e6edf5}
+:root[data-theme="dark"] .kx-paysum-item{background:#1f2937}
+:root[data-theme="dark"] .kx-paysum-item strong{color:#e6edf5}
+:root[data-theme="dark"] .kx-paysum-item.is-net{background:#1d4ed8}
+:root[data-theme="dark"] .kx-paysum-item.is-net span{color:#dbe7ff}
+:root[data-theme="dark"] .kx-paysum-head span,:root[data-theme="dark"] .kx-paysum-note,:root[data-theme="dark"] .kx-paysum-item span{color:#9aa8bb}
+@media(max-width:640px){
+  .kx-paysum{padding:16px;border-radius:18px}
+  .kx-paysum-grid{grid-template-columns:1fr 1fr}
+  .kx-paysum-item strong{font-size:16px}
+  .pph-metrics,.result-metrics{grid-template-columns:1fr 1fr!important;gap:8px!important}
+  .pph-metrics .metric,.result-metrics .metric{padding:12px!important}
+}
+
+/* Tombol hasil di mode gelap */
+:root[data-theme="dark"] .result-actions .copy-button,
+:root[data-theme="dark"] .result-actions #backToFormButton{background:#1f2937!important;color:#e6edf5!important;border:1px solid #3a475b!important}
+@media print{.kx-stepper{display:none!important}}
+
+</style>
 </head>
 <body id="top">
 
-<header class="site-nav">
-  <div class="nav-inner">
-    <a class="nav-brand" href="index.html" aria-label="Kabayan — Kembali ke beranda">
-      <img class="brand-logo" src="assets/img/LogoASD.svg" alt="Logo Kabayan">
-      <span>Kabayan</span>
-    </a>
+<input class="mobile-nav-checkbox" type="checkbox" id="mobileNavToggle" aria-hidden="true">
 
-    <nav class="desktop-menu" aria-label="Navigasi utama">
-      <a href="buku.html">Buku</a>
-      <a href="formulir.html">Formulir</a>
-      <a href="kalkulator.html" aria-current="page">Tools Pajak</a>
-      <a href="aplikasi.html">Aplikasi</a>
-      <a href="artikel.html">Artikel</a>
-      <a class="nav-hotnews" href="hotnews.html">
-        <span class="nav-hotnews-dot" aria-hidden="true"></span>
-        <span>Hot News</span>
+  <header class="site-nav" id="siteNav">
+    <div class="nav-inner">
+      <a class="nav-brand" href="index.html" aria-label="Kabayan — Beranda">
+        <img class="brand-logo brand-logo-light" src="assets/img/kabayan-logo-light.svg" width="355" height="104" alt="">
+        <img class="brand-logo brand-logo-dark" src="assets/img/kabayan-logo-dark.svg" width="355" height="104" alt="">
       </a>
-    </nav>
-
-    <div class="nav-actions">
-      <a class="nav-cta" href="index.html">Jelajahi Kabayan ↗</a>
-      <button aria-controls="mobileMenu" aria-expanded="false" aria-label="Buka menu" class="menu-toggle" id="menuToggle" type="button">☰</button>
+      <nav class="desktop-menu" aria-label="Navigasi utama">
+        <a href="buku.html">Buku</a>
+        <a href="formulir.html">Formulir</a>
+        <a aria-current="page" href="kalkulator.html">Tools Pajak</a>
+        <a href="aplikasi.html">Aplikasi</a>
+        <a href="artikel.html">Artikel</a>
+        <a class="nav-hotnews" href="hotnews.html"><span class="nav-hotnews-dot" aria-hidden="true"></span>Hot News</a>
+      </nav>
+      <div class="nav-actions">
+        <label class="menu-toggle" for="mobileNavToggle" aria-label="Buka atau tutup menu" aria-controls="mobileMenu">
+          <span class="menu-icon-open" aria-hidden="true">☰</span><span class="menu-icon-close" aria-hidden="true">×</span>
+        </label>
+      </div>
     </div>
-  </div>
-</header>
+  </header>
 
-<nav class="mobile-menu" id="mobileMenu" aria-label="Navigasi mobile">
-  <a href="index.html"><span class="mobile-menu-index">00</span><span>Beranda</span></a>
-  <a href="buku.html"><span class="mobile-menu-index">01</span><span>Buku</span></a>
-  <a href="formulir.html"><span class="mobile-menu-index">02</span><span>Formulir</span></a>
-  <a href="kalkulator.html" aria-current="page"><span class="mobile-menu-index">03</span><span>Tools Pajak</span></a>
-  <a href="aplikasi.html"><span class="mobile-menu-index">04</span><span>Aplikasi</span></a>
-  <a href="artikel.html"><span class="mobile-menu-index">05</span><span>Artikel</span></a>
-  <a href="hotnews.html"><span class="mobile-menu-index">06</span><span>Hot News</span><span class="mobile-hot-dot" aria-hidden="true"></span></a>
-  <a class="mobile-menu-cta" href="index.html"><span>Jelajahi Kabayan</span><span aria-hidden="true">↗</span></a>
-</nav>
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Navigasi mobile">
+    <div class="mobile-menu-head">Jelajahi Kabayan</div>
+    <a href="buku.html"><span>01</span>Buku</a>
+    <a href="formulir.html"><span>02</span>Formulir</a>
+    <a aria-current="page" href="kalkulator.html"><span>03</span>Tools Pajak</a>
+    <a href="aplikasi.html"><span>04</span>Aplikasi</a>
+    <a href="artikel.html"><span>05</span>Artikel</a>
+    <a href="hotnews.html"><span>06</span>Hot News</a>
+  </nav>
+
 
 <main>
 
 <section class="hero">
   <div class="kabayan-instansi-hero">
     <div class="hero-copy">
-      <p class="eyebrow">11 / KALKULATOR PERPAJAKAN</p>
+      <p class="eyebrow">Tools Pajak</p>
       <h1>Pajak Instansi.<span class="gradient-text">Satu transaksi, dua pajak.</span></h1>
       <p class="hero-description">Masukkan data transaksi instansi pemerintah sekali. Kabayan membantu memetakan PPN dan PPh secara otomatis.</p>
 
@@ -3115,7 +3272,7 @@ footer{
 <div class="app-shell">
 <form class="app-card" id="vatForm" novalidate="">
 <div class="card-heading"><p class="wizard-eyebrow">Simulasi terpandu</p><h2>Lengkapi transaksi secara bertahap.</h2><p>Kabayan hanya menampilkan pertanyaan yang relevan untuk menghitung PPh dan PPN.</p></div><section aria-label="Progres pengisian" aria-live="polite" class="wizard-percentage-progress" id="wizardPercentageProgress">
-<div class="wizard-percentage-head"><span id="wizardProgressText">Tahap 1 · Transaksi</span><strong id="wizardProgressPercent">20%</strong></div>
+<nav class="kx-stepper" aria-label="Tahap pengisian"><button type="button" class="kx-step" data-wizard-target="transaction"><span class="kx-step-num">1</span><span class="kx-step-label">Transaksi</span></button><button type="button" class="kx-step" data-wizard-target="vendor"><span class="kx-step-num">2</span><span class="kx-step-label">Rekanan</span></button><button type="button" class="kx-step" data-wizard-target="payment"><span class="kx-step-num">3</span><span class="kx-step-label">Pembayaran</span></button><button type="button" class="kx-step" data-wizard-target="facility"><span class="kx-step-num">4</span><span class="kx-step-label">Dokumen</span></button></nav><div class="wizard-percentage-head"><span id="wizardProgressText">Tahap 1 · Transaksi</span><strong id="wizardProgressPercent">20%</strong></div>
 <div aria-hidden="true" class="wizard-percentage-track"><span id="wizardProgressFill" style="width:20%"></span></div>
 </section>
 <div class="form-grid">
@@ -3545,7 +3702,7 @@ footer{
 </div></div></section></div>
 <div class="action-row"><button class="button button-secondary wizard-back" id="wizardBackButton" type="button">Kembali</button><button class="button button-primary wizard-next" id="wizardNextButton" type="button">Lanjutkan</button><button class="button button-primary wizard-submit" hidden="" id="wizardSubmitButton" type="submit">Tampilkan hasil PPh dan PPN</button><button class="button button-tertiary wizard-reset" id="resetButton" type="button">Ulangi dari awal</button></div>
 </form>
-<aside class="info-column"><section class="info-card compact-info-card"><div aria-hidden="true" class="info-icon">1×</div><h3>Input sekali</h3><p>Nama barang/jasa, nilai, rekanan, dan cara bayar digunakan bersama untuk menghitung PPN dan PPh.</p></section><section class="info-card compact-info-card"><div aria-hidden="true" class="info-icon">01</div><h3>Urutan singkat</h3><p>Transaksi → PPN → PPh → tindak lanjut.</p></section><section class="info-card compact-info-card"><div aria-hidden="true" class="info-icon">2 jt</div><h3>Batas transaksi</h3><p>Berlaku pada jalur PKP dan bukan untuk transaksi yang dipecah.</p></section><section class="info-card compact-info-card"><div aria-hidden="true" class="info-icon">108</div><h3>Rekanan non-PKP</h3><p>Atas perolehan BKP/JKP dari non-PKP, instansi memungut PPN yang menjadi bagian nilai pengadaan sesuai PER-11/PJ/2025.</p></section><section class="info-card legal-card compact-info-card"><div aria-hidden="true" class="info-icon">§</div><h3>Dasar hukum</h3><p>Referensi utama kalkulator.</p><details class="legal-details"><summary>Lihat regulasi</summary><div class="legal-links"><a href="https://jdih.kemenkeu.go.id/dok/59-pmk-03-2022/view" rel="noopener noreferrer" target="_blank"><span>PMK 59/2022</span><span>↗</span></a><a href="https://jdih.kemenkeu.go.id/dok/58-pmk-03-2022/summary" rel="noopener noreferrer" target="_blank"><span>PMK 58/2022</span><span>↗</span></a><a href="https://jdih.kemenkeu.go.id/dok/pp-49-tahun-2022/view" rel="noopener noreferrer" target="_blank"><span>PP 49/2022</span><span>↗</span></a><a href="https://jdih.kemenkeu.go.id/dok/pmk-131-tahun-2024/view" rel="noopener noreferrer" target="_blank"><span>PMK 131/2024</span><span>↗</span></a><a href="https://jdih.kemenkeu.go.id/dok/pmk-11-tahun-2025" rel="noopener noreferrer" target="_blank"><span>PMK 11/2025 s.t.d.d. PMK 53/2025</span><span>↗</span></a><a href="https://peraturan.bpk.go.id/Details/349415/pp-no-20-tahun-2026" rel="noopener noreferrer" target="_blank"><span>PP 20/2026</span><span>↗</span></a><a href="https://jdih.kemenkeu.go.id/api/download/e60a82e0-b218-40f5-9d18-b924aa1e11ce/2023pmkeuangan168.pdf" rel="noopener noreferrer" target="_blank"><span>PMK 168/2023</span><span>↗</span></a><a href="https://jdih.kemenkeu.go.id/dok/pmk-80-tahun-2024" rel="noopener noreferrer" target="_blank"><span>PMK 80/2024</span><span>↗</span></a><a href="https://jdih.kemenkeu.go.id/dok/per-11pj2025" rel="noopener noreferrer" target="_blank"><span>PER-11/PJ/2025</span><span>↗</span></a></div></details></section></aside>
+<aside class="info-column"><section class="info-card compact-info-card"><div aria-hidden="true" class="info-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></div><h3>Input sekali</h3><p>Barang/jasa, nilai, rekanan, dan cara bayar diisi sekali untuk menghitung PPN dan PPh sekaligus.</p></section><section class="info-card compact-info-card"><div aria-hidden="true" class="info-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10"/><path d="M4 12h16"/><path d="M4 18h7"/><path d="m17 15 3 3-3 3"/></svg></div><h3>Urutan singkat</h3><p>Isi 4 tahap. Hasil menampilkan PPh, PPN, lalu ringkasan uang yang disetor dan dibayarkan ke rekanan.</p></section><section class="info-card compact-info-card"><div aria-hidden="true" class="info-icon">2 jt</div><h3>Batas Rp2 juta</h3><p>Pembayaran sampai Rp2 juta (sebelum PPN) tidak dipungut PPN oleh instansi dan tidak dipungut PPh 22, kecuali pecahan dari transaksi yang lebih besar. Untuk rekanan non-PKP, batas ini tidak berlaku pada PPN.</p></section><section class="info-card compact-info-card"><div aria-hidden="true" class="info-icon">108</div><h3>Rekanan non-PKP</h3><p>PPN tanggung renteng: atas BKP/JKP dari non-PKP, instansi menyetor PPN yang menjadi bagian nilai pengadaan dengan kode 411211-108 (Pasal 126 PER-11/PJ/2025).</p></section><section class="info-card legal-card compact-info-card"><div aria-hidden="true" class="info-icon">§</div><h3>Dasar hukum</h3><p>Referensi utama kalkulator.</p><details class="legal-details"><summary>Lihat regulasi</summary><div class="legal-links"><a href="https://jdih.kemenkeu.go.id/dok/59-pmk-03-2022/view" rel="noopener noreferrer" target="_blank"><span>PMK 59/2022</span><span>↗</span></a><a href="https://jdih.kemenkeu.go.id/dok/58-pmk-03-2022/summary" rel="noopener noreferrer" target="_blank"><span>PMK 58/2022</span><span>↗</span></a><a href="https://jdih.kemenkeu.go.id/dok/pp-49-tahun-2022/view" rel="noopener noreferrer" target="_blank"><span>PP 49/2022</span><span>↗</span></a><a href="https://jdih.kemenkeu.go.id/dok/pmk-131-tahun-2024/view" rel="noopener noreferrer" target="_blank"><span>PMK 131/2024</span><span>↗</span></a><a href="https://jdih.kemenkeu.go.id/dok/pmk-11-tahun-2025" rel="noopener noreferrer" target="_blank"><span>PMK 11/2025 s.t.d.d. PMK 53/2025</span><span>↗</span></a><a href="https://peraturan.bpk.go.id/Details/349415/pp-no-20-tahun-2026" rel="noopener noreferrer" target="_blank"><span>PP 20/2026</span><span>↗</span></a><a href="https://jdih.kemenkeu.go.id/api/download/e60a82e0-b218-40f5-9d18-b924aa1e11ce/2023pmkeuangan168.pdf" rel="noopener noreferrer" target="_blank"><span>PMK 168/2023</span><span>↗</span></a><a href="https://jdih.kemenkeu.go.id/dok/pmk-80-tahun-2024" rel="noopener noreferrer" target="_blank"><span>PMK 80/2024</span><span>↗</span></a><a href="https://jdih.kemenkeu.go.id/dok/per-11pj2025" rel="noopener noreferrer" target="_blank"><span>PER-11/PJ/2025</span><span>↗</span></a><a href="https://jdih.kemenkeu.go.id/dok/pp-80-tahun-2010" rel="noopener noreferrer" target="_blank"><span>PP 80/2010 (honorarium)</span><span>↗</span></a></div></details></section></aside>
 </div>
 </section>
 <section class="result-section" hidden="" id="hasil">
@@ -3627,7 +3784,7 @@ footer{
 <p>Cara kerja</p>
 <h2>Satu transaksi, lima tahap sederhana.</h2>
 </div>
-<div class="logic-flow"><article class="logic-step"><span class="logic-number">1</span><h3>Transaksi</h3><p>Pilih jenis pengadaan dan isi nilai tagihan.</p></article><article class="logic-step"><span class="logic-number">2</span><h3>Rekanan</h3><p>Lengkapi profil dan dokumen perpajakan rekanan.</p></article><article class="logic-step"><span class="logic-number">3</span><h3>Pembayaran</h3><p>Tentukan metode dan struktur pembayarannya.</p></article><article class="logic-step"><span class="logic-number">4</span><h3>Fasilitas</h3><p>Tahap ini hanya digunakan saat diperlukan.</p></article><article class="logic-step"><span class="logic-number">5</span><h3>Hasil</h3><p>PPh ditampilkan lebih dahulu, kemudian PPN.</p></article></div>
+<div class="logic-flow"><article class="logic-step"><span class="logic-number">1</span><h3>Transaksi</h3><p>Pilih jenis pengadaan dan isi nilai tagihan.</p></article><article class="logic-step"><span class="logic-number">2</span><h3>Rekanan</h3><p>Lengkapi profil dan dokumen perpajakan rekanan.</p></article><article class="logic-step"><span class="logic-number">3</span><h3>Pembayaran</h3><p>Tentukan metode dan struktur pembayarannya.</p></article><article class="logic-step"><span class="logic-number">4</span><h3>Dokumen</h3><p>SKB, Surat Keterangan PP 55/PP 20, dan fasilitas khusus bila ada.</p></article><article class="logic-step"><span class="logic-number">5</span><h3>Hasil</h3><p>PPh, PPN, dan ringkasan pembayaran ke rekanan.</p></article></div>
 </div>
 </section>
 <section class="author-section">
@@ -3644,7 +3801,7 @@ footer{
 </section>
 </main>
 <footer>
-<div class="disclaimer"><strong>Disclaimer: </strong>Alat bantu edukasi untuk transaksi sejak 1 Januari 2026 berdasarkan regulasi yang diperbarui sampai 30 Juli 2026. Cocokkan hasil dengan kontrak, tagihan, dokumen pajak, dan perubahan ketentuan terbaru sebelum digunakan sebagai dasar pemotongan, pemungutan, atau penyetoran.</div>
+<div class="disclaimer"><strong>Disclaimer: </strong>Alat bantu edukasi untuk transaksi sejak 1 Januari 2026 berdasarkan regulasi yang diperbarui sampai 12 Desember 2026. Cocokkan hasil dengan kontrak, tagihan, dokumen pajak, dan perubahan ketentuan terbaru sebelum digunakan sebagai dasar pemotongan, pemungutan, atau penyetoran.</div>
 <div class="footer-inner">
 <p>
         © <span id="currentYear"></span> Angga Sukma Dhaniswara.
@@ -3657,6 +3814,16 @@ footer{
 <a href="artikel.html">Artikel</a>
 <a href="#top">Kembali ke atas</a>
 </div>
+</div>
+<div class="kt-theme-row">
+      <div class="theme-selector" role="group" aria-label="Pengaturan tema">
+        <span class="theme-label">Tampilan</span>
+        <div class="theme-options">
+          <button class="theme-option" type="button" data-theme-option="auto" aria-pressed="true" title="Ikuti tema perangkat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>Otomatis</button>
+          <button class="theme-option" type="button" data-theme-option="light" aria-pressed="false" title="Mode terang"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19m0-14-1.5 1.5m-11 11L5 19"/></svg>Terang</button>
+          <button class="theme-option" type="button" data-theme-option="dark" aria-pressed="false" title="Mode gelap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 14.2A9 9 0 0 1 9.8 3.2 9 9 0 1 0 20.8 14.2Z"/></svg>Gelap</button>
+        </div>
+      </div>
 </div>
 </footer>
 <div aria-live="polite" class="toast" id="toast" role="status"></div>
@@ -6565,7 +6732,7 @@ footer{
       function multiplier(kind){const status=effectiveTaxIdStatus();if(status==='valid')return 1;if(status==='invalid')return kind==='pph21'?1.2:2;return null}
       function res(d={}){const result=Object.assign({status:'',badge:'Hasil PPh',title:'',lead:'',tax:'—',base:0,rate:'—',amount:0,reasons:[],actions:[],note:''},d);if(ownerNikAsIndividual()){result.reasons=['NPWP Badan tidak diserahkan; NIK pemilik digunakan sehingga logic PPh diperlakukan sebagai orang pribadi.',...(result.reasons||[])];}return result}
       function review(title,lead,baseAmount=base()){return res({status:'review',badge:'Perlu telaah',title,lead,tax:'Belum ditentukan',base:baseAmount,rate:'—',amount:0,reasons:['Fakta atau dokumen belum cukup untuk menetapkan PPh secara aman.'],actions:['Lengkapi dan verifikasi dokumen transaksi, lalu ulangi simulasi.'],note:'Kabayan tidak memaksakan pasal atau tarif ketika klasifikasi belum cukup jelas.'})}
-      function validate(){ const errors=[],t=type.value,rawV=rawVendorType(),v=effectiveVendorType(); if(!t)errors.push('Nama barang/jasa belum menghasilkan klasifikasi PPh. Lengkapi rincian transaksi yang muncul.');if(rawV==='individual'&&taxId.value==='invalid'&&!['service_professional','service_maintenance','service_catering','construction','shipping_domestic','air_charter_domestic','shipping_air_foreign','rent_vehicle_with_driver','rent_machine_with_operator','foreign_service'].includes(t))errors.push('Transaksi tidak dapat dilanjutkan jika rekanan tidak menyerahkan NPWP/NIK.');if(rawV==='entity'&&taxId.value==='invalid')errors.push('Transaksi tidak dapat dilanjutkan jika rekanan tidak menyerahkan NPWP.');if(!rawV)errors.push('Pilih bentuk rekanan.');if(!paymentMethod.value)errors.push('Pilih cara pembayaran.');if(goods(t)&&!getRadioValue('splitStatus'))errors.push('Tentukan apakah transaksi merupakan bagian dari transaksi yang lebih besar.');if(rawV&&rawV!=='foreign'&&!taxId.value)errors.push('Pilih kondisi NPWP/NIK penerima penghasilan.');if(t==='construction'&&(!constructionType.value||!constructionCertificate.value))errors.push('Lengkapi klasifikasi jasa konstruksi.');if(rentWithService(t)){if(!rentalSeparation.value)errors.push('Tentukan pemisahan sewa dan jasa.');if(rentalSeparation.value==='separated'){if(money(rentalAsset)<=0||money(rentalService)<=0)errors.push('Masukkan nilai sewa dan jasa.');if(Math.abs(money(rentalAsset)+money(rentalService)-base())>1)errors.push('Jumlah sewa dan jasa harus sama dengan DPP/nilai sebelum PPN.')}}if(t==='property_transfer'&&(!propertyType.value||!propertyBasis.value))errors.push('Lengkapi klasifikasi pengalihan tanah/bangunan.');if((v==='foreign'||t==='foreign_service')&&!foreignIncome.value)errors.push('Pilih karakter penghasilan luar negeri.');if(treatyDocument.value==='yes'&&(Number(treatyRate.value)<0||Number(treatyRate.value)>20||treatyRate.value===''))errors.push('Masukkan tarif P3B 0% sampai 20%.');if(servicePanel.hidden===false&&serviceCostStatus.value==='documented'&&excluded()>=base())errors.push('Komponen langsung harus lebih kecil dari DPP/nilai sebelum PPN.');if(errors.length){showToast(errors[0]);return false}return true}
+      function validate(){ const errors=[],t=type.value,rawV=rawVendorType(),v=effectiveVendorType(); if(!t)errors.push('Nama barang/jasa belum menghasilkan klasifikasi PPh. Lengkapi rincian transaksi yang muncul.');if(rawV==='individual'&&taxId.value==='invalid'&&!['service_professional','service_maintenance','service_catering','construction','shipping_domestic','air_charter_domestic','shipping_air_foreign','rent_vehicle_with_driver','rent_machine_with_operator','foreign_service'].includes(t))errors.push('Bukti potong tidak dapat dibuat tanpa NPWP atau NIK valid.');if(rawV==='entity'&&taxId.value==='invalid')errors.push('Instansi perlu memastikan rekanan badan menyerahkan NPWP sebelum memproses tagihan.');if(!rawV)errors.push('Pilih bentuk rekanan.');if(!paymentMethod.value)errors.push('Pilih cara pembayaran.');if(goods(t)&&!getRadioValue('splitStatus'))errors.push('Tentukan apakah transaksi merupakan bagian dari transaksi yang lebih besar.');if(rawV&&rawV!=='foreign'&&!taxId.value)errors.push('Pilih kondisi NPWP/NIK penerima penghasilan.');if(t==='construction'&&(!constructionType.value||!constructionCertificate.value))errors.push('Lengkapi klasifikasi jasa konstruksi.');if(rentWithService(t)){if(!rentalSeparation.value)errors.push('Tentukan pemisahan sewa dan jasa.');if(rentalSeparation.value==='separated'){if(money(rentalAsset)<=0||money(rentalService)<=0)errors.push('Masukkan nilai sewa dan jasa.');if(Math.abs(money(rentalAsset)+money(rentalService)-base())>1)errors.push('Jumlah sewa dan jasa harus sama dengan DPP/nilai sebelum PPN.')}}if(t==='property_transfer'&&(!propertyType.value||!propertyBasis.value))errors.push('Lengkapi klasifikasi pengalihan tanah/bangunan.');if((v==='foreign'||t==='foreign_service')&&!foreignIncome.value)errors.push('Pilih karakter penghasilan luar negeri.');if(treatyDocument.value==='yes'&&(Number(treatyRate.value)<0||Number(treatyRate.value)>20||treatyRate.value===''))errors.push('Masukkan tarif P3B 0% sampai 20%.');if(servicePanel.hidden===false&&serviceCostStatus.value==='documented'&&excluded()>=base())errors.push('Komponen langsung harus lebih kecil dari DPP/nilai sebelum PPN.');if(errors.length){showToast(errors[0]);return false}return true}
       function evaluate(vatResult){currentVatResult=vatResult;const t=type.value,v=effectiveVendorType(),pay=paymentMethod.value,b=base();if(skb.value==='uncertain'||turnover.value==='uncertain'||below500.value==='uncertain')return review('Dokumen fasilitas PPh belum dapat digunakan.','Ruang lingkup, masa berlaku, atau kelayakan dokumen belum diverifikasi.',b);if(below500.value==='yes'&&v==='individual'&&umkmEligible(t,v))return res({badge:'PPh nihil',title:'Instansi tidak memotong atau memungut PPh.',lead:'Penerima orang pribadi menyerahkan pernyataan omzet kumulatif belum Rp500 juta.',tax:'PPh Final omzet tertentu — nihil',base:b,rate:'0%',amount:0,reasons:['Transaksi diklasifikasikan sebagai penghasilan usaha yang dapat menggunakan skema omzet tertentu.'],actions:['Terbitkan bukti potong/pungut nihil dan simpan pernyataan omzet.'],note:'Tidak berlaku untuk pekerjaan bebas dan penghasilan final khusus.'});if(skb.value==='yes')return res({badge:'SKB berlaku',title:'Instansi tidak memotong atau memungut PPh.',lead:'SKB dinyatakan berlaku dan mencakup transaksi ini.',tax:'PPh nihil berdasarkan SKB',base:b,rate:'0%',amount:0,reasons:['Identitas, jenis pajak, transaksi, dan masa berlaku SKB telah dikonfirmasi.'],actions:['Simpan dan cocokkan SKB dengan dokumen pembayaran.'],note:'SKB hanya berlaku dalam ruang lingkupnya.'});if(turnover.value==='yes'&&umkmEligible(t,v)){const tax=b*.005;return res({badge:'PPh Final 0,5%',title:'Instansi memotong atau memungut PPh Final 0,5%.',lead:'Surat Keterangan omzet tertentu dinyatakan valid dan transaksi memenuhi syarat.',tax:'PPh Final Pasal 4 ayat (2)',base:b,rate:'0,5%',amount:tax,reasons:['Skema omzet tertentu digunakan menggantikan pemotongan PPh umum atas transaksi yang memenuhi syarat.'],actions:[`Potong/pungut ${fmt(tax)} dan terbitkan bukti.`],note:'Kelayakan subjek, omzet, masa transisi, dan pilihan tarif umum harus telah diverifikasi.'})}if(pay==='sip_up'&&(goods(t)||ordinaryService(t)||pureRent(t)||rentWithService(t)||['construction','rent_land_building','property_transfer','shipping_domestic','air_charter_domestic','shipping_air_foreign'].includes(t))){const tax=b*.005;return res({badge:'Dipungut Pihak Lain',title:'Pihak Lain memungut PPh Pasal 22 sebesar 0,5%.',lead:'Pembayaran UP dilakukan melalui Pihak Lain dalam sistem pengadaan.',tax:'PPh Pasal 22 oleh Pihak Lain',base:b,rate:'0,5%',amount:tax,reasons:['Mekanisme UP melalui Pihak Lain dipilih.'],actions:[`Pastikan sistem memungut ${fmt(tax)} dan instansi tidak memungut kembali.`],note:'Untuk penghasilan final, perlakuan pelunasan dan kemungkinan selisih mengikuti ketentuan transaksi yang bersangkutan.'})}if(t==='construction'){const r=constructionRate();if(r.review)return review('Tarif jasa konstruksi belum dapat ditetapkan.',r.review,b);const tax=b*r.rate;return res({badge:'PPh Final konstruksi',title:'Instansi memotong PPh Final jasa konstruksi.',lead:'Tarif mengikuti jenis layanan dan SBU/SKK penyedia.',tax:'PPh Final Pasal 4 ayat (2)',base:b,rate:r.label,amount:tax,reasons:[`Jenis layanan: ${constructionType.options[constructionType.selectedIndex].text}.`,`Dokumen: ${constructionCertificate.options[constructionCertificate.selectedIndex].text}.`],actions:[`Potong ${fmt(tax)} dan terbitkan bukti potong.`],note:'Pastikan SBU/SKK sesuai dan berlaku saat transaksi.'})}if(t==='rent_land_building'){const tax=b*.10;return res({badge:'PPh Final sewa',title:'Instansi memotong PPh Final 10%.',lead:'Pembayaran merupakan sewa tanah dan/atau bangunan.',tax:'PPh Final Pasal 4 ayat (2)',base:b,rate:'10%',amount:tax,reasons:['Objek sewa berupa tanah dan/atau bangunan.'],actions:[`Potong ${fmt(tax)}.`],note:'Jumlah bruto mencakup biaya terkait persewaan sesuai ketentuan.'})}if(['shipping_domestic','air_charter_domestic','shipping_air_foreign'].includes(t)){const map={shipping_domestic:[.012,'1,2%','PPh Pasal 15 Final'],air_charter_domestic:[.018,'1,8%','PPh Pasal 15 tidak final'],shipping_air_foreign:[.0264,'2,64%','PPh Pasal 15 Final']};const [rate,label,name]=map[t],tax=b*rate;return res({badge:'PPh Pasal 15',title:'Instansi memotong PPh Pasal 15.',lead:'Tarif mengikuti jenis usaha pelayaran/penerbangan.',tax:name,base:b,rate:label,amount:tax,reasons:[`Jenis belanja otomatis: ${type.options[type.selectedIndex].text}.`],actions:[`Potong ${fmt(tax)}.`],note:'Pastikan substansi transaksi sesuai definisi pelayaran atau charter.'})}if(v==='foreign'||t==='foreign_service'){if(foreignIncome.value==='goods')return review('Pembelian barang luar negeri tidak otomatis dipotong PPh Pasal 26.','Periksa importir, PIB, PPh Pasal 22 Impor, serta unsur jasa/lisensi.',b);if(['shipping_air','business_profit_other'].includes(foreignIncome.value))return review('PPh luar negeri memerlukan uji BUT dan P3B.','Karakter penghasilan tidak aman dihitung otomatis.',b);if(treatyDocument.value==='uncertain')return review('Tarif P3B belum dapat ditetapkan.','Dokumen DGT, beneficial owner, dan pasal P3B belum diverifikasi.',b);const rate=treatyDocument.value==='yes'?Number(treatyRate.value)/100:.20,tax=b*rate;return res({badge:treatyDocument.value==='yes'?'Simulasi P3B':'PPh Pasal 26',title:`Instansi memotong PPh sebesar ${rate*100}%.`,lead:'Penerima merupakan Wajib Pajak luar negeri non-BUT.',tax:'PPh Pasal 26/P3B',base:b,rate:`${rate*100}%`,amount:tax,reasons:[`Karakter penghasilan: ${foreignIncome.options[foreignIncome.selectedIndex].text}.`],actions:[`Potong ${fmt(tax)} setelah verifikasi dokumen.`],note:'Pembelian barang murni dan laba usaha telah dipisahkan ke jalur telaah.'})}if(t==='property_transfer'){if(propertyBasis.value!=='yes')return review('Dasar nilai pengalihan belum terkonfirmasi.','Cocokkan nilai dengan dokumen resmi.',b);if(propertyType.value==='general'){const tax=b*.025;return res({badge:'PPh Final pengalihan',title:'Instansi memungut PPh Final 2,5%.',lead:'Pengalihan biasa kepada pemerintah.',tax:'PPh Final Pasal 4 ayat (2)',base:b,rate:'2,5%',amount:tax,reasons:['Kategori pengalihan biasa.'],actions:[`Pungut ${fmt(tax)}.`],note:'Dasar mengikuti nilai yang ditentukan sesuai dokumen pengalihan.'})}if(propertyType.value==='simple'){if(propertySpecial.value!=='yes')return review('Tarif 1% belum dapat digunakan.','Syarat rumah sederhana/rusun sederhana belum diverifikasi.',b);const tax=b*.01;return res({badge:'PPh Final pengalihan',title:'Instansi memungut PPh Final 1%.',lead:'Kategori khusus telah diverifikasi.',tax:'PPh Final Pasal 4 ayat (2)',base:b,rate:'1%',amount:tax,reasons:['Kategori rumah sederhana/rusun sederhana terpenuhi.'],actions:[`Pungut ${fmt(tax)}.`],note:'Simpan dokumen pembuktian kategori.'})}if(propertyType.value==='public_interest'&&propertySpecial.value==='yes')return res({badge:'Tarif 0%',title:'PPh Final pengalihan bertarif 0%.',lead:'Pengadaan tanah kepentingan umum memenuhi persyaratan.',tax:'PPh Final Pasal 4 ayat (2)',base:b,rate:'0%',amount:0,reasons:['Syarat kategori tarif 0% telah diverifikasi.'],actions:['Simpan dokumen pengadaan tanah.'],note:'Tarif 0% tidak berlaku untuk setiap pembelian tanah.'});return review('Pengecualian atau tarif khusus belum dapat digunakan.','Verifikasi syarat substantif dan SKB bila dipersyaratkan.',b)}if(t==='mixed_contract')return review('Kontrak campuran harus diuji per komponen.','Pisahkan nilai barang, jasa, sewa, royalti, atau konstruksi.',b);if(goods(t)){if(paymentMethod.value==='government_card'||['goods_fuel_utilities','goods_bos','goods_rice'].includes(t))return res({badge:'PPh 22 tidak dipungut',title:'Instansi tidak memungut PPh Pasal 22.',lead:'Transaksi termasuk pengecualian.',tax:'PPh Pasal 22',base:b,rate:'0%',amount:0,reasons:[paymentMethod.value==='government_card'?'Dibayar dengan kartu kredit pemerintah.':'Jenis barang/sumber dana termasuk pengecualian.'],actions:['Simpan bukti transaksi dan dasar pengecualian.'],note:'Pastikan kondisi pengecualian benar-benar terpenuhi.'});const actual=getRadioValue('splitStatus')==='yes'?parseRupiah(actualTransactionInput.value):b;if(b<=2000000&&actual<=2000000)return res({badge:'Transaksi ≤ Rp2 juta',title:'Instansi tidak memungut PPh Pasal 22.',lead:'Nilai pembayaran dan seluruh transaksi paling banyak Rp2 juta sebelum PPN.',tax:'PPh Pasal 22',base:b,rate:'0%',amount:0,reasons:[`Pembayaran ${fmt(b)}.`,`Seluruh transaksi ${fmt(actual)}.`],actions:['Simpan dokumen yang membuktikan nilai transaksi.'],note:'Batas tidak berlaku bila transaksi sebenarnya melebihi Rp2 juta.'});const m=multiplier('pph22');if(m===null)return review('Jumlah PPh Pasal 22 belum dapat ditetapkan.','NPWP/NIK belum diverifikasi.',b);const tax=b*.015*m;return res({badge:'Wajib dipungut',title:'Instansi memungut PPh Pasal 22.',lead:'Pengecualian tidak terpenuhi.',tax:'PPh Pasal 22',base:b,rate:m===2?'3%':'1,5%',amount:tax,reasons:[m===2?'Penerima tidak memiliki identitas pajak yang dapat digunakan.':'Identitas pajak valid.'],actions:[`Pungut ${fmt(tax)}.`],note:'PPh termin dihitung atas pembayaran termin sebelum PPN.'})}if(pureRent(t)){const m=multiplier('pph23');if(m===null)return review('PPh sewa belum dapat ditetapkan.','NPWP/NIK belum diverifikasi.',b);const tax=b*.02*m;return res({badge:'Wajib dipotong',title:'Instansi memotong PPh Pasal 23 atas sewa harta.',lead:'Objek utama adalah hak menggunakan harta selain tanah/bangunan.',tax:'PPh Pasal 23',base:b,rate:m===2?'4%':'2%',amount:tax,reasons:['Sewa harta selain tanah/bangunan.'],actions:[`Potong ${fmt(tax)}.`],note:'Sewa guna usaha dengan hak opsi dan kontrak yang substansinya jasa perlu diuji terpisah.'})}if(rentWithService(t)){if(rentalSeparation.value!=='separated')return review('Sewa dan jasa belum dipisahkan.','Nilai tidak boleh langsung dianggap seluruhnya sewa atau jasa.',b);const rb=money(rentalAsset),sb=money(rentalService),m23=multiplier('pph23');if(m23===null)return review('Jumlah PPh belum dapat ditetapkan.','NPWP/NIK belum diverifikasi.',b);const rentTax=rb*.02*m23;let serviceTax,serviceName,serviceRate;if(v==='individual'){const dpp=sb*.5,m21=multiplier('pph21');if(m21===null)return review('PPh jasa pengemudi/operator belum dapat ditetapkan.','NPWP/NIK belum diverifikasi.',sb*.5);serviceTax=progressive(dpp)*m21;serviceName='PPh Pasal 21';serviceRate=m21===1.2?'Pasal 17 × 50% bruto +20%':'Pasal 17 × 50% bruto'}else{serviceTax=sb*.02*m23;serviceName='PPh Pasal 23';serviceRate=m23===2?'4%':'2%'}const total=rentTax+serviceTax;return res({badge:'Sewa dan jasa dipisahkan',title:'Instansi memotong PPh atas setiap komponen.',lead:'Komponen sewa dan jasa diuji terpisah.',tax:v==='individual'?'PPh Pasal 23 + PPh Pasal 21':'PPh Pasal 23',base:b,rate:`Sewa ${m23===2?'4%':'2%'}; jasa ${serviceRate}`,amount:total,reasons:[`Sewa ${fmt(rb)}: ${fmt(rentTax)}.`,`Jasa ${fmt(sb)} (${serviceName}): ${fmt(serviceTax)}.`],actions:[`Potong total ${fmt(total)} dan terbitkan bukti sesuai jenis pajak.`],note:'Pemisahan harus didukung kontrak dan tagihan.'})}if(t==='rent_ship_aircraft')return review('Sewa kapal/pesawat perlu klasifikasi.','Uji apakah sewa murni, charter, jasa angkutan, PPh Pasal 15, atau P3B.',b);if(t==='royalty'){const m=multiplier('pph23');if(m===null)return review('PPh royalti belum dapat ditetapkan.','NPWP/NIK belum diverifikasi.',b);const tax=b*.15*m;return res({badge:'Wajib dipotong',title:'Instansi memotong PPh Pasal 23 atas royalti.',lead:'Pembayaran merupakan royalti/lisensi hak dalam negeri.',tax:'PPh Pasal 23',base:b,rate:m===2?'30%':'15%',amount:tax,reasons:['Penghasilan diklasifikasikan sebagai royalti.'],actions:[`Potong ${fmt(tax)}.`],note:'Software, SaaS, cloud, dan implementasi dapat memerlukan pemisahan.'})}if(t==='prize_lottery'){const tax=b*.25;return res({badge:'PPh Final hadiah undian',title:'Potong/pungut PPh Final 25%.',lead:'Penghasilan berupa hadiah undian.',tax:'PPh Final Pasal 4 ayat (2)',base:b,rate:'25%',amount:tax,reasons:['Jenis hadiah adalah undian.'],actions:[`Potong/pungut ${fmt(tax)}.`],note:'Hadiah kegiatan menggunakan jalur berbeda.'})}if(t==='prize_activity_individual'){if(v!=='individual')return review('Penerima hadiah tidak sesuai klasifikasi.','Kategori ini khusus orang pribadi peserta kegiatan.',b);const m=multiplier('pph21');if(m===null)return review('PPh hadiah belum dapat ditetapkan.','NPWP/NIK belum diverifikasi.',b);const tax=progressive(b)*m;return res({badge:'PPh Pasal 21',title:'Instansi memotong PPh Pasal 21 atas hadiah kegiatan.',lead:'Tarif progresif diterapkan atas seluruh bruto.',tax:'PPh Pasal 21 peserta kegiatan',base:b,rate:m===1.2?'Pasal 17 +20%':'Tarif Pasal 17',amount:tax,reasons:['Penerima orang pribadi peserta kegiatan.'],actions:[`Potong ${fmt(tax)}.`],note:'Hadiah undian menggunakan PPh Final 25%.'})}if(t==='prize_entity'){if(v!=='entity')return review('Penerima hadiah tidak sesuai klasifikasi.','Kategori ini ditujukan kepada badan.',b);const m=multiplier('pph23');if(m===null)return review('PPh hadiah belum dapat ditetapkan.','NPWP/NIK belum diverifikasi.',b);const tax=b*.15*m;return res({badge:'PPh Pasal 23',title:'Instansi memotong PPh Pasal 23 atas hadiah kepada badan.',lead:'Hadiah tidak termasuk penghasilan yang telah dipotong PPh Pasal 21.',tax:'PPh Pasal 23',base:b,rate:m===2?'30%':'15%',amount:tax,reasons:['Penerima merupakan badan dalam negeri/BUT.'],actions:[`Potong ${fmt(tax)}.`],note:'Hadiah undian menggunakan PPh Final 25%.'})}if(ordinaryService(t)){const g=gross(),ex=excluded();if(v==='individual'){const dpp=g*.5,m=multiplier('pph21');if(m===null)return review('PPh Pasal 21 belum dapat ditetapkan.','NPWP/NIK belum diverifikasi.',dpp);const tax=progressive(dpp)*m;return res({badge:'Wajib dipotong',title:'Instansi memotong PPh Pasal 21.',lead:'Jasa diberikan oleh orang pribadi sebagai bukan pegawai.',tax:'PPh Pasal 21 bukan pegawai',base:dpp,rate:m===1.2?'Pasal 17 × 50% bruto +20%':'Pasal 17 × 50% bruto',amount:tax,reasons:[`Jumlah bruto jasa ${fmt(g)}.`,ex?`Komponen didukung bukti dikeluarkan ${fmt(ex)}.`:'Seluruh pembayaran sebelum PPN digunakan.'],actions:[`Potong ${fmt(tax)}.`],note:'Katering menggunakan seluruh pembayaran; pengurangan jasa lain harus didukung bukti.'})}const m=multiplier('pph23');if(m===null)return review('PPh Pasal 23 belum dapat ditetapkan.','NPWP/NIK belum diverifikasi.',g);const tax=g*.02*m;return res({badge:'Wajib dipotong',title:'Instansi memotong PPh Pasal 23.',lead:'Jasa diberikan oleh badan dalam negeri/BUT.',tax:'PPh Pasal 23',base:g,rate:m===2?'4%':'2%',amount:tax,reasons:[`Jumlah bruto jasa ${fmt(g)}.`,ex?`Komponen didukung bukti dikeluarkan ${fmt(ex)}.`:'Seluruh pembayaran sebelum PPN digunakan.'],actions:[`Potong ${fmt(tax)}.`],note:'Komponen langsung hanya dikeluarkan bila memenuhi syarat bukti.'})}return review('Jenis PPh belum dapat ditentukan otomatis.','Periksa substansi kontrak dan lengkapi rincian transaksi yang muncul.',b)}
       function update(){const t=type.value,rawV=rawVendorType(),v=effectiveVendorType();taxId.parentElement.hidden=!rawV||rawV==='foreign';const turnoverField=el('pphTurnoverField');if(turnoverField)turnoverField.hidden=rawV==='foreign';if(rawV==='foreign')turnover.value='no';below500Field.hidden=!(v==='individual'&&umkmEligible(t,v));servicePanel.hidden=!ordinaryService(t);const serviceCostQuestionField=serviceCostStatus.closest('.field');if(serviceCostQuestionField)serviceCostQuestionField.hidden=t==='service_catering';constructionPanel.hidden=t!=='construction';rentalPanel.hidden=!rentWithService(t);propertyPanel.hidden=t!=='property_transfer';foreignPanel.hidden=!(rawV==='foreign'||t==='foreign_service');propertySpecialField.hidden=!['simple','public_interest','exception'].includes(propertyType.value);treatyRateField.hidden=treatyDocument.value!=='yes';const showCosts=!servicePanel.hidden&&t!=='service_catering'&&serviceCostStatus.value==='documented';materialField.hidden=laborField.hidden=thirdField.hidden=!showCosts;reimbursementField.hidden=!(showCosts&&v==='entity');if(t==='service_catering')serviceCostStatus.value='full';rentalAssetField.hidden=rentalServiceField.hidden=!(rentWithService(t)&&rentalSeparation.value==='separated');if(!servicePanel.hidden)servicePreview.innerHTML=`<strong>Jumlah bruto jasa: ${fmt(gross())}</strong><br>${excluded()?`Komponen didukung bukti dikurangi ${fmt(excluded())}.`:'Seluruh DPP/nilai sebelum PPN digunakan.'}`;if(!rentalPanel.hidden)rentalPreview.innerHTML=rentalSeparation.value==='separated'?`<strong>Sewa ${fmt(money(rentalAsset))} · jasa ${fmt(money(rentalService))}</strong>`:rentalSeparation.value==='not_separated'?'<strong>Perlu telaah.</strong> Nilai belum dipisahkan.':'Nilai yang tidak dipisahkan menghasilkan status perlu telaah.';updateConstruction()}
       function render(r){lastPphResult=r;const wrap=el('pphResultWrap');wrap.hidden=false;wrap.className='pph-result-wrap';const statusText=`${r.badge} ${r.title} ${r.tax}`.toLowerCase();if(r.status==='review'||/perlu telaah|belum dapat|belum ditentukan/.test(statusText)){wrap.classList.add('pph-status-review')}else if(/pihak lain/.test(statusText)){wrap.classList.add('pph-status-third')}else if(r.amount<=0||/nihil|tidak memotong|tidak memungut|tidak dipotong|tidak dipungut/.test(statusText)){wrap.classList.add('pph-status-none')}else{wrap.classList.add('pph-status-tax')}el('pphResultBadge').textContent=r.badge;el('pphResultTitle').textContent=r.title;el('pphResultLead').textContent=r.lead;el('pphMetricTax').textContent=r.tax;el('pphMetricBase').textContent=fmt(r.base);el('pphMetricRate').textContent=r.rate;el('pphMetricAmount').textContent=fmt(r.amount);const rs=el('pphReasonList'),as=el('pphActionList');rs.innerHTML='';as.innerHTML='';r.reasons.forEach(x=>{const li=document.createElement('li');li.textContent=x;rs.appendChild(li)});r.actions.forEach(x=>{const li=document.createElement('li');li.textContent=x;as.appendChild(li)});el('pphResultNote').textContent=r.note;el('combinedInvoice').textContent=fmt(parseRupiah(amountInput.value));el('combinedBase').textContent=fmt(currentVatResult?.baseAmount||base());el('combinedVat').textContent=fmt(currentVatResult?.vatAmount||0);el('combinedPph').textContent=fmt(r.amount)}
@@ -6641,23 +6808,9 @@ footer{
       });
     });
 
-    const menuToggle = document.getElementById("menuToggle");
-    const mobileMenu = document.getElementById("mobileMenu");
-
-    menuToggle.addEventListener("click", () => {
-      const isOpen = mobileMenu.classList.toggle("active");
-      document.body.classList.toggle("menu-open", isOpen);
-      menuToggle.setAttribute("aria-expanded", String(isOpen));
-      menuToggle.textContent = isOpen ? "×" : "☰";
-    });
-
+    const navToggle = document.getElementById("mobileNavToggle");
     document.querySelectorAll(".mobile-menu a").forEach((link) => {
-      link.addEventListener("click", () => {
-        mobileMenu.classList.remove("active");
-        document.body.classList.remove("menu-open");
-        menuToggle.setAttribute("aria-expanded", "false");
-        menuToggle.textContent = "☰";
-      });
+      link.addEventListener("click", () => { if (navToggle) navToggle.checked = false; });
     });
 
     document.getElementById("currentYear").textContent = new Date().getFullYear();
@@ -7071,15 +7224,15 @@ footer{
       field.hidden = false;
       label.innerHTML = 'Status NPWP/NIK <span class="required">*</span>';
       setSelectOptions(select,[
-        ['valid','Menyerahkan NPWP/NIK'],
-        ['invalid','Tidak menyerahkan NPWP/NIK']
+        ['valid','Menyerahkan NPWP, atau NIK valid bila tidak ber-NPWP (tarif normal)'],
+        ['invalid','Tidak ada NPWP maupun NIK valid']
       ],'Pilih status NPWP/NIK',!vendorChanged);
     } else if (vendor.value === 'entity') {
       field.hidden = false;
       label.innerHTML = 'Status NPWP Badan <span class="required">*</span>';
       setSelectOptions(select,[
         ['valid','Menyerahkan NPWP Badan'],
-        ['invalid','Tidak menyerahkan identitas']
+        ['invalid','Belum menyerahkan NPWP Badan']
       ],'Pilih status NPWP Badan',!vendorChanged);
     } else {
       field.hidden = true;
@@ -7104,11 +7257,11 @@ footer{
     const vendor = document.getElementById('pphVendorTypeSelect');
     const taxId = document.getElementById('pphTaxIdStatus');
     if (!vendor || !taxId) return true;
-    if (vendor.value === 'individual' && taxId.value === 'invalid' && !isIndividualServiceTransaction()) {
-      return stageError(stage,'Transaksi tidak dapat dilanjutkan jika rekanan tidak menyerahkan NPWP/NIK.',taxId);
+    if (vendor.value === 'individual' && taxId.value === 'invalid') {
+      return stageError(stage,'Bukti potong tidak dapat dibuat tanpa NPWP atau NIK valid. Minta NIK/NPWP rekanan sebelum memproses tagihan.',taxId);
     }
     if (vendor.value === 'entity' && taxId.value === 'invalid') {
-      return stageError(stage,'Transaksi tidak dapat dilanjutkan jika rekanan tidak menyerahkan NPWP.',taxId);
+      return stageError(stage,'Instansi perlu memastikan rekanan badan menyerahkan NPWP sebelum memproses tagihan.',taxId);
     }
     return true;
   }
@@ -8592,5 +8745,598 @@ footer{
 </script>
 
 
+<script id="kabayan-audit-20261212">
+(function () {
+  "use strict";
+  /* Audit logika 12 Desember 2026: tanggung renteng PPN non-PKP, NIK sebagai NPWP,
+     pencarian per kata, honorarium/hadiah, serta perbaikan hasil PPN/PPh. */
+  const byId = (id) => document.getElementById(id);
+  const form = byId("vatForm");
+  if (!form || typeof VAT_ITEMS === "undefined" || !window.PPH_UNIFIED) return;
+
+  const pphType = byId("pphTransactionType");
+  const natureSelect = byId("transactionNature");
+  const naturePanel = byId("transactionNaturePanel");
+  const natureText = byId("transactionNatureText");
+  const vendorSelect = byId("pphVendorTypeSelect");
+  const taxIdSelect = byId("pphTaxIdStatus");
+  const pkpSelect = byId("pkpStatusSelect");
+  const splitSelect = byId("splitStatusSelect");
+  const amountBasisSelect = byId("amountBasis");
+  const invoiceBasis = byId("invoiceVatStatusSelect");
+  const paymentSelect = byId("paymentMethod");
+  const SMALL_LIMIT = 2000000;
+  const rupiah = (v) => (typeof formatCurrency === "function" ? formatCurrency(v) : String(v));
+  const round = (v) => (Number.isFinite(v) ? Math.round(v) : v); // Pasal 129 ayat (3) PER-11/PJ/2025
+
+  /* ---------- 1. Katalog: sinonim dan item baru ---------- */
+  const EXTRA_KEYWORDS = {
+    vehicle_rental: "mobil bus minibus elf hiace rental kendaraan dinas angkutan sewa mobil",
+    construction: "gedung jalan jembatan rehab rehabilitasi bangun pembangunan renovasi gedung pengecatan",
+    printed_material: "spanduk baliho cetak cetakan penggandaan fotokopi sertifikat undangan",
+    maintenance: "service servis perawatan reparasi perbaikan ac kendaraan genset",
+    building_material: "material bangunan",
+    catering: "konsumsi rapat snack nasi kotak makan minum rapat",
+    travel_agency: "perjalanan dinas paket perjalanan",
+    software: "aplikasi langganan zoom",
+    advertising: "publikasi dokumentasi desain video",
+    cleaning_service: "kebersihan",
+    hotel_meeting: "fullboard halfday fullday paket meeting"
+  };
+  Object.entries(EXTRA_KEYWORDS).forEach(([id, words]) => {
+    const item = VAT_ITEMS.find((x) => x.id === id);
+    if (item) item.keywords = `${item.keywords || ""} ${words}`;
+  });
+
+  const NEW_ITEMS = [{
+    id: "honorarium",
+    name: "Honorarium narasumber, moderator, panitia, atau tenaga ahli perorangan",
+    type: "Jasa",
+    icon: "✍",
+    profile: "non_vat",
+    keywords: "honor honorarium narasumber moderator pembicara panitia instruktur juri penguji tenaga ahli perorangan uang saku",
+    note: "Imbalan kepada orang pribadi atas kegiatan atau jasa, bukan penyerahan JKP oleh pengusaha, sehingga tidak ada PPN. PPh Pasal 21 mengikuti status penerima."
+  }, {
+    id: "prize",
+    name: "Hadiah lomba, penghargaan, atau undian",
+    type: "Lainnya",
+    icon: "★",
+    profile: "non_vat",
+    keywords: "hadiah lomba juara penghargaan undian doorprize",
+    note: "Pemberian hadiah bukan penyerahan BKP/JKP sehingga tidak ada PPN. PPh mengikuti jenis hadiah dan penerimanya."
+  }];
+  NEW_ITEMS.forEach((item) => {
+    if (VAT_ITEMS.some((x) => x.id === item.id)) return;
+    const otherIndex = VAT_ITEMS.findIndex((x) => x.id === "other");
+    VAT_ITEMS.splice(otherIndex < 0 ? VAT_ITEMS.length : otherIndex, 0, item);
+  });
+
+  const HONOR_TYPES = {
+    honor_pp80_low: { rate: 0, label: "0%", group: "PNS Golongan I–II, TNI/Polri tamtama–bintara, atau pensiunannya" },
+    honor_pp80_mid: { rate: 0.05, label: "5%", group: "PNS Golongan III, TNI/Polri perwira pertama, atau pensiunannya" },
+    honor_pp80_high: { rate: 0.15, label: "15%", group: "Pejabat negara, PNS Golongan IV, TNI/Polri perwira menengah–tinggi, atau pensiunannya" }
+  };
+  const NEW_TYPES = [
+    ["honor_pp80_low", "Honorarium PNS/TNI/Polri gol. I–II (PP 80/2010)"],
+    ["honor_pp80_mid", "Honorarium PNS/TNI/Polri gol. III (PP 80/2010)"],
+    ["honor_pp80_high", "Honorarium pejabat negara/PNS gol. IV (PP 80/2010)"],
+    ["honor_own_employee", "Honorarium pegawai tetap/PPPK instansi sendiri"]
+  ];
+  NEW_TYPES.forEach(([value, label]) => {
+    if (pphType && ![...pphType.options].some((o) => o.value === value)) {
+      const option = document.createElement("option");
+      option.value = value;
+      option.textContent = label;
+      pphType.appendChild(option);
+    }
+  });
+
+  const NEW_FOLLOW_UP = {
+    honorarium: {
+      text: "Siapa penerima honorarium?",
+      options: [
+        ["honor_pp80_low", "PNS gol. I–II, TNI/Polri tamtama–bintara, atau pensiunannya"],
+        ["honor_pp80_mid", "PNS gol. III, TNI/Polri perwira pertama, atau pensiunannya"],
+        ["honor_pp80_high", "Pejabat negara, PNS gol. IV, perwira menengah–tinggi, atau pensiunannya"],
+        ["honor_own_employee", "Pegawai tetap atau PPPK instansi pembayar sendiri"],
+        ["service_professional", "Bukan PNS/TNI/Polri (termasuk PPPK instansi lain dan tenaga ahli swasta)"]
+      ]
+    },
+    prize: {
+      text: "Apa jenis hadiah dan siapa penerimanya?",
+      options: [
+        ["prize_activity_individual", "Hadiah lomba/penghargaan kepada orang pribadi peserta kegiatan"],
+        ["prize_entity", "Hadiah kepada badan"],
+        ["prize_lottery", "Hadiah undian"]
+      ]
+    }
+  };
+  const TYPE_LABELS = {
+    honor_pp80_low: ["Honorarium beban APBN/APBD", "PPh Pasal 21 final PP 80/2010"],
+    honor_pp80_mid: ["Honorarium beban APBN/APBD", "PPh Pasal 21 final PP 80/2010"],
+    honor_pp80_high: ["Honorarium beban APBN/APBD", "PPh Pasal 21 final PP 80/2010"],
+    honor_own_employee: ["Honorarium pegawai sendiri", "PPh Pasal 21 pegawai tetap"]
+  };
+
+  function showNewFollowUp(config) {
+    if (!naturePanel || !natureSelect) return;
+    naturePanel.hidden = false;
+    if (natureText) natureText.textContent = config.text;
+    natureSelect.innerHTML = '<option value="">Pilih karakter transaksi</option>';
+    config.options.forEach(([value, label]) => {
+      const option = document.createElement("option");
+      option.value = value;
+      option.textContent = label;
+      natureSelect.appendChild(option);
+    });
+    pphType.value = "";
+    const cards = byId("classificationCards");
+    if (cards) cards.hidden = false;
+    const spending = byId("spendingCategoryLabel");
+    const pphLabel = byId("incomeTaxProfileLabel");
+    if (spending) spending.textContent = "Perlu rincian transaksi";
+    if (pphLabel) pphLabel.textContent = "Menunggu jawaban faktual";
+    window.PPH_UNIFIED.update();
+  }
+
+  const priorAutoClassify = window.PPH_UNIFIED.autoClassify.bind(window.PPH_UNIFIED);
+  window.PPH_UNIFIED.autoClassify = function (item) {
+    priorAutoClassify(item);
+    if (item && NEW_FOLLOW_UP[item.id]) showNewFollowUp(NEW_FOLLOW_UP[item.id]);
+  };
+  natureSelect?.addEventListener("change", () => {
+    const labels = TYPE_LABELS[natureSelect.value];
+    if (!labels) return;
+    const spending = byId("spendingCategoryLabel");
+    const pphLabel = byId("incomeTaxProfileLabel");
+    if (spending) spending.textContent = labels[0];
+    if (pphLabel) pphLabel.textContent = labels[1];
+    const hint = byId("selectedItemNote");
+    if (hint) hint.textContent = "Klasifikasi: Belanja honorarium";
+  });
+
+  /* ---------- 2. Pencarian per kata ---------- */
+  const STOPWORDS = new Set(["dan", "atau", "untuk", "yang", "di", "ke", "dari", "jasa", "belanja", "pembelian", "pengadaan", "biaya"]);
+  if (typeof renderItemOptions === "function") {
+    renderItemOptions = function (query = "") {
+      const normalized = normalizeText(query);
+      const tokens = normalized.split(" ").filter((t) => t && !STOPWORDS.has(t));
+      let ranked;
+      if (!normalized) {
+        ranked = VAT_ITEMS.slice();
+      } else {
+        ranked = VAT_ITEMS.map((item, index) => {
+          const name = normalizeText(item.name);
+          const hay = normalizeText(`${item.name} ${item.type} ${item.keywords || ""}`);
+          const terms = tokens.length ? tokens : [normalized];
+          const hits = terms.filter((t) => hay.includes(t)).length;
+          let score = hits / terms.length;
+          if (hay.includes(normalized)) score += 1;
+          if (name.includes(normalized)) score += 0.5;
+          return { item, index, score, hits };
+        }).filter((x) => x.hits > 0)
+          .sort((a, b) => b.score - a.score || a.index - b.index)
+          .map((x) => x.item);
+      }
+      visibleItems = ranked.slice(0, 16);
+      itemOptions.innerHTML = "";
+      activeOptionIndex = -1;
+      if (!visibleItems.length) {
+        const empty = document.createElement("div");
+        empty.className = "no-result";
+        empty.textContent = "Barang atau jasa belum ditemukan. Pilih “Barang atau jasa lainnya”.";
+        itemOptions.appendChild(empty);
+        const other = VAT_ITEMS.find((item) => item.id === "other");
+        if (other) {
+          itemOptions.appendChild(createOptionButton(other, 0));
+          visibleItems = [other];
+        }
+      } else {
+        visibleItems.forEach((item, index) => itemOptions.appendChild(createOptionButton(item, index)));
+      }
+      itemOptions.hidden = false;
+      itemSearch.setAttribute("aria-expanded", "true");
+    };
+  }
+
+  /* ---------- 3. Tarif non-PKP: tanpa besaran tertentu ---------- */
+  if (typeof resolveRate === "function") {
+    const priorResolveRate = resolveRate;
+    resolveRate = function (item, profile) {
+      if (pkpSelect?.value === "no" && profile === "taxable_special") {
+        return { value: 0.11, label: "12% × 11/12 (efektif 11%) — besaran tertentu hanya untuk PKP" };
+      }
+      return priorResolveRate(item, profile);
+    };
+  }
+
+  /* ---------- 4. Hasil PPN ---------- */
+  function reviewResult(title, lead, base, reasons, actions, note) {
+    return createResult({
+      code: "AUDIT_REVIEW",
+      statusClass: "status-review",
+      badge: "Perlu telaah",
+      title,
+      lead,
+      collector: "Belum dapat ditentukan",
+      baseAmount: base,
+      rateLabel: "—",
+      vatAmount: 0,
+      reasons,
+      actions,
+      note
+    });
+  }
+
+  if (typeof evaluateTransaction === "function") {
+    const priorEvaluate = evaluateTransaction;
+    evaluateTransaction = function () {
+      const item = getSelectedItem();
+      const input = parseRupiah(byId("amountInput")?.value);
+      const pkp = pkpSelect?.value || "";
+
+      // Tanah dari rekanan non-PKP: tidak ada PPN tanggung renteng.
+      if (pkp === "no" && item?.exception === "land") {
+        return createResult({
+          code: "NON_PKP_LAND",
+          statusClass: "status-none",
+          badge: "Tidak ada PPN",
+          title: "Instansi pemerintah tidak menyetor PPN.",
+          lead: "Pembayaran untuk pengadaan tanah dikecualikan dari pemungutan PPN oleh instansi, dan pemilik tanah yang bukan PKP umumnya bukan pengusaha yang menyerahkan BKP.",
+          collector: "Tidak ada PPN tanggung renteng",
+          baseAmount: input,
+          rateLabel: "Tidak dihitung",
+          vatAmount: 0,
+          reasons: [
+            `Transaksi yang dipilih: ${item.name}.`,
+            "Rekanan dinyatakan bukan Pengusaha Kena Pajak.",
+            "Tanggung renteng hanya berlaku atas PPN yang terutang; pengadaan tanah juga dikecualikan dari pemungutan instansi (PMK 59/2022 Pasal 18)."
+          ],
+          actions: [
+            "Jika penjual adalah pengembang/pengusaha real estat, telaah terlebih dahulu apakah PPN terutang.",
+            "Pisahkan nilai tanah dan bangunan bila kontrak mencakup keduanya.",
+            "Periksa PPh final pengalihan hak atas tanah/bangunan secara terpisah."
+          ],
+          note: "Nilai yang dimasukkan diperlakukan sebagai nilai pengalihan tanpa PPN."
+        });
+      }
+
+      // Status pemecahan belum diketahui pada nilai yang lolos batas Rp2 juta.
+      if (pkp === "yes" && splitSelect?.value === "unknown") {
+        const rate = resolveRate(item, (resolveAutomaticFacility(item).effectiveProfile || resolveProfile(item)));
+        const base = calculateBaseAmount(input, amountBasisSelect?.value, rate.value);
+        if (base <= SMALL_LIMIT) {
+          return reviewResult(
+            "Batas Rp2 juta belum dapat diuji.",
+            "Nilai pembayaran ini paling banyak Rp2 juta, tetapi belum diketahui apakah merupakan bagian dari transaksi yang lebih besar.",
+            base,
+            [`Transaksi yang dipilih: ${item.name}.`, `Nilai sebelum PPN: ${rupiah(base)}.`, "PMK 59/2022 mengecualikan pembayaran paling banyak Rp2 juta hanya bila bukan pecahan dari transaksi yang nilai sebenarnya lebih dari Rp2 juta."],
+            ["Cek kontrak, SPK, atau rencana pembayaran.", "Ulangi simulasi dengan jawaban Ya atau Tidak."],
+            "Kalkulator tidak menganggap transaksi tidak dipecah ketika jawabannya belum diketahui."
+          );
+        }
+      }
+
+      const result = priorEvaluate();
+      if (!result) return result;
+
+      // Tanggung renteng untuk rekanan non-PKP.
+      if (result.code === "NON_PKP_GOVERNMENT_COLLECTS_PER11_2025") {
+        result.badge = "PPN tanggung renteng";
+        result.title = "Instansi pemerintah wajib menyetor PPN tanggung renteng.";
+        result.lead = "Rekanan bukan PKP sehingga tidak menerbitkan Faktur Pajak. Sebagai pembeli, instansi bertanggung jawab secara renteng atas PPN yang terutang (Pasal 16F UU PPN dan PP 44/2022 Pasal 4) dan menyetorkannya dengan tata cara Pasal 126 PER-11/PJ/2025.";
+        result.collector = "Instansi pemerintah — tanggung renteng (411211-108)";
+        result.reasons = [
+          ...(result.reasons || []).filter((r) => !/Kewajiban diuji dari sifat/.test(r)),
+          "Kewajiban timbul dari perolehan BKP/JKP yang PPN-nya terutang, bukan dari ada atau tidaknya baris PPN pada invoice.",
+          "Tidak ada batas Rp2 juta dan tidak bergantung pada cara pembayaran (LS, UP, kartu kredit pemerintah, atau Pihak Lain)."
+        ];
+        result.note = "SSP/kode billing 411211-108 berkedudukan sebagai dokumen yang dipersamakan dengan Faktur Pajak (PER-11/PJ/2025). Rekanan non-PKP tidak memakai besaran tertentu karena skema itu hanya untuk PKP. Nilai dibulatkan ke rupiah penuh sesuai Pasal 129 PER-11/PJ/2025.";
+      }
+
+      // Teks tindak lanjut PPnBM hanya untuk barang.
+      if (result.code === "GOVERNMENT_COLLECTS" && item && !/Barang/i.test(item.type)) {
+        result.actions = (result.actions || []).filter((a) => !/PPnBM/.test(a));
+      }
+
+      result.vatAmount = round(result.vatAmount);
+      result.baseAmount = round(result.baseAmount);
+      return result;
+    };
+  }
+
+  /* ---------- 5. Identitas rekanan ---------- */
+  function relabelTaxId() {
+    if (!taxIdSelect || !vendorSelect) return;
+    const opts = [...taxIdSelect.options];
+    if (vendorSelect.value === "individual") {
+      opts.forEach((o) => {
+        if (o.value === "valid") o.textContent = "Menyerahkan NPWP, atau NIK valid bila tidak ber-NPWP (tarif normal)";
+        if (o.value === "invalid") o.textContent = "Tidak ada NPWP maupun NIK valid";
+      });
+    } else if (vendorSelect.value === "entity") {
+      opts.forEach((o) => {
+        if (o.value === "invalid") o.textContent = "Belum menyerahkan NPWP Badan";
+      });
+    }
+  }
+  vendorSelect?.addEventListener("change", () => setTimeout(relabelTaxId, 0));
+  form.addEventListener("reset", () => setTimeout(relabelTaxId, 0));
+  relabelTaxId();
+
+  const identityError = () => {
+    if (taxIdSelect?.value !== "invalid") return "";
+    if (vendorSelect?.value === "individual") return "Bukti potong tidak dapat dibuat tanpa NPWP atau NIK valid. Minta NIK/NPWP rekanan sebelum memproses tagihan.";
+    if (vendorSelect?.value === "entity") return "Instansi perlu memastikan rekanan badan menyerahkan NPWP sebelum memproses tagihan.";
+    return "";
+  };
+
+  /* ---------- 6. Hasil PPh ---------- */
+  let lastVat = null;
+  window.PPH_UNIFIED.getBase = function () {
+    if (lastVat && Number.isFinite(lastVat.baseAmount)) return lastVat.baseAmount;
+    return parseRupiah(byId("amountInput")?.value);
+  };
+
+  const priorValidate = window.PPH_UNIFIED.validate.bind(window.PPH_UNIFIED);
+  window.PPH_UNIFIED.validate = function () {
+    const message = identityError();
+    if (message) {
+      taxIdSelect?.classList.add("invalid");
+      if (typeof showToast === "function") showToast(message);
+      return false;
+    }
+    const type = pphType?.value || "";
+    if ((type.startsWith("honor_") || type === "prize_activity_individual") && vendorSelect?.value !== "individual") {
+      if (typeof showToast === "function") showToast("Honorarium dan hadiah peserta kegiatan hanya untuk penerima orang pribadi.");
+      vendorSelect?.focus();
+      return false;
+    }
+    return priorValidate();
+  };
+
+  function pphReview(title, lead, base) {
+    return {
+      status: "review", badge: "Perlu telaah", title, lead, tax: "Belum ditentukan", base: base || 0, rate: "—", amount: 0,
+      reasons: ["Fakta atau dokumen belum cukup untuk menetapkan PPh secara aman."],
+      actions: ["Lengkapi data transaksi, lalu ulangi simulasi."],
+      note: "Kabayan tidak memaksakan tarif ketika dasar pengenaan belum pasti."
+    };
+  }
+
+  function finalRateFor(type) {
+    if (type === "rent_land_building") return [0.10, "10%", "sewa tanah/bangunan"];
+    if (type === "shipping_domestic") return [0.012, "1,2%", "pelayaran dalam negeri"];
+    if (type === "shipping_air_foreign") return [0.0264, "2,64%", "pelayaran/penerbangan luar negeri"];
+    if (type === "construction") {
+      const t = byId("pphConstructionType")?.value;
+      const c = byId("pphConstructionCertificate")?.value;
+      const v = vendorSelect?.value;
+      let r = null;
+      if (t === "work") r = v === "individual" ? (c === "skk" ? 0.0175 : 0.04) : (c === "sbu_small" ? 0.0175 : c === "sbu_other" ? 0.0265 : c === "none" ? 0.04 : null);
+      if (t === "integrated" && v === "entity") r = c === "sbu" ? 0.0265 : c === "none" ? 0.04 : null;
+      if (t === "consulting") r = ["sbu", "skk"].includes(c) ? 0.035 : c === "none" ? 0.06 : null;
+      if (r === null) return null;
+      return [r, `${String(r * 100).replace(".", ",")}%`, "jasa konstruksi"];
+    }
+    return null;
+  }
+
+  const priorPphEvaluate = window.PPH_UNIFIED.evaluate.bind(window.PPH_UNIFIED);
+  window.PPH_UNIFIED.evaluate = function (vatResult) {
+    lastVat = vatResult;
+    const item = getSelectedItem();
+    const type = pphType?.value || "";
+    const base = Number(vatResult?.baseAmount) || 0;
+    const pkp = pkpSelect?.value || "";
+
+    // Honorarium PP 80/2010.
+    if (HONOR_TYPES[type]) {
+      const h = HONOR_TYPES[type];
+      const amount = round(base * h.rate);
+      return {
+        status: h.rate ? "" : "none",
+        badge: "PPh Pasal 21 final",
+        title: h.rate ? `Instansi memotong PPh Pasal 21 final ${h.label}.` : "PPh Pasal 21 final bertarif 0%.",
+        lead: `Penerima: ${h.group}.`,
+        tax: "PPh Pasal 21 final (PP 80/2010)",
+        base, rate: h.label, amount,
+        reasons: ["Honorarium atau imbalan lain menjadi beban APBN/APBD.", "Tarif final mengikuti golongan/pangkat penerima, dari jumlah bruto."],
+        actions: [h.rate ? `Potong ${rupiah(amount)} dan buat bukti potong PPh Pasal 21 final.` : "Tetap buat bukti potong PPh Pasal 21 dengan tarif 0%.", "Biaya perjalanan dinas tidak termasuk dasar pemotongan."],
+        note: "Dasar: PP 80/2010 s.t.d.d. PP 58/2023. PPPK tidak memakai tarif final ini."
+      };
+    }
+    if (type === "honor_own_employee") {
+      return {
+        status: "review", badge: "Gunakan mekanisme pegawai tetap",
+        title: "Honorarium digabung dengan penghasilan pegawai tetap.",
+        lead: "Penerima adalah pegawai tetap atau PPPK dari instansi pembayar sendiri, sehingga honorarium dihitung bersama penghasilan bulanan pada Masa Pajak diterimanya.",
+        tax: "PPh Pasal 21 pegawai tetap", base, rate: "Tarif efektif bulanan / Pasal 17", amount: 0,
+        reasons: ["PPPK tidak berhak atas tarif final PP 80/2010.", "Imbalan dari pemberi kerja sendiri bukan penghasilan bukan pegawai."],
+        actions: ["Hitung melalui kalkulator PPh Pasal 21 pegawai tetap bersama gaji pada masa yang sama."],
+        note: "Untuk PNS/TNI/Polri pilih golongan agar dihitung dengan tarif final PP 80/2010."
+      };
+    }
+
+    // Nilai termasuk PPN pada transaksi yang formula PPN-nya belum pasti.
+    const includesTax = pkp === "no" ? invoiceBasis?.value === "included" : amountBasisSelect?.value === "after";
+    const taxBaseUncertain = ["SPECIAL_REVIEW", "NON_PKP_REVIEW_ZERO_TOLERANCE"].includes(vatResult?.code) && includesTax;
+
+    // Pemecahan transaksi belum diketahui untuk barang bernilai kecil.
+    if (splitSelect?.value === "unknown" && ["goods_general"].includes(type) && base <= SMALL_LIMIT && paymentSelect?.value !== "government_card") {
+      return pphReview("Batas Rp2 juta PPh Pasal 22 belum dapat diuji.", "Belum diketahui apakah pembayaran ini bagian dari transaksi yang lebih besar.", base);
+    }
+
+    // Tiket penerbangan berjadwal: penghasilan maskapai diatur Pasal 15.
+    if (item?.id === "airline" && type === "service_maintenance") {
+      return {
+        status: "none", badge: "Tidak dipotong PPh",
+        title: "Instansi tidak memotong PPh atas tiket penerbangan berjadwal.",
+        lead: "Penghasilan perusahaan penerbangan atas jasa angkutan diatur dalam Pasal 15 UU PPh, dan imbalan jasa angkutan Pasal 15 dikecualikan dari pemotongan PPh Pasal 23.",
+        tax: "PPh Pasal 23 — tidak dipotong", base, rate: "0%", amount: 0,
+        reasons: ["Jasa diserahkan perusahaan penerbangan dalam penerbangan berjadwal, bukan charter."],
+        actions: ["Simpan tiket/invoice maskapai. Untuk charter dalam negeri pilih jenis charter (PPh Pasal 15 1,8%)."],
+        note: "Jika dibeli melalui agen perjalanan, komisi/jasa agen diuji terpisah."
+      };
+    }
+
+    let result = priorPphEvaluate(vatResult);
+    if (!result) return result;
+    if (taxBaseUncertain && Number(result.amount) > 0) {
+      return pphReview("Dasar PPh belum dapat dihitung.", "Nilai yang dimasukkan masih memuat PPN/PPnBM yang formulanya belum pasti. Masukkan nilai sebelum pajak agar PPh tidak dihitung dari pajak.", base);
+    }
+
+    // PHLN yang dibebaskan: tarif tampil sesuai hasil.
+    if (/Dibebaskan dari potong\/pungut/.test(result.badge || "")) result.rate = "Dibebaskan";
+
+    // Catatan termin hanya untuk pembayaran yang dipecah.
+    if (/PPh termin dihitung/.test(result.note || "") && splitSelect?.value !== "yes") {
+      result.note = "Dasar PPh Pasal 22 adalah nilai pembayaran sebelum PPN.";
+    }
+
+    // Penghasilan final yang dipungut Pihak Lain 0,5%: selisih disetor sendiri oleh rekanan.
+    if (/Pihak Lain/.test(result.tax || "") && paymentSelect?.value === "sip_up") {
+      const fin = finalRateFor(type);
+      if (fin && fin[0] > 0.005) {
+        const gap = round(base * (fin[0] - 0.005));
+        result.reasons = [...(result.reasons || []), `Penghasilan ${fin[2]} dikenai PPh final ${fin[1]}; PPh Pasal 22 0,5% oleh Pihak Lain menjadi bagian pelunasannya.`];
+        result.actions = [...(result.actions || []), `Ingatkan rekanan menyetor sendiri selisih PPh final ${rupiah(gap)} (${fin[1]} − 0,5%). Instansi tidak memotong lagi.`];
+        result.note = "Dasar: PMK 58/2022 — PPh Pasal 22 yang dipungut Pihak Lain atas penghasilan final merupakan bagian pelunasan PPh final; selisihnya disetor sendiri oleh rekanan.";
+      }
+    }
+
+    // Penjelasan hasil yang lebih lengkap untuk pengguna.
+    if (result.title === "Instansi memungut PPh Pasal 22." && Number(result.amount) > 0) {
+      result.lead = "Pembelian barang lebih dari Rp2 juta dan tidak termasuk pengecualian PPh Pasal 22.";
+      result.reasons = [
+        "Objek: pembayaran atas pembelian barang oleh instansi pemerintah (PMK 59/2022).",
+        `Nilai pembayaran sebelum PPN ${rupiah(base)}; bukan BBM/listrik/air/benda pos, dana BOS, gabah/beras, atau pembayaran dengan kartu kredit pemerintah.`,
+        "Rekanan menyerahkan NPWP atau NIK valid, sehingga memakai tarif normal 1,5%."
+      ];
+    }
+    result.reasons = (result.reasons || []).map((r) => r === "Identitas pajak valid." ? "Rekanan menyerahkan NPWP atau NIK valid, sehingga memakai tarif normal." : r);
+    result.actions = (result.actions || []).map((a) => {
+      const m = /^(?:Pungut|Potong) (Rp.+)\.$/.exec(a);
+      return m ? `Potong/pungut ${m[1]} saat pembayaran, lalu buat bukti potong/pungut di Coretax.` : a;
+    });
+
+    result.amount = round(result.amount);
+    result.base = round(result.base);
+    return result;
+  };
+
+  /* ---------- 7. Validasi form utama ---------- */
+  if (typeof validateForm === "function") {
+    const priorValidateForm = validateForm;
+    validateForm = function () {
+      const message = identityError();
+      if (message) {
+        taxIdSelect?.classList.add("invalid");
+        if (typeof showToast === "function") showToast(message);
+        return false;
+      }
+      return priorValidateForm();
+    };
+  }
+})();
+
+</script>
+<script id="kabayan-ui-20261212-js">
+(function () {
+  "use strict";
+  /* UI/UX 12 Desember 2026: ringkasan pembayaran dan ringkasan transaksi yang lebih pendek. */
+  const byId = (id) => document.getElementById(id);
+  const form = byId("vatForm");
+  const resultSection = byId("hasil");
+  if (!form || !resultSection) return;
+  const money = (v) => (typeof formatCurrency === "function" ? formatCurrency(Math.round(v || 0)) : String(Math.round(v || 0)));
+
+  /* ---------- Ringkasan transaksi: label pendek ---------- */
+  const summary = byId("wizardResultSummary");
+  const shortText = (text) => String(text || "").split(" (")[0].trim();
+  function shortenSummary() {
+    if (!summary) return;
+    let text = summary.textContent;
+    ["pphVendorTypeSelect", "paymentMethod", "pkpStatusSelect"].forEach((id) => {
+      const select = byId(id);
+      if (!select || select.selectedIndex < 0) return;
+      const full = select.options[select.selectedIndex]?.text || "";
+      const short = id === "pphVendorTypeSelect" ? shortText(full).replace(/\s+atau Bentuk Usaha Tetap$/, "") : shortText(full);
+      if (full && short && full !== short) text = text.split(full).join(short);
+    });
+    if (text !== summary.textContent) summary.textContent = text;
+  }
+  if (summary) new MutationObserver(shortenSummary).observe(summary, { childList: true, characterData: true, subtree: true });
+
+  /* ---------- Ringkasan pembayaran ---------- */
+  const shell = resultSection.querySelector(".result-shell");
+  const box = document.createElement("section");
+  box.className = "kx-paysum";
+  box.id = "paymentSummary";
+  box.setAttribute("aria-label", "Ringkasan pembayaran");
+  box.hidden = true;
+  if (shell) shell.insertBefore(box, shell.firstChild);
+
+  function item(label, value, net) {
+    return `<div class="kx-paysum-item${net ? " is-net" : ""}"><span>${label}</span><strong>${money(value)}</strong></div>`;
+  }
+
+  function render() {
+    if (resultSection.hidden) { box.hidden = true; return; }
+    let vat, pph;
+    try {
+      vat = evaluateTransaction();
+      pph = window.PPH_UNIFIED.evaluate(vat);
+    } catch (e) { box.hidden = true; return; }
+    if (!vat || !pph) { box.hidden = true; return; }
+
+    const review = vat.statusClass === "status-review" || pph.status === "review";
+    if (review) {
+      box.innerHTML = '<div class="kx-paysum-head"><h3>Ringkasan pembayaran</h3><span>Belum dapat dihitung</span></div><p class="kx-paysum-note">Masih ada hasil yang perlu telaah. Lengkapi data atau dokumen, lalu ulangi simulasi untuk melihat jumlah yang disetor dan dibayarkan.</p>';
+      box.hidden = false;
+      return;
+    }
+
+    const input = parseRupiah(byId("amountInput")?.value);
+    const pkp = byId("pkpStatusSelect")?.value;
+    const viaPlatform = byId("paymentMethod")?.value === "sip_up";
+    const vatAmount = Math.round(Number(vat.vatAmount) || 0);
+    const base = Math.round(Number(vat.baseAmount) || 0);
+    let total;
+    let vatByInstansi = 0;
+    if (pkp === "no") {
+      const included = byId("invoiceVatStatusSelect")?.value === "included";
+      vatByInstansi = vat.code === "NON_PKP_GOVERNMENT_COLLECTS_PER11_2025" ? vatAmount : 0;
+      total = included ? input : input + vatByInstansi;
+    } else {
+      total = byId("amountBasis")?.value === "after" ? input : base + vatAmount;
+      vatByInstansi = vat.code === "GOVERNMENT_COLLECTS" ? vatAmount : 0;
+    }
+    const pphByInstansi = Number(pph.amount) > 0 && !/Pihak Lain/.test(pph.tax || "") ? Math.round(pph.amount) : 0;
+    const net = Math.max(0, total - vatByInstansi - pphByInstansi);
+
+    const notes = [];
+    if (pkp === "no" && vatByInstansi && byId("invoiceVatStatusSelect")?.value !== "included") notes.push("PPN tanggung renteng ditambahkan di luar harga rekanan karena harga belum termasuk PPN.");
+    if (viaPlatform) notes.push("Pembayaran UP melalui Pihak Lain: PPN dan PPh 22 dipungut oleh Pihak Lain dari pembayaran di platform, bukan oleh instansi.");
+    else if (vatAmount && !vatByInstansi && pkp !== "no") notes.push("PPN tercantum dalam tagihan dan dipungut sendiri oleh rekanan PKP.");
+    if (Number(pph.amount) > 0 && !pphByInstansi && !viaPlatform) notes.push("PPh tidak dipotong instansi pada transaksi ini.");
+
+    box.innerHTML =
+      `<div class="kx-paysum-head"><h3>Ringkasan pembayaran</h3><span>Pembulatan rupiah penuh</span></div>` +
+      `<div class="kx-paysum-grid">` +
+      item("Total belanja", total) +
+      item("PPN disetor instansi", vatByInstansi) +
+      item("PPh dipotong instansi", pphByInstansi) +
+      item(viaPlatform ? "Dibayar ke Pihak Lain" : "Dibayar ke rekanan", viaPlatform ? total : net, true) +
+      `</div>` + (notes.length ? `<p class="kx-paysum-note">${notes.join(" ")}</p>` : "");
+    box.hidden = false;
+  }
+
+  form.addEventListener("submit", () => setTimeout(render, 90));
+  byId("resetButton")?.addEventListener("click", () => { box.hidden = true; });
+})();
+
+</script>
+<script src="assets/js/kabayan-auto-dark.js?v=20261212-1"></script>
 </body>
 </html>
