@@ -259,6 +259,9 @@ const DERIVED_TAGS = {
 
 const state = {
   selected: null,
+  selectionMode: null,      // "auto" | "choice" | "manual"
+  detection: null,
+  pendingChoice: null,
   workbook: null,
   file: null,
   parsed: null,
@@ -266,111 +269,124 @@ const state = {
   issueFilter: "all",
   xml: "",
   xmlFilename: "",
-  validated: false
+  validated: false,
+  pickerPurpose: null       // "browse" | "change"
 };
 
 const $ = (id) => document.getElementById(id);
 const els = {
-  formatSelect: $("formatSelect"),
-  formatPicker: $("formatPicker"),
-  formatPickerTrigger: $("formatPickerTrigger"),
-  formatPickerPanel: $("formatPickerPanel"),
-  formatPickerBackdrop: $("formatPickerBackdrop"),
-  formatPickerClose: $("formatPickerClose"),
-  formatPickerSearch: $("formatPickerSearch"),
-  formatPickerResults: $("formatPickerResults"),
-  formatPickerValue: $("formatPickerValue"),
-  formatPickerEyebrow: $("formatPickerEyebrow"),
-  formatRequiredNotice: $("formatRequiredNotice"),
-  processWrap: $("processWrap"),
-  formatPickerCount: $("formatPickerCount"),
-  selectedCategory: $("selectedCategory"),
-  selectedTitle: $("selectedTitle"),
-  selectedSubtitle: $("selectedSubtitle"),
-  selectedKnownVersion: $("selectedKnownVersion"),
-  officialVersion: $("officialVersion"),
-  officialFileName: $("officialFileName"),
-  officialUpdated: $("officialUpdated"),
-  step1Card: $("step1Card"), step2Card: $("step2Card"), step3Card: $("step3Card"), step4Card: $("step4Card"),
-  step1State: $("step1State"), step2State: $("step2State"), step3State: $("step3State"), step4State: $("step4State"),
-  noIssueSection: $("noIssueSection"),
-  issueHeading: $("issueHeading"), issueLead: $("issueLead"),
-  templateButton: $("templateButton"),
-  templateHint: $("templateHint"),
-  dropzone: $("dropzone"),
-  fileInput: $("fileInput"),
-  fileCard: $("fileCard"),
-  fileName: $("fileName"),
-  fileMeta: $("fileMeta"),
-  clearFileButton: $("clearFileButton"),
-  validateButton: $("validateButton"),
-  convertButton: $("convertButton"),
-  summaryType: $("summaryType"),
-  summaryTin: $("summaryTin"),
-  summaryRows: $("summaryRows"),
-  summaryPeriod: $("summaryPeriod"),
-  errorCount: $("errorCount"),
-  warningCount: $("warningCount"),
-  readyCount: $("readyCount"),
-  validationState: $("validationState"),
-  issueSection: $("issueSection"),
-  issueTableBody: $("issueTableBody"),
-  successSection: $("successSection"),
-  successText: $("successText"),
-  downloadXmlButton: $("downloadXmlButton"),
-  xmlPreviewBox: $("xmlPreviewBox"),
-  xmlPreview: $("xmlPreview"),
-  summaryTinLabel: $("summaryTinLabel"),
-  validationProgress: $("validationProgress"),
-  validationProgressBar: $("validationProgressBar"),
-  validationProgressText: $("validationProgressText"),
-  validationPrompt: $("validationPrompt"),
-  validationPromptTitle: $("validationPromptTitle"),
-  validationPromptText: $("validationPromptText"),
-  validationStats: $("validationStats"),
-  summaryDetails: $("summaryDetails"),
-  step4Hint: $("step4Hint"),
-  railStep1: $("railStep1"), railStep2: $("railStep2"), railStep3: $("railStep3"), railStep4: $("railStep4"),
-  railConnector1: $("railConnector1"), railConnector2: $("railConnector2"), railConnector3: $("railConnector3")
+  pageTitle: $("pageTitle"), pageLead: $("pageLead"),
+  stepUpload: $("stepUpload"), stepCheck: $("stepCheck"), stepXml: $("stepXml"),
+  stageUpload: $("stageUpload"), stageWork: $("stageWork"),
+  dropzone: $("dropzone"), fileInput: $("fileInput"), pickFileButton: $("pickFileButton"),
+  browseTemplatesButton: $("browseTemplatesButton"),
+  fileName: $("fileName"), fileMeta: $("fileMeta"), replaceFileButton: $("replaceFileButton"),
+  detectCard: $("detectCard"), detectBadge: $("detectBadge"), detectTitle: $("detectTitle"), detectMeta: $("detectMeta"),
+  changeTypeButton: $("changeTypeButton"),
+  summaryTinLabel: $("summaryTinLabel"), summaryTin: $("summaryTin"), summaryPeriod: $("summaryPeriod"), summaryRows: $("summaryRows"),
+  choiceBox: $("choiceBox"), choiceText: $("choiceText"), choiceOptions: $("choiceOptions"), choiceConfirm: $("choiceConfirm"),
+  unknownBox: $("unknownBox"), unknownPickButton: $("unknownPickButton"),
+  versionBox: $("versionBox"), versionTitle: $("versionTitle"), versionText: $("versionText"), versionLink: $("versionLink"),
+  validationProgress: $("validationProgress"), validationProgressBar: $("validationProgressBar"), validationProgressText: $("validationProgressText"),
+  resultBanner: $("resultBanner"), resultIcon: $("resultIcon"), resultTitle: $("resultTitle"), resultText: $("resultText"),
+  exportIssuesButton: $("exportIssuesButton"), reuploadButton: $("reuploadButton"),
+  issueSection: $("issueSection"), issueList: $("issueList"),
+  countAll: $("countAll"), countError: $("countError"), countWarning: $("countWarning"),
+  xmlBar: $("xmlBar"), xmlBarTitle: $("xmlBarTitle"), convertButton: $("convertButton"), convertHint: $("convertHint"), barReuploadButton: $("barReuploadButton"),
+  successSection: $("successSection"), successTitle: $("successTitle"), successText: $("successText"),
+  xmlFileName: $("xmlFileName"), xmlFileMeta: $("xmlFileMeta"), downloadXmlButton: $("downloadXmlButton"),
+  xmlPreviewBox: $("xmlPreviewBox"), xmlPreview: $("xmlPreview"), anotherFileButton: $("anotherFileButton"),
+  formatPickerPanel: $("formatPickerPanel"), formatPickerBackdrop: $("formatPickerBackdrop"), formatPickerClose: $("formatPickerClose"),
+  formatPickerSearch: $("formatPickerSearch"), formatPickerResults: $("formatPickerResults"), formatPickerCount: $("formatPickerCount")
 };
 
 const normalizeHeader = (v) => String(v ?? "").replace(/\s+/g, " ").trim();
 const isBlank = (v) => v === null || v === undefined || String(v).trim() === "";
 
 function fileSize(bytes) {
+  if (!Number.isFinite(bytes)) return "-";
   if (bytes < 1024) return `${bytes} B`;
-  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
-  return `${(bytes / 1024 / 1024).toFixed(1)} MB`;
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1).replace(".", ",")} KB`;
+  return `${(bytes / 1024 / 1024).toFixed(1).replace(".", ",")} MB`;
 }
 
 const FORMAT_GROUPS = ["PPh Pasal 21/26", "PPh Unifikasi", "e-Faktur / PPN", "SPT Masa PPN", "Dokumen Lain / PPN", "Bea Meterai", "SPT Tahunan PPh Orang Pribadi", "SPT Tahunan PPh Badan"];
 
-function renderFormatSelect() {
-  if (!els.formatSelect) return;
-  const current = state.selected;
-  els.formatSelect.innerHTML = "";
-
-  FORMAT_GROUPS.forEach(category => {
-    const optgroup = document.createElement("optgroup");
-    optgroup.label = category;
-    FORMAT_ORDER
-      .map(code => FORMATS[code])
-      .filter(f => f.category === category)
-      .forEach(f => {
-        const option = document.createElement("option");
-        option.value = f.code;
-        option.textContent = `${f.code} — ${f.subtitle}`;
-        optgroup.appendChild(option);
-      });
-    els.formatSelect.appendChild(optgroup);
-  });
-
-  if (current) els.formatSelect.value = current;
-  else els.formatSelect.selectedIndex = -1;
-  if (els.formatPickerCount) els.formatPickerCount.textContent = `${FORMAT_ORDER.length} format tersedia`;
-  renderFormatPickerResults(els.formatPickerSearch?.value || "");
+// Kategori converter → kategori katalog template di aplikasi.html
+const CATALOG_ANCHOR = {
+  "PPh Pasal 21/26": "template-bupot-pph-pasal-21-26",
+  "PPh Unifikasi": "template-bupot-unifikasi",
+  "e-Faktur / PPN": "template-faktur",
+  "Dokumen Lain / PPN": "template-faktur",
+  "SPT Masa PPN": "template-spt-masa-ppn",
+  "Bea Meterai": "template-spt-bea-meterai",
+  "SPT Tahunan PPh Orang Pribadi": "template-spt-tahunan-orang-pribadi",
+  "SPT Tahunan PPh Badan": "template-spt-tahunan-badan"
+};
+function catalogLink(code) {
+  const f = FORMATS[code];
+  return "aplikasi.html#" + (f && CATALOG_ANCHOR[f.category] ? CATALOG_ANCHOR[f.category] : "template");
 }
 
+// Template yang strukturnya identik: pengguna perlu memilih.
+const TWIN_GROUPS = [
+  {codes: ["OPL3C", "SPTL9"], question: "Struktur Penyusutan dan Amortisasi untuk SPT Orang Pribadi dan SPT Badan sama persis. Untuk SPT apa file ini?",
+   labels: {OPL3C: ["SPT Orang Pribadi", "Lampiran 3C"], SPTL9: ["SPT Badan", "Lampiran 9"]}}
+];
+
+// ------------------------------------------------------------
+// Pengenalan jenis template dari isi workbook
+// ------------------------------------------------------------
+function sigNorm(v) { return String(v ?? "").replace(/\s+/g, " ").trim().toLowerCase(); }
+
+function workbookSignature(wb) {
+  const sheets = (wb.SheetNames || []).map(sigNorm);
+  const tokens = new Set();
+  (wb.SheetNames || []).forEach(name => {
+    const sh = wb.Sheets[name];
+    if (!sh) return;
+    for (let r = 0; r < 8; r++) {
+      for (let c = 0; c < 60; c++) {
+        const cell = sh[XLSX.utils.encode_cell({r, c})];
+        if (!cell || cell.f || typeof cell.v !== "string") continue;
+        const t = sigNorm(cell.v);
+        if (t.length < 2 || t.length > 80 || t.startsWith("=") || /^[\d\W_]+$/.test(t)) continue;
+        tokens.add(t);
+      }
+    }
+  });
+  return {sheets, tokens};
+}
+
+function signatureScore(file, tpl) {
+  const ts = tpl.s || [], tt = tpl.t || [];
+  const sheetHits = ts.filter(s => file.sheets.includes(s)).length;
+  let inter = 0;
+  tt.forEach(t => { if (file.tokens.has(t)) inter++; });
+  const sheetScore = sheetHits / Math.max(1, ts.length);
+  const recall = inter / Math.max(1, tt.length);
+  const dice = 2 * inter / Math.max(1, file.tokens.size + tt.length);
+  return 0.3 * sheetScore + 0.5 * recall + 0.2 * dice;
+}
+
+function detectTemplate(wb) {
+  const sigs = window.KXML_SIGNATURES || {};
+  const file = workbookSignature(wb);
+  const ranked = Object.keys(sigs).filter(code => FORMATS[code])
+    .map(code => ({code, score: signatureScore(file, sigs[code])}))
+    .sort((a, b) => b.score - a.score);
+  if (!ranked.length || ranked[0].score < 0.4) return {status: "unknown", ranked};
+  const best = ranked[0];
+  const twin = TWIN_GROUPS.find(g => g.codes.includes(best.code));
+  let candidates = ranked.filter(x => x.score >= best.score - 0.015).map(x => x.code);
+  if (twin) candidates = Array.from(new Set([...candidates, ...twin.codes]));
+  if (candidates.length > 1) return {status: "choice", ranked, candidates, twin};
+  return {status: "ok", code: best.code, score: best.score, ranked};
+}
+
+// ------------------------------------------------------------
+// Pemilih jenis manual
+// ------------------------------------------------------------
 function formatSearchText(f) {
   return `${f.code} ${f.title || ""} ${f.subtitle || ""} ${f.category || ""}`.toLocaleLowerCase("id-ID");
 }
@@ -379,252 +395,108 @@ function renderFormatPickerResults(query = "") {
   if (!els.formatPickerResults) return;
   const q = String(query || "").trim().toLocaleLowerCase("id-ID");
   els.formatPickerResults.innerHTML = "";
-  let visibleCount = 0;
-
+  let visible = 0;
   FORMAT_GROUPS.forEach(category => {
-    const matches = FORMAT_ORDER
-      .map(code => FORMATS[code])
-      .filter(Boolean)
-      .filter(f => f.category === category)
-      .filter(f => !q || formatSearchText(f).includes(q));
-
+    const matches = FORMAT_ORDER.map(code => FORMATS[code]).filter(Boolean)
+      .filter(f => f.category === category).filter(f => !q || formatSearchText(f).includes(q));
     if (!matches.length) return;
-    visibleCount += matches.length;
-
+    visible += matches.length;
     const group = document.createElement("section");
-    group.className = "kxml-format-picker__group";
-    const heading = document.createElement("h3");
-    heading.className = "kxml-format-picker__group-title";
-    heading.textContent = category;
-    group.appendChild(heading);
-
-    const list = document.createElement("div");
-    list.className = "kxml-format-picker__list";
+    group.className = "kx-picker__group";
+    const h = document.createElement("h3");
+    h.textContent = category;
+    group.appendChild(h);
     matches.forEach(f => {
-      const button = document.createElement("button");
-      button.type = "button";
-      button.className = "kxml-format-picker__option" + (f.code === state.selected ? " is-selected" : "");
-      button.dataset.formatCode = f.code;
-      button.setAttribute("aria-current", f.code === state.selected ? "true" : "false");
-
-      const code = document.createElement("span");
-      code.className = "kxml-format-picker__code";
-      code.textContent = f.code;
-
-      const copy = document.createElement("span");
-      copy.className = "kxml-format-picker__option-copy";
-      const title = document.createElement("strong");
-      title.textContent = f.subtitle || f.title || f.code;
-      const meta = document.createElement("small");
-      meta.textContent = OFFICIAL_TEMPLATES[f.code]?.version ? `Template ${templateVersionLabel(OFFICIAL_TEMPLATES[f.code])}` : category;
-      copy.append(title, meta);
-
-      const mark = document.createElement("span");
-      mark.className = "kxml-format-picker__selected-mark";
-      mark.setAttribute("aria-hidden", "true");
-      mark.textContent = "✓";
-      button.append(code, copy, mark);
-      list.appendChild(button);
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "kx-picker__option" + (f.code === state.selected ? " is-selected" : "");
+      b.dataset.formatCode = f.code;
+      const ot = OFFICIAL_TEMPLATES[f.code];
+      b.innerHTML = `<span class="kx-picker__code">${escapeHtml(f.code)}</span><span class="kx-picker__copy"><strong>${escapeHtml(f.subtitle || f.title || f.code)}</strong><small>Template ${escapeHtml(templateVersionLabel(ot))}</small></span><span class="kx-picker__mark" aria-hidden="true">✓</span>`;
+      group.appendChild(b);
     });
-    group.appendChild(list);
     els.formatPickerResults.appendChild(group);
   });
-
-  if (!visibleCount) {
-    const empty = document.createElement("div");
-    empty.className = "kxml-format-picker__empty";
-    const strong = document.createElement("strong");
-    strong.textContent = "Format tidak ditemukan";
-    const span = document.createElement("span");
-    span.textContent = "Coba gunakan kode dokumen atau kata kunci lain.";
-    empty.append(strong, span);
-    els.formatPickerResults.appendChild(empty);
-  }
+  if (els.formatPickerCount) els.formatPickerCount.textContent = q ? `${visible} dari ${FORMAT_ORDER.length} format` : `${FORMAT_ORDER.length} format didukung`;
+  if (!visible) els.formatPickerResults.innerHTML = '<div class="kx-picker__empty"><strong>Format tidak ditemukan</strong><span>Coba kode dokumen atau kata kunci lain.</span></div>';
 }
 
-function openFormatPicker() {
-  if (!els.formatPickerPanel || !els.formatPickerTrigger) return;
-  els.formatPicker?.classList.add("is-open");
+let pickerReturnFocus = null;
+function openFormatPicker(purpose = "change") {
+  state.pickerPurpose = purpose;
+  pickerReturnFocus = document.activeElement;
+  const title = $("formatPickerDialogTitle");
+  if (title) title.textContent = purpose === "browse" ? "40 template yang dikenali" : "Pilih jenis dokumen";
   els.formatPickerPanel.classList.add("is-open");
-  els.formatPickerBackdrop?.classList.add("is-open");
+  els.formatPickerBackdrop.classList.add("is-open");
   els.formatPickerPanel.setAttribute("aria-hidden", "false");
-  els.formatPickerBackdrop?.setAttribute("aria-hidden", "false");
-  els.formatPickerTrigger.setAttribute("aria-expanded", "true");
-  document.body.classList.add("kxml-format-picker-open");
-  if (els.formatPickerSearch) {
-    els.formatPickerSearch.value = "";
-    renderFormatPickerResults("");
-    window.setTimeout(() => els.formatPickerSearch.focus(), 30);
-  }
+  document.body.classList.add("kx-picker-open");
+  els.formatPickerSearch.value = "";
+  renderFormatPickerResults("");
+  window.setTimeout(() => els.formatPickerSearch.focus(), 30);
 }
 
-function closeFormatPicker(returnFocus = false) {
-  if (!els.formatPickerPanel || !els.formatPickerTrigger) return;
-  els.formatPicker?.classList.remove("is-open");
+function closeFormatPicker() {
   els.formatPickerPanel.classList.remove("is-open");
-  els.formatPickerBackdrop?.classList.remove("is-open");
+  els.formatPickerBackdrop.classList.remove("is-open");
   els.formatPickerPanel.setAttribute("aria-hidden", "true");
-  els.formatPickerBackdrop?.setAttribute("aria-hidden", "true");
-  els.formatPickerTrigger.setAttribute("aria-expanded", "false");
-  document.body.classList.remove("kxml-format-picker-open");
-  if (!state.selected) setFormatRequiredNotice(true, true);
-  if (returnFocus) els.formatPickerTrigger.focus();
+  document.body.classList.remove("kx-picker-open");
+  if (pickerReturnFocus && pickerReturnFocus.focus) pickerReturnFocus.focus();
 }
 
-function setFormatRequiredNotice(show, emphasize = false) {
-  if (!els.formatRequiredNotice) return;
-  els.formatRequiredNotice.hidden = !show;
-  if (show && emphasize) {
-    els.formatRequiredNotice.classList.remove("is-attention");
-    void els.formatRequiredNotice.offsetWidth;
-    els.formatRequiredNotice.classList.add("is-attention");
-    window.setTimeout(() => els.formatRequiredNotice?.classList.remove("is-attention"), 420);
-  }
-}
-
-function selectFormat(code) {
-  if (!FORMATS[code]) return;
-  const firstSelection = !state.selected;
-  state.selected = code;
-  setFormatRequiredNotice(false);
-  if (els.processWrap) els.processWrap.hidden = false;
-  if (els.formatPickerTrigger) els.formatPickerTrigger.classList.remove("is-empty");
-  if (els.formatPickerEyebrow) els.formatPickerEyebrow.textContent = "Format dipilih";
-  resetFile();
-  const f = FORMATS[code];
-  const ot = OFFICIAL_TEMPLATES[code];
-  if (els.formatSelect) els.formatSelect.value = code;
-  if (els.formatPickerValue) els.formatPickerValue.textContent = `${f.code} — ${f.subtitle}`;
-  if (els.formatPickerPanel?.classList.contains("is-open")) renderFormatPickerResults(els.formatPickerSearch?.value || "");
-  els.selectedCategory.textContent = f.category;
-  els.selectedTitle.textContent = f.title;
-  els.selectedSubtitle.textContent = f.subtitle;
-  els.summaryType.textContent = f.code;
-  if (els.summaryTinLabel) {
-    if (f.family === "sptBadan") els.summaryTinLabel.textContent = f.special === "sptL9" ? "Identitas" : "NPWP SPT";
-    else if (f.family === "supplemental") els.summaryTinLabel.textContent = f.special === "opL3CDepAmort" ? "Identitas" : (f.special.startsWith("stampDuty") ? "NPWP Pemungut" : "NPWP SPT");
-    else els.summaryTinLabel.textContent = "NPWP Pemotong";
-  }
-  if (ot) {
-    const versionLabel = templateVersionLabel(ot);
-    els.templateButton.href = templateDownloadPath(ot.file);
-    els.templateButton.setAttribute("download", ot.file);
-    els.templateButton.removeAttribute("target");
-    els.templateButton.removeAttribute("rel");
-    els.templateButton.innerHTML = `<span aria-hidden="true">↓</span> Unduh ${escapeHtml(f.code)}${ot.version ? ` ${escapeHtml(ot.version)}` : ""}`;
-    els.officialFileName.textContent = ot.file;
-    els.officialVersion.textContent = versionLabel;
-    els.officialUpdated.textContent = ot.updated || "—";
-    els.selectedKnownVersion.textContent = ot.file;
-    els.templateHint.textContent = `Unggah hasil pengisian ${ot.file}.`;
-  }
-  renderFormatSelect();
-}
-
-function setStepState(card, pill, mode, text) {
-  if (!card || !pill) return;
-  card.classList.remove("is-active","is-complete","is-error","is-locked");
-  pill.className = "kxml-step-state";
-  if (mode) { card.classList.add(`is-${mode}`); pill.classList.add(`is-${mode}`); }
-  pill.textContent = text;
-}
-
-function setRailState(el, mode) {
+// ------------------------------------------------------------
+// Tahapan dan tampilan
+// ------------------------------------------------------------
+function setStep(el, mode) {
   if (!el) return;
-  el.classList.remove("is-active","is-complete","is-error","is-locked");
+  el.classList.remove("is-active", "is-done", "is-error");
   if (mode) el.classList.add(`is-${mode}`);
-}
-
-function setValidationPrompt(mode, title, text) {
-  if (!els.validationPrompt) return;
-  els.validationPrompt.className = `kxml-validation-prompt is-${mode || "neutral"}`;
-  if (els.validationPromptTitle) els.validationPromptTitle.textContent = title;
-  if (els.validationPromptText) els.validationPromptText.textContent = text;
+  const dot = el.querySelector(".kx-steps__dot");
+  if (dot) dot.textContent = mode === "done" ? "✓" : dot.dataset.n || dot.textContent;
 }
 
 function updateStepFlow() {
-  setStepState(els.step1Card, els.step1State, "complete", "Template tersedia");
-  setRailState(els.railStep1, "complete");
-  setRailState(els.railConnector1, "complete");
-
-  if (!state.file) {
-    setStepState(els.step2Card, els.step2State, "active", "Menunggu file");
-    setStepState(els.step3Card, els.step3State, "locked", "Unggah file dulu");
-    setStepState(els.step4Card, els.step4State, "locked", "Menunggu pemeriksaan");
-    setRailState(els.railStep2, "active");
-    setRailState(els.railStep3, "locked");
-    setRailState(els.railStep4, "locked");
-    setRailState(els.railConnector2, "locked");
-    setRailState(els.railConnector3, "locked");
-    if (els.step4Hint) els.step4Hint.textContent = "Unggah dan periksa file terlebih dahulu.";
-    return;
-  }
-
-  setStepState(els.step2Card, els.step2State, "complete", "File diunggah");
-  setRailState(els.railStep2, "complete");
-  setRailState(els.railConnector2, "complete");
-
-  if (!state.validated) {
-    setStepState(els.step3Card, els.step3State, "active", "Siap diperiksa");
-    setStepState(els.step4Card, els.step4State, "locked", "Menunggu pemeriksaan");
-    setRailState(els.railStep3, "active");
-    setRailState(els.railStep4, "locked");
-    setRailState(els.railConnector3, "locked");
-    if (els.step4Hint) els.step4Hint.textContent = "Selesaikan Step 3 terlebih dahulu.";
-    return;
-  }
-
+  [els.stepUpload, els.stepCheck, els.stepXml].forEach((el, i) => { const d = el?.querySelector(".kx-steps__dot"); if (d && !d.dataset.n) d.dataset.n = String(i + 1); });
   const errors = state.issues.filter(x => x.severity === "error").length;
-  const warnings = state.issues.filter(x => x.severity === "warning").length;
-  if (errors) {
-    setStepState(els.step3Card, els.step3State, "error", `${errors} error`);
-    setStepState(els.step4Card, els.step4State, "locked", "Perbaiki error dulu");
-    setRailState(els.railStep3, "error");
-    setRailState(els.railStep4, "locked");
-    setRailState(els.railConnector3, "error");
-    if (els.step4Hint) els.step4Hint.textContent = `${errors} error masih harus diperbaiki sebelum XML dapat dibuat.`;
+  if (!state.file) {
+    setStep(els.stepUpload, "active"); setStep(els.stepCheck, null); setStep(els.stepXml, null);
+    els.pageTitle.textContent = "Ubah Excel jadi XML Coretax.";
+    els.pageLead.hidden = false;
+    return;
+  }
+  els.pageLead.hidden = true;
+  setStep(els.stepUpload, "done");
+  if (state.xml) {
+    setStep(els.stepCheck, "done"); setStep(els.stepXml, "active");
+    els.pageTitle.textContent = "XML siap diunduh";
+  } else if (state.validated && !errors) {
+    setStep(els.stepCheck, "done"); setStep(els.stepXml, "active");
+    els.pageTitle.textContent = "Periksa data";
   } else {
-    setStepState(els.step3Card, els.step3State, "complete", warnings ? `Lolos · ${warnings} peringatan` : "Lolos pemeriksaan");
-    setStepState(els.step4Card, els.step4State, state.xml ? "complete" : "active", state.xml ? "XML dibuat" : "Siap dibuat");
-    setRailState(els.railStep3, "complete");
-    setRailState(els.railConnector3, "complete");
-    setRailState(els.railStep4, state.xml ? "complete" : "active");
-    if (els.step4Hint) els.step4Hint.textContent = state.xml ? "XML sudah dibuat dan siap diunduh." : "Data lolos pemeriksaan. XML siap dibuat.";
+    setStep(els.stepCheck, state.validated && errors ? "error" : "active"); setStep(els.stepXml, null);
+    els.pageTitle.textContent = "Periksa data";
   }
 }
+
+function resetWork() {
+  state.selected = null; state.selectionMode = null; state.detection = null; state.pendingChoice = null;
+  state.parsed = null; state.issues = []; state.issueFilter = "all"; state.xml = ""; state.xmlFilename = ""; state.validated = false;
+  [els.detectCard, els.choiceBox, els.unknownBox, els.versionBox, els.validationProgress, els.resultBanner, els.issueSection, els.xmlBar, els.successSection].forEach(el => { if (el) el.hidden = true; });
+  if (els.xmlPreviewBox) els.xmlPreviewBox.open = false;
+  document.querySelectorAll("[data-issue-filter]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.issueFilter === "all")));
+}
+
 function resetFile() {
+  resetWork();
   state.workbook = null;
   state.file = null;
-  state.parsed = null;
-  state.issues = [];
-  state.xml = "";
-  state.xmlFilename = "";
-  state.validated = false;
   els.fileInput.value = "";
-  els.fileCard.hidden = true;
-  els.validateButton.disabled = true;
-  els.convertButton.disabled = true;
-  els.issueSection.hidden = true;
-  if (els.noIssueSection) els.noIssueSection.hidden = true;
-  els.successSection.hidden = true;
-  els.xmlPreviewBox.hidden = true;
-  els.summaryTin.textContent = "—";
-  els.summaryRows.textContent = "0";
-  els.summaryPeriod.textContent = "—";
-  els.errorCount.textContent = "0";
-  els.warningCount.textContent = "0";
-  els.readyCount.textContent = "0";
-  if (els.validationStats) els.validationStats.hidden = true;
-  if (els.summaryDetails) els.summaryDetails.hidden = true;
-  setValidationState("Belum ada file", "neutral");
-  setValidationPrompt("neutral", "Belum ada data untuk diperiksa.", "Unggah file pada Step 2 terlebih dahulu.");
+  els.stageWork.hidden = true;
+  els.stageUpload.hidden = false;
   updateStepFlow();
 }
 
-function setValidationState(text, type) {
-  els.validationState.textContent = text;
-  els.validationState.className = `kxml-status-pill is-${type}`;
-}
+function setValidationState() { /* status kini ditampilkan lewat banner hasil */ }
 
 function escapeHtml(s) {
   return String(s)
@@ -736,7 +608,9 @@ function parseWorkbook(wb, cfg) {
 
   if (!rows.length) structural.push(issue("error", "—", "DATA", "Tidak ada baris data yang terisi di bawah header."));
 
-  return {tin, tinRaw, rows, structural, detected, rules: buildWorkbookRules(wb, cfg)};
+  const headerCols = {};
+  cfg.fields.forEach(f => { if (fieldColumns.has(f.tag)) headerCols[f.header] = fieldColumns.get(f.tag); });
+  return {tin, tinRaw, rows, structural, detected, headerCols, rules: buildWorkbookRules(wb, cfg)};
 }
 
 function normalizeIdentifier(v) {
@@ -2585,60 +2459,6 @@ function readyRowCount(parsed, issues) {
   return parsed.rows.filter(r => !badRows.has(r.excelRow)).length;
 }
 
-function renderValidation() {
-  const errors = state.issues.filter(x => x.severity === "error").length;
-  const warnings = state.issues.filter(x => x.severity === "warning").length;
-  const ready = state.parsed ? readyRowCount(state.parsed, state.issues) : 0;
-  els.errorCount.textContent = String(errors);
-  els.warningCount.textContent = String(warnings);
-  els.readyCount.textContent = String(ready);
-  els.summaryTin.textContent = state.parsed?.tin || "—";
-  els.summaryRows.textContent = state.parsed ? String(state.parsed.rows.length) : "0";
-  els.summaryPeriod.textContent = state.parsed ? periodSummary(state.parsed) : "—";
-
-  if (els.validationStats) els.validationStats.hidden = !state.validated;
-  if (els.summaryDetails) els.summaryDetails.hidden = !state.validated;
-  if (errors) {
-    setValidationState("Perlu diperbaiki", "error");
-    setValidationPrompt("error", `${errors} error ditemukan.`, "Perbaiki data yang ditandai pada hasil pemeriksaan sebelum membuat XML.");
-  } else if (warnings) {
-    setValidationState("Siap dengan catatan", "warning");
-    setValidationPrompt("warning", `Pemeriksaan selesai dengan ${warnings} peringatan.`, "Tidak ada error blocking. Tinjau peringatan sebelum melanjutkan ke Step 4.");
-  } else if (state.parsed) {
-    setValidationState("Siap dibuat XML", "ok");
-    setValidationPrompt("ok", "Pemeriksaan selesai. Tidak ditemukan error.", "Data dapat dilanjutkan ke Step 4 untuk dibuat menjadi XML.");
-  } else {
-    setValidationState("Belum ada file", "neutral");
-    setValidationPrompt("neutral", "Belum ada data untuk diperiksa.", "Unggah file pada Step 2 terlebih dahulu.");
-  }
-
-  els.convertButton.disabled = !state.parsed || errors > 0 || !state.validated;
-  els.issueSection.hidden = state.issues.length === 0;
-  if (els.issueHeading && els.issueLead) {
-    if (errors) {
-      els.issueHeading.textContent = `${errors} error perlu diperbaiki`;
-      els.issueLead.textContent = "Gunakan kolom Baris Excel, Kolom/Elemen, dan Keterangan error untuk memperbaiki sumber masalah.";
-    } else if (warnings) {
-      els.issueHeading.textContent = `${warnings} peringatan untuk ditinjau`;
-      els.issueLead.textContent = "Tidak ada error blocking. Tinjau peringatan sebelum melanjutkan ke pembuatan XML.";
-    }
-  }
-  renderIssueTable();
-  updateStepFlow();
-}
-
-function renderIssueTable() {
-  els.issueTableBody.innerHTML = "";
-  state.issues
-    .filter(x => state.issueFilter === "all" || x.severity === state.issueFilter)
-    .forEach(x => {
-      const tr = document.createElement("tr");
-      tr.innerHTML = `<td><span class="kxml-issue-badge is-${x.severity}">${x.severity === "error" ? "ERROR" : "PERINGATAN"}</span></td>
-        <td>${escapeHtml(x.row)}</td><td>${escapeHtml(x.field)}</td><td>${escapeHtml(x.message)}</td>`;
-      els.issueTableBody.appendChild(tr);
-    });
-}
-
 function makeXml(parsed, cfg) {
   const lines = ['<?xml version="1.0" encoding="utf-8"?>', `<${cfg.root} xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">`];
   lines.push(`  <TIN>${escapeXml(parsed.tin)}</TIN>`);
@@ -2674,55 +2494,253 @@ function xmlFilename(parsed, cfg) {
   return `${cfg.code}_${period}_${tin}.xml`;
 }
 
+// ------------------------------------------------------------
+// Hasil pemeriksaan: digabung per baris, tanpa pesan ganda
+// ------------------------------------------------------------
+function issueKeyText(msg) { return String(msg || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim(); }
+
+function dedupeIssues(issues) {
+  const groups = new Map();
+  issues.forEach(x => {
+    const k = `${x.severity}|${x.row}|${x.field}`;
+    if (!groups.has(k)) groups.set(k, []);
+    groups.get(k).push(x);
+  });
+  const out = [];
+  groups.forEach(list => {
+    const keep = [];
+    list.forEach(x => {
+      const t = issueKeyText(x.message);
+      if (keep.some(k => issueKeyText(k.message) === t)) return;
+      keep.push(x);
+    });
+    // buang pesan pendek yang sudah tercakup pesan lain pada sel yang sama
+    const final = keep.filter(x => {
+      const t = issueKeyText(x.message);
+      return !keep.some(o => o !== x && issueKeyText(o.message).length > t.length && issueKeyText(o.message).includes(t));
+    });
+    out.push(...final);
+  });
+  return out;
+}
+
+function rowInfo(row) {
+  if (typeof row === "number") return {key: `n${row}`, label: `Baris ${row}`, sort: row};
+  const s = String(row ?? "—");
+  const m = /^(.+?)!(\d+)$/.exec(s);
+  if (m) return {key: `s${s}`, label: `Sheet ${m[1]} · baris ${m[2]}`, sort: 1e6 + Number(m[2])};
+  if (/^\d+$/.test(s)) return {key: `n${s}`, label: `Baris ${s}`, sort: Number(s)};
+  return {key: "g", label: "Struktur file", sort: -1};
+}
+
+function columnLetter(field) {
+  const col = state.parsed?.headerCols?.[field];
+  return Number.isInteger(col) ? XLSX.utils.encode_col(col) : "";
+}
+
+function fixHint(x) {
+  const m = String(x.message || "");
+  if (/16 digit|NIK\/NPWP|NPWP.*digit|digit.*NPWP/i.test(m)) return "Isi 16 digit angka tanpa titik, strip, atau spasi.";
+  if (/Masa.*1 sampai 12|Masa\/Bulan|bulan.*1.*12/i.test(m)) return "Isi angka bulan 1 sampai 12, misalnya Januari = 1.";
+  if (/decimal|bukan angka|harus angka|numerik|format angka/i.test(m)) return "Isi angka saja, tanpa Rp, titik ribuan, atau spasi.";
+  if (/tanggal|date/i.test(m) && /format|tidak valid/i.test(m)) return "Gunakan format tanggal sesuai petunjuk pada template.";
+  if (/^wajib diisi\.?$/i.test(m.trim()) || /wajib diisi/i.test(m) && m.length < 40) return "Lengkapi sel ini di Excel, lalu unggah ulang.";
+  if (/Header .* tidak ditemukan|Sheet .* tidak ditemukan/i.test(m)) return "Jangan mengubah nama sheet atau judul kolom. Salin data ke template resmi bila perlu.";
+  return "";
+}
+
+function renderIssueList() {
+  const list = state.issues.filter(x => state.issueFilter === "all" || x.severity === state.issueFilter);
+  const groups = new Map();
+  list.forEach(x => {
+    const info = rowInfo(x.row);
+    if (!groups.has(info.key)) groups.set(info.key, {info, items: []});
+    groups.get(info.key).items.push(x);
+  });
+  const ordered = Array.from(groups.values()).sort((a, b) => a.info.sort - b.info.sort);
+  const LIMIT = 200;
+  let shown = 0;
+  const html = [];
+  for (const g of ordered) {
+    if (shown >= LIMIT) break;
+    const errs = g.items.filter(x => x.severity === "error").length;
+    const warns = g.items.length - errs;
+    const badges = [errs ? `<span class="kx-count is-error">${errs} error</span>` : "", warns ? `<span class="kx-count is-warning">${warns} peringatan</span>` : ""].join("");
+    const rows = g.items.map(x => {
+      const col = columnLetter(x.field);
+      const hint = fixHint(x);
+      return `<div class="kx-issue is-${x.severity}">
+        <div class="kx-issue__field"><small>${col ? `Kolom ${escapeHtml(col)}` : (x.severity === "error" ? "Error" : "Peringatan")}</small><strong>${escapeHtml(x.field || "—")}</strong></div>
+        <div class="kx-issue__msg"><small>Masalah</small>${escapeHtml(x.message)}</div>
+        <div class="kx-issue__fix"><small>${hint ? "Cara memperbaiki" : ""}</small>${escapeHtml(hint)}</div>
+      </div>`;
+    }).join("");
+    html.push(`<article class="kx-rowcard"><div class="kx-rowcard__head"><strong>${escapeHtml(g.info.label)}</strong>${badges}</div>${rows}</article>`);
+    shown += g.items.length;
+  }
+  if (list.length > shown) html.push(`<p class="kx-more">Menampilkan ${shown} dari ${list.length} temuan. Unduh daftar error untuk melihat semuanya.</p>`);
+  if (!list.length) html.push(`<p class="kx-more">Tidak ada temuan untuk filter ini.</p>`);
+  els.issueList.innerHTML = html.join("");
+}
+
+function setBanner(kind, title, text, showActions) {
+  els.resultBanner.hidden = false;
+  els.resultBanner.className = `kx-result is-${kind}`;
+  const icons = {
+    error: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6"/><path d="M12 16.5v.5"/></svg>',
+    warning: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 20h20z"/><path d="M12 10v4"/><path d="M12 17v.5"/></svg>',
+    ok: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>'
+  };
+  els.resultIcon.innerHTML = icons[kind] || "";
+  els.resultTitle.textContent = title;
+  els.resultText.textContent = text;
+  els.exportIssuesButton.hidden = !showActions;
+  els.reuploadButton.hidden = !showActions;
+}
+
+function renderValidation() {
+  const errors = state.issues.filter(x => x.severity === "error").length;
+  const warnings = state.issues.filter(x => x.severity === "warning").length;
+  const total = state.parsed?.rows?.length || 0;
+  const ready = state.parsed ? readyRowCount(state.parsed, state.issues) : 0;
+  els.summaryTin.textContent = state.parsed?.tin || "—";
+  els.summaryRows.textContent = state.parsed ? String(total) : "—";
+  els.summaryPeriod.textContent = state.parsed ? periodSummary(state.parsed) : "—";
+  els.countAll.textContent = String(state.issues.length);
+  els.countError.textContent = String(errors);
+  els.countWarning.textContent = String(warnings);
+
+  if (errors) {
+    const badRows = new Set(state.issues.filter(x => x.severity === "error").map(x => rowInfo(x.row).key)).size;
+    const okText = state.parsed?.special ? "" : (ready ? `${ready} baris lainnya sudah benar. ` : "");
+    setBanner("error", `${errors} error di ${badRows} ${badRows === 1 ? "bagian" : "baris"} perlu diperbaiki`, `${okText}Perbaiki di Excel, lalu unggah ulang file yang sama.`, true);
+  } else if (warnings) {
+    setBanner("warning", `Lolos pemeriksaan dengan ${warnings} peringatan`, "Tidak ada error. Tinjau peringatan di bawah, lalu buat XML.", true);
+    els.reuploadButton.hidden = true;
+  } else {
+    els.resultBanner.hidden = true;
+  }
+
+  els.issueSection.hidden = state.issues.length === 0;
+  renderIssueList();
+
+  els.xmlBar.hidden = !!state.xml || (!errors && !warnings);
+  els.convertButton.disabled = errors > 0;
+  els.barReuploadButton.hidden = !errors;
+  if (errors) {
+    els.convertButton.innerHTML = `<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Perbaiki ${errors} error dulu`;
+    els.convertHint.textContent = "XML baru bisa dibuat setelah semua error diperbaiki.";
+    els.xmlBar.classList.add("is-locked");
+  } else {
+    els.convertButton.textContent = "Buat XML";
+    els.convertHint.textContent = "Peringatan tidak menghalangi pembuatan XML.";
+    els.xmlBar.classList.remove("is-locked");
+  }
+  updateStepFlow();
+}
+
+function exportIssues() {
+  if (!state.issues.length) return;
+  const cfg = FORMATS[state.selected] || {};
+  const rows = [["Status", "Baris/Lokasi", "Kolom", "Kolom/Elemen", "Masalah", "Cara memperbaiki"]];
+  state.issues.forEach(x => rows.push([x.severity === "error" ? "Error" : "Peringatan", rowInfo(x.row).label, columnLetter(x.field), x.field || "", x.message || "", fixHint(x)]));
+  const wb = XLSX.utils.book_new();
+  const ws = XLSX.utils.aoa_to_sheet(rows);
+  ws["!cols"] = [{wch: 11}, {wch: 22}, {wch: 7}, {wch: 26}, {wch: 70}, {wch: 50}];
+  XLSX.utils.book_append_sheet(wb, ws, "Daftar error");
+  const base = (state.file?.name || "file").replace(/\.[^.]+$/, "");
+  XLSX.writeFile(wb, `Daftar-error-${cfg.code || "XML"}-${base}.xlsx`);
+}
+
+// ------------------------------------------------------------
+// Alur: unggah → kenali → periksa → XML
+// ------------------------------------------------------------
+function showDetected() {
+  const f = FORMATS[state.selected];
+  const ot = OFFICIAL_TEMPLATES[state.selected];
+  els.detectCard.hidden = false;
+  els.detectBadge.textContent = state.selectionMode === "auto" ? "Terdeteksi otomatis" : (state.selectionMode === "choice" ? "Sesuai pilihan Anda" : "Dipilih manual");
+  els.detectBadge.className = "kx-badge " + (state.selectionMode === "auto" ? "kx-badge--blue" : "kx-badge--gray");
+  els.detectTitle.textContent = `${f.code} · ${f.subtitle || f.title}`;
+  els.detectMeta.textContent = `${f.category} · template ${templateVersionLabel(ot)}`;
+  if (f.family === "sptBadan") els.summaryTinLabel.textContent = f.special === "sptL9" ? "Identitas" : "NPWP SPT";
+  else if (f.family === "supplemental") els.summaryTinLabel.textContent = f.special === "opL3CDepAmort" ? "Identitas" : (String(f.special).startsWith("stampDuty") ? "NPWP Pemungut" : "NPWP SPT");
+  else if (f.special) els.summaryTinLabel.textContent = "NPWP";
+  else els.summaryTinLabel.textContent = "NPWP Pemotong";
+  els.summaryTin.textContent = "—"; els.summaryPeriod.textContent = "—"; els.summaryRows.textContent = "—";
+  els.versionLink.href = catalogLink(state.selected);
+}
+
+function useFormat(code, mode) {
+  if (!FORMATS[code]) return;
+  resetWork();
+  state.selected = code;
+  state.selectionMode = mode;
+  showDetected();
+  validateCurrent();
+}
+
+function showChoice(detection) {
+  els.choiceBox.hidden = false;
+  const twin = detection.twin;
+  els.choiceText.textContent = twin ? twin.question : "Struktur file ini hampir sama dengan beberapa template. Pilih jenis dokumen yang sesuai.";
+  els.choiceOptions.innerHTML = detection.candidates.map((code, i) => {
+    const f = FORMATS[code];
+    const lab = twin?.labels?.[code] || [f.subtitle || f.title, `${f.code} · ${f.category}`];
+    return `<label class="kx-option"><input type="radio" name="kxChoice" value="${escapeHtml(code)}"${i === 0 ? " checked" : ""}><span><strong>${escapeHtml(lab[0])}</strong><small>${escapeHtml(lab[1])}</small></span></label>`;
+  }).join("");
+  updateStepFlow();
+  els.choiceBox.scrollIntoView({behavior: "smooth", block: "nearest"});
+}
+
+function showVersionNote(cfg) {
+  const w = uploadedVersionWarning(state.file, cfg);
+  if (!w) { els.versionBox.hidden = true; return; }
+  const ot = OFFICIAL_TEMPLATES[cfg.code];
+  const m = state.file.name.match(/v\.?\s*(\d+(?:\.\d+)*)/i);
+  els.versionTitle.textContent = `Nama file menunjukkan ${cfg.code} v.${m ? m[1] : "?"}, sedangkan versi terbaru ${ot.version}`;
+  els.versionText.textContent = "Data tetap diperiksa. Bila struktur kolomnya berbeda, XML dari versi lama bisa ditolak Coretax.";
+  els.versionLink.textContent = `Unduh ${cfg.code} ${ot.version} di menu Aplikasi ↗`;
+  els.versionLink.href = catalogLink(cfg.code);
+  els.versionBox.hidden = false;
+}
+
 async function loadFile(file) {
   if (!file) return;
-  if (!/\.(xlsx|xls)$/i.test(file.name)) {
+  if (!/\.(xlsx|xls|xlsm)$/i.test(file.name)) {
     alert("Pilih file Excel dengan ekstensi .xlsx atau .xls.");
     return;
   }
+  let wb;
   try {
-    setValidationState("Membaca file", "neutral");
     const buffer = await file.arrayBuffer();
-    const wb = XLSX.read(buffer, {type: "array", cellDates: false, raw: true});
-    state.workbook = wb;
-    state.file = file;
-    state.parsed = null;
-    state.issues = [];
-    state.validated = false;
-    state.xml = "";
-    state.xmlFilename = "";
-    els.fileCard.hidden = false;
-    els.fileName.textContent = file.name;
-    const ot = OFFICIAL_TEMPLATES[state.selected];
-    els.fileMeta.textContent = `${fileSize(file.size)} · siap diperiksa${ot ? ` · acuan ${templateVersionLabel(ot)}` : ""}`;
-    els.validateButton.disabled = false;
-    els.convertButton.disabled = true;
-    els.issueSection.hidden = true;
-    if (els.noIssueSection) els.noIssueSection.hidden = true;
-    els.successSection.hidden = true;
-    els.xmlPreviewBox.hidden = true;
-    els.summaryTin.textContent = "—";
-    els.summaryRows.textContent = "—";
-    els.summaryPeriod.textContent = "—";
-    els.errorCount.textContent = "0";
-    els.warningCount.textContent = "0";
-    els.readyCount.textContent = "0";
-    if (els.validationStats) els.validationStats.hidden = true;
-    if (els.summaryDetails) els.summaryDetails.hidden = true;
-    setValidationState("Siap diperiksa", "neutral");
-    setValidationPrompt("ready", "File siap diperiksa.", "Tekan Periksa Data untuk menjalankan validasi khusus template ini.");
-    updateStepFlow();
-    els.step3Card?.scrollIntoView({behavior:"smooth", block:"center"});
+    wb = XLSX.read(buffer, {type: "array", cellDates: false, raw: true});
   } catch (err) {
     console.error(err);
-    setValidationState("Gagal membaca", "error");
     alert("File tidak dapat dibaca. Pastikan file Excel tidak rusak atau terlindungi password.");
+    return;
   }
+  resetWork();
+  state.workbook = wb;
+  state.file = file;
+  els.stageUpload.hidden = true;
+  els.stageWork.hidden = false;
+  els.fileName.textContent = file.name;
+  els.fileMeta.textContent = `${fileSize(file.size)} · ${(wb.SheetNames || []).length} sheet`;
+  updateStepFlow();
+  const top = document.getElementById("converter");
+  if (top) top.scrollIntoView({behavior: "smooth", block: "start"});
+
+  const detection = detectTemplate(wb);
+  state.detection = detection;
+  if (detection.status === "ok") useFormat(detection.code, "auto");
+  else if (detection.status === "choice") showChoice(detection);
+  else { els.unknownBox.hidden = false; updateStepFlow(); }
 }
 
 function uploadedVersionWarning(file, cfg) {
   const ot = OFFICIAL_TEMPLATES[cfg.code];
-  if (!file || !ot || !/^v\./i.test(ot.version)) return null;
+  if (!file || !ot || !/^v\./i.test(ot.version || "")) return null;
   const match = file.name.match(/v\.?\s*(\d+(?:\.\d+)*)/i);
   if (!match) return null;
   const uploaded = `v.${match[1]}`;
@@ -2730,92 +2748,92 @@ function uploadedVersionWarning(file, cfg) {
   return issue("warning", "—", "Versi template", `Nama file menunjukkan ${uploaded}, sedangkan versi resmi DJP yang saat ini dikenali Kabayan adalah ${ot.version} (${ot.file}, pembaruan ${ot.updated}).`);
 }
 
-
-function setValidationProgress(show, percent=0, message="") {
-  if(!els.validationProgress) return;
-  els.validationProgress.hidden=!show;
-  if(els.validationProgressBar) els.validationProgressBar.style.width=`${Math.max(0,Math.min(100,percent))}%`;
-  if(els.validationProgressText) els.validationProgressText.textContent=message || "Memproses data…";
+function setValidationProgress(show, percent = 0, message = "") {
+  els.validationProgress.hidden = !show;
+  els.validationProgressBar.style.width = `${Math.max(0, Math.min(100, percent))}%`;
+  els.validationProgressText.textContent = message || "Memeriksa data…";
 }
-function nextPaint() { return new Promise(resolve => requestAnimationFrame(()=>resolve())); }
+function nextPaint() { return new Promise(resolve => requestAnimationFrame(() => resolve())); }
 
 async function validateCurrent() {
-  if (!state.workbook) return;
+  if (!state.workbook || !state.selected) return;
   const cfg = FORMATS[state.selected];
-  els.validateButton.disabled=true;
   setValidationProgress(true, 10, "Membaca struktur workbook…");
   await nextPaint();
   try {
     if (cfg.family === "sptBadan") {
       state.parsed = parseSptBadanWorkbook(state.workbook, cfg);
-      setValidationProgress(true, 48, `Memeriksa ${state.parsed.totalSourceRows || state.parsed.rows?.length || 0} baris sumber…`);
+      setValidationProgress(true, 50, `Memeriksa ${state.parsed.totalSourceRows || state.parsed.rows?.length || 0} baris…`);
       await nextPaint();
       state.issues = validateSptBadanParsed(state.parsed, cfg);
     } else if (cfg.family === "supplemental") {
       state.parsed = parseSupplementalWorkbook(state.workbook, cfg);
-      setValidationProgress(true, 52, `Memeriksa ${state.parsed.totalSourceRows || state.parsed.rows?.length || 0} baris sumber…`);
+      setValidationProgress(true, 50, `Memeriksa ${state.parsed.totalSourceRows || state.parsed.rows?.length || 0} baris…`);
       await nextPaint();
       state.issues = validateSupplementalParsed(state.parsed, cfg);
     } else if (cfg.special) {
       state.parsed = parseEfakturWorkbook(state.workbook, cfg);
-      setValidationProgress(true, 55, "Menjalankan validasi khusus template…");
+      setValidationProgress(true, 55, "Menjalankan aturan template…");
       await nextPaint();
       state.issues = validateEfakturParsed(state.parsed, cfg);
     } else {
       state.parsed = parseWorkbook(state.workbook, cfg);
-      setValidationProgress(true, 55, "Menjalankan validasi khusus template…");
+      setValidationProgress(true, 55, "Menjalankan aturan template…");
       await nextPaint();
       state.issues = validateParsed(state.parsed, cfg);
     }
-    const versionIssue = uploadedVersionWarning(state.file, cfg);
-    if (versionIssue) state.issues.unshift(versionIssue);
+    state.issues = dedupeIssues(state.issues.filter(x => x.field !== "Versi template"));
+    showVersionNote(cfg);
     state.validated = true;
     state.xml = "";
     els.successSection.hidden = true;
-    els.xmlPreviewBox.hidden = true;
     setValidationProgress(true, 100, "Pemeriksaan selesai.");
     renderValidation();
-    window.setTimeout(()=>setValidationProgress(false),700);
+    const errors = state.issues.filter(x => x.severity === "error").length;
+    if (!errors && !state.issues.length) convertCurrent();
+  } catch (err) {
+    console.error(err);
+    state.issues = [issue("error", "—", "Pembacaan file", "File tidak dapat diperiksa dengan aturan template ini. Pastikan jenis dokumen yang dipilih sudah benar.")];
+    state.validated = true;
+    renderValidation();
   } finally {
-    els.validateButton.disabled = !state.workbook;
+    window.setTimeout(() => setValidationProgress(false), 500);
   }
 }
+
 function convertCurrent() {
-  if(!state.validated || !state.parsed) return;
-  const errors = state.issues.filter(x => x.severity === "error");
-  if (errors.length) {
-    els.issueSection.scrollIntoView({behavior:"smooth", block:"start"});
+  if (!state.validated || !state.parsed) return;
+  if (state.issues.some(x => x.severity === "error")) {
+    els.issueSection.scrollIntoView({behavior: "smooth", block: "start"});
     return;
   }
   const cfg = FORMATS[state.selected];
-  if(cfg.family === "sptBadan") {
-    state.xml = makeSptBadanXml(state.parsed, cfg);
-    state.xmlFilename = sptBadanXmlFilename(state.parsed, cfg);
-  } else if(cfg.family === "supplemental") {
-    state.xml = makeSupplementalXml(state.parsed, cfg);
-    state.xmlFilename = supplementalXmlFilename(state.parsed, cfg);
-  } else if(cfg.special) {
-    state.xml = makeEfakturXml(state.parsed, cfg);
-    state.xmlFilename = efakturXmlFilename(state.parsed, cfg);
-  } else {
-    state.xml = makeXml(state.parsed, cfg);
-    state.xmlFilename = xmlFilename(state.parsed, cfg);
+  if (cfg.family === "sptBadan") { state.xml = makeSptBadanXml(state.parsed, cfg); state.xmlFilename = sptBadanXmlFilename(state.parsed, cfg); }
+  else if (cfg.family === "supplemental") { state.xml = makeSupplementalXml(state.parsed, cfg); state.xmlFilename = supplementalXmlFilename(state.parsed, cfg); }
+  else if (cfg.special) { state.xml = makeEfakturXml(state.parsed, cfg); state.xmlFilename = efakturXmlFilename(state.parsed, cfg); }
+  else { state.xml = makeXml(state.parsed, cfg); state.xmlFilename = xmlFilename(state.parsed, cfg); }
+  const xmlBytes = new Blob([state.xml], {type: "application/xml"}).size;
+  if (cfg.family === "sptBadan" && xmlBytes > 100 * 1024 * 1024) {
+    state.issues.push(issue("warning", "—", "Ukuran XML", `Ukuran XML sekitar ${(xmlBytes / 1024 / 1024).toFixed(1)} MB, melebihi batas 100 MB pada panduan konverter SPT Badan. Pecah data dan unggah bertahap.`));
   }
-  const xmlBytes = new Blob([state.xml], {type:"application/xml"}).size;
-  if(cfg.family === "sptBadan" && xmlBytes > 100 * 1024 * 1024) {
-    state.issues.push(issue("warning","—","Ukuran XML",`Ukuran XML sekitar ${(xmlBytes/1024/1024).toFixed(1)} MB, melebihi batas 100 MB yang disebut dalam panduan KonverterXML_SPTBadan v1.1. Pecah data dan lakukan konversi/upload bertahap.`));
-    renderValidation();
-  }
-  els.successText.textContent = `${state.parsed.rows.length} baris data · ${fileSize(xmlBytes)} · ${state.xmlFilename}`;
+  const rows = state.parsed.rows?.length || 0;
+  const warnings = state.issues.filter(x => x.severity === "warning").length;
+  els.successTitle.textContent = warnings ? `XML dibuat dengan ${warnings} peringatan` : "Semua data lolos pemeriksaan";
+  els.successText.textContent = `${rows} baris ${cfg.code}${els.summaryPeriod.textContent && els.summaryPeriod.textContent !== "—" ? ` · ${els.summaryPeriod.textContent}` : ""} sudah dibentuk menjadi XML.`;
+  els.xmlFileName.textContent = state.xmlFilename;
+  els.xmlFileMeta.textContent = `${fileSize(xmlBytes)} · ${rows} baris`;
+  const preview = state.xml.length > 60000 ? state.xml.slice(0, 60000) + "\n… (pratinjau dipotong)" : state.xml;
+  els.xmlPreview.textContent = preview;
   els.successSection.hidden = false;
-  els.xmlPreview.textContent = state.xml;
-  els.xmlPreviewBox.hidden = false;
+  els.xmlBar.hidden = true;
+  if (!warnings) els.resultBanner.hidden = true;
   updateStepFlow();
-  els.successSection.scrollIntoView({behavior:"smooth", block:"nearest"});
+  els.successSection.scrollIntoView({behavior: "smooth", block: "nearest"});
 }
+
 function downloadXml() {
   if (!state.xml) return;
-  const blob = new Blob([state.xml], {type:"application/xml;charset=utf-8"});
+  const blob = new Blob([state.xml], {type: "application/xml;charset=utf-8"});
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
@@ -2826,58 +2844,48 @@ function downloadXml() {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-if (els.formatSelect) {
-  els.formatSelect.addEventListener("change", () => selectFormat(els.formatSelect.value));
-}
-if (els.formatPickerTrigger) els.formatPickerTrigger.addEventListener("click", openFormatPicker);
-if (els.formatPickerClose) els.formatPickerClose.addEventListener("click", () => closeFormatPicker(true));
-if (els.formatPickerBackdrop) els.formatPickerBackdrop.addEventListener("click", () => closeFormatPicker(true));
-if (els.formatPickerSearch) els.formatPickerSearch.addEventListener("input", () => renderFormatPickerResults(els.formatPickerSearch.value));
-if (els.formatPickerResults) {
-  els.formatPickerResults.addEventListener("click", event => {
-    const option = event.target.closest("[data-format-code]");
-    if (!option) return;
-    const code = option.dataset.formatCode;
-    if (code && code !== state.selected) selectFormat(code);
-    closeFormatPicker(true);
-  });
-}
-document.addEventListener("keydown", event => {
-  if (event.key === "Escape" && els.formatPickerPanel?.classList.contains("is-open")) closeFormatPicker(true);
-});
-
-document.querySelectorAll("[data-issue-filter]").forEach(btn => {
-  btn.addEventListener("click", () => {
-    document.querySelectorAll("[data-issue-filter]").forEach(x => x.classList.remove("is-active"));
-    btn.classList.add("is-active");
-    state.issueFilter = btn.dataset.issueFilter;
-    renderIssueTable();
-  });
-});
-
-
-els.dropzone.addEventListener("click", () => els.fileInput.click());
-els.dropzone.addEventListener("keydown", e => {
-  if (e.key === "Enter" || e.key === " ") { e.preventDefault(); els.fileInput.click(); }
-});
-["dragenter","dragover"].forEach(name => els.dropzone.addEventListener(name, e => {
-  e.preventDefault(); els.dropzone.classList.add("is-dragover");
-}));
-["dragleave","drop"].forEach(name => els.dropzone.addEventListener(name, e => {
-  e.preventDefault(); els.dropzone.classList.remove("is-dragover");
-}));
+// ------------------------------------------------------------
+// Event
+// ------------------------------------------------------------
+const openFileDialog = () => els.fileInput.click();
+els.pickFileButton.addEventListener("click", e => { e.stopPropagation(); openFileDialog(); });
+els.dropzone.addEventListener("click", e => { if (e.target === els.dropzone || !e.target.closest("button")) openFileDialog(); });
+["dragenter", "dragover"].forEach(n => els.dropzone.addEventListener(n, e => { e.preventDefault(); els.dropzone.classList.add("is-dragover"); }));
+["dragleave", "drop"].forEach(n => els.dropzone.addEventListener(n, e => { e.preventDefault(); els.dropzone.classList.remove("is-dragover"); }));
 els.dropzone.addEventListener("drop", e => loadFile(e.dataTransfer.files?.[0]));
+document.addEventListener("dragover", e => { if (!els.stageWork.hidden) e.preventDefault(); });
+document.addEventListener("drop", e => { if (!els.stageWork.hidden && e.dataTransfer?.files?.length) { e.preventDefault(); loadFile(e.dataTransfer.files[0]); } });
 els.fileInput.addEventListener("change", e => loadFile(e.target.files?.[0]));
-els.clearFileButton.addEventListener("click", resetFile);
-els.validateButton.addEventListener("click", validateCurrent);
+els.replaceFileButton.addEventListener("click", openFileDialog);
+els.reuploadButton.addEventListener("click", openFileDialog);
+els.barReuploadButton.addEventListener("click", openFileDialog);
+els.anotherFileButton.addEventListener("click", () => { resetFile(); window.setTimeout(openFileDialog, 50); });
+els.exportIssuesButton.addEventListener("click", exportIssues);
 els.convertButton.addEventListener("click", convertCurrent);
 els.downloadXmlButton.addEventListener("click", downloadXml);
-
-renderFormatSelect();
-setFormatRequiredNotice(!state.selected);
-if (els.processWrap) els.processWrap.hidden = true;
-loadTemplateManifest().then(() => {
-  renderFormatSelect();
-  if (state.selected) selectFormat(state.selected);
+els.changeTypeButton.addEventListener("click", () => openFormatPicker("change"));
+els.unknownPickButton.addEventListener("click", () => openFormatPicker("change"));
+els.browseTemplatesButton.addEventListener("click", () => openFormatPicker("browse"));
+els.choiceConfirm.addEventListener("click", () => {
+  const picked = els.choiceOptions.querySelector("input:checked");
+  if (picked) useFormat(picked.value, "choice");
 });
+els.formatPickerClose.addEventListener("click", closeFormatPicker);
+els.formatPickerBackdrop.addEventListener("click", closeFormatPicker);
+els.formatPickerSearch.addEventListener("input", () => renderFormatPickerResults(els.formatPickerSearch.value));
+els.formatPickerResults.addEventListener("click", e => {
+  const opt = e.target.closest("[data-format-code]");
+  if (!opt) return;
+  closeFormatPicker();
+  if (state.pickerPurpose === "change" && state.workbook) useFormat(opt.dataset.formatCode, "manual");
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape" && els.formatPickerPanel.classList.contains("is-open")) closeFormatPicker(); });
+document.querySelectorAll("[data-issue-filter]").forEach(btn => btn.addEventListener("click", () => {
+  document.querySelectorAll("[data-issue-filter]").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+  state.issueFilter = btn.dataset.issueFilter;
+  renderIssueList();
+}));
+
+updateStepFlow();
+loadTemplateManifest().then(() => renderFormatPickerResults(""));
 })();
