@@ -440,6 +440,7 @@ permalink: /artikel.html
       scrollbar-width: none;
     }
     .filter-row::-webkit-scrollbar { display: none; }
+    .filter-row { scroll-margin-top: calc(var(--nav-offset, 64px) + 28px); }
     .filter-button {
       min-height: 40px;
       flex: 0 0 auto;
@@ -453,6 +454,12 @@ permalink: /artikel.html
     }
     .filter-button:hover { border-color: #aeb7c2; }
     .filter-button.active { border-color: var(--ink); background: var(--ink); color: #fff; }
+    .filter-count { display: inline-block; min-width: 20px; margin-left: 4px; padding: 1px 6px; border-radius: 999px; background: #eef2f7; color: #58616d; font-size: 11px; font-weight: 700; text-align: center; }
+    .filter-button.active .filter-count { background: rgba(255,255,255,.18); color: #fff; }
+    .cluster-intro { max-width: 760px; margin: -22px 0 34px; color: #58616d; font-size: 15px; line-height: 1.6; }
+    .cluster-intro[hidden] { display: none; }
+    .article-grid.cluster-active .article-card.is-start { order: -1; }
+    .article-start-chip { flex: 0 0 auto; padding: 3px 9px; border-radius: 999px; background: #fff1b8; color: #6b4e00; font-size: 10px; font-weight: 780; letter-spacing: .04em; text-transform: uppercase; }
     .article-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -691,6 +698,10 @@ permalink: /artikel.html
 :root[data-theme="dark"] .filter-button{background:#1c2634;border-color:#435168;color:#c6d0de}
 :root[data-theme="dark"] .filter-button:hover{border-color:#83b5ff}
 :root[data-theme="dark"] .filter-button.active{background:#ffc91b;border-color:#ffc91b;color:#111318}
+:root[data-theme="dark"] .filter-count{background:#29364a;color:#c6d0de}
+:root[data-theme="dark"] .filter-button.active .filter-count{background:rgba(17,19,24,.14);color:#111318}
+:root[data-theme="dark"] .cluster-intro{color:#b4bfce}
+:root[data-theme="dark"] .article-start-chip{background:#4a3d12;color:#ffd968}
 :root[data-theme="dark"] .article-card,:root[data-theme="dark"] .article-card-footer{border-color:#374354}
 :root[data-theme="dark"] .article-card h3 a{color:#f6f3ec}
 :root[data-theme="dark"] .article-card h3 a:hover{color:#83b5ff}
@@ -783,6 +794,9 @@ permalink: /artikel.html
     {% assign featured_article = articles | first %}
   {% endunless %}
   {% assign article_categories = articles | map: "category" | compact | uniq | sort %}
+  {% assign kluster_list = site.data.kluster %}
+  {% assign kluster_names = kluster_list | map: "name" %}
+  {% assign kluster_pintu = kluster_list | map: "pintu_masuk" %}
 
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
   <input class="mobile-nav-checkbox" type="checkbox" id="mobileNavToggle" aria-hidden="true">
@@ -926,13 +940,22 @@ permalink: /artikel.html
         </div>
 
         <div class="filter-row" id="articleFilterRow" aria-label="Filter kategori artikel">
-          <button class="filter-button active" type="button" data-category="all">Semua</button>
-          {% for category in article_categories %}
-            {% if category %}
-              <button class="filter-button" type="button" data-category="{{ category | downcase | escape }}">{{ category }}</button>
+          <button class="filter-button active" type="button" data-category="all">Semua <span class="filter-count">{{ article_count }}</span></button>
+          {% for kluster in kluster_list %}
+            {% assign kluster_items = articles | where: "category", kluster.name %}
+            {% if kluster_items.size > 0 %}
+              <button class="filter-button" type="button" data-slug="{{ kluster.slug }}" data-category="{{ kluster.name | downcase | escape }}" data-description="{{ kluster.description | escape }}">{{ kluster.name }} <span class="filter-count">{{ kluster_items.size }}</span></button>
             {% endif %}
           {% endfor %}
+          {% comment %} Kategori di luar _data/kluster.yml tetap tampil agar artikel tidak "hilang". {% endcomment %}
+          {% for category in article_categories %}
+            {% unless kluster_names contains category %}
+              {% assign other_items = articles | where: "category", category %}
+              <button class="filter-button" type="button" data-category="{{ category | downcase | escape }}">{{ category }} <span class="filter-count">{{ other_items.size }}</span></button>
+            {% endunless %}
+          {% endfor %}
         </div>
+        <p class="cluster-intro" id="clusterIntro" aria-live="polite" hidden></p>
 
         <div class="article-grid" id="articleGrid">
           {% for item in articles %}
@@ -946,7 +969,7 @@ permalink: /artikel.html
             {% endcapture %}
 
             <article
-              class="article-card reveal"
+              class="article-card reveal{% if kluster_pintu contains item.slug %} is-start{% endif %}"
               data-article-item
               data-category="{{ item.category | default: 'Artikel Pajak' | downcase | escape }}"
               data-search="{{ search_text | strip_html | normalize_whitespace | downcase | escape }}"
@@ -954,6 +977,7 @@ permalink: /artikel.html
               <div>
                 <div class="article-card-top">
                   <span class="article-category-chip">{{ item.category | default: "Artikel Pajak" }}</span>
+                  {% if kluster_pintu contains item.slug %}<span class="article-start-chip">Mulai di sini</span>{% endif %}
                 </div>
                 <h3><a href="{{ item.url | relative_url }}">{{ item.title }}</a></h3>
                 <p class="article-card-summary">
@@ -1025,6 +1049,7 @@ permalink: /artikel.html
       const siteNav = document.getElementById("siteNav");
       const progress = document.getElementById("scrollProgress");
       let activeCategory = "all";
+      const clusterIntro = document.getElementById("clusterIntro");
 
       const normalizeText = (value) => String(value || "")
         .toLocaleLowerCase("id-ID")
@@ -1057,10 +1082,29 @@ permalink: /artikel.html
       filterButtons.forEach((button) => {
         button.addEventListener("click", () => {
           activeCategory = normalizeText(button.dataset.category);
+          const grid = document.getElementById("articleGrid");
+          if (grid) grid.classList.toggle("cluster-active", activeCategory !== "all");
           filterButtons.forEach((item) => item.classList.toggle("active", item === button));
+          if (clusterIntro) {
+            clusterIntro.textContent = button.dataset.description || "";
+            clusterIntro.hidden = !button.dataset.description;
+          }
+          if (window.history && history.replaceState) {
+            const hash = button.dataset.slug ? "#" + button.dataset.slug : " ";
+            history.replaceState(null, "", hash === " " ? location.pathname + location.search : hash);
+          }
           applyFilters();
         });
       });
+
+      // Buka kluster dari alamat, misalnya artikel.html#akun-coretax
+      const hashSlug = decodeURIComponent((location.hash || "").replace(/^#/, ""));
+      const hashButton = hashSlug && filterButtons.find((button) => button.dataset.slug === hashSlug);
+      if (hashButton) {
+        hashButton.click();
+        const catalog = document.getElementById("articleFilterRow");
+        if (catalog) setTimeout(() => catalog.scrollIntoView({ block: "start" }), 60);
+      }
 
       searchInput.addEventListener("input", applyFilters);
       clearSearch.addEventListener("click", () => {
