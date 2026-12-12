@@ -8,7 +8,8 @@ hero_accent: "Jenis, Tarif, Subjek, Objek & Cara Lapor di Coretax"
 excerpt: "Panduan interaktif PPh Final Pasal 4 ayat (2): pahami pengertian, karakteristik, mekanisme pengenaan, lalu pilih jenis penghasilan untuk membuka tarif, objek, subjek, contoh hitung, dan catatan pelaporannya."
 description: "Panduan lengkap PPh Final Pasal 4 ayat (2) yang disusun berdasarkan objek. Memuat pengertian, karakteristik, mekanisme pengenaan, jenis PPh Final, tarif, DPP, contoh, Coretax, dan dasar hukum."
 
-category: "PPh"
+category: "PPh Usaha"
+date: 2026-08-17
 tags:
   - PPh Final
   - Pasal 4 Ayat 2

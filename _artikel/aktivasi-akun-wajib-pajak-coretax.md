@@ -8,7 +8,8 @@ hero_accent: "Kunci masuk ke dalam sistem Coretax."
 excerpt: "Panduan singkat aktivasi akun Wajib Pajak di Coretax dengan alur visual langkah demi langkah."
 description: "Panduan aktivasi akun Wajib Pajak Coretax yang berfokus pada alur visual: mulai dari menu Belum Aktivasi, validasi identitas dan kontak, penerbitan akun melalui email, sampai login pertama."
 
-category: "Coretax"
+category: "Akun & Akses Coretax"
+date: 2026-08-14
 
 tags:
   - Coretax

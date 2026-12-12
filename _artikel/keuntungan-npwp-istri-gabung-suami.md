@@ -8,7 +8,7 @@ hero_accent: "Lebih ringan, lebih praktis, minim kurang bayar."
 excerpt: "Banyak istri ragu menonaktifkan NPWP dan bergabung dengan suami. Padahal, bagi istri yang bekerja di satu kantor atau tidak bekerja, gabung NPWP biasanya justru lebih hemat waktu, lebih sederhana, dan bisa menghindarkan keluarga dari kurang bayar."
 description: "Keuntungan NPWP istri nonaktif dan gabung dengan suami di era Coretax: tidak perlu lapor SPT sendiri, gaji istri dari satu pemberi kerja tidak menambah pajak suami, terhindar dari kurang bayar akibat penghitungan proporsional PH/MT, beserta contoh kasus dan cara menggabungkannya."
 
-category: "PPh Orang Pribadi"
+category: "Pajak Pribadi & Keluarga"
 
 tags:
   - NPWP Istri

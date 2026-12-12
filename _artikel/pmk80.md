@@ -8,7 +8,8 @@ hero_accent: "Apakah Otomatis Bebas Pajak?"
 excerpt: "Panduan praktis fasilitas PPN/PPnBM tidak dipungut dan PPh ditanggung pemerintah untuk proyek pemerintah yang dibiayai hibah dan/atau pinjaman luar negeri."
 description: "Panduan PMK 80 Tahun 2024 mengenai fasilitas PPN atau PPN dan PPnBM tidak dipungut serta PPh ditanggung pemerintah untuk proyek pemerintah yang dibiayai hibah dan/atau pinjaman luar negeri. Dilengkapi cek cepat, panduan berdasarkan posisi, alur tindakan, konsekuensi, checklist dokumen, dan simulasi."
 
-category: "Hibah Luar Negeri"
+category: "PPN & Lintas Negara"
+date: 2026-08-26
 
 tags:
   - PMK 80 Tahun 2024

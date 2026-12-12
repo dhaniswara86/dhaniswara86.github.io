@@ -8,7 +8,8 @@ hero_accent: "Jangan sampai salah menentukan tarif."
 excerpt: "Tarif PPh Final jasa konstruksi dapat berbeda berdasarkan jenis layanan, kualifikasi usaha, dan sertifikasi penyedia jasa."
 description: "Panduan memahami jenis layanan, sertifikasi, tarif, dasar penghitungan, contoh kasus, pemotongan, penyetoran, dan pelaporan PPh Final jasa konstruksi."
 
-category: "PPh"
+category: "PPh Usaha"
+date: 2026-07-19
 
 tags:
   - PPh Final

@@ -8,7 +8,8 @@ hero_accent: "Tidak Kena Pajak."
 excerpt: "Tidak semua penghasilan langsung dikenai pajak. Kenali PTKP, tentukan status Anda, dan pahami siapa yang dapat menjadi tanggungan."
 description: "Panduan lengkap dan mudah memahami Penghasilan Tidak Kena Pajak (PTKP), status TK/K/K-I, tanggungan keluarga, serta hubungannya dengan PPh Pasal 21."
 
-category: "PPh Orang Pribadi"
+category: "Pajak Pribadi & Keluarga"
+date: 2026-09-12
 
 tags:
   - PTKP

@@ -8,7 +8,7 @@ hero_image_alt: "Kabayan sedang membaca panduan perpajakan digital"
 image: /assets/img/kabayan-membaca.webp
 excerpt: "Mulai 25 September 2026, Indonesia menerapkan mekanisme pemungutan PPN atas transaksi digital luar negeri melalui sistem pembayaran. Apa bedanya dengan PPN PMSE?"
 description: "Panduan SPP-TDLN berdasarkan PMK 49 Tahun 2026: objek, mekanisme pemungutan, perbandingan dengan PPN PMSE, simulasi, dan hak pengkreditan Pajak Masukan."
-category: "PPN"
+category: "PPN & Lintas Negara"
 tags:
   - SPP-TDLN
   - PPN

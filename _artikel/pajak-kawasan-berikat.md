@@ -3,7 +3,7 @@ layout: artikel-editorial
 title: "Pajak di Kawasan Berikat: Kapan PPN Terutang dan Kapan PPh Dipungut?"
 description: "Panduan komprehensif mengenai PPN dan PPh di Kawasan Berikat, mulai dari pemasukan barang, pengeluaran ke pasar domestik, ekspor, jasa, hingga saat terutang pajaknya."
 excerpt: "Kawasan Berikat bukan kawasan bebas pajak. Perlakuannya ditentukan oleh asal barang, tujuan pengeluaran, jenis transaksi, status para pihak, dan kelengkapan dokumen."
-category: "PPN"
+category: "PPN & Lintas Negara"
 author: "Angga Sukma Dhaniswara"
 date: 2026-09-10
 date_modified: 2026-09-10

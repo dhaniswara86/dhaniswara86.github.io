@@ -11,7 +11,8 @@ image: /assets/img/kabayan-bawaballpoint.webp
 excerpt: "Untuk menandatangani dokumen perpajakan di Coretax, Wajib Pajak membutuhkan tanda tangan elektronik yang valid."
 description: "Panduan memahami fungsi Kode Otorisasi DJP, tata cara pengajuan dan pengecekan masa berlaku."
 
-category: "Coretax"
+category: "Akun & Akses Coretax"
+date: 2026-08-18
 
 tags:
   - Coretax

@@ -8,7 +8,8 @@ hero_accent: "Atur ulang kata sandi dengan mudah."
 excerpt: "Gagal masuk Coretax karena lupa password? Gunakan fasilitas Lupa Kata Sandi untuk memperoleh tautan pengaturan ulang melalui email atau nomor gawai yang terdaftar."
 description: "Panduan singkat lupa password Coretax DJP, hal yang perlu disiapkan, perbedaan dengan aktivasi akun, dan panduan visual pengaturan ulang kata sandi."
 
-category: "Coretax"
+category: "Akun & Akses Coretax"
+date: 2026-08-18
 
 tags:
   - Coretax

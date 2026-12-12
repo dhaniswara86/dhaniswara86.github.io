@@ -8,7 +8,8 @@ hero_accent: "Layanan Coretax."
 excerpt: "Cari kode CTAS, nama layanan administrasi perpajakan, jangka waktu penyelesaian, dan dasar hukumnya dalam satu tabel."
 description: "Daftar kode CTAS, nama layanan administrasi perpajakan, jangka waktu penyelesaian, dan dasar hukum berdasarkan Lampiran II Daftar Layanan Administrasi."
 
-category: "Administrasi Pajak"
+category: "Layanan, Pembayaran & Sanksi"
+date: 2026-08-06
 
 tags:
   - Coretax

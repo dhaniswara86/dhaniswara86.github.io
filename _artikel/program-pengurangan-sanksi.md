@@ -5,7 +5,7 @@ hero_title: "Program Pengurangan Sanksi Administrasi (PSA)"
 hero_accent: "Panduan interaktif dan alur permohonan."
 excerpt: "Cari skema pengurangan sanksi, pilih periode yang sesuai, lalu ikuti alur pengajuan permohonan PSA."
 description: "Panduan interaktif pengurangan sanksi administratif dan alur pengajuan serta penyelesaian permohonan PSA."
-category: "Regulasi Pajak"
+category: "Layanan, Pembayaran & Sanksi"
 tags:
   - PMK 71 Tahun 2026
   - PMK 118 Tahun 2024

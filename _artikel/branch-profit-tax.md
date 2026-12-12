@@ -11,7 +11,7 @@ excerpt: Mengapa laba cabang perusahaan asing di Indonesia dapat dikenai pajak k
   Profit Tax.
 description: Panduan PPh Pasal 26 ayat (4), contoh penghitungan, pengecualian reinvestasi,
   dan administrasi BUT.
-category: Pajak Penghasilan
+category: "PPN & Lintas Negara"
 tags:
 - PPh Pasal 26
 - Branch Profit Tax

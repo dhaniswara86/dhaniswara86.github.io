@@ -12,7 +12,7 @@ permalink: /sertifikat-elektronik-pra-coretax-sp2dk.html
 date: 2026-08-31 20:00:00 +0700
 date_modified: 2026-08-31 20:00:00 +0700
 author: "Angga Sukma Dhaniswara"
-category: "Administrasi Perpajakan"
+category: "Akun & Akses Coretax"
 tags:
   - SP2DK
   - Sertifikat Elektronik

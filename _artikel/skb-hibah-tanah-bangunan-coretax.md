@@ -8,7 +8,7 @@ hero_accent: "Hibah Tanah dan/atau Bangunan."
 excerpt: "Syarat, ceklist, dan Tata Cara Pengajuan."
 description: "Panduan terbaru mengenai SKB PPh atas hibah tanah dan bangunan, pihak yang memenuhi syarat, dokumen, persyaratan Surat Keterangan Fiskal, pengajuan melalui Coretax, serta catatan khusus NPWP istri yang digabung dengan suami."
 
-category: "PPh"
+category: "Pajak Pribadi & Keluarga"
 
 tags:
   - SKB PPh

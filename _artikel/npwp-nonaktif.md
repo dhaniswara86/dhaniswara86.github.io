@@ -8,7 +8,8 @@ hero_accent: "Bisa Nonaktif?"
 excerpt: "Tidak semua orang yang berhenti bekerja otomatis bisa menonaktifkan NPWP. Kenali kriterianya, cara mengajukan lewat Coretax, kapan DJP menonaktifkan secara jabatan, dan cara mengaktifkannya kembali."
 description: "Panduan Wajib Pajak Nonaktif (dulu Non-Efektif/NE) berdasarkan PMK 81/2024 dan PER-7/PJ/2025: delapan kriteria, permohonan melalui Coretax DJP, jangka waktu 5 hari kerja, penetapan secara jabatan, penonaktifan massal NPWP istri, akibat status nonaktif, dan pengaktifan kembali."
 
-category: "KUP"
+category: "Pajak Pribadi & Keluarga"
+date: 2026-12-11
 
 tags:
   - NPWP Nonaktif
@@ -50,7 +51,7 @@ hero_stats:
 sidebar_note: "Nonaktif bukan berarti dihapus. NPWP tetap ada dan bisa diaktifkan kembali kapan saja Wajib Pajak kembali memenuhi syarat."
 
 custom_css:
-  - /assets/css/jasakonstruksi.css?v=20261211-1
+  - /assets/css/jasakonstruksi.css?v=20261211-2
   - /assets/css/npwp-nonaktif.css?v=20261211-3
 
 custom_js:

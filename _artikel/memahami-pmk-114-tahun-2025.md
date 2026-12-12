@@ -8,7 +8,8 @@ hero_accent: "Pahami perlakuan PPh dari sisi pemberi dan penerima."
 excerpt: "Panduan praktis memahami perlakuan Pajak Penghasilan atas bantuan, sumbangan, zakat atau sumbangan keagamaan wajib, serta harta hibahan berdasarkan PMK 114 Tahun 2025."
 description: "Ringkasan PMK 114 Tahun 2025 yang membahas biaya bagi pemberi, pengecualian objek PPh bagi penerima, batas sumbangan 5%, zakat wajib, pengalihan harta hibahan, bukti, dan kewajiban pelaporan."
 
-category: "Pajak Penghasilan"
+category: "PPh Usaha"
+date: 2026-09-06
 
 tags:
   - PMK 114 Tahun 2025

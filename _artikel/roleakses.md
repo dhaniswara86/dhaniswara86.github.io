@@ -12,7 +12,8 @@ image: /assets/img/kabayan-bawakunci.webp
 excerpt: "Memahami fungsi, impersonate dan PIC, perbedaan drafter dan signer, direktori role, serta permasalahan akses yang sering terjadi."
 description: "Panduan konseptual untuk memahami role akses, impersonate, PIC, drafter, signer, pembagian kewenangan, direktori role, dan permasalahan akses di Coretax."
 
-category: "Coretax"
+category: "Akun & Akses Coretax"
+date: 2026-08-18
 
 tags:
   - Coretax

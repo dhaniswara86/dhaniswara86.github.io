@@ -8,7 +8,7 @@ hero_accent: "Kapan surat kuasa dibutuhkan?"
 excerpt: "Memahami batas antara pegawai yang sekadar membantu atau memberikan keterangan dan orang yang benar-benar bertindak sebagai Kuasa Wajib Pajak."
 description: "Penjelasan sederhana mengenai Kuasa Wajib Pajak, perbedaan kuasa, wakil, dan pegawai, serta kapan Surat Kuasa Khusus dibutuhkan berdasarkan PMK 44 Tahun 2026 dan PMK 15 Tahun 2025."
 
-category: "Administrasi Pajak"
+category: "Layanan, Pembayaran & Sanksi"
 
 tags:
   - Kuasa Wajib Pajak

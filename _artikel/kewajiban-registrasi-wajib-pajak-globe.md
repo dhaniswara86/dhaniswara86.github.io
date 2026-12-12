@@ -12,7 +12,7 @@ permalink: /kewajiban-registrasi-wajib-pajak-globe.html
 date: 2026-09-22 08:00:00 +0700
 date_modified: 2026-09-23 08:30:00 +0700
 author: "Angga Sukma Dhaniswara"
-category: "Pajak Internasional"
+category: "PPN & Lintas Negara"
 tags:
   - GloBE
   - Pajak Minimum Global

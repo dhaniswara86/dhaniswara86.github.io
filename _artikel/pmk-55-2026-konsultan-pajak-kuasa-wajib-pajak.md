@@ -12,7 +12,7 @@ permalink: /pmk-55-2026-konsultan-pajak-kuasa-wajib-pajak.html
 date: 2026-09-01 08:00:00 +0700
 date_modified: 2026-09-01 14:45:00 +0700
 author: "Angga Sukma Dhaniswara"
-category: "Administrasi Pajak"
+category: "Layanan, Pembayaran & Sanksi"
 tags:
   - PMK 44 Tahun 2026
   - PMK 55 Tahun 2026

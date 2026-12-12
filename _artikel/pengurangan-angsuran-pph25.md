@@ -8,7 +8,8 @@ hero_accent: "Saat kondisi usaha berubah, angsuran dapat disesuaikan."
 excerpt: "Panduan terbaru pengajuan pengurangan angsuran PPh Pasal 25 berdasarkan PER-11/PJ/2025, lengkap dengan syarat 3 bulan, ambang 75%, checklist, formulir interaktif Kabayan, dan alur Coretax."
 description: "Panduan praktis pengurangan angsuran PPh Pasal 25 berdasarkan Pasal 119 PER-11/PJ/2025, termasuk syarat, penghitungan ambang 75%, kepatuhan SPT, tata cara Coretax, jangka waktu keputusan, checklist, dan formulir interaktif Kabayan."
 
-category: "PPh"
+category: "PPh Usaha"
+date: 2026-08-19
 
 tags:
   - PPh Pasal 25

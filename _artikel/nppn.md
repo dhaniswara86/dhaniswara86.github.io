@@ -8,7 +8,8 @@ hero_accent: "Penghasilan Neto."
 excerpt: "Cara Praktis menghitung penghasilan neto tanpa pembukuan. Syarat, cara hitung, batas waktu dan tata cara pemberitahuan."
 description: "Panduan praktis Norma Penghitungan Penghasilan Neto (NPPN), termasuk syarat penggunaan, batas peredaran bruto Rp4,8 miliar, pemberitahuan melalui Coretax DJP, pencarian persentase PER-17/PJ/2015, kalkulator NPPN, dan konsekuensi pembukuan."
 
-category: "PPh"
+category: "Pajak Pribadi & Keluarga"
+date: 2026-08-19
 
 tags:
   - NPPN
