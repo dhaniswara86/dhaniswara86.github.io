@@ -1800,7 +1800,27 @@
     @media(max-width:640px){.theme-option{min-height:42px;padding-inline:10px}}
     @media print{.theme-selector{display:none!important}}
 
+    /* Tabel biasa: artikel-editorial.css lama memasang min-width 680px pada semua tabel,
+       sehingga di HP tabel keluar layar. Biarkan tabel mengikuti lebar layar; bila tetap
+       terlalu lebar, tabel digeser di dalam kotaknya sendiri. */
+    @media(max-width:680px){
+      .article-body table{min-width:0!important;max-width:100%;-webkit-overflow-scrolling:touch}
+    }
+
     @media screen{
+    /* Baca juga di kluster ini */
+    .kluster-related{margin:40px 0 0;padding:24px 24px 20px;border:1px solid #dfe5ee;border-top:4px solid #0866d8;border-radius:18px;background:#f7faff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+    .kluster-related-kicker{margin:0!important;color:#0866d8!important;font-size:11px!important;font-weight:800;letter-spacing:.12em;text-transform:uppercase;line-height:1.4!important}
+    .kluster-related-title{margin:4px 0 14px!important;color:#101012!important;font-size:22px!important;font-weight:780;letter-spacing:-.03em;line-height:1.2!important}
+    .article-body .kluster-related-list{list-style:none;margin:0!important;padding:0!important}
+    .article-body .kluster-related-list li{margin:0!important;padding:0!important;border-top:1px solid #e3e8f0}
+    .article-body .kluster-related-list li::before,.article-body .kluster-related-list li::marker{content:none}
+    .article-body .kluster-related-list a{display:block;padding:12px 2px;color:#101012;font-size:16px;font-weight:650;line-height:1.4;text-decoration:none}
+    .article-body .kluster-related-list a:hover{color:#0866d8}
+    .kluster-related-start{display:inline-block;margin-right:8px;padding:2px 8px;border-radius:999px;background:#fff1b8;color:#6b4e00;font-size:10px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;vertical-align:2px}
+    .article-body a.kluster-related-all{display:inline-block;margin-top:10px;color:#0866d8;font-size:14px;font-weight:700;text-decoration:none}
+    @media print{.kluster-related{display:none!important}}
+
     /* ---------- MODE GELAP ---------- */
     :root[data-theme="dark"]{
       color-scheme:dark;
@@ -1874,6 +1894,18 @@
     :root[data-theme="dark"] .article-body th:not(.kb-keep-light *){background:#203850!important;color:#fff!important}
     :root[data-theme="dark"] .article-body td:not(.kb-keep-light *){border-bottom-color:#374354!important}
     :root[data-theme="dark"] .article-body tr:nth-child(even) td:not(.kb-keep-light *){background:#161f2c!important}
+    :root[data-theme="dark"] .article-body tbody tr:not(.kb-keep-light *){background:transparent}
+    :root[data-theme="dark"] .article-body tbody tr:not(.kb-keep-light *):hover td{background:#1c2634!important}
+
+    /* Baca juga di kluster ini */
+    :root[data-theme="dark"] .kluster-related{background:#151d29;border-color:#374354;border-top-color:#83b5ff}
+    :root[data-theme="dark"] .kluster-related-kicker{color:#83b5ff!important}
+    :root[data-theme="dark"] .kluster-related-title{color:#f6f3ec!important}
+    :root[data-theme="dark"] .article-body .kluster-related-list li{border-top-color:#2a3444}
+    :root[data-theme="dark"] .article-body .kluster-related-list a{color:#e3e9f2}
+    :root[data-theme="dark"] .article-body .kluster-related-list a:hover{color:#83b5ff}
+    :root[data-theme="dark"] .kluster-related-start{background:#4a3d12;color:#ffd968}
+    :root[data-theme="dark"] .article-body a.kluster-related-all{color:#83b5ff}
 
     /* Sidebar / daftar isi */
     :root[data-theme="dark"] .toc-kicker{color:#aebbd0}
@@ -2060,6 +2092,35 @@
               <div class="article-updated">
                 Terakhir diperbarui: {{ page.date_modified | date: "%-d-%m-%Y" }}
               </div>
+            {% endif %}
+
+            {% comment %} Baca juga di kluster ini: diisi otomatis dari artikel dengan category yang sama (lihat _data/kluster.yml). {% endcomment %}
+            {% assign kluster_now = site.data.kluster | where: "name", page.category | first %}
+            {% if kluster_now %}
+              {% assign kluster_docs = site.artikel | where: "category", page.category | sort: "date" | reverse %}
+              {% assign kluster_shown = 0 %}
+              {% if kluster_docs.size > 1 %}
+                <nav class="kluster-related" aria-label="Artikel lain di kluster {{ kluster_now.name }}">
+                  <p class="kluster-related-kicker">Baca juga di kluster ini</p>
+                  <p class="kluster-related-title">{{ kluster_now.name }}</p>
+                  <ul class="kluster-related-list">
+                    {% for doc in kluster_docs %}
+                      {% if doc.slug == kluster_now.pintu_masuk and doc.url != page.url %}
+                        <li><a class="kluster-related-link" href="{{ doc.url | relative_url }}"><span class="kluster-related-start">Mulai di sini</span>{{ doc.title }}</a></li>
+                        {% assign kluster_shown = kluster_shown | plus: 1 %}
+                      {% endif %}
+                    {% endfor %}
+                    {% for doc in kluster_docs %}
+                      {% if kluster_shown >= 5 %}{% break %}{% endif %}
+                      {% if doc.url != page.url and doc.slug != kluster_now.pintu_masuk %}
+                        <li><a class="kluster-related-link" href="{{ doc.url | relative_url }}">{{ doc.title }}</a></li>
+                        {% assign kluster_shown = kluster_shown | plus: 1 %}
+                      {% endif %}
+                    {% endfor %}
+                  </ul>
+                  <a class="kluster-related-all" href="{{ '/artikel.html' | relative_url }}#{{ kluster_now.slug }}">Lihat semua artikel {{ kluster_now.name }} →</a>
+                </nav>
+              {% endif %}
             {% endif %}
           </div>
 
