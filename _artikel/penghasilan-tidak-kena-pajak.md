@@ -1,9 +1,9 @@
 ---
 layout: artikel-editorial
 
-title: "Penghasilan Tidak Kena Pajak (PTKP): Status, Tanggungan, dan Cara Menentukannya"
-hero_title: "Penghasilan"
-hero_accent: "Tidak Kena Pajak."
+title: "Memahami Penghasilan Tidak Kena Pajak"
+hero_title: "Memahami"
+hero_accent: "Penghasilan Tidak Kena Pajak."
 
 excerpt: "Tidak semua penghasilan langsung dikenai pajak. Kenali PTKP, tentukan status Anda, dan pahami siapa yang dapat menjadi tanggungan."
 description: "Panduan lengkap dan mudah memahami Penghasilan Tidak Kena Pajak (PTKP), status TK/K/K-I, tanggungan keluarga, serta hubungannya dengan PPh Pasal 21."
@@ -22,7 +22,7 @@ tags:
   - SPT Tahunan
 
 author: "Angga Sukma Dhaniswara"
-date_modified: 2026-09-12
+date_modified: 2026-12-12
 reading_time: "12 menit baca"
 legal_basis: "UU PPh s.t.d.t.d. UU HPP, PMK 101/2016, PP 58/2023, dan PMK 168/2023"
 
@@ -44,7 +44,7 @@ hero_stats:
     label: "Tanggungan yang diperhitungkan"
 
 custom_css:
-  - /assets/css/ptkp.css?v=20260912-2
+  - /assets/css/ptkp.css?v=20261212-1
 
 custom_js:
   - /assets/js/ptkp.js?v=20260912-2
