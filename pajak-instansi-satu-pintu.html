@@ -3203,6 +3203,60 @@ footer{
 @media print{.kx-stepper{display:none!important}}
 
 </style>
+<style id="kabayan-ux-20261212">
+/* ===== UX: pertanyaan vs informasi — 12 Desember 2026 ===== */
+
+/* Lencana status di label pertanyaan */
+.kx-q-badge{display:inline-flex;align-items:center;gap:4px;margin-left:8px;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;line-height:1.5;vertical-align:middle;white-space:nowrap}
+.kx-q-todo .kx-q-badge{background:#fff4d6;color:#8a5a00}
+.kx-q-done .kx-q-badge{background:#e6f5ec;color:#1d6b3d}
+.kx-q-default .kx-q-badge{background:#eef2f7;color:#5f6b7a}
+:root[data-theme="dark"] .kx-q-todo .kx-q-badge{background:#4a3a12;color:#ffd978}
+:root[data-theme="dark"] .kx-q-done .kx-q-badge{background:#163524;color:#9fe0b8}
+:root[data-theme="dark"] .kx-q-default .kx-q-badge{background:#263142;color:#b8c4d4}
+
+/* Kolom yang belum dijawab diberi sorotan */
+.kx-q-todo select,.kx-q-todo input:not([type="checkbox"]):not([type="radio"]){border-color:#e0a800!important;box-shadow:0 0 0 3px rgba(240,180,41,.18)!important}
+.kx-q-todo .money-wrap{border-color:#e0a800!important;box-shadow:0 0 0 3px rgba(240,180,41,.18)!important}
+
+/* Penghitung pertanyaan di dekat tombol */
+.kx-q-counter{flex:1 1 100%;order:-1;margin:0 0 4px;font-size:13px;font-weight:650;color:#8a5a00}
+.kx-q-counter.is-ready{color:#1d6b3d}
+:root[data-theme="dark"] .kx-q-counter{color:#ffd978}
+:root[data-theme="dark"] .kx-q-counter.is-ready{color:#9fe0b8}
+.action-row{flex-wrap:wrap}
+@media(min-width:641px){.action-row:has(.kx-q-counter){grid-template-columns:none!important;display:flex!important}}
+
+/* Kotak informasi/hasil otomatis: tidak menyerupai kolom isian */
+.pph-preview,.dpp-preview,.pph-suggestion{position:relative;border:0!important;border-left:3px solid var(--kab-blue,#0b5bd3)!important;border-radius:10px!important;background:#eef5ff!important;box-shadow:none!important;padding:12px 14px 12px 14px!important;color:#24364f!important}
+.pph-preview::before,.dpp-preview::before,.pph-suggestion::before{content:"Dihitung otomatis";display:block;margin-bottom:4px;font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--kab-blue,#0b5bd3)}
+.pph-suggestion::before{content:"Info"}
+:root[data-theme="dark"] .pph-preview,:root[data-theme="dark"] .dpp-preview,:root[data-theme="dark"] .pph-suggestion{background:#14243d!important;color:#d6e2f2!important;border-left-color:#4d8ef7!important}
+:root[data-theme="dark"] .pph-preview::before,:root[data-theme="dark"] .dpp-preview::before,:root[data-theme="dark"] .pph-suggestion::before{color:#8fb6ff}
+
+/* Catatan tahap dan label hero: teks biasa, bukan tombol */
+.wizard-stage-note{display:block!important;margin-top:8px!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;font-size:13px!important;font-weight:500!important;color:#5f6b7a!important}
+.wizard-stage-note::before{display:none!important}
+:root[data-theme="dark"] .wizard-stage-note{color:#9aa8bb!important}
+.hero-pill{border:0!important;background:none!important;box-shadow:none!important;padding:0 10px 0 0!important;cursor:default}
+
+/* Panel opsional ditandai jelas */
+.kx-optional-tag{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;background:#eef2f7;color:#5f6b7a;font-size:11px;font-weight:700;vertical-align:middle}
+:root[data-theme="dark"] .kx-optional-tag{background:#263142;color:#b8c4d4}
+
+
+/* Navigasi tahap di desktop: Kembali kecil, Lanjutkan lebar */
+@media(min-width:641px){
+  .action-row{display:flex!important;align-items:center!important;gap:12px!important}
+  .action-row .button{width:auto!important}
+  .action-row .wizard-back{flex:0 0 auto!important;min-width:120px}
+  .action-row .wizard-next,.action-row .wizard-submit{flex:1 1 auto!important}
+  .action-row #resetButton{flex:0 0 auto!important}
+}
+:root[data-theme="dark"] .action-row .wizard-back{background:#1f2937!important;color:#e6edf5!important;border:1px solid #3a475b!important}
+.integrated-detail-panel>p,.conditional-panel>p{font-size:14px!important;line-height:1.55!important}
+:root[data-theme="dark"] .kx-q-todo select,:root[data-theme="dark"] .kx-q-todo input:not([type="checkbox"]):not([type="radio"]),:root[data-theme="dark"] .kx-q-todo .money-wrap{border-color:#e0a800!important}
+</style>
 </head>
 <body id="top">
 
@@ -3319,8 +3373,8 @@ footer{
 </div>
 </div>
 <div class="pph-suggestion" id="pphSuggestion">Pilih nama barang atau jasa. Sistem akan memetakan transaksi secara otomatis.</div>
-</div><div class="conditional-panel field-full" hidden="" id="transactionNaturePanel"><h3>Rincian substansi transaksi</h3><p class="conditional-description" id="transactionNatureText">Pilih fakta yang paling sesuai dengan kontrak atau tagihan.</p><div class="field"><label for="transactionNature">Karakter transaksi <span class="required">*</span></label><select class="select-control" id="transactionNature"><option value="">Pilih karakter transaksi</option></select></div></div><div class="conditional-panel field-full integrated-detail-panel" hidden="" id="pphServicePanel"><h3>Rincian nilai jasa</h3><p>Digunakan bersama untuk menentukan dasar PPh; nilai PPN tetap dihitung dari transaksi yang sama.</p><div class="pph-grid">
-<div class="field pph-full"><label for="pphServiceCostStatus">Komponen langsung didukung bukti?</label><select class="select-control" id="pphServiceCostStatus"><option value="full">Tidak; gunakan seluruh nilai sebelum PPN</option><option value="documented">Ya; kurangi komponen yang didukung bukti</option></select></div>
+</div><div class="conditional-panel field-full" hidden="" id="transactionNaturePanel"><h3>Rincian substansi transaksi</h3><p class="conditional-description" id="transactionNatureText">Pilih satu jawaban yang paling sesuai dengan kontrak atau tagihan.</p><div class="field"><label for="transactionNature">Karakter transaksi <span class="required">*</span></label><select class="select-control" id="transactionNature"><option value="">Pilih karakter transaksi</option></select></div></div><div class="conditional-panel field-full integrated-detail-panel" hidden="" id="pphServicePanel"><h3>Rincian nilai jasa <span class="kx-optional-tag">Opsional</span></h3><p>Umumnya tidak perlu diubah. Pilih “Ya” hanya jika tagihan memisahkan biaya material, upah, atau pembayaran ke pihak ketiga yang ada buktinya, karena bagian itu tidak dipotong PPh.</p><div class="pph-grid">
+<div class="field pph-full"><label for="pphServiceCostStatus">Apakah tagihan memisahkan biaya material, upah, atau pihak ketiga yang ada buktinya?</label><select class="select-control" id="pphServiceCostStatus"><option value="full">Tidak — seluruh nilai adalah imbalan jasa (paling umum)</option><option value="documented">Ya — ada rincian biaya yang didukung bukti</option></select></div>
 <div class="field" hidden="" id="pphMaterialField"><label for="pphMaterialCost">Material/barang</label><div class="money-wrap"><span class="money-prefix">Rp</span><input class="control money-input" id="pphMaterialCost" inputmode="numeric" placeholder="0"/></div></div>
 <div class="field" hidden="" id="pphLaborField"><label for="pphLaborCost">Upah tenaga kerja</label><div class="money-wrap"><span class="money-prefix">Rp</span><input class="control money-input" id="pphLaborCost" inputmode="numeric" placeholder="0"/></div></div>
 <div class="field" hidden="" id="pphThirdPartyField"><label for="pphThirdPartyCost">Pembayaran pihak ketiga</label><div class="money-wrap"><span class="money-prefix">Rp</span><input class="control money-input" id="pphThirdPartyCost" inputmode="numeric" placeholder="0"/></div></div>
@@ -3403,6 +3457,7 @@ footer{
 <option value="yes">Ya, instansi merupakan PKP</option>
 <option value="no">Tidak, instansi bukan PKP</option>
 </select>
+<span class="hint">Tidak mengubah kewajiban menyetor PPN; hanya menentukan cara melapor (SPT Masa PPN bila instansi PKP, cukup setor bila bukan PKP).</span>
 </div>
 </div></div></section><section class="wizard-stage" data-wizard-stage="payment" id="wizardStagePayment"><header class="wizard-stage-head"><div class="wizard-stage-copy"><span class="wizard-stage-kicker">Tahap 3</span><h3>Cara pembayaran</h3><p>Tentukan mekanisme pembayaran dan apakah transaksi merupakan bagian dari transaksi yang sama.</p><span class="wizard-stage-note">Tahap ini menguji mekanisme pembayaran dan pemecahan transaksi.</span></div><div aria-hidden="true" class="wizard-stage-visual visual-payment"><div class="visual-grid"></div><span class="visual-chip">Pembayaran</span><div class="flow"></div><span class="dot one"></span><span class="dot two"></span><span class="dot three"></span><div class="visual-card left">LS / UP</div><div class="visual-card right">INAPROC</div></div></header><div class="wizard-stage-error" data-wizard-error="" hidden="" role="alert"></div><div class="wizard-stage-grid"><div class="field field-full" id="paymentMethodField">
 <label class="question-blue" for="paymentMethod">
@@ -6734,7 +6789,7 @@ footer{
       function review(title,lead,baseAmount=base()){return res({status:'review',badge:'Perlu telaah',title,lead,tax:'Belum ditentukan',base:baseAmount,rate:'—',amount:0,reasons:['Fakta atau dokumen belum cukup untuk menetapkan PPh secara aman.'],actions:['Lengkapi dan verifikasi dokumen transaksi, lalu ulangi simulasi.'],note:'Kabayan tidak memaksakan pasal atau tarif ketika klasifikasi belum cukup jelas.'})}
       function validate(){ const errors=[],t=type.value,rawV=rawVendorType(),v=effectiveVendorType(); if(!t)errors.push('Nama barang/jasa belum menghasilkan klasifikasi PPh. Lengkapi rincian transaksi yang muncul.');if(rawV==='individual'&&taxId.value==='invalid'&&!['service_professional','service_maintenance','service_catering','construction','shipping_domestic','air_charter_domestic','shipping_air_foreign','rent_vehicle_with_driver','rent_machine_with_operator','foreign_service'].includes(t))errors.push('Bukti potong tidak dapat dibuat tanpa NPWP atau NIK valid.');if(rawV==='entity'&&taxId.value==='invalid')errors.push('Instansi perlu memastikan rekanan badan menyerahkan NPWP sebelum memproses tagihan.');if(!rawV)errors.push('Pilih bentuk rekanan.');if(!paymentMethod.value)errors.push('Pilih cara pembayaran.');if(goods(t)&&!getRadioValue('splitStatus'))errors.push('Tentukan apakah transaksi merupakan bagian dari transaksi yang lebih besar.');if(rawV&&rawV!=='foreign'&&!taxId.value)errors.push('Pilih kondisi NPWP/NIK penerima penghasilan.');if(t==='construction'&&(!constructionType.value||!constructionCertificate.value))errors.push('Lengkapi klasifikasi jasa konstruksi.');if(rentWithService(t)){if(!rentalSeparation.value)errors.push('Tentukan pemisahan sewa dan jasa.');if(rentalSeparation.value==='separated'){if(money(rentalAsset)<=0||money(rentalService)<=0)errors.push('Masukkan nilai sewa dan jasa.');if(Math.abs(money(rentalAsset)+money(rentalService)-base())>1)errors.push('Jumlah sewa dan jasa harus sama dengan DPP/nilai sebelum PPN.')}}if(t==='property_transfer'&&(!propertyType.value||!propertyBasis.value))errors.push('Lengkapi klasifikasi pengalihan tanah/bangunan.');if((v==='foreign'||t==='foreign_service')&&!foreignIncome.value)errors.push('Pilih karakter penghasilan luar negeri.');if(treatyDocument.value==='yes'&&(Number(treatyRate.value)<0||Number(treatyRate.value)>20||treatyRate.value===''))errors.push('Masukkan tarif P3B 0% sampai 20%.');if(servicePanel.hidden===false&&serviceCostStatus.value==='documented'&&excluded()>=base())errors.push('Komponen langsung harus lebih kecil dari DPP/nilai sebelum PPN.');if(errors.length){showToast(errors[0]);return false}return true}
       function evaluate(vatResult){currentVatResult=vatResult;const t=type.value,v=effectiveVendorType(),pay=paymentMethod.value,b=base();if(skb.value==='uncertain'||turnover.value==='uncertain'||below500.value==='uncertain')return review('Dokumen fasilitas PPh belum dapat digunakan.','Ruang lingkup, masa berlaku, atau kelayakan dokumen belum diverifikasi.',b);if(below500.value==='yes'&&v==='individual'&&umkmEligible(t,v))return res({badge:'PPh nihil',title:'Instansi tidak memotong atau memungut PPh.',lead:'Penerima orang pribadi menyerahkan pernyataan omzet kumulatif belum Rp500 juta.',tax:'PPh Final omzet tertentu — nihil',base:b,rate:'0%',amount:0,reasons:['Transaksi diklasifikasikan sebagai penghasilan usaha yang dapat menggunakan skema omzet tertentu.'],actions:['Terbitkan bukti potong/pungut nihil dan simpan pernyataan omzet.'],note:'Tidak berlaku untuk pekerjaan bebas dan penghasilan final khusus.'});if(skb.value==='yes')return res({badge:'SKB berlaku',title:'Instansi tidak memotong atau memungut PPh.',lead:'SKB dinyatakan berlaku dan mencakup transaksi ini.',tax:'PPh nihil berdasarkan SKB',base:b,rate:'0%',amount:0,reasons:['Identitas, jenis pajak, transaksi, dan masa berlaku SKB telah dikonfirmasi.'],actions:['Simpan dan cocokkan SKB dengan dokumen pembayaran.'],note:'SKB hanya berlaku dalam ruang lingkupnya.'});if(turnover.value==='yes'&&umkmEligible(t,v)){const tax=b*.005;return res({badge:'PPh Final 0,5%',title:'Instansi memotong atau memungut PPh Final 0,5%.',lead:'Surat Keterangan omzet tertentu dinyatakan valid dan transaksi memenuhi syarat.',tax:'PPh Final Pasal 4 ayat (2)',base:b,rate:'0,5%',amount:tax,reasons:['Skema omzet tertentu digunakan menggantikan pemotongan PPh umum atas transaksi yang memenuhi syarat.'],actions:[`Potong/pungut ${fmt(tax)} dan terbitkan bukti.`],note:'Kelayakan subjek, omzet, masa transisi, dan pilihan tarif umum harus telah diverifikasi.'})}if(pay==='sip_up'&&(goods(t)||ordinaryService(t)||pureRent(t)||rentWithService(t)||['construction','rent_land_building','property_transfer','shipping_domestic','air_charter_domestic','shipping_air_foreign'].includes(t))){const tax=b*.005;return res({badge:'Dipungut Pihak Lain',title:'Pihak Lain memungut PPh Pasal 22 sebesar 0,5%.',lead:'Pembayaran UP dilakukan melalui Pihak Lain dalam sistem pengadaan.',tax:'PPh Pasal 22 oleh Pihak Lain',base:b,rate:'0,5%',amount:tax,reasons:['Mekanisme UP melalui Pihak Lain dipilih.'],actions:[`Pastikan sistem memungut ${fmt(tax)} dan instansi tidak memungut kembali.`],note:'Untuk penghasilan final, perlakuan pelunasan dan kemungkinan selisih mengikuti ketentuan transaksi yang bersangkutan.'})}if(t==='construction'){const r=constructionRate();if(r.review)return review('Tarif jasa konstruksi belum dapat ditetapkan.',r.review,b);const tax=b*r.rate;return res({badge:'PPh Final konstruksi',title:'Instansi memotong PPh Final jasa konstruksi.',lead:'Tarif mengikuti jenis layanan dan SBU/SKK penyedia.',tax:'PPh Final Pasal 4 ayat (2)',base:b,rate:r.label,amount:tax,reasons:[`Jenis layanan: ${constructionType.options[constructionType.selectedIndex].text}.`,`Dokumen: ${constructionCertificate.options[constructionCertificate.selectedIndex].text}.`],actions:[`Potong ${fmt(tax)} dan terbitkan bukti potong.`],note:'Pastikan SBU/SKK sesuai dan berlaku saat transaksi.'})}if(t==='rent_land_building'){const tax=b*.10;return res({badge:'PPh Final sewa',title:'Instansi memotong PPh Final 10%.',lead:'Pembayaran merupakan sewa tanah dan/atau bangunan.',tax:'PPh Final Pasal 4 ayat (2)',base:b,rate:'10%',amount:tax,reasons:['Objek sewa berupa tanah dan/atau bangunan.'],actions:[`Potong ${fmt(tax)}.`],note:'Jumlah bruto mencakup biaya terkait persewaan sesuai ketentuan.'})}if(['shipping_domestic','air_charter_domestic','shipping_air_foreign'].includes(t)){const map={shipping_domestic:[.012,'1,2%','PPh Pasal 15 Final'],air_charter_domestic:[.018,'1,8%','PPh Pasal 15 tidak final'],shipping_air_foreign:[.0264,'2,64%','PPh Pasal 15 Final']};const [rate,label,name]=map[t],tax=b*rate;return res({badge:'PPh Pasal 15',title:'Instansi memotong PPh Pasal 15.',lead:'Tarif mengikuti jenis usaha pelayaran/penerbangan.',tax:name,base:b,rate:label,amount:tax,reasons:[`Jenis belanja otomatis: ${type.options[type.selectedIndex].text}.`],actions:[`Potong ${fmt(tax)}.`],note:'Pastikan substansi transaksi sesuai definisi pelayaran atau charter.'})}if(v==='foreign'||t==='foreign_service'){if(foreignIncome.value==='goods')return review('Pembelian barang luar negeri tidak otomatis dipotong PPh Pasal 26.','Periksa importir, PIB, PPh Pasal 22 Impor, serta unsur jasa/lisensi.',b);if(['shipping_air','business_profit_other'].includes(foreignIncome.value))return review('PPh luar negeri memerlukan uji BUT dan P3B.','Karakter penghasilan tidak aman dihitung otomatis.',b);if(treatyDocument.value==='uncertain')return review('Tarif P3B belum dapat ditetapkan.','Dokumen DGT, beneficial owner, dan pasal P3B belum diverifikasi.',b);const rate=treatyDocument.value==='yes'?Number(treatyRate.value)/100:.20,tax=b*rate;return res({badge:treatyDocument.value==='yes'?'Simulasi P3B':'PPh Pasal 26',title:`Instansi memotong PPh sebesar ${rate*100}%.`,lead:'Penerima merupakan Wajib Pajak luar negeri non-BUT.',tax:'PPh Pasal 26/P3B',base:b,rate:`${rate*100}%`,amount:tax,reasons:[`Karakter penghasilan: ${foreignIncome.options[foreignIncome.selectedIndex].text}.`],actions:[`Potong ${fmt(tax)} setelah verifikasi dokumen.`],note:'Pembelian barang murni dan laba usaha telah dipisahkan ke jalur telaah.'})}if(t==='property_transfer'){if(propertyBasis.value!=='yes')return review('Dasar nilai pengalihan belum terkonfirmasi.','Cocokkan nilai dengan dokumen resmi.',b);if(propertyType.value==='general'){const tax=b*.025;return res({badge:'PPh Final pengalihan',title:'Instansi memungut PPh Final 2,5%.',lead:'Pengalihan biasa kepada pemerintah.',tax:'PPh Final Pasal 4 ayat (2)',base:b,rate:'2,5%',amount:tax,reasons:['Kategori pengalihan biasa.'],actions:[`Pungut ${fmt(tax)}.`],note:'Dasar mengikuti nilai yang ditentukan sesuai dokumen pengalihan.'})}if(propertyType.value==='simple'){if(propertySpecial.value!=='yes')return review('Tarif 1% belum dapat digunakan.','Syarat rumah sederhana/rusun sederhana belum diverifikasi.',b);const tax=b*.01;return res({badge:'PPh Final pengalihan',title:'Instansi memungut PPh Final 1%.',lead:'Kategori khusus telah diverifikasi.',tax:'PPh Final Pasal 4 ayat (2)',base:b,rate:'1%',amount:tax,reasons:['Kategori rumah sederhana/rusun sederhana terpenuhi.'],actions:[`Pungut ${fmt(tax)}.`],note:'Simpan dokumen pembuktian kategori.'})}if(propertyType.value==='public_interest'&&propertySpecial.value==='yes')return res({badge:'Tarif 0%',title:'PPh Final pengalihan bertarif 0%.',lead:'Pengadaan tanah kepentingan umum memenuhi persyaratan.',tax:'PPh Final Pasal 4 ayat (2)',base:b,rate:'0%',amount:0,reasons:['Syarat kategori tarif 0% telah diverifikasi.'],actions:['Simpan dokumen pengadaan tanah.'],note:'Tarif 0% tidak berlaku untuk setiap pembelian tanah.'});return review('Pengecualian atau tarif khusus belum dapat digunakan.','Verifikasi syarat substantif dan SKB bila dipersyaratkan.',b)}if(t==='mixed_contract')return review('Kontrak campuran harus diuji per komponen.','Pisahkan nilai barang, jasa, sewa, royalti, atau konstruksi.',b);if(goods(t)){if(paymentMethod.value==='government_card'||['goods_fuel_utilities','goods_bos','goods_rice'].includes(t))return res({badge:'PPh 22 tidak dipungut',title:'Instansi tidak memungut PPh Pasal 22.',lead:'Transaksi termasuk pengecualian.',tax:'PPh Pasal 22',base:b,rate:'0%',amount:0,reasons:[paymentMethod.value==='government_card'?'Dibayar dengan kartu kredit pemerintah.':'Jenis barang/sumber dana termasuk pengecualian.'],actions:['Simpan bukti transaksi dan dasar pengecualian.'],note:'Pastikan kondisi pengecualian benar-benar terpenuhi.'});const actual=getRadioValue('splitStatus')==='yes'?parseRupiah(actualTransactionInput.value):b;if(b<=2000000&&actual<=2000000)return res({badge:'Transaksi ≤ Rp2 juta',title:'Instansi tidak memungut PPh Pasal 22.',lead:'Nilai pembayaran dan seluruh transaksi paling banyak Rp2 juta sebelum PPN.',tax:'PPh Pasal 22',base:b,rate:'0%',amount:0,reasons:[`Pembayaran ${fmt(b)}.`,`Seluruh transaksi ${fmt(actual)}.`],actions:['Simpan dokumen yang membuktikan nilai transaksi.'],note:'Batas tidak berlaku bila transaksi sebenarnya melebihi Rp2 juta.'});const m=multiplier('pph22');if(m===null)return review('Jumlah PPh Pasal 22 belum dapat ditetapkan.','NPWP/NIK belum diverifikasi.',b);const tax=b*.015*m;return res({badge:'Wajib dipungut',title:'Instansi memungut PPh Pasal 22.',lead:'Pengecualian tidak terpenuhi.',tax:'PPh Pasal 22',base:b,rate:m===2?'3%':'1,5%',amount:tax,reasons:[m===2?'Penerima tidak memiliki identitas pajak yang dapat digunakan.':'Identitas pajak valid.'],actions:[`Pungut ${fmt(tax)}.`],note:'PPh termin dihitung atas pembayaran termin sebelum PPN.'})}if(pureRent(t)){const m=multiplier('pph23');if(m===null)return review('PPh sewa belum dapat ditetapkan.','NPWP/NIK belum diverifikasi.',b);const tax=b*.02*m;return res({badge:'Wajib dipotong',title:'Instansi memotong PPh Pasal 23 atas sewa harta.',lead:'Objek utama adalah hak menggunakan harta selain tanah/bangunan.',tax:'PPh Pasal 23',base:b,rate:m===2?'4%':'2%',amount:tax,reasons:['Sewa harta selain tanah/bangunan.'],actions:[`Potong ${fmt(tax)}.`],note:'Sewa guna usaha dengan hak opsi dan kontrak yang substansinya jasa perlu diuji terpisah.'})}if(rentWithService(t)){if(rentalSeparation.value!=='separated')return review('Sewa dan jasa belum dipisahkan.','Nilai tidak boleh langsung dianggap seluruhnya sewa atau jasa.',b);const rb=money(rentalAsset),sb=money(rentalService),m23=multiplier('pph23');if(m23===null)return review('Jumlah PPh belum dapat ditetapkan.','NPWP/NIK belum diverifikasi.',b);const rentTax=rb*.02*m23;let serviceTax,serviceName,serviceRate;if(v==='individual'){const dpp=sb*.5,m21=multiplier('pph21');if(m21===null)return review('PPh jasa pengemudi/operator belum dapat ditetapkan.','NPWP/NIK belum diverifikasi.',sb*.5);serviceTax=progressive(dpp)*m21;serviceName='PPh Pasal 21';serviceRate=m21===1.2?'Pasal 17 × 50% bruto +20%':'Pasal 17 × 50% bruto'}else{serviceTax=sb*.02*m23;serviceName='PPh Pasal 23';serviceRate=m23===2?'4%':'2%'}const total=rentTax+serviceTax;return res({badge:'Sewa dan jasa dipisahkan',title:'Instansi memotong PPh atas setiap komponen.',lead:'Komponen sewa dan jasa diuji terpisah.',tax:v==='individual'?'PPh Pasal 23 + PPh Pasal 21':'PPh Pasal 23',base:b,rate:`Sewa ${m23===2?'4%':'2%'}; jasa ${serviceRate}`,amount:total,reasons:[`Sewa ${fmt(rb)}: ${fmt(rentTax)}.`,`Jasa ${fmt(sb)} (${serviceName}): ${fmt(serviceTax)}.`],actions:[`Potong total ${fmt(total)} dan terbitkan bukti sesuai jenis pajak.`],note:'Pemisahan harus didukung kontrak dan tagihan.'})}if(t==='rent_ship_aircraft')return review('Sewa kapal/pesawat perlu klasifikasi.','Uji apakah sewa murni, charter, jasa angkutan, PPh Pasal 15, atau P3B.',b);if(t==='royalty'){const m=multiplier('pph23');if(m===null)return review('PPh royalti belum dapat ditetapkan.','NPWP/NIK belum diverifikasi.',b);const tax=b*.15*m;return res({badge:'Wajib dipotong',title:'Instansi memotong PPh Pasal 23 atas royalti.',lead:'Pembayaran merupakan royalti/lisensi hak dalam negeri.',tax:'PPh Pasal 23',base:b,rate:m===2?'30%':'15%',amount:tax,reasons:['Penghasilan diklasifikasikan sebagai royalti.'],actions:[`Potong ${fmt(tax)}.`],note:'Software, SaaS, cloud, dan implementasi dapat memerlukan pemisahan.'})}if(t==='prize_lottery'){const tax=b*.25;return res({badge:'PPh Final hadiah undian',title:'Potong/pungut PPh Final 25%.',lead:'Penghasilan berupa hadiah undian.',tax:'PPh Final Pasal 4 ayat (2)',base:b,rate:'25%',amount:tax,reasons:['Jenis hadiah adalah undian.'],actions:[`Potong/pungut ${fmt(tax)}.`],note:'Hadiah kegiatan menggunakan jalur berbeda.'})}if(t==='prize_activity_individual'){if(v!=='individual')return review('Penerima hadiah tidak sesuai klasifikasi.','Kategori ini khusus orang pribadi peserta kegiatan.',b);const m=multiplier('pph21');if(m===null)return review('PPh hadiah belum dapat ditetapkan.','NPWP/NIK belum diverifikasi.',b);const tax=progressive(b)*m;return res({badge:'PPh Pasal 21',title:'Instansi memotong PPh Pasal 21 atas hadiah kegiatan.',lead:'Tarif progresif diterapkan atas seluruh bruto.',tax:'PPh Pasal 21 peserta kegiatan',base:b,rate:m===1.2?'Pasal 17 +20%':'Tarif Pasal 17',amount:tax,reasons:['Penerima orang pribadi peserta kegiatan.'],actions:[`Potong ${fmt(tax)}.`],note:'Hadiah undian menggunakan PPh Final 25%.'})}if(t==='prize_entity'){if(v!=='entity')return review('Penerima hadiah tidak sesuai klasifikasi.','Kategori ini ditujukan kepada badan.',b);const m=multiplier('pph23');if(m===null)return review('PPh hadiah belum dapat ditetapkan.','NPWP/NIK belum diverifikasi.',b);const tax=b*.15*m;return res({badge:'PPh Pasal 23',title:'Instansi memotong PPh Pasal 23 atas hadiah kepada badan.',lead:'Hadiah tidak termasuk penghasilan yang telah dipotong PPh Pasal 21.',tax:'PPh Pasal 23',base:b,rate:m===2?'30%':'15%',amount:tax,reasons:['Penerima merupakan badan dalam negeri/BUT.'],actions:[`Potong ${fmt(tax)}.`],note:'Hadiah undian menggunakan PPh Final 25%.'})}if(ordinaryService(t)){const g=gross(),ex=excluded();if(v==='individual'){const dpp=g*.5,m=multiplier('pph21');if(m===null)return review('PPh Pasal 21 belum dapat ditetapkan.','NPWP/NIK belum diverifikasi.',dpp);const tax=progressive(dpp)*m;return res({badge:'Wajib dipotong',title:'Instansi memotong PPh Pasal 21.',lead:'Jasa diberikan oleh orang pribadi sebagai bukan pegawai.',tax:'PPh Pasal 21 bukan pegawai',base:dpp,rate:m===1.2?'Pasal 17 × 50% bruto +20%':'Pasal 17 × 50% bruto',amount:tax,reasons:[`Jumlah bruto jasa ${fmt(g)}.`,ex?`Komponen didukung bukti dikeluarkan ${fmt(ex)}.`:'Seluruh pembayaran sebelum PPN digunakan.'],actions:[`Potong ${fmt(tax)}.`],note:'Katering menggunakan seluruh pembayaran; pengurangan jasa lain harus didukung bukti.'})}const m=multiplier('pph23');if(m===null)return review('PPh Pasal 23 belum dapat ditetapkan.','NPWP/NIK belum diverifikasi.',g);const tax=g*.02*m;return res({badge:'Wajib dipotong',title:'Instansi memotong PPh Pasal 23.',lead:'Jasa diberikan oleh badan dalam negeri/BUT.',tax:'PPh Pasal 23',base:g,rate:m===2?'4%':'2%',amount:tax,reasons:[`Jumlah bruto jasa ${fmt(g)}.`,ex?`Komponen didukung bukti dikeluarkan ${fmt(ex)}.`:'Seluruh pembayaran sebelum PPN digunakan.'],actions:[`Potong ${fmt(tax)}.`],note:'Komponen langsung hanya dikeluarkan bila memenuhi syarat bukti.'})}return review('Jenis PPh belum dapat ditentukan otomatis.','Periksa substansi kontrak dan lengkapi rincian transaksi yang muncul.',b)}
-      function update(){const t=type.value,rawV=rawVendorType(),v=effectiveVendorType();taxId.parentElement.hidden=!rawV||rawV==='foreign';const turnoverField=el('pphTurnoverField');if(turnoverField)turnoverField.hidden=rawV==='foreign';if(rawV==='foreign')turnover.value='no';below500Field.hidden=!(v==='individual'&&umkmEligible(t,v));servicePanel.hidden=!ordinaryService(t);const serviceCostQuestionField=serviceCostStatus.closest('.field');if(serviceCostQuestionField)serviceCostQuestionField.hidden=t==='service_catering';constructionPanel.hidden=t!=='construction';rentalPanel.hidden=!rentWithService(t);propertyPanel.hidden=t!=='property_transfer';foreignPanel.hidden=!(rawV==='foreign'||t==='foreign_service');propertySpecialField.hidden=!['simple','public_interest','exception'].includes(propertyType.value);treatyRateField.hidden=treatyDocument.value!=='yes';const showCosts=!servicePanel.hidden&&t!=='service_catering'&&serviceCostStatus.value==='documented';materialField.hidden=laborField.hidden=thirdField.hidden=!showCosts;reimbursementField.hidden=!(showCosts&&v==='entity');if(t==='service_catering')serviceCostStatus.value='full';rentalAssetField.hidden=rentalServiceField.hidden=!(rentWithService(t)&&rentalSeparation.value==='separated');if(!servicePanel.hidden)servicePreview.innerHTML=`<strong>Jumlah bruto jasa: ${fmt(gross())}</strong><br>${excluded()?`Komponen didukung bukti dikurangi ${fmt(excluded())}.`:'Seluruh DPP/nilai sebelum PPN digunakan.'}`;if(!rentalPanel.hidden)rentalPreview.innerHTML=rentalSeparation.value==='separated'?`<strong>Sewa ${fmt(money(rentalAsset))} · jasa ${fmt(money(rentalService))}</strong>`:rentalSeparation.value==='not_separated'?'<strong>Perlu telaah.</strong> Nilai belum dipisahkan.':'Nilai yang tidak dipisahkan menghasilkan status perlu telaah.';updateConstruction()}
+      function update(){const t=type.value,rawV=rawVendorType(),v=effectiveVendorType();taxId.parentElement.hidden=!rawV||rawV==='foreign';const turnoverField=el('pphTurnoverField');if(turnoverField)turnoverField.hidden=rawV==='foreign';if(rawV==='foreign')turnover.value='no';below500Field.hidden=!(v==='individual'&&umkmEligible(t,v));servicePanel.hidden=!ordinaryService(t);const serviceCostQuestionField=serviceCostStatus.closest('.field');if(serviceCostQuestionField)serviceCostQuestionField.hidden=t==='service_catering';constructionPanel.hidden=t!=='construction';rentalPanel.hidden=!rentWithService(t);propertyPanel.hidden=t!=='property_transfer';foreignPanel.hidden=!(rawV==='foreign'||t==='foreign_service');propertySpecialField.hidden=!['simple','public_interest','exception'].includes(propertyType.value);treatyRateField.hidden=treatyDocument.value!=='yes';const showCosts=!servicePanel.hidden&&t!=='service_catering'&&serviceCostStatus.value==='documented';materialField.hidden=laborField.hidden=thirdField.hidden=!showCosts;reimbursementField.hidden=!(showCosts&&v==='entity');if(t==='service_catering')serviceCostStatus.value='full';rentalAssetField.hidden=rentalServiceField.hidden=!(rentWithService(t)&&rentalSeparation.value==='separated');if(!servicePanel.hidden)servicePreview.innerHTML=`<strong>Dasar PPh jasa: ${fmt(gross())}</strong><br>${excluded()?`Sudah dikurangi biaya yang didukung bukti sebesar ${fmt(excluded())}.`:'Seluruh nilai sebelum PPN dipakai sebagai dasar PPh. Tidak perlu diisi apa pun di sini.'}`;if(!rentalPanel.hidden)rentalPreview.innerHTML=rentalSeparation.value==='separated'?`<strong>Sewa ${fmt(money(rentalAsset))} · jasa ${fmt(money(rentalService))}</strong>`:rentalSeparation.value==='not_separated'?'<strong>Perlu telaah.</strong> Nilai belum dipisahkan.':'Nilai yang tidak dipisahkan menghasilkan status perlu telaah.';updateConstruction()}
       function render(r){lastPphResult=r;const wrap=el('pphResultWrap');wrap.hidden=false;wrap.className='pph-result-wrap';const statusText=`${r.badge} ${r.title} ${r.tax}`.toLowerCase();if(r.status==='review'||/perlu telaah|belum dapat|belum ditentukan/.test(statusText)){wrap.classList.add('pph-status-review')}else if(/pihak lain/.test(statusText)){wrap.classList.add('pph-status-third')}else if(r.amount<=0||/nihil|tidak memotong|tidak memungut|tidak dipotong|tidak dipungut/.test(statusText)){wrap.classList.add('pph-status-none')}else{wrap.classList.add('pph-status-tax')}el('pphResultBadge').textContent=r.badge;el('pphResultTitle').textContent=r.title;el('pphResultLead').textContent=r.lead;el('pphMetricTax').textContent=r.tax;el('pphMetricBase').textContent=fmt(r.base);el('pphMetricRate').textContent=r.rate;el('pphMetricAmount').textContent=fmt(r.amount);const rs=el('pphReasonList'),as=el('pphActionList');rs.innerHTML='';as.innerHTML='';r.reasons.forEach(x=>{const li=document.createElement('li');li.textContent=x;rs.appendChild(li)});r.actions.forEach(x=>{const li=document.createElement('li');li.textContent=x;as.appendChild(li)});el('pphResultNote').textContent=r.note;el('combinedInvoice').textContent=fmt(parseRupiah(amountInput.value));el('combinedBase').textContent=fmt(currentVatResult?.baseAmount||base());el('combinedVat').textContent=fmt(currentVatResult?.vatAmount||0);el('combinedPph').textContent=fmt(r.amount)}
       function summary(r){return ['HASIL UJI PPh INSTANSI PEMERINTAH — KABAYAN',`Jenis belanja otomatis: ${type.options[type.selectedIndex]?.text||'—'}`,`Keputusan: ${r.title}`,`Jenis PPh: ${r.tax}`,`Dasar PPh: ${fmt(r.base)}`,`Tarif: ${r.rate}`,`PPh: ${fmt(r.amount)}`,'','Alasan:',...r.reasons.map((x,i)=>`${i+1}. ${x}`),'','Tindak lanjut:',...r.actions.map((x,i)=>`${i+1}. ${x}`),'',`Catatan: ${r.note}`].join('\n')}
       function reset(){currentVatResult=null;lastPphResult=null;el('pphResultWrap').hidden=true;suggestion.textContent='Pilih nama barang atau jasa. Sistem akan menentukan klasifikasi PPh secara otomatis.';[material,labor,third,reimbursement,rentalAsset,rentalService].forEach(x=>x.value='');update()}
@@ -7291,7 +7346,7 @@ footer{
       const target = label.getAttribute('for') ? document.getElementById(label.getAttribute('for')) : null;
       if (!target || target.closest('[hidden]')) continue;
       if ((target.tagName === 'SELECT' || target.tagName === 'INPUT') && !String(target.value || '').trim()){
-        return stageError(stage, `Lengkapi “${label.textContent.replace('*','').trim()}”.`, target);
+        return stageError(stage, `Lengkapi “${[...label.childNodes].filter(n => !(n.classList && n.classList.contains('kx-q-badge'))).map(n => n.textContent).join('').replace('*','').trim()}”.`, target);
       }
     }
     return true;
@@ -7817,13 +7872,13 @@ footer{
     const title = invoicePanel.querySelector("h3");
     const desc = invoicePanel.querySelector(".conditional-description");
     const label = invoicePanel.querySelector(`label[for="invoiceVatStatusSelect"]`);
-    if (title) title.textContent = "Apakah total nilai yang dibayarkan mencakup PPN?";
-    if (desc) desc.textContent = "Pilih berdasarkan struktur harga dalam kontrak, tagihan, atau invoice rekanan non-PKP.";
+    if (title) title.textContent = "Bagaimana PPN termuat dalam nilai pengadaan?";
+    if (desc) desc.textContent = "PPN selalu menjadi bagian dari nilai pengadaan (Pasal 126). Yang ditanyakan: apakah nilai yang Anda masukkan sudah memuat PPN, atau PPN dianggarkan di luar harga rekanan. Lihat kontrak/SPK/HPS; harga pengadaan pemerintah umumnya sudah termasuk pajak.";
     if (label) label.innerHTML = 'Pilih jawaban <span class="required">*</span>';
     invoiceBasis.innerHTML = `
       <option value="">Pilih jawaban</option>
-      <option value="included">Ya, harga tagihan mencakup PPN</option>
-      <option value="before">Tidak, harga tagihan tidak memperhitungkan PPN</option>`;
+      <option value="included">Nilai kontrak/tagihan sudah memuat PPN — PPN dikeluarkan dari nilai ini (paling umum)</option>
+      <option value="before">Harga rekanan belum memuat PPN — PPN dianggarkan terpisah di atas harga</option>`;
     if (invoiceVatAmountField) {
       invoiceVatAmountField.hidden = true;
       invoiceVatAmountField.setAttribute("aria-hidden", "true");
@@ -8049,8 +8104,8 @@ footer{
       reasons:[
         ...baseReasons,
         included
-          ? `Nilai total termasuk PPN ${formatCurrency(input)} diurai menjadi DPP ${formatCurrency(base)} dan PPN ${formatCurrency(vat)}.`
-          : `Nilai sebelum PPN ${formatCurrency(base)} menghasilkan PPN ${formatCurrency(vat)} dan total pengadaan ${formatCurrency(totalProcurement)}.`,
+          ? `PPN dikeluarkan dari nilai pengadaan ${formatCurrency(input)}: harga ${formatCurrency(base)} + PPN ${formatCurrency(vat)} (12% × DPP 11/12 × harga, setara 11/111 dari nilai pengadaan).`
+          : `PPN ditambahkan di atas harga rekanan ${formatCurrency(base)}: PPN ${formatCurrency(vat)} (12% × DPP 11/12), sehingga nilai pengadaan ${formatCurrency(totalProcurement)}.`,
         "Jumlah PPN dibulatkan ke rupiah penuh."
       ],
       actions:[
@@ -8982,7 +9037,7 @@ footer{
           statusClass: "status-none",
           badge: "Tidak ada PPN",
           title: "Instansi pemerintah tidak menyetor PPN.",
-          lead: "Pembayaran untuk pengadaan tanah dikecualikan dari pemungutan PPN oleh instansi, dan pemilik tanah yang bukan PKP umumnya bukan pengusaha yang menyerahkan BKP.",
+          lead: "Pasal 126 hanya berlaku atas BKP/JKP dari Pengusaha. Pemilik tanah yang menjual tanahnya sendiri, bukan dalam kegiatan usaha, bukan Pengusaha, sehingga tidak ada PPN yang disetor.",
           collector: "Tidak ada PPN tanggung renteng",
           baseAmount: input,
           rateLabel: "Tidak dihitung",
@@ -8990,7 +9045,7 @@ footer{
           reasons: [
             `Transaksi yang dipilih: ${item.name}.`,
             "Rekanan dinyatakan bukan Pengusaha Kena Pajak.",
-            "Tanggung renteng hanya berlaku atas PPN yang terutang; pengadaan tanah juga dikecualikan dari pemungutan instansi (PMK 59/2022 Pasal 18)."
+            "Pengecualian Pasal 18 PMK 59/2022 (termasuk pengadaan tanah) hanya untuk rekanan PKP; untuk non-PKP yang menentukan adalah apakah penjual menyerahkan tanah dalam kegiatan usahanya."
           ],
           actions: [
             "Jika penjual adalah pengembang/pengusaha real estat, telaah terlebih dahulu apakah PPN terutang.",
@@ -9029,7 +9084,8 @@ footer{
         result.reasons = [
           ...(result.reasons || []).filter((r) => !/Kewajiban diuji dari sifat/.test(r)),
           "Kewajiban timbul dari perolehan BKP/JKP yang PPN-nya terutang, bukan dari ada atau tidaknya baris PPN pada invoice.",
-          "Tidak ada batas Rp2 juta dan tidak bergantung pada cara pembayaran (LS, UP, kartu kredit pemerintah, atau Pihak Lain)."
+          "Tidak ada batas Rp2 juta dan tidak bergantung pada cara pembayaran (LS, UP, kartu kredit pemerintah, atau Pihak Lain).",
+          "Berlaku bagi setiap instansi pemerintah (pusat, daerah, desa) yang membeli BKP/JKP dari pengusaha non-PKP; status PKP instansi hanya menentukan cara pelaporan."
         ];
         result.note = "SSP/kode billing 411211-108 berkedudukan sebagai dokumen yang dipersamakan dengan Faktur Pajak (PER-11/PJ/2025). Rekanan non-PKP tidak memakai besaran tertentu karena skema itu hanya untuk PKP. Nilai dibulatkan ke rupiah penuh sesuai Pasal 129 PER-11/PJ/2025.";
       }
@@ -9334,6 +9390,117 @@ footer{
 
   form.addEventListener("submit", () => setTimeout(render, 90));
   byId("resetButton")?.addEventListener("click", () => { box.hidden = true; });
+})();
+
+</script>
+<script id="kabayan-ux-20261212-js">
+(function () {
+  "use strict";
+  /* UX: tandai pertanyaan yang perlu dijawab, yang sudah dijawab, dan yang memakai pilihan bawaan. */
+  const form = document.getElementById("vatForm");
+  if (!form) return;
+
+  const isShown = (el) => !!el && el.offsetParent !== null && getComputedStyle(el).visibility !== "hidden";
+
+  function controlOf(field) {
+    return [...field.querySelectorAll("select, input:not([type=hidden]):not([type=checkbox]):not([type=radio])")]
+      .find((c) => isShown(c) && !c.disabled);
+  }
+
+  function labelOf(field, control) {
+    return (control.id && field.querySelector(`label[for="${control.id}"]`)) || field.querySelector("label");
+  }
+
+  function isRequired(field, control, label) {
+    if (label && label.querySelector(".required")) return true;
+    if (control.tagName === "SELECT") {
+      const first = control.options[0];
+      return !!first && first.value === "" && control.options.length > 1;
+    }
+    return false;
+  }
+
+  function setBadge(label, text) {
+    let badge = label.querySelector(".kx-q-badge");
+    if (!badge) {
+      badge = document.createElement("span");
+      badge.className = "kx-q-badge";
+      label.appendChild(badge);
+    }
+    if (badge.textContent !== text) badge.textContent = text;
+  }
+
+  let counter = null;
+  function ensureCounter() {
+    if (counter) return counter;
+    const row = form.querySelector(".action-row");
+    if (!row) return null;
+    counter = document.createElement("p");
+    counter.className = "kx-q-counter";
+    counter.setAttribute("aria-live", "polite");
+    row.insertBefore(counter, row.firstChild);
+    return counter;
+  }
+
+  function refresh() {
+    const stage = [...form.querySelectorAll("[data-wizard-stage]")].find((s) => !s.hidden);
+    if (!stage) return;
+    let todo = 0;
+    stage.querySelectorAll(".field").forEach((field) => {
+      field.classList.remove("kx-q-todo", "kx-q-done", "kx-q-default");
+      if (!isShown(field)) return;
+      const control = controlOf(field);
+      if (!control) return;
+      const label = labelOf(field, control);
+      if (!label) return;
+      const required = isRequired(field, control, label);
+      const value = String(control.value || "").trim();
+      const filled = control.classList.contains("money-input") ? /[1-9]/.test(value) : value !== "";
+      let state;
+      if (required && !filled) { state = "kx-q-todo"; todo++; setBadge(label, "Perlu dijawab"); }
+      else if (required) { state = "kx-q-done"; setBadge(label, "✓ Terjawab"); }
+      else { state = "kx-q-default"; setBadge(label, filled ? "Boleh dibiarkan" : "Opsional"); }
+      field.classList.add(state);
+    });
+    const c = ensureCounter();
+    if (c) {
+      c.textContent = todo
+        ? `${todo} pertanyaan bertanda kuning perlu dijawab sebelum melanjutkan.`
+        : "Semua pertanyaan di tahap ini sudah dijawab. Tekan tombol biru untuk melanjutkan.";
+      c.classList.toggle("is-ready", !todo);
+    }
+  }
+
+  let queued = false;
+  const schedule = () => {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(() => { queued = false; refresh(); });
+  };
+  form.addEventListener("input", schedule);
+  form.addEventListener("change", schedule);
+  form.addEventListener("click", schedule);
+  new MutationObserver(schedule).observe(form, { attributes: true, attributeFilter: ["hidden"], subtree: true, childList: true });
+  setTimeout(refresh, 300);
+
+  /* Pratinjau dasar PPh ikut berubah saat nilai tagihan diketik */
+  let previewTimer = null;
+  const refreshPreview = () => {
+    clearTimeout(previewTimer);
+    previewTimer = setTimeout(() => {
+      try {
+        if (typeof getSelectedItem === "function" && !getSelectedItem()) return;
+        const vat = evaluateTransaction();
+        window.PPH_UNIFIED?.setVatResult?.(vat);
+        window.PPH_UNIFIED?.update?.();
+      } catch (e) { /* data belum lengkap */ }
+    }, 150);
+  };
+  ["amountInput", "amountBasis", "invoiceVatStatusSelect", "pkpStatusSelect"].forEach((id) => {
+    const el = document.getElementById(id);
+    el?.addEventListener("input", refreshPreview);
+    el?.addEventListener("change", refreshPreview);
+  });
 })();
 
 </script>
