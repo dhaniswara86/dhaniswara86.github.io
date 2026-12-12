@@ -313,6 +313,24 @@ permalink: /artikel.html
     .stat span { display: block; margin-top: 5px; color: #8d96a3; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
 
     /* FEATURED */
+    .highlight-section { padding: 96px 24px 40px; background: #fff; }
+    .highlight-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 28px; }
+    .highlight-panel { padding: 26px 28px 24px; border: 1px solid #dfe3e8; border-radius: 24px; background: #fff; }
+    .highlight-kicker { margin: 0 0 8px; color: var(--blue); font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    .latest-list { margin: 0; padding: 0; list-style: none; counter-reset: latest; }
+    .latest-list li { counter-increment: latest; border-top: 1px solid #e6e9ee; }
+    .latest-list li:first-child { border-top: 0; }
+    .latest-list a { position: relative; display: grid; grid-template-columns: 1fr auto; gap: 3px 16px; padding: 14px 0 14px 38px; text-decoration: none; }
+    .latest-list a::before { content: counter(latest, decimal-leading-zero); position: absolute; left: 0; top: 15px; color: #a3abb6; font-size: 12px; font-weight: 800; }
+    .latest-list strong { grid-column: 1 / -1; font-size: 17px; font-weight: 700; letter-spacing: -.02em; line-height: 1.3; }
+    .latest-list a:hover strong { color: var(--blue); }
+    .latest-date, .latest-cat { color: #7d8692; font-size: 11px; }
+    .latest-date { order: -1; }
+    .latest-cat { grid-column: 1 / -1; color: var(--blue); font-weight: 700; letter-spacing: .04em; text-transform: uppercase; font-size: 10px; }
+    .topic-chips { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 12px; }
+    .topic-chip { min-height: 40px; padding: 8px 15px; border: 1px solid #d7dde5; border-radius: 999px; background: #f5f7fa; color: #1d2733; font: inherit; font-size: 13px; font-weight: 650; cursor: pointer; }
+    .topic-chip:hover { border-color: var(--blue); color: var(--blue); background: #eef5ff; }
+    .topic-hint { margin: 18px 0 0; color: #7d8692; font-size: 13px; line-height: 1.55; }
     .featured-section { padding: 110px 24px 120px; background: #fff; }
     .section-inner { width: min(var(--max), 100%); margin: 0 auto; }
     .chapter-head {
@@ -504,7 +522,7 @@ permalink: /artikel.html
     .article-empty p { margin: 10px 0 0; color: #7c8590; }
 
     body.search-active .editorial,
-    body.search-active .featured-section { display: none; }
+    body.search-active .featured-section, body.search-active .highlight-section { display: none; }
     body.search-active .catalog-section { padding-top: 64px; }
 
     /* CLOSING */
@@ -614,6 +632,10 @@ permalink: /artikel.html
       .editorial-note { margin-top: 42px; font-size: 16px; }
       .stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 54px; }
       .featured-section, .catalog-section { padding: 78px 20px 86px; }
+      .highlight-section { padding: 70px 20px 24px; }
+      .highlight-grid { grid-template-columns: 1fr; gap: 18px; }
+      .highlight-panel { padding: 22px 20px 18px; border-radius: 20px; }
+      .latest-list strong { font-size: 16px; }
       .chapter-head { grid-template-columns: 1fr; gap: 10px; }
       .chapter-head h2, .catalog-top h2 { font-size: 50px; }
       .featured-card { border-radius: 26px; }
@@ -685,6 +707,16 @@ permalink: /artikel.html
 :root[data-theme="dark"] .editorial-title span:nth-child(2){color:#83b5ff}
 :root[data-theme="dark"] .editorial-note,:root[data-theme="dark"] .stat span{color:#b4bfce}
 :root[data-theme="dark"] .featured-section{background:#10151e}
+:root[data-theme="dark"] .highlight-section{background:#10151e}
+:root[data-theme="dark"] .highlight-panel{background:#151d29;border-color:#2c3747}
+:root[data-theme="dark"] .highlight-kicker,:root[data-theme="dark"] .latest-cat{color:#83b5ff}
+:root[data-theme="dark"] .latest-list li{border-top-color:#2a3444}
+:root[data-theme="dark"] .latest-list strong{color:#f6f3ec}
+:root[data-theme="dark"] .latest-list a:hover strong{color:#83b5ff}
+:root[data-theme="dark"] .latest-date,:root[data-theme="dark"] .topic-hint{color:#aebbd0}
+:root[data-theme="dark"] .latest-list a::before{color:#6b7a90}
+:root[data-theme="dark"] .topic-chip{background:#1c2634;border-color:#435168;color:#d9e3f2}
+:root[data-theme="dark"] .topic-chip:hover{background:#203850;border-color:#83b5ff;color:#fff}
 :root[data-theme="dark"] .featured-card{background:#1c2634;color:#f6f3ec}
 :root[data-theme="dark"] .featured-category{background:#29466b;color:#c2d9ff}
 :root[data-theme="dark"] .featured-summary,:root[data-theme="dark"] .featured-meta{color:#b4bfce}
@@ -788,11 +820,6 @@ permalink: /artikel.html
 <body id="top">
   {% assign articles = site.artikel | sort: "date" | reverse %}
   {% assign article_count = articles | size %}
-  {% assign featured_candidates = articles | where: "featured", true %}
-  {% assign featured_article = featured_candidates | first %}
-  {% unless featured_article %}
-    {% assign featured_article = articles | first %}
-  {% endunless %}
   {% assign article_categories = articles | map: "category" | compact | uniq | sort %}
   {% assign kluster_list = site.data.kluster %}
   {% assign kluster_names = kluster_list | map: "name" %}
@@ -887,47 +914,54 @@ permalink: /artikel.html
         </p>
         <div class="stats" aria-label="Ringkasan katalog artikel">
           <div class="stat"><strong>{{ article_count }}</strong><span>Artikel</span></div>
-          <div class="stat"><strong>{{ article_categories | size }}</strong><span>Kategori</span></div>
+          <div class="stat"><strong>{{ article_categories | size }}</strong><span>Kluster Topik</span></div>
           <div class="stat"><strong>1</strong><span>Ruang Pengetahuan</span></div>
         </div>
       </div>
     </section>
 
-    {% if featured_article %}
-      <section class="featured-section" id="pilihan">
-        <div class="section-inner">
-          <div class="chapter-head reveal">
-            <span class="chapter-number">01 / Pilihan Kabayan</span>
-            <h2>Mulai dari sini.</h2>
+    <section class="highlight-section" id="sorotan">
+      <div class="section-inner">
+        <div class="chapter-head reveal">
+          <span class="chapter-number">01 / Sorotan</span>
+          <h2>Baru &amp; sering ditanya.</h2>
+        </div>
+
+        <div class="highlight-grid reveal">
+          <div class="highlight-panel">
+            <p class="highlight-kicker">Artikel terbaru</p>
+            {% assign bulan_id = "Jan,Feb,Mar,Apr,Mei,Jun,Jul,Agu,Sep,Okt,Nov,Des" | split: "," %}
+            {% comment %} Halaman pendamping (mis. tabel interaktif) diberi `sembunyikan_dari_terbaru: true` agar tidak muncul di sini. {% endcomment %}
+            {% assign latest_count = 0 %}
+            <ol class="latest-list">
+              {% for item in articles %}
+                {% if latest_count >= 5 %}{% break %}{% endif %}
+                {% if item.sembunyikan_dari_terbaru %}{% continue %}{% endif %}
+                {% assign latest_count = latest_count | plus: 1 %}
+                {% assign bulan_index = item.date | date: "%-m" | minus: 1 %}
+                <li>
+                  <a href="{{ item.url | relative_url }}">
+                    <span class="latest-date">{{ item.date | date: "%-d" }} {{ bulan_id[bulan_index] }} {{ item.date | date: "%Y" }}</span>
+                    <strong>{{ item.title }}</strong>
+                    <span class="latest-cat">{{ item.category }}</span>
+                  </a>
+                </li>
+              {% endfor %}
+            </ol>
           </div>
 
-          <article class="featured-card reveal">
-            <div class="featured-copy">
-              <span class="featured-category">{{ featured_article.category | default: "Artikel Pajak" }}</span>
-              <h3>{{ featured_article.title }}</h3>
-              <p class="featured-summary">
-                {{ featured_article.excerpt | default: featured_article.description | default: featured_article.content | strip_html | truncatewords: 38 }}
-              </p>
-              <div class="featured-meta">
-                {% if featured_article.legal_basis %}<span>{{ featured_article.legal_basis }}</span>{% endif %}
-                {% if featured_article.reading_time %}<span>{{ featured_article.reading_time }}</span>{% endif %}
-              </div>
-              <a class="featured-link" href="{{ featured_article.url | relative_url }}">Baca artikel</a>
+          <div class="highlight-panel highlight-panel-topics">
+            <p class="highlight-kicker">Topik yang sering ditanyakan</p>
+            <div class="topic-chips">
+              {% for topik in site.data.topik %}
+                <button class="topic-chip" type="button" data-topic="{{ topik.cari | escape }}">{{ topik.label }}</button>
+              {% endfor %}
             </div>
-
-            <div class="featured-visual" aria-hidden="true">
-              <div class="featured-document">
-                <small>{{ featured_article.category | default: "Kabayan" }}</small>
-                <strong>{{ featured_article.title | truncatewords: 9 }}</strong>
-                <div class="document-line"></div>
-                <div class="document-line"></div>
-                <div class="document-line short"></div>
-              </div>
-            </div>
-          </article>
+            <p class="topic-hint">Klik salah satu topik untuk langsung menampilkan artikel yang membahasnya.</p>
+          </div>
         </div>
-      </section>
-    {% endif %}
+      </div>
+    </section>
 
     <section class="catalog-section" id="katalog">
       <div class="section-inner">
@@ -1106,6 +1140,18 @@ permalink: /artikel.html
         if (catalog) setTimeout(() => catalog.scrollIntoView({ block: "start" }), 60);
       }
 
+      // Topik yang sering ditanyakan: isi kotak pencarian lalu tampilkan hasilnya
+      document.querySelectorAll(".topic-chip").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          const allButton = filterButtons.find((button) => button.dataset.category === "all");
+          if (allButton && !allButton.classList.contains("active")) allButton.click();
+          searchInput.value = chip.dataset.topic || chip.textContent.trim();
+          applyFilters();
+          const catalog = document.getElementById("katalog");
+          if (catalog) catalog.scrollIntoView({ block: "start", behavior: "smooth" });
+        });
+      });
+
       searchInput.addEventListener("input", applyFilters);
       clearSearch.addEventListener("click", () => {
         searchInput.value = "";
@@ -1146,5 +1192,6 @@ permalink: /artikel.html
       onScroll();
     })();
   </script>
+  <script async data-goatcounter="https://dhaniswara86.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
