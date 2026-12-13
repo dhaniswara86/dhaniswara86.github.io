@@ -372,10 +372,11 @@
 
   <style id="kabayan-tools-2">
     /* Sementara hanya 2 tools ditampilkan */
-    .tool-rail-inner{grid-template-columns:repeat(2,minmax(0,1fr))!important}
-    @media(max-width:760px){.tool-rail-inner{grid-template-columns:repeat(2,minmax(0,1fr))!important;overflow-x:visible!important;padding-left:0!important}}
+    .tool-rail-inner{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+    @media(max-width:760px){.tool-rail-inner{grid-template-columns:repeat(3,minmax(0,1fr))!important;overflow-x:visible!important;padding-left:0!important}}
     .chapter-government .chapter-title{font-size:clamp(46px,5.4vw,80px)!important;overflow-wrap:anywhere}
     @media(max-width:760px){.chapter-government .chapter-title{font-size:clamp(38px,11vw,52px)!important}}
+    #spt .calc-result div span{display:block;margin-bottom:4px}
   </style>
 </head>
 <body id="top">
@@ -448,6 +449,7 @@
       <div class="tool-rail-inner">
         <a class="tool-tab" href="#instansi"><span class="tool-tab-number">01</span><strong>Pajak Instansi</strong></a>
         <a class="tool-tab" href="#xml"><span class="tool-tab-number">02</span><strong>Converter XML</strong></a>
+        <a class="tool-tab" href="#spt"><span class="tool-tab-number">03</span><strong>Cek SPT Saya</strong></a>
         <!-- DISEMBUNYIKAN SEMENTARA: tab PPh Pasal 21 (#pph21), PPN (#ppn), Pengembalian Pendahuluan (#refund) -->
       </div>
     </section>
@@ -490,6 +492,26 @@
             <div class="flow-node"><small>02 / CHECK</small><strong>VALIDASI</strong><div class="flow-checks"><span>NPWP</span><span>ID TKU</span><span>Kode Pajak</span></div></div>
             <div class="flow-arrow">→</div>
             <div class="flow-node"><small>03 / OUTPUT</small><strong>XML</strong><div class="flow-ready">READY</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tool-chapter chapter-pph" id="spt">
+      <div class="chapter-shell reverse">
+        <div class="chapter-copy" data-reveal="right">
+          <span class="chapter-number">03</span><span class="chapter-kicker">SPT Tahunan</span>
+          <h2 class="chapter-title">Kurang Bayar?<br />Cek Kenapa.</h2>
+          <p class="chapter-description">Masukkan bukti potong dari semua pemberi kerja dan honor. Lihat perkiraan kurang bayar, nihil, atau lebih bayar beserta sumber selisihnya, termasuk PPh 21 DTP, suami-istri KK/PH/MT, norma, dan penghasilan luar negeri.</p>
+          <a class="chapter-link" data-link="sptCheck" href="cek-spt-saya.html">Buka alat <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="chapter-visual" data-reveal="left">
+          <div class="calc-window">
+            <div class="calc-window-head"><span>Cek SPT Saya</span><span class="calc-status">Contoh</span></div>
+            <span class="calc-label">Perkiraan kurang bayar</span><strong class="calc-value" data-count="2745000">Rp 0</strong>
+            <div class="calc-progress"><i></i></div>
+            <div class="calc-divider"></div>
+            <div class="calc-result"><div><span>Penyebab terbesar</span><strong>PTKP dipakai dua kali</strong></div><span>2 kantor + honor</span></div>
           </div>
         </div>
       </div>
@@ -586,6 +608,10 @@
             <summary><span class="scope-num">02</span><span class="scope-name">Converter XML Coretax</span><span class="scope-plus" aria-hidden="true"></span></summary>
             <div class="scope-body"><div><p>Membaca template Excel, memeriksa data, menampilkan kesalahan atau peringatan, lalu membentuk file XML.</p><div class="tag-list"><span>BP21 &amp; BP26</span><span>BPA1 &amp; BPA2</span><span>BPMP</span><span>BPCY</span><span>BPNR</span><span>BPPU</span><span>BPSP</span><span>DDBU</span></div></div><a class="scope-action" data-link="xmlConverter" href="converter-xml-coretax.html">Buka converter <span>↗</span></a></div>
           </details>
+          <details class="scope-item">
+            <summary><span class="scope-num">03</span><span class="scope-name">Cek SPT Saya</span><span class="scope-plus" aria-hidden="true"></span></summary>
+            <div class="scope-body"><div><p>Perkiraan posisi SPT Tahunan PPh orang pribadi untuk karyawan dan penerima honor, beserta bukti potong yang menjadi penyebab selisih.</p><div class="tag-list"><span>Beberapa Pemberi Kerja</span><span>Honor Bukan Pegawai</span><span>PPh 21 DTP</span><span>Suami-Istri KK/PH/MT</span><span>NPPN</span><span>Kredit Pajak Luar Negeri</span></div></div><a class="scope-action" data-link="sptCheck" href="cek-spt-saya.html">Buka alat <span>↗</span></a></div>
+          </details>
           <!-- DISEMBUNYIKAN SEMENTARA: PPh Pasal 21. Hapus baris komentar pembuka dan penutup ini untuk menampilkan kembali.
           <details class="scope-item">
             <summary><span class="scope-num">01</span><span class="scope-name">PPh Pasal 21</span><span class="scope-plus" aria-hidden="true"></span></summary>
@@ -638,7 +664,8 @@
       pph21: "kalkulator-pasal21.html",
       xmlConverter: "converter-xml-coretax.html",
       governmentTax: "pajak-instansi-satu-pintu.html",
-      preliminaryRefund: "kalkulator-pengembalian-pendahuluan.html"
+      preliminaryRefund: "kalkulator-pengembalian-pendahuluan.html",
+      sptCheck: "cek-spt-saya.html"
     };
 
     document.querySelectorAll("[data-link]").forEach((link) => {
