@@ -14,6 +14,13 @@ tags:
   - UMKM
   - Pedagang Online
   - Pajak Digital
+hero_visual_label: "PPh Pasal 22 Marketplace"
+hero_visual_title: "0,5% dari omzet"
+hero_visual_text: "Dipungut oleh empat marketplace yang ditunjuk. Bukan pajak baru, hanya cara pemungutannya yang berubah."
+hero_stat_1_value: "1 Okt 2026"
+hero_stat_1_label: "Mulai dipungut"
+hero_stat_2_value: "Rp500 jt"
+hero_stat_2_label: "Batas omzet OP dengan surat pernyataan"
 ---
 
 Mulai **1 Oktober 2026**, mekanisme pemungutan pajak bagi pedagang yang berjualan melalui marketplace memasuki tahap baru. Empat penyelenggara Perdagangan Melalui Sistem Elektronik (PMSE) yang telah ditunjuk pemerintah mulai **memungut PPh Pasal 22 atas penghasilan pedagang dalam negeri** melalui transaksi di platform mereka.

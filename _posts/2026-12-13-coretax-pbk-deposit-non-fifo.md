@@ -14,6 +14,13 @@ tags:
   - Deposit Pajak
   - Pemindahbukuan
   - SPT Kurang Bayar
+hero_visual_label: "Pembaruan Coretax"
+hero_visual_title: "Pbk Deposit Non-FIFO"
+hero_visual_text: "Pilih sendiri deposit yang dipakai untuk melunasi kode billing SPT kurang bayar."
+hero_stat_1_value: "1 Des 2026"
+hero_stat_1_label: "Fitur mulai tersedia"
+hero_stat_2_value: "25 deposit"
+hero_stat_2_label: "Maksimal per transaksi"
 ---
 
 Melunasi SPT kurang bayar dengan **deposit pajak** di Coretax kini lebih leluasa. Sejak **1 Desember 2026**, DJP menyediakan fitur **pemindahbukuan (Pbk) deposit non-FIFO**, sehingga wajib pajak bisa memilih sendiri setoran deposit yang ingin dipakai.

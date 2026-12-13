@@ -15,6 +15,13 @@ tags:
   - PMK 108/2025
   - AEOI
   - SPT Tahunan
+hero_visual_label: "Pelaporan Data Keuangan"
+hero_visual_title: "Format baru 2027"
+hero_visual_text: "Lembaga keuangan melapor dengan format sesuai PMK 108/2025, selaras dengan standar CRS."
+hero_stat_1_value: "Rp1 miliar"
+hero_stat_1_label: "Batas saldo rekening orang pribadi"
+hero_stat_2_value: "XML 3.0"
+hero_stat_2_label: "Skema pelaporan baru"
 ---
 
 DJP akan menerapkan **format baru pelaporan data rekening keuangan** melalui Coretax mulai **2027**. Perubahan ini mengikuti **PMK 108/2025**, yang menggantikan aturan pelaporan informasi keuangan sebelumnya.
