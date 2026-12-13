@@ -19,7 +19,7 @@ tags:
   - PTKP
 author: "Angga Sukma Dhaniswara"
 date: 2026-12-12
-date_modified: 2026-12-12
+date_modified: 2026-12-13
 reading_time: "9 menit baca"
 legal_basis: "UU PPh s.t.d.t.d. UU HPP, UU KUP, PMK 168/2023, PER-11/PJ/2025"
 hero_stats:
@@ -36,7 +36,7 @@ summary_label: "Intinya."
 summary: "Kurang bayar bukan denda. Ia muncul karena SPT menggabungkan semua penghasilan Anda setahun, sementara kantor dan pemberi honor hanya memotong pajak atas bagian masing-masing. Cek dulu apakah angkanya benar, lalu bayar lewat tombol Bayar dan Lapor sebelum 31 Maret."
 sidebar_note: "Jangan menghapus bukti potong supaya SPT menjadi nihil. Semua penghasilan wajib dilaporkan, dan data bukti potong dari pemberi kerja sudah tercatat di DJP."
 custom_css:
-  - /assets/css/spt-kurang-bayar.css?v=20261212-1
+  - /assets/css/spt-kurang-bayar.css?v=20261213-1
 ---
 
 <div class="kbr-guide">
@@ -238,7 +238,7 @@ custom_css:
   </div>
 </section>
 
-<section class="kbr-closing" id="kesimpulan"><span class="kbr-eyebrow">Inti panduan</span><h2>Kurang bayar bukan hukuman, tetapi hasil penjumlahan.</h2><p>Semakin banyak sumber penghasilan Anda, semakin besar kemungkinan kurang bayar muncul. <strong>Cek bukti potong, pahami penyebabnya, lalu bayar lewat Bayar dan Lapor sebelum 31 Maret.</strong></p><a href="#cek-penyebab">Cari penyebab Anda ↑</a></section>
+<section class="kbr-closing" id="kesimpulan"><span class="kbr-eyebrow">Inti panduan</span><h2>Kurang bayar bukan hukuman, tetapi hasil penjumlahan.</h2><p>Semakin banyak sumber penghasilan Anda, semakin besar kemungkinan kurang bayar muncul. <strong>Cek bukti potong, pahami penyebabnya, lalu bayar lewat Bayar dan Lapor sebelum 31 Maret.</strong></p><a href="#cek-penyebab">Cari penyebab Anda ↑</a> <a href="/cek-spt-saya.html">Hitung dengan bukti potong Anda di Cek SPT Saya ↗</a></section>
 
 <section class="kbr-section kbr-references" id="dasar-hukum"><details><summary><strong>Dasar Hukum dan Referensi</strong><span>Buka rujukan ▾</span></summary><ol>
 <li>UU Nomor 7 Tahun 1983 tentang Pajak Penghasilan sebagaimana telah beberapa kali diubah, terakhir dengan UU Nomor 6 Tahun 2023 (UU HPP), terutama Pasal 7 (PTKP), Pasal 8 (suami-istri), dan Pasal 17 (tarif).</li>
