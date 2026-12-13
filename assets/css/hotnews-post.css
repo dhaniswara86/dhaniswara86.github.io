@@ -8,7 +8,8 @@
   --hn-card:#0d1b33;--hn-card-2:#13325f;
   --hn-max:1220px;--hn-read:720px;
   --hn-ease:cubic-bezier(.22,1,.36,1);
-  --hn-font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Arial,sans-serif;
+  --hn-font:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Segoe UI",Arial,sans-serif;
+  --hn-serif:Georgia,"Times New Roman",serif;
 }
 :root[data-theme="dark"]{
   color-scheme:dark;
@@ -95,7 +96,7 @@ body.hn-page{margin:0;overflow-x:hidden;background:var(--hn-bg);color:var(--hn-i
 .hn-toc-panel:not(.is-collapsed) .hn-toc-toggle i{transform:rotate(180deg)}
 
 /* ---------- PROSA ---------- */
-.hn-prose{--text:var(--hn-ink);--blue:var(--hn-blue);counter-reset:sec;color:var(--hn-ink-2);font-size:17.5px;line-height:1.78}
+.hn-prose{--text:var(--hn-ink);--blue:var(--hn-blue);counter-reset:sec;color:var(--hn-ink-2);font-family:var(--hn-serif);font-size:18px;line-height:1.78}
 .hn-prose>:first-child{margin-top:0}
 .hn-prose p{margin:0 0 1.15em}
 .hn-prose>p:first-child,.hn-prose .hotnews-lead{color:var(--hn-ink);font-size:clamp(19px,1.6vw,21px);line-height:1.62}
@@ -119,6 +120,16 @@ body.hn-page{margin:0;overflow-x:hidden;background:var(--hn-bg);color:var(--hn-i
 .hn-prose code{padding:.12em .4em;border-radius:6px;background:var(--hn-soft-2);font-size:.88em}
 .hn-prose em{color:inherit}
 .hn-prose img{display:block;height:auto;border-radius:16px}
+
+/* Kombinasi huruf seperti Artikel: isi serif, judul & komponen sans-serif */
+.hn-prose h2,.hn-prose h3,.hn-prose h4,
+.hn-prose .hn-table,.hn-prose .hotnews-table-wrapper,.hn-prose table,
+.hn-prose figcaption,.hn-prose blockquote,.hn-prose code,
+.hn-prose ol>li::before,
+.hn-prose .hotnews-menu-path,.hn-prose .hotnews-steps,.hn-prose .kabayan-highlight-bar,
+.hn-prose .hotnews-note,.hn-prose .hn-note,.hn-prose .hn-sources,
+.hn-prose .hotnews-presentation-section{font-family:var(--hn-font)}
+.hn-prose .hn-note p{font-size:16.5px;line-height:1.7}
 
 /* Tabel */
 .hn-prose .hn-table,.hn-prose .hotnews-table-wrapper{margin:1.6em 0 1.9em;overflow-x:auto;border:1px solid var(--hn-line);border-radius:18px;background:var(--hn-bg);-webkit-overflow-scrolling:touch}
