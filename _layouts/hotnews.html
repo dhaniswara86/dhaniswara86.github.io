@@ -1,544 +1,127 @@
 ---
 ---
 <!DOCTYPE html>
-<html lang="id">
+<html class="no-js" lang="id">
 <head>
   <meta charset="UTF-8">
-
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0"
-  >
-
-  <meta
-    name="description"
-    content="{{ page.excerpt | default: site.description | strip_html | normalize_whitespace | escape }}"
-  >
-
-  <meta
-    name="author"
-    content="{{ page.author | default: site.author.name | escape }}"
-  >
-
-  <meta
-    name="robots"
-    content="index, follow"
-  >
-
-  <meta
-    name="theme-color"
-    content="#f5f5f7"
-  >
-
-  <link
-    rel="canonical"
-    href="{{ page.url | absolute_url }}"
-  >
-
-  <!-- Open Graph -->
-  <meta
-    property="og:type"
-    content="article"
-  >
-
-  <meta
-    property="og:title"
-    content="{{ page.title | escape }}"
-  >
-
-  <meta
-    property="og:description"
-    content="{{ page.excerpt | default: site.description | strip_html | normalize_whitespace | escape }}"
-  >
-
-  <meta
-    property="og:url"
-    content="{{ page.url | absolute_url }}"
-  >
-
-  <meta
-    property="og:locale"
-    content="id_ID"
-  >
-
-  <meta
-    property="og:site_name"
-    content="{{ site.title | escape }}"
-  >
-
-  {% if page.image %}
-    <meta
-      property="og:image"
-      content="{{ page.image | absolute_url }}"
-    >
-  {% endif %}
-
-  <!-- Metadata artikel -->
-  <meta
-    property="article:published_time"
-    content="{{ page.date | date_to_xmlschema }}"
-  >
-
-  {% if page.date_modified %}
-    <meta
-      property="article:modified_time"
-      content="{{ page.date_modified | date_to_xmlschema }}"
-    >
-  {% endif %}
-
-  {% if page.category %}
-    <meta
-      property="article:section"
-      content="{{ page.category | escape }}"
-    >
-  {% endif %}
-
-  {% for tag in page.tags %}
-    <meta
-      property="article:tag"
-      content="{{ tag | escape }}"
-    >
-  {% endfor %}
-
-  <title>
-    {{ page.title | escape }} | Kabayan Hot News
-  </title>
-
-  <link
-    rel="stylesheet"
-    href="{{ '/assets/css/hotnews.css' | relative_url }}"
-  >
-
-  <link
-    rel="stylesheet"
-    href="{{ '/assets/css/hotnews-article.css' | relative_url }}"
-  >
-
-  <link
-    rel="stylesheet"
-    href="{{ '/assets/css/hotnews-detail-kabayan.css' | relative_url }}?v=20260804-7"
-  >
-
-  <style id="kabayanCleanHeaderStyles">
-    :root {
-      --kabayan-nav-height: 48px;
-      --kabayan-nav-black: #0b0b0c;
-      --kabayan-nav-text: #424245;
-      --kabayan-nav-muted: #6e6e73;
-      --kabayan-nav-line: rgba(0, 0, 0, 0.08);
-      --kabayan-nav-blue: #0066cc;
-      --kabayan-nav-red: #ff3b30;
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  {% assign hn_desc = page.excerpt | default: site.description | strip_html | normalize_whitespace %}
+  {% assign hn_author = page.author | default: site.author.name | default: "Angga Sukma Dhaniswara" %}
+  {% assign hn_image = page.image | default: page.og_image | default: '/assets/img/kabayan-berita.webp' %}
+  <title>{{ page.title | escape }} | Kabayan Hot News</title>
+  <meta name="description" content="{{ hn_desc | escape }}">
+  <meta name="author" content="{{ hn_author | escape }}">
+  <meta name="robots" content="index, follow">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff">
+  <script>
+(() => {
+  const root = document.documentElement;
+  const key = "kabayan-theme";
+  const system = window.matchMedia("(prefers-color-scheme: dark)");
+  const valid = value => value === "light" || value === "dark" ? value : "auto";
+  let choice = "auto";
+  try { choice = valid(localStorage.getItem(key)); } catch (_) {}
+  root.classList.replace("no-js", "js");
+  function apply() {
+    const effective = choice === "auto" ? (system.matches ? "dark" : "light") : choice;
+    root.dataset.theme = effective;
+    root.dataset.themeChoice = choice;
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.content = effective === "dark" ? "#10151e" : "#ffffff";
+    document.querySelectorAll("[data-theme-option]").forEach(button => {
+      button.setAttribute("aria-pressed", String(button.dataset.themeOption === choice));
+    });
+  }
+  function setChoice(next) {
+    choice = valid(next);
+    try {
+      if (choice === "auto") localStorage.removeItem(key);
+      else localStorage.setItem(key, choice);
+    } catch (_) {}
+    apply();
+  }
+  if (system.addEventListener) system.addEventListener("change", apply);
+  else if (system.addListener) system.addListener(apply);
+  window.addEventListener("storage", event => {
+    if (event.key === key || event.key === null) {
+      try { choice = valid(localStorage.getItem(key)); } catch (_) { choice = "auto"; }
+      apply();
     }
-
-    body {
-      padding-top: var(--kabayan-nav-height);
-    }
-
-    .mobile-nav-checkbox {
-      position: fixed;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip: rect(0 0 0 0);
-      clip-path: inset(50%);
-      white-space: nowrap;
-    }
-
-    .site-nav {
-      position: fixed;
-      z-index: 1300;
-      top: 0;
-      right: 0;
-      left: 0;
-      min-height: var(--kabayan-nav-height);
-      border-bottom: 1px solid var(--kabayan-nav-line);
-      background: rgba(250, 250, 252, 0.86);
-      -webkit-backdrop-filter: saturate(180%) blur(20px);
-      backdrop-filter: saturate(180%) blur(20px);
-    }
-
-    .site-nav .nav-inner {
-      width: min(1180px, calc(100% - 36px));
-      min-height: var(--kabayan-nav-height);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 26px;
-      margin: 0 auto;
-    }
-
-    .site-nav .nav-brand {
-      display: inline-flex;
-      flex: 0 0 auto;
-      align-items: center;
-      gap: 7px;
-      color: var(--kabayan-nav-text);
-      font-size: 12px;
-      text-decoration: none;
-      white-space: nowrap;
-    }
-
-    .site-nav .nav-brand:hover {
-      color: #000;
-    }
-
-    .site-nav .brand-logo {
-      width: auto;
-      height: 18px;
-      display: block;
-      object-fit: contain;
-    }
-
-    .site-nav .desktop-menu {
-      display: flex;
-      flex: 1 1 auto;
-      align-items: center;
-      justify-content: center;
-      gap: 29px;
-    }
-
-    .site-nav .desktop-menu a {
-      position: relative;
-      color: var(--kabayan-nav-text);
-      font-size: 12px;
-      line-height: 1;
-      text-decoration: none;
-      white-space: nowrap;
-    }
-
-    .site-nav .desktop-menu a::after {
-      position: absolute;
-      right: 0;
-      bottom: -9px;
-      left: 0;
-      height: 1px;
-      background: currentColor;
-      content: "";
-      opacity: 0;
-      transform: scaleX(0);
-      transform-origin: 50% 50%;
-      transition: opacity .18s ease, transform .18s ease;
-    }
-
-    .site-nav .desktop-menu a:hover,
-    .site-nav .desktop-menu a[aria-current="page"] {
-      color: #000;
-    }
-
-    .site-nav .desktop-menu a:hover::after,
-    .site-nav .desktop-menu a[aria-current="page"]::after {
-      opacity: 1;
-      transform: scaleX(1);
-    }
-
-    .nav-hotnews {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .nav-hotnews-dot {
-      width: 6px;
-      height: 6px;
-      flex: 0 0 6px;
-      border-radius: 50%;
-      background: var(--kabayan-nav-red);
-      box-shadow: 0 0 0 0 rgba(255, 59, 48, .34);
-      animation: hotnewsPulse 2.1s ease-out infinite;
-    }
-
-    @keyframes hotnewsPulse {
-      0% { box-shadow: 0 0 0 0 rgba(255, 59, 48, .34); }
-      70%, 100% { box-shadow: 0 0 0 7px rgba(255, 59, 48, 0); }
-    }
-
-    .site-nav .nav-actions {
-      display: flex;
-      flex: 0 0 auto;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .site-nav .nav-cta {
-      min-height: 34px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 8px 14px;
-      border-radius: 999px;
-      background: var(--kabayan-nav-black);
-      color: #fff;
-      font-size: 12px;
-      font-weight: 650;
-      line-height: 1;
-      text-decoration: none;
-      white-space: nowrap;
-    }
-
-    .site-nav .nav-cta:hover {
-      opacity: .82;
-    }
-
-    .site-nav .menu-toggle {
-      width: 34px;
-      height: 34px;
-      display: none;
-      place-items: center;
-      border: 0;
-      border-radius: 50%;
-      background: transparent;
-      color: var(--kabayan-nav-black);
-      cursor: pointer;
-      font-size: 20px;
-      line-height: 1;
-    }
-
-    .site-nav .menu-toggle:hover {
-      background: rgba(0, 0, 0, .055);
-    }
-
-    .menu-icon-close {
-      display: none;
-    }
-
-    body > .mobile-menu {
-      position: fixed;
-      z-index: 1250;
-      top: var(--kabayan-nav-height);
-      right: 0;
-      bottom: 0;
-      left: 0;
-      height: calc(100dvh - var(--kabayan-nav-height));
-      display: block;
-      overflow-y: auto;
-      padding: 24px 24px 40px;
-      background: rgba(250, 250, 252, .985);
-      visibility: hidden;
-      opacity: 0;
-      pointer-events: none;
-      transform: translateY(-8px);
-      transition: opacity .2s ease, transform .24s ease, visibility .2s ease;
-      -webkit-backdrop-filter: blur(22px);
-      backdrop-filter: blur(22px);
-    }
-
-    .mobile-nav-checkbox:checked ~ .mobile-menu {
-      visibility: visible;
-      opacity: 1;
-      pointer-events: auto;
-      transform: translateY(0);
-    }
-
-    .mobile-nav-checkbox:checked ~ .site-nav .menu-icon-open {
-      display: none;
-    }
-
-    .mobile-nav-checkbox:checked ~ .site-nav .menu-icon-close {
-      display: block;
-    }
-
-    .mobile-menu .mobile-menu-link {
-      display: grid;
-      grid-template-columns: 42px minmax(0, 1fr);
-      align-items: baseline;
-      gap: 10px;
-      padding: 13px 0;
-      border-bottom: 1px solid rgba(0, 0, 0, .08);
-      color: #111;
-      text-decoration: none;
-    }
-
-    .mobile-menu .mobile-menu-link small {
-      color: var(--kabayan-nav-muted);
-      font-size: 11px;
-      font-weight: 650;
-      letter-spacing: .08em;
-    }
-
-    .mobile-menu .mobile-menu-link span {
-      font-size: clamp(27px, 8.5vw, 38px);
-      font-weight: 680;
-      letter-spacing: -.045em;
-      line-height: 1.03;
-    }
-
-    .mobile-menu .mobile-menu-link[aria-current="page"] span {
-      color: var(--kabayan-nav-red);
-    }
-
-    .mobile-menu .mobile-menu-cta {
-      min-height: 50px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      margin-top: 26px;
-      padding: 13px 17px;
-      border-radius: 999px;
-      background: var(--kabayan-nav-black);
-      color: #fff;
-      font-size: 15px;
-      font-weight: 650;
-      text-decoration: none;
-    }
-
-    @supports selector(body:has(#mobileNavToggle:checked)) {
-      body:has(#mobileNavToggle:checked) {
-        overflow: hidden;
-      }
-    }
-
-    @media (max-width: 900px) {
-      .site-nav .desktop-menu,
-      .site-nav .nav-cta {
-        display: none;
-      }
-
-      .site-nav .menu-toggle {
-        display: grid;
-      }
-
-      .site-nav .nav-inner {
-        width: calc(100% - 28px);
-      }
-    }
-
-    @media (max-width: 440px) {
-      .site-nav .nav-brand span {
-        display: none;
-      }
-    }
-
-    @media print {
-      body {
-        padding-top: 0 !important;
-      }
-
-      .no-print,
-      .mobile-nav-checkbox,
-      .site-nav,
-      body > .mobile-menu {
-        display: none !important;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .nav-hotnews-dot {
-        animation: none;
-      }
-
-      body > .mobile-menu,
-      .site-nav .desktop-menu a::after {
-        transition: none !important;
-      }
-    }
-  </style>
-  <!-- Structured Data -->
+  });
+  apply();
+  document.addEventListener("DOMContentLoaded", () => {
+    apply();
+    document.querySelectorAll("[data-theme-option]").forEach(button => {
+      button.addEventListener("click", () => setChoice(button.dataset.themeOption));
+    });
+  });
+})();
+</script>
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="{{ page.title | escape }}">
+  <meta property="og:description" content="{{ hn_desc | escape }}">
+  <meta property="og:url" content="{{ page.url | absolute_url }}">
+  <meta property="og:image" content="{{ hn_image | absolute_url }}">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:site_name" content="Kabayan">
+  <meta property="article:published_time" content="{{ page.date | date_to_xmlschema }}">
+  {% if page.date_modified %}<meta property="article:modified_time" content="{{ page.date_modified | date_to_xmlschema }}">{% endif %}
+  <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Article",
+    "@type": "NewsArticle",
     "headline": {{ page.title | jsonify }},
-    "description": {{ page.excerpt | default: site.description | strip_html | normalize_whitespace | jsonify }},
+    "description": {{ hn_desc | jsonify }},
     "datePublished": {{ page.date | date_to_xmlschema | jsonify }},
     "dateModified": {{ page.date_modified | default: page.date | date_to_xmlschema | jsonify }},
-    "mainEntityOfPage": {
-      "@type": "WebPage",
-      "@id": {{ page.url | absolute_url | jsonify }}
-    },
-    "author": {
-      "@type": "Person",
-      "name": {{ page.author | default: site.author.name | jsonify }}
-    },
-    "publisher": {
-      "@type": "Organization",
-      "name": "Kabayan"
-    }
-    {% if page.image %},
-    "image": [
-      {{ page.image | absolute_url | jsonify }}
-    ]
-    {% endif %}
+    "mainEntityOfPage": {"@type": "WebPage", "@id": {{ page.url | absolute_url | jsonify }}},
+    "image": [{{ hn_image | absolute_url | jsonify }}],
+    "author": {"@type": "Person", "name": {{ hn_author | jsonify }}},
+    "publisher": {"@type": "Organization", "name": "Kabayan"}
   }
   </script>
+  <link rel="stylesheet" href="{{ '/assets/css/hotnews-post.css' | relative_url }}?v=20261213-1">
+  {% if content contains 'hotnews-presentation' %}
+  <link rel="stylesheet" href="{{ '/assets/css/hotnews-presentation.css' | relative_url }}?v=20260806-4">
+  {% endif %}
+  <link rel="stylesheet" href="{{ '/assets/css/header.css' | relative_url }}">
 </head>
+<body id="top" class="hn-page">
+  {% assign months = "Januari,Februari,Maret,April,Mei,Juni,Juli,Agustus,September,Oktober,November,Desember" | split: "," %}
+  {% assign short_months = "Jan,Feb,Mar,Apr,Mei,Jun,Jul,Agu,Sep,Okt,Nov,Des" | split: "," %}
+  {% assign month_index = page.date | date: "%-m" | minus: 1 %}
+  {% capture date_long %}{{ page.date | date: "%-d" }} {{ months[month_index] }} {{ page.date | date: "%Y" }}{% endcapture %}
+  {% capture date_short %}{{ page.date | date: "%-d" }} {{ short_months[month_index] }}{% endcapture %}
+  {% if page.date_modified %}
+    {% assign mod_index = page.date_modified | date: "%-m" | minus: 1 %}
+    {% capture date_mod %}{{ page.date_modified | date: "%-d" }} {{ months[mod_index] }} {{ page.date_modified | date: "%Y" }}{% endcapture %}
+  {% endif %}
+  {% assign card_label = page.hero_visual_label | default: page.category | default: "Kabayan Hot News" %}
+  {% assign card_title = page.hero_visual_title | default: page.category | default: "Hot News" %}
+  {% assign reading = page.reading_time | default: "" | replace: " baca", "" %}
 
-<body>
-  {% assign months =
-    "Januari,Februari,Maret,April,Mei,Juni,Juli,Agustus,September,Oktober,November,Desember"
-    | split: ","
-  %}
+  <div class="hn-progress" id="hnProgress" aria-hidden="true"></div>
+  <input class="mobile-nav-checkbox" type="checkbox" id="mobileNavToggle" aria-hidden="true">
 
-  {% assign month_number =
-    page.date
-    | date: "%-m"
-    | minus: 1
-  %}
-
-  {% assign display_author =
-    page.author
-    | default: site.author.name
-  %}
-
-  <!-- Garis progres membaca -->
-  <div
-    id="readingProgress"
-    class="reading-progress"
-    aria-hidden="true"
-  ></div>
-
-  <!-- Header Kabayan clean -->
-  <input
-    class="mobile-nav-checkbox"
-    id="mobileNavToggle"
-    type="checkbox"
-    aria-label="Buka atau tutup menu navigasi"
-  >
-
-  <header class="site-nav no-print">
+  <header class="site-nav" id="siteNav">
     <div class="nav-inner">
-      <a
-        class="nav-brand"
-        href="{{ '/' | relative_url }}"
-        aria-label="Kabayan — Kembali ke beranda"
-      >
-        <img
-          class="brand-logo"
-          src="{{ '/images/LogoASD.svg' | relative_url }}"
-          alt="Logo Kabayan"
-        >
-        <span><strong>Kabayan</strong></span>
+      <a class="nav-brand" href="{{ '/index.html' | relative_url }}" aria-label="Kabayan — Beranda">
+        <img class="brand-logo brand-logo-light" src="{{ '/assets/img/kabayan-logo-light.svg' | relative_url }}" width="355" height="104" alt="">
+        <img class="brand-logo brand-logo-dark" src="{{ '/assets/img/kabayan-logo-dark.svg' | relative_url }}" width="355" height="104" alt="">
       </a>
-
       <nav class="desktop-menu" aria-label="Navigasi utama">
         <a href="{{ '/buku.html' | relative_url }}">Buku</a>
         <a href="{{ '/formulir.html' | relative_url }}">Formulir</a>
-        <a href="{{ '/kalkulator.html' | relative_url }}">Kalkulator</a>
+        <a href="{{ '/kalkulator.html' | relative_url }}">Tools Pajak</a>
         <a href="{{ '/aplikasi.html' | relative_url }}">Aplikasi</a>
         <a href="{{ '/artikel.html' | relative_url }}">Artikel</a>
-        <a
-          class="nav-hotnews"
-          href="{{ '/hotnews.html' | relative_url }}"
-          aria-current="page"
-        >
-          <span class="nav-hotnews-dot" aria-hidden="true"></span>
-          <span>Hot News</span>
-        </a>
+        <a class="nav-hotnews" href="{{ '/hotnews.html' | relative_url }}" aria-current="page"><span class="nav-hotnews-dot" aria-hidden="true"></span>Hot News</a>
       </nav>
-
       <div class="nav-actions">
-        <a
-          class="nav-cta"
-          href="{{ '/hotnews.html' | relative_url }}"
-        >
-          Jelajahi Hot News ↗
-        </a>
-
-        <label
-          class="menu-toggle"
-          for="mobileNavToggle"
-          aria-label="Buka atau tutup menu navigasi"
-        >
+        <label class="menu-toggle" for="mobileNavToggle" aria-label="Buka atau tutup menu">
           <span class="menu-icon-open" aria-hidden="true">☰</span>
           <span class="menu-icon-close" aria-hidden="true">×</span>
         </label>
@@ -546,712 +129,291 @@
     </div>
   </header>
 
-  <nav class="mobile-menu no-print" aria-label="Navigasi mobile">
-    <a class="mobile-menu-link" href="{{ '/buku.html' | relative_url }}">
-      <small>01</small><span>Buku</span>
-    </a>
-    <a class="mobile-menu-link" href="{{ '/formulir.html' | relative_url }}">
-      <small>02</small><span>Formulir</span>
-    </a>
-    <a class="mobile-menu-link" href="{{ '/kalkulator.html' | relative_url }}">
-      <small>03</small><span>Kalkulator</span>
-    </a>
-    <a class="mobile-menu-link" href="{{ '/aplikasi.html' | relative_url }}">
-      <small>04</small><span>Aplikasi</span>
-    </a>
-    <a class="mobile-menu-link" href="{{ '/artikel.html' | relative_url }}">
-      <small>05</small><span>Artikel</span>
-    </a>
-    <a
-      class="mobile-menu-link"
-      href="{{ '/hotnews.html' | relative_url }}"
-      aria-current="page"
-    >
-      <small>06</small><span>Hot News</span>
-    </a>
-
-    <a
-      class="mobile-menu-cta"
-      href="{{ '/hotnews.html' | relative_url }}"
-    >
-      <span>Jelajahi Hot News</span>
-      <span aria-hidden="true">↗</span>
-    </a>
+  <nav class="mobile-menu" aria-label="Navigasi mobile">
+    <div class="mobile-menu-head">Jelajahi Kabayan</div>
+    <a href="{{ '/buku.html' | relative_url }}"><span>01</span>Buku</a>
+    <a href="{{ '/formulir.html' | relative_url }}"><span>02</span>Formulir</a>
+    <a href="{{ '/kalkulator.html' | relative_url }}"><span>03</span>Tools Pajak</a>
+    <a href="{{ '/aplikasi.html' | relative_url }}"><span>04</span>Aplikasi</a>
+    <a href="{{ '/artikel.html' | relative_url }}"><span>05</span>Artikel</a>
+    <a href="{{ '/hotnews.html' | relative_url }}" aria-current="page"><span>06</span>Hot News</a>
   </nav>
 
-  <main id="mainContent">
-    <!-- Hero artikel -->
-    <section class="hotnews-article-hero">
-      <div class="hotnews-hero-inner">
-        <span class="hotnews-article-kicker">
-          {{ page.category | default: "Kabayan Hot News" }}
-        </span>
-
-        <h1 class="hotnews-detail-title">
-          {{ page.title }}
-        </h1>
-
-        {% if page.excerpt %}
-          <p class="hotnews-detail-excerpt">
-            {{ page.excerpt }}
-          </p>
-        {% endif %}
-
-        <div class="hotnews-detail-meta">
-          <span>
-            Oleh {{ display_author }}
-          </span>
-
-          <span
-            class="hotnews-meta-separator"
-            aria-hidden="true"
-          >
-            •
-          </span>
-
-          <time datetime="{{ page.date | date_to_xmlschema }}">
-            {{ page.date | date: "%-d" }}
-            {{ months[month_number] }}
-            {{ page.date | date: "%Y" }}
-          </time>
-
-          {% if page.reading_time %}
-            <span
-              class="hotnews-meta-separator"
-              aria-hidden="true"
-            >
-              •
-            </span>
-
-            <span>
-              {{ page.reading_time }}
-            </span>
-          {% endif %}
-        </div>
-
-        <div class="hotnews-hero-actions">
-          <a
-            class="
-              hotnews-button
-              hotnews-button-primary
-            "
-            href="#articleContent"
-          >
-            Mulai membaca
-          </a>
-
-          <button
-            id="copyArticleLink"
-            class="
-              hotnews-button
-              hotnews-button-secondary
-            "
-            type="button"
-          >
-            Salin tautan
-          </button>
-
-          <a
-            class="
-              hotnews-button
-              hotnews-button-secondary
-            "
-            href="{{ '/hotnews.html' | relative_url }}"
-          >
-            Semua Hot News
-          </a>
-        </div>
-
-        {% if page.visual_type == "role-comparison" %}
-          <div
-            class="hotnews-role-visual"
-            aria-label="Perbandingan hak akses role"
-          >
-            <section
-              class="
-                role-visual-card
-                role-visual-card-highlight
-              "
-            >
-              <span class="role-visual-label">
-                Akses terbatas
-              </span>
-
-              <h2>
-                Hanya Induk
-              </h2>
-
-              <p>
-                Untuk pimpinan atau pejabat yang hanya
-                memerlukan kewenangan menandatangani SPT.
-              </p>
-
-              <ul>
-                <li>
-                  Melihat Induk SPT
-                </li>
-
-                <li>
-                  Menandatangani SPT
-                </li>
-
-                <li class="is-disabled">
-                  Melihat Lampiran I-A
-                </li>
-
-                <li class="is-disabled">
-                  Melihat Lampiran I-B
-                </li>
-
-                <li class="is-disabled">
-                  Melihat Lampiran II dan III
-                </li>
-              </ul>
-            </section>
-
-            <div
-              class="role-visual-center"
-              aria-hidden="true"
-            >
-              <div class="role-shield">
-                DATA
-                <br>
-                GAJI
-              </div>
-
-              <span>
-                Role akses
+  <main>
+    <article>
+      <header class="hn-hero">
+        <div class="hn-wrap hn-hero-grid">
+          <div class="hn-hero-copy">
+            <nav class="hn-crumb hn-enter" aria-label="Lokasi berita">
+              <a href="{{ '/hotnews.html' | relative_url }}">Hot News</a>
+              {% if page.category and page.category != "Hot News" %}<span aria-hidden="true">/</span><span>{{ page.category }}</span>{% endif %}
+            </nav>
+            <div class="hn-kicker hn-enter"><span class="hn-live" aria-hidden="true"></span>Hot News · {{ date_short }} {{ page.date | date: "%Y" }}</div>
+            <h1 class="hn-title hn-enter">{{ page.title }}</h1>
+            {% if page.excerpt %}<p class="hn-dek hn-enter">{{ page.excerpt | strip_html }}</p>{% endif %}
+            <div class="hn-byline hn-enter">
+              <span class="hn-avatar" aria-hidden="true">ASD</span>
+              <span class="hn-byline-text">
+                <strong>{{ hn_author }}</strong>
+                <span class="hn-byline-meta">
+                  <span><time datetime="{{ page.date | date_to_xmlschema }}">{{ date_long }}</time></span>
+                  {% if page.reading_time %}<span>{{ page.reading_time }}</span>{% endif %}
+                </span>
               </span>
             </div>
-
-            <section class="role-visual-card">
-              <span class="role-visual-label">
-                Akses lengkap
-              </span>
-
-              <h2>
-                Akses Penuh
-              </h2>
-
-              <p>
-                Untuk tim HR, payroll, finance,
-                atau perpajakan.
-              </p>
-
-              <ul>
-                <li>
-                  Melihat Induk SPT
-                </li>
-
-                <li>
-                  Melihat Lampiran I-A
-                </li>
-
-                <li>
-                  Melihat Lampiran I-B
-                </li>
-
-                <li>
-                  Melihat Lampiran II dan III
-                </li>
-
-                <li>
-                  Menandatangani SPT
-                </li>
-              </ul>
-            </section>
           </div>
 
-        {% elsif page.image %}
-          <figure class="hotnews-featured-image">
-            <img
-              src="{{ page.image | relative_url }}"
-              alt="{{ page.image_alt | default: page.title | escape }}"
-            >
-
-            {% if page.image_caption %}
-              <figcaption>
-                {{ page.image_caption }}
-              </figcaption>
+          <aside class="hn-card hn-enter" aria-label="Sorotan berita">
+            <span class="hn-card-label"><span class="hn-live" aria-hidden="true"></span>{{ card_label }}</span>
+            <p class="hn-card-title">{{ card_title }}</p>
+            {% if page.hero_visual_text %}<p class="hn-card-text">{{ page.hero_visual_text }}</p>{% endif %}
+            <div class="hn-card-stats">
+              {% if page.hero_stat_1_value %}
+                <div class="hn-stat"><b>{{ page.hero_stat_1_value }}</b><span>{{ page.hero_stat_1_label }}</span></div>
+                {% if page.hero_stat_2_value %}<div class="hn-stat"><b>{{ page.hero_stat_2_value }}</b><span>{{ page.hero_stat_2_label }}</span></div>{% endif %}
+              {% else %}
+                <div class="hn-stat"><b>{{ date_short }}</b><span>Tanggal terbit</span></div>
+                <div class="hn-stat"><b>{{ reading | default: "Singkat" }}</b><span>Waktu baca</span></div>
+              {% endif %}
+            </div>
+            {% if page.tags %}
+            <div class="hn-card-foot">
+              {% for tag in page.tags limit: 3 %}<span>{{ tag }}</span>{% endfor %}
+            </div>
             {% endif %}
-          </figure>
-        {% endif %}
-      </div>
-    </section>
-
-    <!-- Isi artikel -->
-    <section
-      id="articleContent"
-      class="hotnews-article-section"
-    >
-      <div class="hotnews-article-layout">
-        <div class="hotnews-article-main">
-          {% if page.excerpt %}
-            <div class="hotnews-summary-box">
-              <span class="hotnews-summary-label">
-                Ringkasan cepat
-              </span>
-
-              <p>
-                {{ page.excerpt }}
-              </p>
-            </div>
-          {% endif %}
-
-          <article
-            id="articleBody"
-            class="hotnews-article-body"
-          >
-            {{ content }}
-          </article>
-
-          {% if page.source_label and page.source_url %}
-            <div class="hotnews-source">
-              <span>
-                Sumber materi:
-              </span>
-
-              <a
-                href="{{ page.source_url }}"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {{ page.source_label }}
-              </a>
-            </div>
-          {% endif %}
-
-          {% if page.date_modified %}
-            {% assign modified_month_number =
-              page.date_modified
-              | date: "%-m"
-              | minus: 1
-            %}
-
-            <div class="hotnews-source">
-              <span>
-                Terakhir diperbarui:
-              </span>
-
-              <time
-                datetime="{{ page.date_modified | date_to_xmlschema }}"
-              >
-                {{ page.date_modified | date: "%-d" }}
-                {{ months[modified_month_number] }}
-                {{ page.date_modified | date: "%Y" }}
-              </time>
-            </div>
-          {% endif %}
-
-          <section
-            class="hotnews-author-card"
-            aria-label="Informasi penulis"
-          >
-            <div
-              class="hotnews-author-avatar"
-              aria-hidden="true"
-            >
-              ASD
-            </div>
-
-            <div class="hotnews-author-content">
-              <h2>
-                {{ display_author }}
-              </h2>
-
-              <p>
-                Pengelola Kabayan dan penyusun media
-                edukasi perpajakan.
-              </p>
-
-              <a href="{{ '/tentang.html' | relative_url }}">
-                Mengenal Kabayan
-              </a>
-            </div>
-          </section>
-
-          <footer class="hotnews-article-footer">
-            <a
-              class="hotnews-back-link"
-              href="{{ '/hotnews.html' | relative_url }}"
-            >
-              <span aria-hidden="true">
-                ←
-              </span>
-
-              Kembali ke Hot News
-            </a>
-          </footer>
+          </aside>
         </div>
+      </header>
 
-        <aside
-          id="articleSidebar"
-          class="hotnews-article-sidebar"
-          aria-label="Daftar isi artikel"
-        >
-          <h2>
-            Dalam artikel ini
-          </h2>
+      <div class="hn-body">
+        <div class="hn-wrap hn-body-grid">
+          <div class="hn-main">
+            <div class="hn-prose" id="articleBody">
+              {{ content }}
+            </div>
 
-          <nav
-            id="articleToc"
-            class="hotnews-toc"
-            aria-label="Daftar isi"
-          ></nav>
+            <div class="hn-after">
+              {% if page.tags %}
+              <div class="hn-tags" aria-label="Topik">
+                {% for tag in page.tags %}<span>{{ tag }}</span>{% endfor %}
+              </div>
+              {% endif %}
 
-          <p class="hotnews-sidebar-note">
-            Pilih judul bagian untuk langsung menuju
-            pembahasan yang dibutuhkan.
-          </p>
-        </aside>
+              <dl class="hn-facts">
+                <div><dt>Terbit</dt><dd>{{ date_long }}</dd></div>
+                {% assign d_pub = page.date | date: "%Y%m%d" %}{% assign d_mod = page.date_modified | date: "%Y%m%d" %}{% if date_mod and d_mod != d_pub %}<div><dt>Diperbarui</dt><dd>{{ date_mod }}</dd></div>{% endif %}
+                {% if page.source_label %}
+                <div><dt>Sumber materi</dt><dd>{% if page.source_url %}<a href="{{ page.source_url | relative_url }}" target="_blank" rel="noopener noreferrer">{{ page.source_label }} ↗</a>{% else %}{{ page.source_label }}{% endif %}</dd></div>
+                {% endif %}
+              </dl>
+
+              <div class="hn-share-inline">
+                <div class="hn-share" data-share>
+                  <button type="button" data-copy><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>Salin</button>
+                  <a data-wa target="_blank" rel="noopener" href="https://wa.me/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.4z"/></svg>WhatsApp</a>
+                  <a data-tg target="_blank" rel="noopener" href="https://t.me/share/url"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 3 2 11l7 2 2 7 4-5 5 4z"/><path d="m9 13 9-7"/></svg>Telegram</a>
+                </div>
+              </div>
+
+              <section class="hn-author" aria-label="Informasi penulis">
+                <span class="hn-avatar" aria-hidden="true">ASD</span>
+                <div>
+                  <h2>{{ hn_author }}</h2>
+                  <p>Pengelola Kabayan dan penyusun media edukasi perpajakan. Berita ini ringkasan informasi; ketentuan resmi tetap menjadi rujukan utama.</p>
+                  <a href="{{ '/tentang.html' | relative_url }}">Mengenal Kabayan →</a>
+                </div>
+              </section>
+            </div>
+          </div>
+
+          <aside class="hn-side" aria-label="Navigasi berita">
+            <div class="hn-side-inner">
+              <div class="hn-panel hn-toc-panel" id="hnTocPanel">
+                <h2>Dalam berita ini</h2>
+                <button class="hn-toc-toggle" type="button" aria-expanded="false" aria-controls="hnToc"><span>Dalam berita ini <small id="hnTocCount"></small></span><i aria-hidden="true">▾</i></button>
+                <nav class="hn-toc" id="hnToc" aria-label="Daftar isi"></nav>
+              </div>
+              <div class="hn-panel hn-panel-share">
+                <h2>Bagikan</h2>
+                <div class="hn-share" data-share>
+                  <button type="button" data-copy><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>Salin</button>
+                  <a data-wa target="_blank" rel="noopener" href="https://wa.me/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.4z"/></svg>WhatsApp</a>
+                  <a data-tg target="_blank" rel="noopener" href="https://t.me/share/url"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 3 2 11l7 2 2 7 4-5 5 4z"/><path d="m9 13 9-7"/></svg>Telegram</a>
+                </div>
+              </div>
+              <div class="hn-back-wrap"><a class="hn-back" href="{{ '/hotnews.html' | relative_url }}">← Semua Hot News</a></div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </article>
+
+    <section class="hn-more" aria-labelledby="hnMoreTitle">
+      <div class="hn-wrap">
+        <div class="hn-more-head">
+          <div>
+            <span>Jangan ketinggalan</span>
+            <h2 id="hnMoreTitle">Hot News lainnya.</h2>
+          </div>
+          <div class="hn-more-links">
+            <a class="hn-btn" href="{{ '/hotnews-arsip.html' | relative_url }}">Arsip</a>
+            <a class="hn-btn hn-btn-primary" href="{{ '/hotnews.html' | relative_url }}">Semua Hot News →</a>
+          </div>
+        </div>
+        <div class="hn-more-grid">
+          {% assign shown = 0 %}
+          {% for post in site.posts %}
+            {% if post.url != page.url and shown < 3 %}
+              {% assign p_index = post.date | date: "%-m" | minus: 1 %}
+              <a class="hn-mini" href="{{ post.url | relative_url }}">
+                <span class="hn-mini-cat">{{ post.category | default: "Hot News" }}</span>
+                <h3>{{ post.title }}</h3>
+                <span class="hn-mini-foot"><span>{{ post.date | date: "%-d" }} {{ months[p_index] }} {{ post.date | date: "%Y" }}</span><b aria-hidden="true">→</b></span>
+              </a>
+              {% assign shown = shown | plus: 1 %}
+            {% endif %}
+          {% endfor %}
+        </div>
       </div>
     </section>
   </main>
 
-  <!-- Footer -->
-  <footer class="site-footer">
+  <footer class="hn-footer">
+    <div class="disclaimer">
+      <strong>Disclaimer:</strong> Kabayan merupakan situs edukasi perpajakan pribadi dan bukan situs resmi Direktorat Jenderal Pajak atau instansi pemerintah. Informasi perlu diperiksa kembali dengan ketentuan dan tampilan sistem terbaru sebelum digunakan.
+    </div>
     <div class="footer-inner">
-      <div class="footer-brand">
-        <a
-          class="brand"
-          href="{{ '/' | relative_url }}"
-        >
-          <span
-            class="brand-mark"
-            aria-hidden="true"
-          >
-            ASD
-          </span>
-
-          <span>
-            dhaniswara86
-          </span>
-        </a>
-
-        <p>
-          Katalog Bahan Pelayanan dan media edukasi
-          perpajakan oleh Angga Sukma Dhaniswara.
-        </p>
+      <p>© <span id="currentYear">{{ site.time | date: "%Y" }}</span> Angga Sukma Dhaniswara.</p>
+      <div class="footer-links">
+        <a href="{{ '/index.html' | relative_url }}">Beranda</a>
+        <a href="{{ '/hotnews.html' | relative_url }}">Hot News</a>
+        <a href="{{ '/hotnews-arsip.html' | relative_url }}">Arsip</a>
+        <a href="#top">Kembali ke atas</a>
       </div>
-
-      <nav
-        class="footer-nav"
-        aria-label="Navigasi footer"
-      >
-        <a href="{{ '/' | relative_url }}">
-          Beranda
-        </a>
-
-        <a href="{{ '/hotnews.html' | relative_url }}">
-          Semua Hot News
-        </a>
-
-        <a href="{{ '/hotnews-arsip.html' | relative_url }}">
-          Arsip Hot News
-        </a>
-
-        <a href="{{ '/tentang.html' | relative_url }}">
-          Tentang
-        </a>
-
-        <a href="#mainContent">
-          Kembali ke atas
-        </a>
-      </nav>
-    </div>
-
-    <div class="footer-disclaimer">
-      <p>
-        <strong>Disclaimer:</strong>
-        Kabayan merupakan situs edukasi perpajakan pribadi
-        dan bukan situs resmi Direktorat Jenderal Pajak atau
-        instansi pemerintah. Informasi perlu diperiksa kembali
-        dengan ketentuan dan tampilan sistem terbaru sebelum
-        digunakan.
-      </p>
-    </div>
-
-    <div class="footer-bottom">
-      <p>
-        © Angga Sukma Dhaniswara.
-      </p>
+      <div class="theme-selector" role="group" aria-label="Pengaturan tema">
+        <span class="theme-label">Tampilan</span>
+        <div class="theme-options">
+          <button class="theme-option" type="button" data-theme-option="auto" aria-pressed="true" title="Ikuti tema perangkat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>Otomatis</button>
+          <button class="theme-option" type="button" data-theme-option="light" aria-pressed="false" title="Mode terang"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19m0-14-1.5 1.5m-11 11L5 19"/></svg>Terang</button>
+          <button class="theme-option" type="button" data-theme-option="dark" aria-pressed="false" title="Mode gelap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 14.2A9 9 0 0 1 9.8 3.2 9 9 0 1 0 20.8 14.2Z"/></svg>Gelap</button>
+        </div>
+      </div>
     </div>
   </footer>
 
+  <div class="hn-toast" id="hnToast" role="status" aria-live="polite"></div>
+
   <script>
-    (function () {
-      "use strict";
+  (() => {
+    const body = document.getElementById("articleBody");
+    const siteNav = document.getElementById("siteNav");
+    const progress = document.getElementById("hnProgress");
+    const toggle = document.getElementById("mobileNavToggle");
+    const toast = document.getElementById("hnToast");
+    const year = document.getElementById("currentYear");
+    if (year) year.textContent = new Date().getFullYear();
 
-      const progressElement =
-        document.getElementById("readingProgress");
+    document.querySelectorAll(".mobile-menu a").forEach(a => a.addEventListener("click", () => { toggle.checked = false; }));
 
-      const copyButton =
-        document.getElementById("copyArticleLink");
-
-      const articleBody =
-        document.getElementById("articleBody");
-
-      const articleToc =
-        document.getElementById("articleToc");
-
-      const articleSidebar =
-        document.getElementById("articleSidebar");
-
-      /*
-       * Garis progres membaca.
-       */
-      function updateReadingProgress() {
-        if (!progressElement) {
-          return;
+    /* Rapikan isi: tabel, "Catatan Kabayan", dan paragraf "Sumber:". */
+    if (body) {
+      body.querySelectorAll(":scope > table").forEach(t => {
+        const w = document.createElement("div"); w.className = "hn-table";
+        t.parentNode.insertBefore(w, t); w.appendChild(t);
+      });
+      body.querySelectorAll(":scope > h2").forEach(h => {
+        if (!/^catatan kabayan$/i.test(h.textContent.trim())) return;
+        const box = document.createElement("section"); box.className = "hn-note";
+        const label = document.createElement("span"); label.className = "hn-note-label"; label.textContent = "★ Sudut pandang Kabayan";
+        h.parentNode.insertBefore(box, h);
+        let n = h.nextElementSibling;
+        box.appendChild(label); box.appendChild(h);
+        while (n && n.tagName !== "H2" && n.tagName !== "HR" && !(n.tagName === "P" && /^sumber\s*:/i.test(n.textContent.trim()))) {
+          const next = n.nextElementSibling; box.appendChild(n); n = next;
         }
-
-        const scrollHeight =
-          document.documentElement.scrollHeight -
-          window.innerHeight;
-
-        const progress =
-          scrollHeight > 0
-            ? (window.scrollY / scrollHeight) * 100
-            : 0;
-
-        progressElement.style.width =
-          Math.min(
-            100,
-            Math.max(0, progress)
-          ) + "%";
-      }
-
-      window.addEventListener(
-        "scroll",
-        updateReadingProgress,
-        {
-          passive: true
+        h.classList.add("is-note");
+      });
+      body.querySelectorAll(":scope > p").forEach(p => {
+        const first = p.firstElementChild;
+        if (first && first.tagName === "STRONG" && /^sumber\s*:?$/i.test(first.textContent.trim()) && p.textContent.trim().indexOf(first.textContent.trim()) === 0) {
+          first.textContent = "Sumber";
+          p.classList.add("hn-sources");
+          const wrap = document.createElement("div");
+          while (p.firstChild) wrap.appendChild(p.firstChild);
+          p.appendChild(wrap);
+          const prev = p.previousElementSibling;
+          if (prev && prev.tagName === "HR") prev.classList.add("hn-hidden");
         }
-      );
+      });
+    }
 
-      window.addEventListener(
-        "resize",
-        updateReadingProgress
-      );
+    /* Daftar isi otomatis dari H2. */
+    const toc = document.getElementById("hnToc");
+    const panel = document.getElementById("hnTocPanel");
+    const heads = body ? Array.from(body.querySelectorAll(":scope > h2, :scope > .hn-note > h2")) : [];
+    const slug = v => String(v || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+    if (!heads.length || !toc) { if (panel) panel.hidden = true; }
+    else {
+      const used = new Set();
+      heads.forEach((h, i) => {
+        let id = h.id || slug(h.textContent) || "bagian-" + (i + 1), base = id, k = 2;
+        while (used.has(id)) id = base + "-" + k++;
+        h.id = id; used.add(id);
+        const a = document.createElement("a");
+        a.href = "#" + id; a.textContent = h.textContent.trim(); a.dataset.target = id;
+        if (h.classList.contains("is-note")) a.classList.add("is-note");
+        toc.appendChild(a);
+      });
+      const links = Array.from(toc.querySelectorAll("a"));
+      const tgl = panel.querySelector(".hn-toc-toggle"), count = document.getElementById("hnTocCount");
+      if (count) count.textContent = "· " + links.length + " bagian";
+      const narrow = window.matchMedia("(max-width: 960px)");
+      const setCollapsed = c => { panel.classList.toggle("is-collapsed", c); if (tgl) tgl.setAttribute("aria-expanded", String(!c)); };
+      setCollapsed(narrow.matches);
+      if (tgl) tgl.addEventListener("click", () => setCollapsed(!panel.classList.contains("is-collapsed")));
+      links.forEach(a => a.addEventListener("click", () => { if (narrow.matches) setCollapsed(true); }));
+      const setActive = id => links.forEach(a => {
+        const on = a.dataset.target === id;
+        a.classList.toggle("is-active", on);
+        if (on) a.setAttribute("aria-current", "location"); else a.removeAttribute("aria-current");
+      });
+      const onScroll = () => {
+        let current = heads[0].id;
+        heads.forEach(h => { if (h.getBoundingClientRect().top < 160) current = h.id; });
+        setActive(current);
+      };
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+    }
 
-      updateReadingProgress();
+    /* Bagikan. */
+    const url = location.href.split("#")[0];
+    const title = document.querySelector(".hn-title")?.textContent.trim() || document.title;
+    const say = msg => { toast.textContent = msg; toast.classList.add("is-on"); clearTimeout(say.t); say.t = setTimeout(() => toast.classList.remove("is-on"), 1800); };
+    document.querySelectorAll("[data-share]").forEach(box => {
+      const wa = box.querySelector("[data-wa]"), tg = box.querySelector("[data-tg]"), cp = box.querySelector("[data-copy]");
+      if (wa) wa.href = "https://wa.me/?text=" + encodeURIComponent(title + " — " + url);
+      if (tg) tg.href = "https://t.me/share/url?url=" + encodeURIComponent(url) + "&text=" + encodeURIComponent(title);
+      if (cp) cp.addEventListener("click", async () => {
+        try { await navigator.clipboard.writeText(url); say("Tautan tersalin"); } catch (_) { say("Gagal menyalin tautan"); }
+      });
+    });
 
-      /*
-       * Salin alamat artikel.
-       */
-      if (copyButton) {
-        copyButton.addEventListener(
-          "click",
-          async function () {
-            const originalText =
-              copyButton.textContent.trim();
-
-            try {
-              await navigator.clipboard.writeText(
-                window.location.href
-              );
-
-              copyButton.textContent =
-                "Tautan tersalin";
-            } catch (error) {
-              copyButton.textContent =
-                "Gagal menyalin";
-            }
-
-            window.setTimeout(
-              function () {
-                copyButton.textContent =
-                  originalText;
-              },
-              1800
-            );
-          }
-        );
-      }
-
-      /*
-       * Membuat slug heading.
-       */
-      function createSlug(value) {
-        return String(value || "")
-          .normalize("NFD")
-          .replace(
-            /[\u0300-\u036f]/g,
-            ""
-          )
-          .toLowerCase()
-          .replace(
-            /[^a-z0-9]+/g,
-            "-"
-          )
-          .replace(
-            /^-+|-+$/g,
-            ""
-          );
-      }
-
-      /*
-       * Daftar isi otomatis dari H2.
-       */
-      if (
-        articleBody &&
-        articleToc &&
-        articleSidebar
-      ) {
-        const headings =
-          Array.from(
-            articleBody.querySelectorAll("h2")
-          );
-
-        if (!headings.length) {
-          articleSidebar.hidden = true;
-        } else {
-          const usedIds =
-            new Set();
-
-          headings.forEach(
-            function (heading, index) {
-              let baseId =
-                heading.id ||
-                createSlug(
-                  heading.textContent
-                ) ||
-                "bagian-" + (index + 1);
-
-              let headingId =
-                baseId;
-
-              let duplicateNumber =
-                2;
-
-              while (
-                usedIds.has(headingId) ||
-                (
-                  document.getElementById(
-                    headingId
-                  ) &&
-                  document.getElementById(
-                    headingId
-                  ) !== heading
-                )
-              ) {
-                headingId =
-                  baseId +
-                  "-" +
-                  duplicateNumber;
-
-                duplicateNumber += 1;
-              }
-
-              heading.id =
-                headingId;
-
-              usedIds.add(
-                headingId
-              );
-
-              const link =
-                document.createElement("a");
-
-              link.href =
-                "#" + headingId;
-
-              link.textContent =
-                heading.textContent.trim();
-
-              link.dataset.target =
-                headingId;
-
-              articleToc.appendChild(
-                link
-              );
-            }
-          );
-
-          const tocLinks =
-            Array.from(
-              articleToc.querySelectorAll("a")
-            );
-
-          function setActiveLink(id) {
-            tocLinks.forEach(
-              function (link) {
-                const isActive =
-                  link.dataset.target === id;
-
-                link.classList.toggle(
-                  "is-active",
-                  isActive
-                );
-
-                if (isActive) {
-                  link.setAttribute(
-                    "aria-current",
-                    "location"
-                  );
-                } else {
-                  link.removeAttribute(
-                    "aria-current"
-                  );
-                }
-              }
-            );
-          }
-
-          setActiveLink(
-            headings[0].id
-          );
-
-          if (
-            "IntersectionObserver" in window
-          ) {
-            const observer =
-              new IntersectionObserver(
-                function (entries) {
-                  const visible =
-                    entries
-                      .filter(
-                        function (entry) {
-                          return entry.isIntersecting;
-                        }
-                      )
-                      .sort(
-                        function (a, b) {
-                          return (
-                            a.boundingClientRect.top -
-                            b.boundingClientRect.top
-                          );
-                        }
-                      );
-
-                  if (visible.length) {
-                    setActiveLink(
-                      visible[0].target.id
-                    );
-                  }
-                },
-                {
-                  rootMargin:
-                    "-18% 0px -68% 0px",
-
-                  threshold: [
-                    0,
-                    1
-                  ]
-                }
-              );
-
-            headings.forEach(
-              function (heading) {
-                observer.observe(
-                  heading
-                );
-              }
-            );
-          }
-        }
-      }
-    })();
+    /* Header & garis progres. */
+    const chrome = () => {
+      const y = window.scrollY || 0;
+      if (siteNav) siteNav.classList.toggle("is-scrolled", y > 8);
+      const max = document.documentElement.scrollHeight - innerHeight;
+      if (progress) progress.style.width = (max > 0 ? Math.min(100, y / max * 100) : 0) + "%";
+    };
+    window.addEventListener("scroll", chrome, { passive: true });
+    window.addEventListener("resize", chrome);
+    chrome();
+  })();
   </script>
+  {% if content contains 'hotnews-presentation' %}
+  <script src="{{ '/assets/js/hotnews-presentation.js' | relative_url }}?v=20260806-4"></script>
+  {% endif %}
+  <script async data-goatcounter="https://dhaniswara86.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
