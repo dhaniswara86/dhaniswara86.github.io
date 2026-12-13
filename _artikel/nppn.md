@@ -5,7 +5,7 @@ title: "Norma Penghitungan Penghasilan Neto (NPPN): Syarat, Cara Hitung, Batas W
 hero_title: "Norma Penghitungan."
 hero_accent: "Penghasilan Neto."
 
-excerpt: "Cara Praktis menghitung penghasilan neto tanpa pembukuan. Syarat, cara hitung, batas waktu dan tata cara pemberitahuan."
+excerpt: "Punya usaha atau praktik sendiri tapi tidak membuat laporan keuangan lengkap? Kenali NPPN, bedanya dengan PPh final 0,5%, syarat, tenggat pemberitahuan, dan cara menghitungnya."
 description: "Panduan praktis Norma Penghitungan Penghasilan Neto (NPPN), termasuk syarat penggunaan, batas peredaran bruto Rp4,8 miliar, pemberitahuan melalui Coretax DJP, pencarian persentase PER-17/PJ/2015, kalkulator NPPN, dan konsekuensi pembukuan."
 
 category: "Pajak Pribadi & Keluarga"
@@ -24,16 +24,18 @@ tags:
   - Pencatatan
 
 author: "Angga Sukma Dhaniswara"
-date_modified: 2026-08-19
-reading_time: "15 menit baca"
-legal_basis: "Pasal 14 UU PPh; PMK 81/2024 s.t.d.d. PMK 1/2026; PER-17/PJ/2015"
+date_modified: 2026-12-13
+reading_time: "3 menit untuk ringkasan · 15 menit lengkap"
+legal_basis: "Pasal 14 UU PPh; PP 55/2022 s.t.d.d. PP 20/2026; PMK 81/2024 s.t.d.d. PMK 1/2026; PER-17/PJ/2015"
 
 permalink: /nppn.html
 
 summary_label: "Ringkasan cepat"
-summary: "NPPN adalah pedoman untuk menentukan besarnya penghasilan neto bagi WP Orang Pribadi tertentu. Caranya dengan mengalikan penghasilan bruto dan persentase norma tertentu yang besarnya bergantung pada jenis kegiatan dan wilayahnya. Harap perhatikan batasan omzet, tenggat pemberitahuan, kewajiban pencatatan, dan konsekuensi jika sudah memilih pembukuan."
+summary: "Kalau Anda punya usaha atau praktik sendiri dan tidak membuat laporan keuangan lengkap, penghasilan bersih (neto) Anda bisa dihitung dari omzet dikali persentase tertentu. Itulah NPPN. Pedagang biasanya lebih ringan memakai PPh final 0,5%, tetapi dokter, konsultan, kreator konten, dan pekerja bebas lain tidak bisa, sehingga NPPN menjadi pilihan utama. Syarat terpentingnya: omzet di bawah Rp4,8 miliar dan pemberitahuan paling lambat 31 Maret."
 
 hero_links:
+  - label: "Apakah ini untuk saya?"
+    href: "#pilih-jalur"
   - label: "Cari persentase NPPN"
     href: "#cari-nppn"
   - label: "Coba kalkulator"
@@ -53,7 +55,7 @@ sidebar_note: "NPPN bukan tarif pajak. Persentase norma digunakan untuk menentuk
 
 custom_css:
   - /assets/css/jasakonstruksi.css?v=20260818-1
-  - /assets/css/nppn.css?v=20260906-1
+  - /assets/css/nppn.css?v=20261213-1
 
 custom_js:
   - /assets/js/nppn-data.js?v=20260819-1
@@ -62,34 +64,158 @@ custom_js:
 
 <div class="jk-article nppn-article">
 
+<div class="jk-callout jk-callout-orange nppn-deadline-banner" role="note">
+<strong>Mau memakai NPPN untuk tahun pajak 2027? Beritahukan paling lambat 31 Maret 2027.</strong>
+<p>Pilihan NPPN tidak bisa diputuskan belakangan saat lapor SPT. Kalau terlambat, Anda dianggap memilih pembukuan, dan tidak bisa kembali memakai NPPN pada tahun-tahun berikutnya. <a href="#cara-pemberitahuan">Lihat cara memberitahukannya di Coretax</a>.</p>
+</div>
+
+<section id="ringkasan-3">
+<h2>3 Hal yang Wajib Anda Tahu</h2>
+<div class="nppn-eligibility-grid nppn-three">
+<article class="nppn-eligibility-card">
+<span class="nppn-card-label">1</span>
+<h3>NPPN bukan tarif pajak</h3>
+<p>NPPN hanya memperkirakan penghasilan bersih Anda dari omzet. Contoh: omzet Rp600 juta × norma 50% = penghasilan bersih Rp300 juta. Pajaknya baru dihitung setelah itu dengan tarif biasa (5%–35%).</p>
+</article>
+<article class="nppn-eligibility-card">
+<span class="nppn-card-label">2</span>
+<h3>Harus diberitahukan di awal tahun</h3>
+<p>Paling lambat 31 Maret tahun pajak yang bersangkutan, lewat Coretax. Terlambat berarti dianggap memilih pembukuan, dan tidak bisa kembali ke NPPN.</p>
+</article>
+<article class="nppn-eligibility-card">
+<span class="nppn-card-label">3</span>
+<h3>Bukan untuk semua orang</h3>
+<p>Omzet harus di bawah Rp4,8 miliar. Pedagang biasanya lebih ringan dengan PPh final 0,5%. NPPN paling relevan bagi pekerja bebas seperti dokter, konsultan, dan kreator konten.</p>
+</article>
+</div>
+</section>
+
+<section id="pilih-jalur">
+<h2>NPPN atau PPh Final 0,5%? Pilih Jalur Anda</h2>
+
+<p>Bagi orang pribadi yang punya usaha atau praktik sendiri, ada tiga cara pajak penghasilannya dihitung. Mana yang berlaku bergantung pada <strong>jenis pekerjaan</strong> dan <strong>besar omzet</strong> Anda.</p>
+
+<div class="nppn-compare nppn-compare-3">
+<div class="nppn-compare-card">
+<span>Jalur A · PPh Final 0,5%</span>
+<h3>Pedagang dan pelaku usaha</h3>
+<p>Untuk usaha seperti toko, warung, kuliner, konveksi, atau jualan online dengan omzet sampai Rp4,8 miliar setahun. Pajaknya 0,5% dari omzet, dan omzet Rp500 juta pertama dalam setahun tidak kena pajak. Tidak perlu menghitung penghasilan bersih.</p>
+</div>
+<div class="nppn-compare-card">
+<span>Jalur B · NPPN</span>
+<h3>Pekerja bebas, atau pengusaha yang tidak memakai Jalur A</h3>
+<p>Omzet di bawah Rp4,8 miliar. Penghasilan bersih = omzet × persentase norma, lalu dikenai tarif biasa 5%–35% bersama penghasilan lain (misalnya gaji). Wajib diberitahukan paling lambat 31 Maret dan tetap membuat pencatatan.</p>
+</div>
+<div class="nppn-compare-card">
+<span>Jalur C · Pembukuan</span>
+<h3>Omzet Rp4,8 miliar ke atas, atau tidak memberitahukan NPPN</h3>
+<p>Penghasilan bersih dihitung dari laporan keuangan: omzet dikurangi biaya yang sebenarnya. Pembukuan wajib bila omzet setahun mencapai Rp4,8 miliar atau lebih.</p>
+</div>
+</div>
+
+<div class="jk-callout jk-callout-blue">
+<strong>Pekerja bebas tidak bisa memakai PPh final 0,5%.</strong>
+<p>Sejak PP 55/2022 (dan sebelumnya PP 23/2018), penghasilan orang pribadi dari jasa sehubungan dengan pekerjaan bebas dikecualikan dari PPh final 0,5%. Contohnya dokter, pengacara, notaris, akuntan, arsitek, konsultan, penilai, aktuaris, pembicara, pengajar, penulis, penerjemah, artis, dan model. PP 20/2026 memperluas daftarnya, antara lain dengan <strong>pembuat konten daring</strong> (influencer, selebgram, blogger, vlogger), pelukis, pemahat, tenaga ahli sejenis lainnya, serta pihak yang mencarikan pelanggan seperti perantara. Bagi mereka, pilihannya hanya NPPN atau pembukuan.</p>
+</div>
+
+<div class="nppn-example-box">
+<span class="nppn-card-label">Perbandingan angka</span>
+<h3>Warung makan dengan omzet Rp800 juta setahun</h3>
+<p>Pemilik orang pribadi, status TK/0, warung di daerah di luar ibu kota provinsi. Norma untuk warung makan (KLU 56102) di daerah lainnya adalah 20%.</p>
+<div class="jk-calculation-line"><span><strong>Jalur A · PPh final 0,5%</strong></span><strong></strong></div>
+<div class="jk-calculation-line"><span>Omzet di atas Rp500 juta: Rp300 juta × 0,5%</span><strong>Rp1.500.000</strong></div>
+<div class="jk-calculation-line"><span><strong>Jalur B · NPPN</strong></span><strong></strong></div>
+<div class="jk-calculation-line"><span>Penghasilan bersih: Rp800 juta × 20%</span><strong>Rp160.000.000</strong></div>
+<div class="jk-calculation-line"><span>Penghasilan kena pajak: Rp160 juta − PTKP TK/0 Rp54 juta</span><strong>Rp106.000.000</strong></div>
+<div class="jk-calculation-line"><span>PPh: 5% × Rp60 juta + 15% × Rp46 juta</span><strong>Rp9.900.000</strong></div>
+<p class="nppn-example-note">Pada contoh ini PPh final jauh lebih ringan. Karena itu, bagi pedagang dan pelaku usaha, NPPN biasanya baru relevan bila tidak lagi memakai PPh final, misalnya karena memilih dikenai tarif umum. Hitung kondisi Anda sendiri dengan <a href="#kalkulator">kalkulator di bawah</a>.</p>
+</div>
+</section>
+
+<section id="cek-cepat">
+<h2>Cek Cepat: Apakah Saya Dapat Menggunakan NPPN?</h2>
+<p>
+Butuh jawaban cepat? Jawab 5 pertanyaan berikut dengan <strong>Ya</strong> atau <strong>Tidak</strong>. Kabayan akan memeriksa secara awal apakah Anda memenuhi syarat menggunakan NPPN. Bagian-bagian selanjutnya menjelaskan setiap syarat secara rinci.
+</p>
+
+<div class="nppn-checker" id="nppnEligibilityChecker">
+<div class="nppn-checker-top">
+<div>
+<span class="nppn-checker-eyebrow">Pemeriksaan NPPN</span>
+<strong id="nppnEligibilityProgressText">Pertanyaan 1 dari 5</strong>
+</div>
+<span class="nppn-checker-count" id="nppnEligibilityCount" aria-hidden="true">1/5</span>
+</div>
+
+<div class="nppn-checker-progress" aria-hidden="true">
+<span id="nppnEligibilityProgressBar"></span>
+</div>
+
+<div class="nppn-checker-stage" id="nppnEligibilityStage" aria-live="polite">
+<div class="nppn-checker-question" id="nppnEligibilityQuestion"></div>
+
+<div class="nppn-checker-actions" id="nppnEligibilityActions">
+<button type="button" class="nppn-answer-button nppn-answer-yes" data-nppn-answer="yes">
+<span>Ya</span>
+</button>
+<button type="button" class="nppn-answer-button nppn-answer-no" data-nppn-answer="no">
+<span>Tidak</span>
+</button>
+</div>
+
+<button type="button" class="nppn-checker-back" id="nppnEligibilityBack" hidden>
+← Pertanyaan sebelumnya
+</button>
+</div>
+
+<div class="nppn-checker-result" id="nppnEligibilityResult" hidden aria-live="polite"></div>
+
+<noscript>
+<p class="nppn-checker-noscript">Aktifkan JavaScript untuk menggunakan pemeriksaan interaktif ini.</p>
+</noscript>
+</div>
+
+<p class="nppn-checker-note">
+Hasil ini merupakan pemeriksaan awal berdasarkan jawaban Anda. NPPN digunakan untuk penghasilan yang dihitung dengan mekanisme tidak final dan tetap harus memperhatikan kondisi perpajakan yang sebenarnya.
+</p>
+</section>
+
 <section id="pengertian">
 <h2>Apa Itu NPPN?</h2>
 
-<p>
-Pada dasarnya, cara paling ideal untuk menentukan besar penghasilan neto adalah melalui pembukuan. Dari pembukuan kita dapat mengetahui besar penghasilan sebenarnya, biaya yang benar-benar dikeluarkan, laba/rugi yang diperoleh, dan penghasilan kena pajak yang dimiliki. </p>
+<p>Pajak penghasilan dihitung dari <strong>penghasilan bersih</strong> (neto), yaitu omzet dikurangi biaya. Cara paling akurat untuk mengetahuinya adalah <strong>pembukuan</strong>: laporan keuangan yang mencatat semua pemasukan dan biaya. Masalahnya, banyak pemilik usaha kecil dan pekerja bebas tidak sempat atau tidak mampu membuat pembukuan.</p>
 
-<p> Namun tidak semua Wajib Pajak mampu menyelenggarakan pembukuan. Karena itulah diperlukan cara alternatif yang sederhana, terbuka, dan tetap dapat dipertanggungjawabkan untuk memperkirakan penghasilan neto. Dari kebutuhan inilah Norma Penghitungan Penghasilan Neto (NPPN) lahir. </p>
+<p>Untuk mereka, DJP menyediakan jalan pintas: <strong>Norma Penghitungan Penghasilan Neto (NPPN)</strong>. Penghasilan bersih tidak dihitung dari biaya sebenarnya, tetapi ditetapkan sebagai persentase tertentu dari omzet. Persentasenya disebut <strong>norma</strong>, dan besarnya bergantung pada jenis kegiatan serta lokasi usaha.</p>
 
-<p>
-Dengan NPPN, penghasilan neto dihitung dengan mengalikan <strong>peredaran bruto</strong> dari kegiatan usaha atau pekerjaan bebas dengan <strong>persentase norma</strong> yang besarnya bergantung pada jenis kegiatan dan wilayahnya.
-</p>
+<details class="nppn-glossary">
+<summary>Kamus singkat istilah di artikel ini</summary>
+<dl>
+<dt>Penghasilan bruto / peredaran bruto / omzet</dt><dd>Seluruh uang yang diterima dari usaha atau pekerjaan, sebelum dikurangi biaya apa pun.</dd>
+<dt>Penghasilan neto</dt><dd>Penghasilan bersih: omzet setelah dikurangi biaya. Inilah dasar penghitungan pajak.</dd>
+<dt>Pekerjaan bebas</dt><dd>Pekerjaan dengan keahlian khusus yang dijalankan sendiri, bukan sebagai karyawan. Contohnya dokter praktik, pengacara, konsultan, desainer lepas, dan kreator konten.</dd>
+<dt>Norma (persentase NPPN)</dt><dd>Persentase yang dipakai untuk mengubah omzet menjadi penghasilan neto, misalnya 20% untuk warung makan atau 50% untuk praktik dokter.</dd>
+<dt>KLU</dt><dd>Klasifikasi Lapangan Usaha: kode jenis kegiatan usaha. Dipakai untuk mencari norma yang tepat.</dd>
+<dt>Pembukuan</dt><dd>Laporan keuangan lengkap (neraca dan laba rugi) yang dibuat setiap tahun.</dd>
+<dt>Pencatatan</dt><dd>Catatan sederhana tentang omzet dan penghasilan. Wajib bagi pengguna NPPN.</dd>
+<dt>PTKP</dt><dd>Penghasilan Tidak Kena Pajak: bagian penghasilan yang dibebaskan, mulai Rp54 juta setahun untuk orang lajang tanpa tanggungan.</dd>
+</dl>
+</details>
 
 <div class="jk-formula-box nppn-formula-box">
 <span class="nppn-formula-label">Rumus dasar</span>
 <strong class="nppn-formula-title">
   Penghasilan Neto <span class="nppn-formula-equals">=</span>
 </strong>
-<div class="nppn-formula-expression" aria-label="Penghasilan Bruto dikali Persentase NPPN">
+<div class="nppn-formula-expression" aria-label="Penghasilan Bruto dikali Persentase norma">
   <span>Penghasilan Bruto</span>
   <span class="nppn-formula-operator" aria-hidden="true">×</span>
-  <span class="nppn-formula-accent">Persentase NPPN</span>
+  <span class="nppn-formula-accent">Persentase norma</span>
 </div>
 </div>
 
 <div class="jk-callout jk-callout-blue">
-<strong>NPPN adalah pedoman untuk menentukan besarnya penghasilan neto yang diterbitkan oleh Direktur Jenderal Pajak dan disempurnakan terus menerus.</strong>
-<p>
-Penggunaan NPPN pada dasarnya dilakukan dalam hal tidak terdapat dasar penghitungan berupa pembukuan yang lengkap atau catatan peredaran bruto Wajib Pajak ternyata diselenggarakan secara tidak benar</p>
+<strong>Daftar norma ditetapkan oleh Direktur Jenderal Pajak dalam Lampiran I PER-17/PJ/2015.</strong>
+<p>Pada dasarnya NPPN dipakai bila tidak ada pembukuan yang lengkap. NPPN juga bisa diterapkan oleh DJP bila catatan omzet Wajib Pajak ternyata tidak benar.</p>
 </div>
 </section>
 
@@ -97,7 +223,7 @@ Penggunaan NPPN pada dasarnya dilakukan dalam hal tidak terdapat dasar penghitun
 <h2>Siapa yang Dapat Menggunakan NPPN?</h2>
 
 <p>
-Pada prinsipnya, NPPN dapat digunakan oleh <strong>Wajib Pajak Orang Pribadi</strong> yang menjalankan kegiatan usaha dan/atau pekerjaan bebas serta memenuhi ketentuan untuk melakukan pencatatan.
+NPPN boleh dipakai bila <strong>keempat syarat</strong> berikut terpenuhi. Wajib Pajak yang memakai NPPN cukup membuat pencatatan, bukan pembukuan lengkap.
 </p>
 
 <div class="nppn-eligibility-grid">
@@ -472,7 +598,7 @@ Setelah jenis kegiatan dan persentasenya diketahui, penghitungan dilakukan berta
 </article>
 <article class="jk-step">
 <strong>Hitung penghasilan neto</strong>
-<p>Penghasilan bruto dikalikan persentase NPPN.</p>
+<p>Penghasilan bruto dikalikan persentase norma.</p>
 </article>
 <article class="jk-step">
 <strong>Gabungkan penghasilan neto lainnya</strong>
@@ -485,14 +611,31 @@ Setelah jenis kegiatan dan persentasenya diketahui, penghitungan dilakukan berta
 </div>
 
 <div class="nppn-example-box">
-<span class="nppn-card-label">Contoh sederhana</span>
-<h3>Praktik dokter dengan penghasilan bruto Rp600 juta</h3>
-<p>Misalkan persentase norma yang berlaku adalah 50% dan status PTKP TK/0.</p>
+<span class="nppn-card-label">Contoh 1</span>
+<h3>Dokter praktik dengan penghasilan bruto Rp600 juta</h3>
+<p>Praktik dokter umum (KLU 86201) memakai norma 50%. Status PTKP TK/0. Sebagian honor diterima dari rumah sakit yang sudah memotong PPh 21; misalkan jumlahnya di bukti potong setahun Rp22.000.000.</p>
 <div class="jk-calculation-line"><span>Penghasilan bruto</span><strong>Rp600.000.000</strong></div>
-<div class="jk-calculation-line"><span>NPPN 50%</span><strong>Rp300.000.000 neto</strong></div>
-<div class="jk-calculation-line"><span>PTKP TK/0</span><strong>Rp54.000.000</strong></div>
-<div class="jk-calculation-line"><span>PKP</span><strong>Rp246.000.000</strong></div>
-<div class="jk-calculation-line"><span>PPh Pasal 17</span><strong>Rp30.900.000</strong></div>
+<div class="jk-calculation-line"><span>Penghasilan neto: 50% × Rp600 juta</span><strong>Rp300.000.000</strong></div>
+<div class="jk-calculation-line"><span>Dikurangi PTKP TK/0</span><strong>− Rp54.000.000</strong></div>
+<div class="jk-calculation-line"><span>Penghasilan kena pajak</span><strong>Rp246.000.000</strong></div>
+<div class="jk-calculation-line"><span>PPh: 5% × Rp60 juta + 15% × Rp186 juta</span><strong>Rp30.900.000</strong></div>
+<div class="jk-calculation-line"><span>Dikurangi PPh 21 yang sudah dipotong rumah sakit</span><strong>− Rp22.000.000</strong></div>
+<div class="jk-calculation-line"><span><strong>Kurang bayar di SPT Tahunan</strong></span><strong>Rp8.900.000</strong></div>
+<p class="nppn-example-note">Rp30,9 juta bukan jumlah yang harus dibayar sekaligus. Pajak yang sudah dipotong pihak lain dan tercantum di bukti potong mengurangi pajak di SPT.</p>
+</div>
+
+<div class="nppn-example-box">
+<span class="nppn-card-label">Contoh 2</span>
+<h3>Karyawan yang juga kreator konten</h3>
+<p>Rina karyawan swasta (TK/0). Bukti potong A1 dari kantor: penghasilan neto Rp96.000.000 dan PPh 21 Rp2.100.000. Ia juga menerima Rp120.000.000 setahun dari endorsement, tanpa dipotong pajak. Misalkan norma untuk kegiatannya 50%; pastikan KLU yang paling sesuai lewat <a href="#cari-nppn">pencarian di bawah</a>.</p>
+<div class="jk-calculation-line"><span>Penghasilan neto dari gaji (A1)</span><strong>Rp96.000.000</strong></div>
+<div class="jk-calculation-line"><span>Penghasilan neto konten: 50% × Rp120 juta</span><strong>Rp60.000.000</strong></div>
+<div class="jk-calculation-line"><span>Jumlah penghasilan neto</span><strong>Rp156.000.000</strong></div>
+<div class="jk-calculation-line"><span>Dikurangi PTKP TK/0</span><strong>− Rp54.000.000</strong></div>
+<div class="jk-calculation-line"><span>PPh: 5% × Rp60 juta + 15% × Rp42 juta</span><strong>Rp9.300.000</strong></div>
+<div class="jk-calculation-line"><span>Dikurangi PPh 21 dari kantor</span><strong>− Rp2.100.000</strong></div>
+<div class="jk-calculation-line"><span><strong>Kurang bayar di SPT Tahunan</strong></span><strong>Rp7.200.000</strong></div>
+<p class="nppn-example-note">Gaji dan penghasilan sampingan digabung di SPT, sehingga penghasilan sampingan ikut kena tarif 15%. Sebagai kreator konten, Rina tidak bisa memakai PPh final 0,5%. Untuk menghitung kondisi Anda sendiri, termasuk beberapa bukti potong, gunakan <a href="/cek-spt-saya.html">Cek SPT Saya</a>.</p>
 </div>
 </section>
 
@@ -544,6 +687,7 @@ Setelah jenis kegiatan dan persentasenya diketahui, penghitungan dilakukan berta
 <option value="121500000">K/I/2 — Rp121.500.000</option>
 <option value="126000000">K/I/3 — Rp126.000.000</option>
 </select>
+<small class="nppn-field-hint">K/I berarti penghasilan suami dan istri digabung (misalnya PH/MT). Lihat <a href="/artikel/matriks-ptkp-suami-istri/">Matriks PTKP Suami-Istri</a>.</small>
 </div>
 
 <div class="nppn-field">
@@ -554,6 +698,7 @@ Setelah jenis kegiatan dan persentasenya diketahui, penghitungan dilakukan berta
 <div class="nppn-field">
 <label for="nppnCredits">Kredit pajak <span>(opsional)</span></label>
 <div class="nppn-money-input"><span>Rp</span><input id="nppnCredits" type="text" inputmode="numeric" placeholder="0"></div>
+<small class="nppn-field-hint">PPh yang sudah dipotong pihak lain, misalnya PPh 21 dari rumah sakit atau kantor. Lihat bukti potong Anda.</small>
 </div>
 </div>
 
@@ -659,7 +804,7 @@ PMK 81/2024 mengatur buku, catatan, dokumen dasar pencatatan, dan dokumen lain t
 </div>
 
 <p>
-Karena itu, jangan menggunakan persentase NPPN sebagai tarif pajak dan jangan mencampur penghasilan yang bersifat final dengan penghasilan yang harus dihitung menggunakan NPPN.
+Karena itu, jangan menggunakan persentase norma sebagai tarif pajak dan jangan mencampur penghasilan yang bersifat final dengan penghasilan yang harus dihitung menggunakan NPPN. Untuk memilih jalur yang tepat, lihat <a href="#pilih-jalur">NPPN atau PPh Final 0,5%?</a>
 </p>
 </section>
 
@@ -676,54 +821,6 @@ Karena itu, jangan menggunakan persentase NPPN sebagai tarif pajak dan jangan me
 </div>
 </section>
 
-<section id="cek-cepat">
-<h2>Cek Cepat: Apakah Saya Dapat Menggunakan NPPN?</h2>
-<p>
-Jawab beberapa pertanyaan berikut dengan <strong>Ya</strong> atau <strong>Tidak</strong>. 
-Kabayan akan membantu melakukan pemeriksaan awal apakah Anda secara umum memenuhi syarat menggunakan NPPN.
-</p>
-
-<div class="nppn-checker" id="nppnEligibilityChecker">
-<div class="nppn-checker-top">
-<div>
-<span class="nppn-checker-eyebrow">Pemeriksaan NPPN</span>
-<strong id="nppnEligibilityProgressText">Pertanyaan 1 dari 5</strong>
-</div>
-<span class="nppn-checker-count" id="nppnEligibilityCount" aria-hidden="true">1/5</span>
-</div>
-
-<div class="nppn-checker-progress" aria-hidden="true">
-<span id="nppnEligibilityProgressBar"></span>
-</div>
-
-<div class="nppn-checker-stage" id="nppnEligibilityStage" aria-live="polite">
-<div class="nppn-checker-question" id="nppnEligibilityQuestion"></div>
-
-<div class="nppn-checker-actions" id="nppnEligibilityActions">
-<button type="button" class="nppn-answer-button nppn-answer-yes" data-nppn-answer="yes">
-<span>Ya</span>
-</button>
-<button type="button" class="nppn-answer-button nppn-answer-no" data-nppn-answer="no">
-<span>Tidak</span>
-</button>
-</div>
-
-<button type="button" class="nppn-checker-back" id="nppnEligibilityBack" hidden>
-← Pertanyaan sebelumnya
-</button>
-</div>
-
-<div class="nppn-checker-result" id="nppnEligibilityResult" hidden aria-live="polite"></div>
-
-<noscript>
-<p class="nppn-checker-noscript">Aktifkan JavaScript untuk menggunakan pemeriksaan interaktif ini.</p>
-</noscript>
-</div>
-
-<p class="nppn-checker-note">
-Hasil ini merupakan pemeriksaan awal berdasarkan jawaban Anda. NPPN digunakan untuk penghasilan yang dihitung dengan mekanisme tidak final dan tetap harus memperhatikan kondisi perpajakan yang sebenarnya.
-</p>
-</section>
 
 <section id="kesimpulan">
 <div class="jk-closing-box">
@@ -751,14 +848,18 @@ NPPN adalah fasilitas penyederhanaan penghitungan penghasilan neto bagi WP Orang
 </div>
 <div class="jk-legal-item">
 <span class="jk-legal-number">2</span>
-<span><a href="https://jdih.kemenkeu.go.id/dok/pmk-81-tahun-2024" target="_blank" rel="noopener"><strong>PMK 81 Tahun 2024</strong></a> sebagaimana telah diubah, terakhir dengan <a href="https://jdih.kemenkeu.go.id/dok/pmk-1-tahun-2026" target="_blank" rel="noopener"><strong>PMK 1 Tahun 2026</strong></a>, khususnya ketentuan pencatatan, kriteria NPPN, batas waktu pemberitahuan, dan konsekuensi pembukuan.</span>
+<span><strong>PP 55 Tahun 2022</strong> sebagaimana telah diubah dengan <a href="https://www.pajak.go.id/id/peraturan/perubahan-atas-peraturan-pemerintah-nomor-55-tahun-2022-tentang-penyesuaian-pengaturan-di" target="_blank" rel="noopener"><strong>PP 20 Tahun 2026</strong></a>, khususnya Pasal 56 dan 57 mengenai PPh final 0,5% dan pengecualian jasa sehubungan dengan pekerjaan bebas.</span>
 </div>
 <div class="jk-legal-item">
 <span class="jk-legal-number">3</span>
-<span><a href="https://www.pajak.go.id/id/peraturan-direktur-jenderal-pajak-nomor-17pj2015" target="_blank" rel="noopener"><strong>PER-17/PJ/2015</strong></a> beserta Lampiran I mengenai persentase NPPN berdasarkan KLU dan kelompok wilayah.</span>
+<span><a href="https://jdih.kemenkeu.go.id/dok/pmk-81-tahun-2024" target="_blank" rel="noopener"><strong>PMK 81 Tahun 2024</strong></a> sebagaimana telah diubah, terakhir dengan <a href="https://jdih.kemenkeu.go.id/dok/pmk-1-tahun-2026" target="_blank" rel="noopener"><strong>PMK 1 Tahun 2026</strong></a>, khususnya ketentuan pencatatan, kriteria NPPN, batas waktu pemberitahuan, dan konsekuensi pembukuan.</span>
 </div>
 <div class="jk-legal-item">
 <span class="jk-legal-number">4</span>
+<span><a href="https://www.pajak.go.id/id/peraturan-direktur-jenderal-pajak-nomor-17pj2015" target="_blank" rel="noopener"><strong>PER-17/PJ/2015</strong></a> beserta Lampiran I mengenai persentase NPPN berdasarkan KLU dan kelompok wilayah.</span>
+</div>
+<div class="jk-legal-item">
+<span class="jk-legal-number">5</span>
 <span><a href="https://www.pajak.go.id/coretaxpedia/pemberitahuan-penggunaan-nppn" target="_blank" rel="noopener"><strong>Coretaxpedia DJP</strong></a> — panduan penyampaian pemberitahuan penggunaan NPPN melalui Coretax DJP.</span>
 </div>
 </div>
