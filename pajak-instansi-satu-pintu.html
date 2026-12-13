@@ -3234,6 +3234,36 @@ footer{
 :root[data-theme="dark"] .pph-preview,:root[data-theme="dark"] .dpp-preview,:root[data-theme="dark"] .pph-suggestion{background:#14243d!important;color:#d6e2f2!important;border-left-color:#4d8ef7!important}
 :root[data-theme="dark"] .pph-preview::before,:root[data-theme="dark"] .dpp-preview::before,:root[data-theme="dark"] .pph-suggestion::before{color:#8fb6ff}
 
+
+/* Kotak "Dihitung otomatis": teks gelap di latar terang (menimpa aturan lama teks putih) */
+.dpp-preview .dpp-preview-copy strong,.dpp-preview .dpp-preview-value{color:#0f2747!important;opacity:1!important}
+.dpp-preview .dpp-preview-copy span{color:#41526a!important;opacity:1!important}
+.dpp-preview{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:6px!important}
+.dpp-preview .dpp-preview-value{font-size:clamp(22px,3vw,30px)!important;margin:2px 0 0!important;text-align:left!important}
+.dpp-preview.review .dpp-preview-copy strong,.dpp-preview.review .dpp-preview-value{color:#7a4a00!important}
+:root[data-theme="dark"] .dpp-preview .dpp-preview-copy strong,:root[data-theme="dark"] .dpp-preview .dpp-preview-value{color:#f1f6ff!important}
+:root[data-theme="dark"] .dpp-preview .dpp-preview-copy span{color:#b9c8dc!important}
+:root[data-theme="dark"] .dpp-preview.review .dpp-preview-copy strong,:root[data-theme="dark"] .dpp-preview.review .dpp-preview-value{color:#ffd58a!important}
+
+/* Panduan PPN dalam anggaran */
+.kx-budget-guide{margin:4px 0 14px;padding:14px 16px;border:1px solid #cfe0f7;border-radius:14px;background:#f5f9ff;color:#1d2f48;font-size:14px;line-height:1.55}
+.kx-budget-guide .kx-bg-title{margin:0 0 6px;font-weight:700;color:#0f2747}
+.kx-budget-guide .kx-bg-points{margin:0 0 10px;padding-left:18px}
+.kx-budget-guide .kx-bg-points li{margin:4px 0}
+.kx-budget-guide .kx-bg-example{border-top:1px dashed #c3d6ef;padding-top:10px}
+.kx-budget-guide .kx-bg-caption{margin:0 0 6px;font-weight:600}
+.kx-budget-guide .kx-bg-rows{display:grid;gap:6px}
+.kx-budget-guide .kx-bg-row{display:grid;grid-template-columns:150px 1fr;gap:10px;align-items:baseline;padding:8px 10px;border-radius:10px;background:#fff;border:1px solid #e1ebf8}
+.kx-budget-guide .kx-bg-row.is-picked{border-color:#2563eb;box-shadow:0 0 0 1px #2563eb inset}
+.kx-budget-guide .kx-bg-opt{font-size:12px;font-weight:700;color:#2563eb;text-transform:uppercase;letter-spacing:.03em}
+.kx-budget-guide .kx-bg-foot{margin:8px 0 0;font-size:13px;color:#52637a}
+@media (max-width:640px){.kx-budget-guide .kx-bg-row{grid-template-columns:1fr;gap:2px}}
+:root[data-theme="dark"] .kx-budget-guide{background:#13233a!important;border-color:#2a4466!important;color:#d6e2f2!important}
+:root[data-theme="dark"] .kx-budget-guide .kx-bg-title,:root[data-theme="dark"] .kx-budget-guide strong,:root[data-theme="dark"] .kx-budget-guide b{color:#f1f6ff!important}
+:root[data-theme="dark"] .kx-budget-guide .kx-bg-row{background:#0e1b2e!important;border-color:#2a4466!important;color:#d6e2f2!important}
+:root[data-theme="dark"] .kx-budget-guide .kx-bg-row.is-picked{border-color:#6ea0ff!important;box-shadow:0 0 0 1px #6ea0ff inset!important}
+:root[data-theme="dark"] .kx-budget-guide .kx-bg-opt{color:#8fb6ff!important}
+:root[data-theme="dark"] .kx-budget-guide .kx-bg-foot,:root[data-theme="dark"] .kx-budget-guide .kx-bg-caption,:root[data-theme="dark"] .kx-budget-guide li{color:#b9c8dc!important}
 /* Catatan tahap dan label hero: teks biasa, bukan tombol */
 .wizard-stage-note{display:block!important;margin-top:8px!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;font-size:13px!important;font-weight:500!important;color:#5f6b7a!important}
 .wizard-stage-note::before{display:none!important}
@@ -3396,7 +3426,7 @@ footer{
 <span class="hint">DPP dihitung otomatis untuk harga termasuk PPN.</span>
 </div><div aria-live="polite" class="dpp-preview" hidden="" id="dppPreview">
 <div class="dpp-preview-copy">
-<strong id="dppPreviewTitle">Dasar Pengenaan Pajak (DPP)</strong>
+<strong id="dppPreviewTitle">Harga sebelum PPN</strong>
 <span id="dppPreviewText">Dihitung otomatis dari harga termasuk PPN.</span>
 </div>
 <div class="dpp-preview-value" id="dppPreviewValue">—</div>
@@ -3757,7 +3787,7 @@ footer{
 </div></div></section></div>
 <div class="action-row"><button class="button button-secondary wizard-back" id="wizardBackButton" type="button">Kembali</button><button class="button button-primary wizard-next" id="wizardNextButton" type="button">Lanjutkan</button><button class="button button-primary wizard-submit" hidden="" id="wizardSubmitButton" type="submit">Tampilkan hasil PPh dan PPN</button><button class="button button-tertiary wizard-reset" id="resetButton" type="button">Ulangi dari awal</button></div>
 </form>
-<aside class="info-column"><section class="info-card compact-info-card"><div aria-hidden="true" class="info-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></div><h3>Input sekali</h3><p>Barang/jasa, nilai, rekanan, dan cara bayar diisi sekali untuk menghitung PPN dan PPh sekaligus.</p></section><section class="info-card compact-info-card"><div aria-hidden="true" class="info-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10"/><path d="M4 12h16"/><path d="M4 18h7"/><path d="m17 15 3 3-3 3"/></svg></div><h3>Urutan singkat</h3><p>Isi 4 tahap. Hasil menampilkan PPh, PPN, lalu ringkasan uang yang disetor dan dibayarkan ke rekanan.</p></section><section class="info-card compact-info-card"><div aria-hidden="true" class="info-icon">2 jt</div><h3>Batas Rp2 juta</h3><p>Pembayaran sampai Rp2 juta (sebelum PPN) tidak dipungut PPN oleh instansi dan tidak dipungut PPh 22, kecuali pecahan dari transaksi yang lebih besar. Untuk rekanan non-PKP, batas ini tidak berlaku pada PPN.</p></section><section class="info-card compact-info-card"><div aria-hidden="true" class="info-icon">108</div><h3>Rekanan non-PKP</h3><p>PPN tanggung renteng: atas BKP/JKP dari non-PKP, instansi menyetor PPN yang menjadi bagian nilai pengadaan dengan kode 411211-108 (Pasal 126 PER-11/PJ/2025).</p></section><section class="info-card legal-card compact-info-card"><div aria-hidden="true" class="info-icon">§</div><h3>Dasar hukum</h3><p>Referensi utama kalkulator.</p><details class="legal-details"><summary>Lihat regulasi</summary><div class="legal-links"><a href="https://jdih.kemenkeu.go.id/dok/59-pmk-03-2022/view" rel="noopener noreferrer" target="_blank"><span>PMK 59/2022</span><span>↗</span></a><a href="https://jdih.kemenkeu.go.id/dok/58-pmk-03-2022/summary" rel="noopener noreferrer" target="_blank"><span>PMK 58/2022</span><span>↗</span></a><a href="https://jdih.kemenkeu.go.id/dok/pp-49-tahun-2022/view" rel="noopener noreferrer" target="_blank"><span>PP 49/2022</span><span>↗</span></a><a href="https://jdih.kemenkeu.go.id/dok/pmk-131-tahun-2024/view" rel="noopener noreferrer" target="_blank"><span>PMK 131/2024</span><span>↗</span></a><a href="https://jdih.kemenkeu.go.id/dok/pmk-11-tahun-2025" rel="noopener noreferrer" target="_blank"><span>PMK 11/2025 s.t.d.d. PMK 53/2025</span><span>↗</span></a><a href="https://peraturan.bpk.go.id/Details/349415/pp-no-20-tahun-2026" rel="noopener noreferrer" target="_blank"><span>PP 20/2026</span><span>↗</span></a><a href="https://jdih.kemenkeu.go.id/api/download/e60a82e0-b218-40f5-9d18-b924aa1e11ce/2023pmkeuangan168.pdf" rel="noopener noreferrer" target="_blank"><span>PMK 168/2023</span><span>↗</span></a><a href="https://jdih.kemenkeu.go.id/dok/pmk-80-tahun-2024" rel="noopener noreferrer" target="_blank"><span>PMK 80/2024</span><span>↗</span></a><a href="https://jdih.kemenkeu.go.id/dok/per-11pj2025" rel="noopener noreferrer" target="_blank"><span>PER-11/PJ/2025</span><span>↗</span></a><a href="https://jdih.kemenkeu.go.id/dok/pp-80-tahun-2010" rel="noopener noreferrer" target="_blank"><span>PP 80/2010 (honorarium)</span><span>↗</span></a></div></details></section></aside>
+<aside class="info-column"><section class="info-card compact-info-card"><div aria-hidden="true" class="info-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></div><h3>Input sekali</h3><p>Barang/jasa, nilai, rekanan, dan cara bayar diisi sekali untuk menghitung PPN dan PPh sekaligus.</p></section><section class="info-card compact-info-card"><div aria-hidden="true" class="info-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10"/><path d="M4 12h16"/><path d="M4 18h7"/><path d="m17 15 3 3-3 3"/></svg></div><h3>Urutan singkat</h3><p>Isi 4 tahap. Hasil menampilkan PPh, PPN, lalu ringkasan uang yang disetor dan dibayarkan ke rekanan.</p></section><section class="info-card compact-info-card"><div aria-hidden="true" class="info-icon">2 jt</div><h3>Batas Rp2 juta</h3><p>Pembayaran sampai Rp2 juta (sebelum PPN) tidak dipungut PPN oleh instansi dan tidak dipungut PPh 22, kecuali pecahan dari transaksi yang lebih besar. Batas ini hanya untuk rekanan PKP; PPN tanggung renteng rekanan non-PKP disetor berapa pun nilainya, sepanjang PPN dianggarkan dalam nilai pengadaan.</p></section><section class="info-card compact-info-card"><div aria-hidden="true" class="info-icon">108</div><h3>Rekanan non-PKP</h3><p>PPN tanggung renteng: atas BKP/JKP dari non-PKP, instansi menyetor PPN yang menjadi bagian nilai pengadaan dengan kode 411211-108 (Pasal 126 PER-11/PJ/2025).</p></section><section class="info-card legal-card compact-info-card"><div aria-hidden="true" class="info-icon">§</div><h3>Dasar hukum</h3><p>Referensi utama kalkulator.</p><details class="legal-details"><summary>Lihat regulasi</summary><div class="legal-links"><a href="https://jdih.kemenkeu.go.id/dok/59-pmk-03-2022/view" rel="noopener noreferrer" target="_blank"><span>PMK 59/2022</span><span>↗</span></a><a href="https://jdih.kemenkeu.go.id/dok/58-pmk-03-2022/summary" rel="noopener noreferrer" target="_blank"><span>PMK 58/2022</span><span>↗</span></a><a href="https://jdih.kemenkeu.go.id/dok/pp-49-tahun-2022/view" rel="noopener noreferrer" target="_blank"><span>PP 49/2022</span><span>↗</span></a><a href="https://jdih.kemenkeu.go.id/dok/pmk-131-tahun-2024/view" rel="noopener noreferrer" target="_blank"><span>PMK 131/2024</span><span>↗</span></a><a href="https://jdih.kemenkeu.go.id/dok/pmk-11-tahun-2025" rel="noopener noreferrer" target="_blank"><span>PMK 11/2025 s.t.d.d. PMK 53/2025</span><span>↗</span></a><a href="https://peraturan.bpk.go.id/Details/349415/pp-no-20-tahun-2026" rel="noopener noreferrer" target="_blank"><span>PP 20/2026</span><span>↗</span></a><a href="https://jdih.kemenkeu.go.id/api/download/e60a82e0-b218-40f5-9d18-b924aa1e11ce/2023pmkeuangan168.pdf" rel="noopener noreferrer" target="_blank"><span>PMK 168/2023</span><span>↗</span></a><a href="https://jdih.kemenkeu.go.id/dok/pmk-80-tahun-2024" rel="noopener noreferrer" target="_blank"><span>PMK 80/2024</span><span>↗</span></a><a href="https://jdih.kemenkeu.go.id/dok/per-11pj2025" rel="noopener noreferrer" target="_blank"><span>PER-11/PJ/2025</span><span>↗</span></a><a href="https://jdih.kemenkeu.go.id/dok/pp-80-tahun-2010" rel="noopener noreferrer" target="_blank"><span>PP 80/2010 (honorarium)</span><span>↗</span></a></div></details></section></aside>
 </div>
 </section>
 <section class="result-section" hidden="" id="hasil">
@@ -3782,7 +3812,7 @@ footer{
 <div class="result-body">
 <div aria-hidden="true" class="combined-overview" id="combinedOverview"><div class="metric"><span>Nilai tagihan</span><strong id="combinedInvoice">—</strong></div><div class="metric"><span>DPP/nilai sebelum PPN</span><strong id="combinedBase">—</strong></div><div class="metric"><span>PPN terutang</span><strong id="combinedVat">—</strong></div><div class="metric"><span>PPh dipotong/dipungut</span><strong id="combinedPph">—</strong></div></div><div class="result-metrics">
 <div class="metric">
-<span>DPP PPN</span>
+<span>Harga sebelum PPN</span>
 <strong id="metricBase">—</strong>
 </div>
 <div class="metric">
@@ -5949,8 +5979,8 @@ footer{
 
       const baseAmount = calculateBaseAmount(inputAmount, "after", rate.value);
       const vatAmount = inputAmount - baseAmount;
-      dppPreviewTitle.textContent = "Dasar Pengenaan Pajak (DPP)";
-      dppPreviewText.textContent = `Harga termasuk PPN ${formatCurrency(inputAmount)} dikurangi PPN ${formatCurrency(vatAmount)} dengan formula ${rate.label}.`;
+      dppPreviewTitle.textContent = "Harga sebelum PPN";
+      dppPreviewText.textContent = `Nilai ${formatCurrency(inputAmount)} sudah memuat PPN ${formatCurrency(vatAmount)}, dihitung dengan formula ${rate.label}. Harga ini dibayarkan kepada rekanan sebelum dipotong PPh, dan menjadi dasar penghitungan PPh.`;
       dppPreviewValue.textContent = formatCurrency(baseAmount);
     }
 
@@ -7371,7 +7401,7 @@ footer{
       if (visibleInside(stage,'pphTaxIdStatus') && !taxId.value) return stageError(stage,'Pilih status identitas rekanan.',taxId);
       if (!validateVendorIdentity(stage)) return false;
       const invoiceStatus = document.getElementById('invoiceVatStatusSelect');
-      if (visibleInside(stage,'invoiceVatStatusSelect') && !invoiceStatus.value) return stageError(stage,'Tentukan apakah total nilai yang dibayarkan mencakup PPN.',invoiceStatus);
+      if (visibleInside(stage,'invoiceVatStatusSelect') && !invoiceStatus.value) return stageError(stage,'Tentukan apakah PPN dianggarkan dalam nilai pengadaan.',invoiceStatus);
       const invoiceAmount = document.getElementById('invoiceVatAmountInput');
       if (visibleInside(stage,'invoiceVatAmountInput') && parseMoney(invoiceAmount.value) <= 0) return stageError(stage,'Masukkan nilai PPN yang tercantum dalam tagihan.',invoiceAmount);
     }
@@ -7872,13 +7902,15 @@ footer{
     const title = invoicePanel.querySelector("h3");
     const desc = invoicePanel.querySelector(".conditional-description");
     const label = invoicePanel.querySelector(`label[for="invoiceVatStatusSelect"]`);
-    if (title) title.textContent = "Bagaimana PPN termuat dalam nilai pengadaan?";
-    if (desc) desc.textContent = "PPN selalu menjadi bagian dari nilai pengadaan (Pasal 126). Yang ditanyakan: apakah nilai yang Anda masukkan sudah memuat PPN, atau PPN dianggarkan di luar harga rekanan. Lihat kontrak/SPK/HPS; harga pengadaan pemerintah umumnya sudah termasuk pajak.";
+    if (title) title.textContent = "Apakah PPN dianggarkan dalam nilai pengadaan?";
+    if (desc) desc.textContent = "Pasal 126 PER-11/PJ/2025 mewajibkan instansi menyetor PPN yang menjadi bagian dari nilai pengadaan. Periksa HPS, RAB, kontrak, atau SPK: apakah komponen PPN ikut diperhitungkan di dalamnya?";
     if (label) label.innerHTML = 'Pilih jawaban <span class="required">*</span>';
     invoiceBasis.innerHTML = `
       <option value="">Pilih jawaban</option>
-      <option value="included">Nilai kontrak/tagihan sudah memuat PPN — PPN dikeluarkan dari nilai ini (paling umum)</option>
-      <option value="before">Harga rekanan belum memuat PPN — PPN dianggarkan terpisah di atas harga</option>`;
+      <option value="included">Ya, PPN sudah termasuk dalam nilai yang diisi</option>
+      <option value="before">Ya, PPN dianggarkan terpisah di atas nilai yang diisi</option>
+      <option value="not_budgeted">Tidak, PPN tidak dianggarkan</option>
+      <option value="uncertain">Belum dapat dipastikan</option>`;
     if (invoiceVatAmountField) {
       invoiceVatAmountField.hidden = true;
       invoiceVatAmountField.setAttribute("aria-hidden", "true");
@@ -7970,7 +8002,7 @@ footer{
       }
       const pkp = byId("pkpStatusSelect")?.value || "";
       if (pkp === "no") {
-        if (!invoiceBasis?.value) return showError("Tentukan apakah total nilai yang dibayarkan mencakup PPN.", invoiceBasis);
+        if (!invoiceBasis?.value) return showError("Tentukan apakah PPN dianggarkan dalam nilai pengadaan.", invoiceBasis);
         if (!getRadioValue("institutionPkpStatus")) return showError("Pilih status PKP instansi untuk pelaporan setoran PPN.", byId("institutionPkpStatusSelect"));
       }
       const payment = byId("paymentMethod");
@@ -8011,7 +8043,7 @@ footer{
     const baseReasons = [
       `Transaksi yang dipilih: ${item.name}.`,
       "Rekanan dinyatakan bukan Pengusaha Kena Pajak.",
-      "Kewajiban diuji dari sifat BKP/JKP dan nilai pengadaan, bukan dari keberadaan baris PPN pada invoice."
+      "Kewajiban diuji dari sifat BKP/JKP dan apakah PPN dianggarkan dalam nilai pengadaan, bukan dari ada atau tidaknya baris PPN pada kuitansi rekanan."
     ];
 
     if (facilityDecision.status === "review") {
@@ -8069,10 +8101,35 @@ footer{
       );
     }
 
+    if (structure === "not_budgeted") {
+      return createResult({
+        code:"NON_PKP_NOT_BUDGETED",
+        statusClass:"status-none",
+        badge:"PPN tidak dianggarkan",
+        title:"Instansi pemerintah tidak menyetor PPN tanggung renteng.",
+        lead:"HPS, RAB, atau kontrak tidak memperhitungkan PPN. Karena tidak ada PPN yang menjadi bagian dari nilai pengadaan, tidak ada PPN yang ditahan dan disetor berdasarkan Pasal 126 PER-11/PJ/2025.",
+        collector:"Tidak ada — PPN tidak dianggarkan",
+        baseAmount:input,
+        rateLabel:"Tidak dianggarkan",
+        vatAmount:0,
+        reasons:[
+          ...baseReasons,
+          "PPN tidak termuat dalam HPS, RAB, kontrak, atau SPK.",
+          "Pasal 126 mengatur penyetoran PPN yang menjadi bagian dari nilai pengadaan. Bila PPN tidak dianggarkan, tidak ada bagian nilai pengadaan yang berupa PPN."
+        ],
+        actions:[
+          `Bayarkan nilai tagihan ${formatCurrency(input)} kepada rekanan; seluruh nilai menjadi dasar penghitungan PPh.`,
+          "Simpan HPS/RAB/kontrak yang menunjukkan PPN tidak dianggarkan sebagai dokumen pendukung.",
+          "Bila ternyata HPS atau kontrak memuat PPN, ulangi simulasi dengan jawaban \"Ya\"."
+        ],
+        note:"Penerapan ini mengikuti frasa \"PPN yang menjadi bagian dari nilai pengadaan\" pada Pasal 126 PER-11/PJ/2025: kewajiban menyetor timbul bila PPN dianggarkan dalam nilai pengadaan."
+      });
+    }
+
     if (structure === "uncertain") {
       return nonPkpReview(
-        "Struktur nilai pengadaan belum dapat dipastikan.",
-        "Belum jelas apakah nilai yang dimasukkan sudah termasuk PPN atau merupakan nilai sebelum PPN.",
+        "Belum dapat dipastikan apakah PPN dianggarkan.",
+        "Periksa HPS, RAB, kontrak, atau SPK untuk memastikan apakah komponen PPN ikut diperhitungkan, dan apakah nilai yang diisi sudah termasuk PPN.",
         input,
         rate.label,
         baseReasons,
@@ -9079,14 +9136,24 @@ footer{
       if (result.code === "NON_PKP_GOVERNMENT_COLLECTS_PER11_2025") {
         result.badge = "PPN tanggung renteng";
         result.title = "Instansi pemerintah wajib menyetor PPN tanggung renteng.";
-        result.lead = "Rekanan bukan PKP sehingga tidak menerbitkan Faktur Pajak. Sebagai pembeli, instansi bertanggung jawab secara renteng atas PPN yang terutang (Pasal 16F UU PPN dan PP 44/2022 Pasal 4) dan menyetorkannya dengan tata cara Pasal 126 PER-11/PJ/2025.";
+        result.lead = "PPN dianggarkan dalam nilai pengadaan, sedangkan rekanan bukan PKP sehingga tidak memungut PPN dan tidak menerbitkan Faktur Pajak. Sebagai pembeli, instansi bertanggung jawab secara renteng atas PPN yang terutang (Pasal 16F UU PPN dan PP 44/2022 Pasal 4) dan menyetorkannya dengan tata cara Pasal 126 PER-11/PJ/2025.";
         result.collector = "Instansi pemerintah — tanggung renteng (411211-108)";
         result.reasons = [
           ...(result.reasons || []).filter((r) => !/Kewajiban diuji dari sifat/.test(r)),
-          "Kewajiban timbul dari perolehan BKP/JKP yang PPN-nya terutang, bukan dari ada atau tidaknya baris PPN pada invoice.",
-          "Tidak ada batas Rp2 juta dan tidak bergantung pada cara pembayaran (LS, UP, kartu kredit pemerintah, atau Pihak Lain).",
+          "PPN dianggarkan dalam nilai pengadaan (HPS/RAB/kontrak), sehingga bagian PPN itu ditahan dan disetor instansi, bukan dibayarkan kepada rekanan.",
+          "Tidak ada batas Rp2 juta dan tidak ada pengecualian kartu kredit pemerintah atau UP melalui Pihak Lain. Pengecualian Pasal 18 PMK 59/2022 hanya untuk rekanan PKP (penegasan Kring Pajak).",
+          "Alasannya: pada rekanan PKP, PPN tetap dipungut oleh rekanan sendiri atau oleh Pihak Lain. Rekanan non-PKP tidak memungut PPN, sehingga bila instansi tidak menyetor, tidak ada pihak yang memungutnya.",
           "Berlaku bagi setiap instansi pemerintah (pusat, daerah, desa) yang membeli BKP/JKP dari pengusaha non-PKP; status PKP instansi hanya menentukan cara pelaporan."
         ];
+        {
+          const vatN = Math.round(Number(result.vatAmount) || 0);
+          const baseN = Math.round(Number(result.baseAmount) || 0);
+          const budgetLines = [
+            `Beban anggaran (nilai bruto SPM/SP2D) ${rupiah(baseN + vatN)} = harga untuk rekanan ${rupiah(baseN)} + PPN ${rupiah(vatN)}.`,
+            `Tahan PPN ${rupiah(vatN)} sebagai potongan dan setorkan ke kas negara; PPN tidak dibayarkan kepada rekanan non-PKP dan tidak menambah pagu.`
+          ];
+          result.actions = [...budgetLines, ...(result.actions || []).filter((a) => !/^Nilai kepada rekanan sebelum/.test(a))];
+        }
         result.note = "SSP/kode billing 411211-108 berkedudukan sebagai dokumen yang dipersamakan dengan Faktur Pajak (PER-11/PJ/2025). Rekanan non-PKP tidak memakai besaran tertentu karena skema itu hanya untuk PKP. Nilai dibulatkan ke rupiah penuh sesuai Pasal 129 PER-11/PJ/2025.";
       }
 
@@ -9380,7 +9447,7 @@ footer{
     box.innerHTML =
       `<div class="kx-paysum-head"><h3>Ringkasan pembayaran</h3><span>Pembulatan rupiah penuh</span></div>` +
       `<div class="kx-paysum-grid">` +
-      item("Total belanja", total) +
+      item("Beban anggaran", total) +
       item("PPN disetor instansi", vatByInstansi) +
       item("PPh dipotong instansi", pphByInstansi) +
       item(viaPlatform ? "Dibayar ke Pihak Lain" : "Dibayar ke rekanan", viaPlatform ? total : net, true) +
@@ -9501,6 +9568,48 @@ footer{
     el?.addEventListener("input", refreshPreview);
     el?.addEventListener("change", refreshPreview);
   });
+
+  /* Panduan PPN dalam penganggaran (rekanan non-PKP) */
+  (function budgetGuide(){
+    const panel = document.getElementById("invoiceVatPanel");
+    const select = document.getElementById("invoiceVatStatusSelect");
+    if (!panel || !select || document.getElementById("kxBudgetGuide")) return;
+    const box = document.createElement("div");
+    box.id = "kxBudgetGuide";
+    box.className = "kx-budget-guide";
+    box.innerHTML = `
+      <p class="kx-bg-title">Cara menjawab</p>
+      <ul class="kx-bg-points">
+        <li><strong>Yang menentukan adalah anggaran, bukan kuitansi rekanan.</strong> Lihat HPS, RAB, kontrak, atau SPK. Ada atau tidaknya tulisan "PPN" di kuitansi rekanan non-PKP tidak menentukan jawaban.</li>
+        <li><strong>Bila PPN dianggarkan</strong>, PPN itu tidak dibayarkan ke rekanan non-PKP. Instansi menahannya sebagai potongan dan menyetornya ke kas negara (411211-108). Pilih "sudah termasuk" bila angka yang diisi adalah nilai kontrak/HPS yang memuat PPN, atau "terpisah" bila angka yang diisi adalah harga sebelum PPN.</li>
+        <li><strong>Bila PPN tidak dianggarkan</strong>, tidak ada PPN yang disetor. Seluruh nilai dibayarkan kepada rekanan dan menjadi dasar PPh.</li>
+      </ul>
+      <div class="kx-bg-example" aria-live="polite">
+        <p class="kx-bg-caption"></p>
+        <div class="kx-bg-rows">
+          <div class="kx-bg-row" data-opt="included"><span class="kx-bg-opt">Sudah termasuk</span><span class="kx-bg-calc"></span></div>
+          <div class="kx-bg-row" data-opt="before"><span class="kx-bg-opt">Dianggarkan terpisah</span><span class="kx-bg-calc"></span></div>
+          <div class="kx-bg-row" data-opt="not_budgeted"><span class="kx-bg-opt">Tidak dianggarkan</span><span class="kx-bg-calc"></span></div>
+        </div>
+        <p class="kx-bg-foot">PPh dihitung dari nilai untuk rekanan, tanpa PPN.</p>
+      </div>`;
+    const field = select.closest(".field") || select.parentElement;
+    panel.insertBefore(box, field);
+    const fmt = (v) => (typeof formatCurrency === "function" ? formatCurrency(v) : "Rp " + Math.round(v).toLocaleString("id-ID"));
+    const update = () => {
+      const raw = typeof parseRupiah === "function" ? parseRupiah(document.getElementById("amountInput")?.value) : 0;
+      const n = raw > 0 ? raw : 10000000;
+      box.querySelector(".kx-bg-caption").textContent = raw > 0 ? `Dengan nilai yang Anda masukkan, ${fmt(n)}:` : `Contoh dengan nilai ${fmt(n)}:`;
+      const vA = Math.round(n * 0.11 / 1.11), vB = Math.round(n * 0.11);
+      box.querySelector('[data-opt="included"] .kx-bg-calc').innerHTML = `Beban anggaran <b>${fmt(n)}</b> = untuk rekanan ${fmt(n - vA)} + PPN disetor ${fmt(vA)}`;
+      box.querySelector('[data-opt="before"] .kx-bg-calc').innerHTML = `Beban anggaran <b>${fmt(n + vB)}</b> = untuk rekanan ${fmt(n)} + PPN disetor ${fmt(vB)}`;
+      box.querySelector('[data-opt="not_budgeted"] .kx-bg-calc').innerHTML = `Beban anggaran <b>${fmt(n)}</b> = untuk rekanan ${fmt(n)}; tidak ada PPN disetor`;
+      box.querySelectorAll(".kx-bg-row").forEach((r) => r.classList.toggle("is-picked", r.dataset.opt === select.value));
+    };
+    ["amountInput"].forEach((id) => document.getElementById(id)?.addEventListener("input", update));
+    select.addEventListener("change", update);
+    update();
+  })();
 })();
 
 </script>
