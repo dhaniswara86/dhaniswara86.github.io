@@ -369,6 +369,14 @@
 @media(max-width:640px){.theme-option{min-height:42px;padding-inline:10px}}
 </style>
 <link rel="stylesheet" href="assets/css/header.css">
+
+  <style id="kabayan-tools-2">
+    /* Sementara hanya 2 tools ditampilkan */
+    .tool-rail-inner{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+    @media(max-width:760px){.tool-rail-inner{grid-template-columns:repeat(2,minmax(0,1fr))!important;overflow-x:visible!important;padding-left:0!important}}
+    .chapter-government .chapter-title{font-size:clamp(46px,5.4vw,80px)!important;overflow-wrap:anywhere}
+    @media(max-width:760px){.chapter-government .chapter-title{font-size:clamp(38px,11vw,52px)!important}}
+  </style>
 </head>
 <body id="top">
   <div class="page-progress" aria-hidden="true"><span id="pageProgressBar"></span></div>
@@ -438,14 +446,56 @@
 
     <section class="tool-rail" id="alat" aria-label="Alat bantu utama">
       <div class="tool-rail-inner">
-        <a class="tool-tab" href="#pph21"><span class="tool-tab-number">01</span><strong>PPh Pasal 21</strong></a>
-        <a class="tool-tab" href="#ppn"><span class="tool-tab-number">02</span><strong>PPN</strong></a>
-        <a class="tool-tab" href="#xml"><span class="tool-tab-number">03</span><strong>Converter XML</strong></a>
-        <a class="tool-tab" href="#instansi"><span class="tool-tab-number">04</span><strong>Pajak Instansi</strong></a>
-        <a class="tool-tab" href="#refund"><span class="tool-tab-number">05</span><strong>Pengembalian Pendahuluan</strong></a>
+        <a class="tool-tab" href="#instansi"><span class="tool-tab-number">01</span><strong>Pajak Instansi</strong></a>
+        <a class="tool-tab" href="#xml"><span class="tool-tab-number">02</span><strong>Converter XML</strong></a>
+        <!-- DISEMBUNYIKAN SEMENTARA: tab PPh Pasal 21 (#pph21), PPN (#ppn), Pengembalian Pendahuluan (#refund) -->
       </div>
     </section>
 
+    <section class="tool-chapter chapter-government" id="instansi">
+      <div class="chapter-shell reverse">
+        <div class="chapter-copy" data-reveal="right">
+          <span class="chapter-number">01</span><span class="chapter-kicker">Bendahara Pemerintah</span>
+          <h2 class="chapter-title">Pajak Instansi Pemerintah.</h2>
+          <p class="chapter-description">Identifikasi kewajiban pajak berdasarkan jenis transaksi, profil rekanan, dokumen, dan kondisi khusus belanja instansi dalam satu pintu.</p>
+          <a class="chapter-link" data-link="governmentTax" href="pajak-instansi-satu-pintu.html">Buka aplikasi <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="chapter-visual" data-reveal="left">
+          <img class="chapter-image" src="assets/img/icon-pajak-instansi-pemerintah.webp" alt="" aria-hidden="true"  width="900" height="900" loading="lazy" decoding="async" />
+          <img class="chapter-mascot" src="assets/img/kabayan-pengetahuan.webp" alt="" aria-hidden="true"  width="1122" height="1402" loading="lazy" decoding="async" />
+          <div class="decision-map">
+            <div class="decision-step"><b>01</b><div><strong>Jenis Belanja</strong><small>Identifikasi transaksi</small></div><span class="decision-arrow">↓</span></div>
+            <div class="decision-step"><b>02</b><div><strong>Profil Rekanan</strong><small>Status dan karakter pihak</small></div><span class="decision-arrow">↓</span></div>
+            <div class="decision-step"><b>03</b><div><strong>Kondisi Khusus</strong><small>Dokumen dan pengecualian</small></div><span class="decision-arrow">↓</span></div>
+            <div class="decision-result"><small>HASIL PEMETAAN</small><strong>PPh / PPN</strong><div class="decision-tags"><span>PPh 21</span><span>PPh 22</span><span>PPh 23</span><span>PPh 4(2)</span><span>PPN</span></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tool-chapter chapter-xml" id="xml">
+      <div class="chapter-shell">
+        <div class="chapter-copy" data-reveal="left">
+          <span class="chapter-number">02</span><span class="chapter-kicker">Coretax</span>
+          <h2 class="chapter-title">Excel.<br />Validasi.<br />XML.</h2>
+          <p class="chapter-description">Siapkan data dari Excel menjadi XML Coretax dengan pemeriksaan sesuai jenis bukti potong dan struktur impor yang digunakan.</p>
+          <a class="chapter-link" data-link="xmlConverter" href="converter-xml-coretax.html">Buka converter <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="chapter-visual" data-reveal="right">
+          <div class="xml-glow"></div>
+          <img class="chapter-mascot" src="assets/img/kabayan-aplikasi.webp" alt="" aria-hidden="true"  width="1122" height="1402" loading="lazy" decoding="async" />
+          <div class="flow-visual">
+            <div class="flow-node"><small>01 / INPUT</small><strong>EXCEL</strong><div class="flow-lines"><span></span><span></span><span></span></div></div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-node"><small>02 / CHECK</small><strong>VALIDASI</strong><div class="flow-checks"><span>NPWP</span><span>ID TKU</span><span>Kode Pajak</span></div></div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-node"><small>03 / OUTPUT</small><strong>XML</strong><div class="flow-ready">READY</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DISEMBUNYIKAN SEMENTARA: PPh Pasal 21. Hapus baris komentar pembuka dan penutup ini untuk menampilkan kembali.
     <section class="tool-chapter chapter-pph" id="pph21">
       <div class="chapter-shell">
         <div class="chapter-copy" data-reveal="left">
@@ -467,7 +517,9 @@
         </div>
       </div>
     </section>
+    -->
 
+    <!-- DISEMBUNYIKAN SEMENTARA: PPN. Hapus baris komentar pembuka dan penutup ini untuk menampilkan kembali.
     <section class="tool-chapter chapter-ppn" id="ppn">
       <div class="chapter-shell reverse">
         <div class="chapter-copy" data-reveal="right">
@@ -490,50 +542,9 @@
         </div>
       </div>
     </section>
+    -->
 
-    <section class="tool-chapter chapter-xml" id="xml">
-      <div class="chapter-shell">
-        <div class="chapter-copy" data-reveal="left">
-          <span class="chapter-number">03</span><span class="chapter-kicker">Coretax</span>
-          <h2 class="chapter-title">Excel.<br />Validasi.<br />XML.</h2>
-          <p class="chapter-description">Siapkan data dari Excel menjadi XML Coretax dengan pemeriksaan sesuai jenis bukti potong dan struktur impor yang digunakan.</p>
-          <a class="chapter-link" data-link="xmlConverter" href="converter-xml-coretax.html">Buka converter <span aria-hidden="true">↗</span></a>
-        </div>
-        <div class="chapter-visual" data-reveal="right">
-          <div class="xml-glow"></div>
-          <img class="chapter-mascot" src="assets/img/kabayan-aplikasi.webp" alt="" aria-hidden="true"  width="1122" height="1402" loading="lazy" decoding="async" />
-          <div class="flow-visual">
-            <div class="flow-node"><small>01 / INPUT</small><strong>EXCEL</strong><div class="flow-lines"><span></span><span></span><span></span></div></div>
-            <div class="flow-arrow">→</div>
-            <div class="flow-node"><small>02 / CHECK</small><strong>VALIDASI</strong><div class="flow-checks"><span>NPWP</span><span>ID TKU</span><span>Kode Pajak</span></div></div>
-            <div class="flow-arrow">→</div>
-            <div class="flow-node"><small>03 / OUTPUT</small><strong>XML</strong><div class="flow-ready">READY</div></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="tool-chapter chapter-government" id="instansi">
-      <div class="chapter-shell reverse">
-        <div class="chapter-copy" data-reveal="right">
-          <span class="chapter-number">04</span><span class="chapter-kicker">Bendahara Pemerintah</span>
-          <h2 class="chapter-title">Pajak Instansi Pemerintah.</h2>
-          <p class="chapter-description">Identifikasi kewajiban pajak berdasarkan jenis transaksi, profil rekanan, dokumen, dan kondisi khusus belanja instansi dalam satu pintu.</p>
-          <a class="chapter-link" data-link="governmentTax" href="pajak-instansi-satu-pintu.html">Buka aplikasi <span aria-hidden="true">↗</span></a>
-        </div>
-        <div class="chapter-visual" data-reveal="left">
-          <img class="chapter-image" src="assets/img/icon-pajak-instansi-pemerintah.webp" alt="" aria-hidden="true"  width="900" height="900" loading="lazy" decoding="async" />
-          <img class="chapter-mascot" src="assets/img/kabayan-pengetahuan.webp" alt="" aria-hidden="true"  width="1122" height="1402" loading="lazy" decoding="async" />
-          <div class="decision-map">
-            <div class="decision-step"><b>01</b><div><strong>Jenis Belanja</strong><small>Identifikasi transaksi</small></div><span class="decision-arrow">↓</span></div>
-            <div class="decision-step"><b>02</b><div><strong>Profil Rekanan</strong><small>Status dan karakter pihak</small></div><span class="decision-arrow">↓</span></div>
-            <div class="decision-step"><b>03</b><div><strong>Kondisi Khusus</strong><small>Dokumen dan pengecualian</small></div><span class="decision-arrow">↓</span></div>
-            <div class="decision-result"><small>HASIL PEMETAAN</small><strong>PPh / PPN</strong><div class="decision-tags"><span>PPh 21</span><span>PPh 22</span><span>PPh 23</span><span>PPh 4(2)</span><span>PPN</span></div></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
+    <!-- DISEMBUNYIKAN SEMENTARA: Pengembalian Pendahuluan. Hapus baris komentar pembuka dan penutup ini untuk menampilkan kembali.
     <section class="tool-chapter chapter-refund" id="refund">
       <div class="chapter-shell">
         <div class="chapter-copy" data-reveal="left">
@@ -557,6 +568,7 @@
         </div>
       </div>
     </section>
+    -->
 
     <section class="scope-section" id="cakupan">
       <div class="scope-inner">
@@ -567,25 +579,31 @@
         </div>
         <div class="scope-list">
           <details class="scope-item">
+            <summary><span class="scope-num">01</span><span class="scope-name">Pajak Instansi Pemerintah</span><span class="scope-plus" aria-hidden="true"></span></summary>
+            <div class="scope-body"><div><p>Identifikasi kewajiban pajak berdasarkan jenis transaksi, profil rekanan, dokumen, dan kondisi khusus belanja instansi.</p><div class="tag-list"><span>PPh Pasal 21</span><span>PPh Pasal 22</span><span>PPh Pasal 23</span><span>PPh Final 4(2)</span><span>PPN</span></div></div><a class="scope-action" data-link="governmentTax" href="pajak-instansi-satu-pintu.html">Buka aplikasi <span>↗</span></a></div>
+          </details>
+          <details class="scope-item">
+            <summary><span class="scope-num">02</span><span class="scope-name">Converter XML Coretax</span><span class="scope-plus" aria-hidden="true"></span></summary>
+            <div class="scope-body"><div><p>Membaca template Excel, memeriksa data, menampilkan kesalahan atau peringatan, lalu membentuk file XML.</p><div class="tag-list"><span>BP21 &amp; BP26</span><span>BPA1 &amp; BPA2</span><span>BPMP</span><span>BPCY</span><span>BPNR</span><span>BPPU</span><span>BPSP</span><span>DDBU</span></div></div><a class="scope-action" data-link="xmlConverter" href="converter-xml-coretax.html">Buka converter <span>↗</span></a></div>
+          </details>
+          <!-- DISEMBUNYIKAN SEMENTARA: PPh Pasal 21. Hapus baris komentar pembuka dan penutup ini untuk menampilkan kembali.
+          <details class="scope-item">
             <summary><span class="scope-num">01</span><span class="scope-name">PPh Pasal 21</span><span class="scope-plus" aria-hidden="true"></span></summary>
             <div class="scope-body"><div><p>Penghitungan pegawai tetap pada masa pajak selain masa pajak terakhir, masa pajak terakhir, serta pegawai tidak tetap.</p><div class="tag-list"><span>TER Bulanan</span><span>Masa Pajak Terakhir</span><span>TER Harian</span><span>Rekonsiliasi Tahunan</span></div></div><a class="scope-action" data-link="pph21" href="kalkulator-pasal21.html">Buka kalkulator <span>↗</span></a></div>
           </details>
+          -->
+          <!-- DISEMBUNYIKAN SEMENTARA: PPN. Hapus baris komentar pembuka dan penutup ini untuk menampilkan kembali.
           <details class="scope-item">
             <summary><span class="scope-num">02</span><span class="scope-name">PPN</span><span class="scope-plus" aria-hidden="true"></span></summary>
             <div class="scope-body"><div><p>Membantu menghitung PPN umum, DPP Nilai Lain, tarif efektif, dan perlakuan transaksi tertentu.</p><div class="tag-list"><span>PPN Umum</span><span>DPP Nilai Lain</span><span>Tarif Efektif</span></div></div><a class="scope-action" data-link="ppn" href="kalkulator-ppn-kabayan.html">Buka kalkulator <span>↗</span></a></div>
           </details>
-          <details class="scope-item">
-            <summary><span class="scope-num">03</span><span class="scope-name">Converter XML Coretax</span><span class="scope-plus" aria-hidden="true"></span></summary>
-            <div class="scope-body"><div><p>Membaca template Excel, memeriksa data, menampilkan kesalahan atau peringatan, lalu membentuk file XML.</p><div class="tag-list"><span>BP21 &amp; BP26</span><span>BPA1 &amp; BPA2</span><span>BPMP</span><span>BPCY</span><span>BPNR</span><span>BPPU</span><span>BPSP</span><span>DDBU</span></div></div><a class="scope-action" data-link="xmlConverter" href="converter-xml-coretax.html">Buka converter <span>↗</span></a></div>
-          </details>
-          <details class="scope-item">
-            <summary><span class="scope-num">04</span><span class="scope-name">Pajak Instansi Pemerintah</span><span class="scope-plus" aria-hidden="true"></span></summary>
-            <div class="scope-body"><div><p>Identifikasi kewajiban pajak berdasarkan jenis transaksi, profil rekanan, dokumen, dan kondisi khusus belanja instansi.</p><div class="tag-list"><span>PPh Pasal 21</span><span>PPh Pasal 22</span><span>PPh Pasal 23</span><span>PPh Final 4(2)</span><span>PPN</span></div></div><a class="scope-action" data-link="governmentTax" href="pajak-instansi-satu-pintu.html">Buka aplikasi <span>↗</span></a></div>
-          </details>
+          -->
+          <!-- DISEMBUNYIKAN SEMENTARA: Pengembalian Pendahuluan. Hapus baris komentar pembuka dan penutup ini untuk menampilkan kembali.
           <details class="scope-item">
             <summary><span class="scope-num">05</span><span class="scope-name">Pengembalian Pendahuluan</span><span class="scope-plus" aria-hidden="true"></span></summary>
             <div class="scope-body"><div><p>Uji jalur berdasarkan profil SPT, nilai lebih bayar, kewajiban formal, dan kesiapan kredit pajak.</p><div class="tag-list"><span>PMK 28 Tahun 2026</span><span>WP Kriteria Tertentu</span><span>WP Persyaratan Tertentu</span><span>PKP Berisiko Rendah</span><span>Pasal 19</span></div></div><a class="scope-action" data-link="preliminaryRefund" href="kalkulator-pengembalian-pendahuluan.html">Buka kalkulator <span>↗</span></a></div>
           </details>
+          -->
         </div>
       </div>
     </section>
