@@ -215,7 +215,30 @@ permalink: /artikel.html
     .hero-count { margin: 11px 0 0; color: #858d98; font-size: 12px; }
     .hero-search input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
     .hero-result-panel[hidden] { display: none !important; }
-    .hero-result-panel { position: relative; z-index: 4; width: min(650px, 100%); margin-top: 9px; padding: 4px; border: 1px solid #dce2ea; border-radius: 16px; background: rgba(255,255,255,.98); box-shadow: 0 12px 30px rgba(21,44,76,.07); }
+    .hero-search .hero-result-panel, .catalog-search .hero-result-panel { position: absolute; top: calc(100% + 8px); left: 0; z-index: 40; width: min(620px, calc(100vw - 32px)); margin: 0; box-shadow: 0 24px 54px rgba(16,30,54,.18); }
+    .hero-search .hero-result-panel { top: calc(100% + 34px); }
+    .article-hero.has-results { overflow: clip visible; z-index: 6; }
+    .article-hero.has-results .hero-copy { position: relative; z-index: 20; }
+    .article-hero.has-results .hero-scroll { opacity: 0; pointer-events: none; }
+    .hero-result-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 2px; padding: 10px 10px 6px; border-top: 1px solid #edf0f4; color: #68707c; font-size: 12px; line-height: 1.4; }
+    .hero-result-foot button { flex: none; padding: 4px 0; border: 0; background: none; color: #0a66ff; font: inherit; font-weight: 650; cursor: pointer; }
+    .hero-result-foot button:hover { text-decoration: underline; }
+    .catalog-bar { position: sticky; top: var(--nav-offset, 64px); z-index: 30; display: flex; align-items: center; gap: 14px; margin: 0 -24px 34px; padding: 12px 24px; background: rgba(245,247,250,.94); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom: 1px solid transparent; transition: border-color .2s, box-shadow .2s; }
+    .catalog-bar.is-stuck { border-bottom-color: #e1e6ed; box-shadow: 0 10px 24px rgba(16,30,54,.06); }
+    .catalog-bar .filter-row { flex: 1; min-width: 0; margin: 0; }
+    .catalog-search { position: relative; flex: 0 0 300px; }
+    .catalog-search > svg { position: absolute; top: 50%; left: 14px; color: #858d98; transform: translateY(-50%); pointer-events: none; }
+    .catalog-search input { width: 100%; height: 44px; padding: 0 40px 0 40px; border: 1px solid #d9e0e9; border-radius: 13px; background: #fff; color: #111318; font: inherit; font-size: 14.5px; outline: none; }
+    .catalog-search input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
+    .catalog-search input:focus { border-color: #0a66ff; box-shadow: 0 0 0 4px rgba(10,102,255,.1); }
+    .catalog-search-clear { position: absolute; top: 50%; right: 8px; width: 28px; height: 28px; display: grid; place-items: center; border: 0; border-radius: 50%; background: #eef1f5; color: #4f5866; transform: translateY(-50%); cursor: pointer; }
+    .catalog-search-clear[hidden] { display: none; }
+    @media (max-width: 760px) {
+      .catalog-bar { flex-direction: column; align-items: stretch; gap: 10px; margin: 0 -20px 26px; padding: 10px 20px; }
+      .catalog-search { flex: none; }
+      .catalog-search .hero-result-panel { width: 100%; }
+    }
+    .hero-result-panel { position: relative; z-index: 4; width: min(650px, 100%); margin-top: 9px; padding: 4px; border: 1px solid #dce2ea; border-radius: 16px; background: #fff; box-shadow: 0 12px 30px rgba(21,44,76,.07); }
     .hero-result-list { max-height: clamp(160px, 31svh, 300px); overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; }
     .hero-result-row { display: grid; grid-template-columns: 49px minmax(0,1fr) auto; gap: 10px; align-items: center; padding: 12px 9px; border-bottom: 1px solid #edf0f4; }
     .hero-result-row:last-child { border-bottom: 0; }
@@ -548,7 +571,7 @@ permalink: /artikel.html
 
     body.search-active .editorial,
     body.search-active .featured-section, body.search-active .highlight-section { display: none; }
-    body.search-active .catalog-section { padding-top: 64px; }
+    body.search-active .catalog-section { padding-top: 64px; min-height: 100vh; }
 
     /* CLOSING */
     .closing-section { position: relative; overflow: hidden; padding: 92px 24px; background: #0d63df; color: #fff; }
@@ -725,6 +748,15 @@ permalink: /artikel.html
 :root[data-theme="dark"] .hero-search input::placeholder{color:#aebbd0}
 :root[data-theme="dark"] .hero-search input:focus{border-color:#83b5ff;box-shadow:0 0 0 4px #83b5ff25}
 :root[data-theme="dark"] .clear-search{background:#334055;color:#eff4fc}
+:root[data-theme="dark"] .hero-result-foot{border-top-color:#344256;color:#b9c5d7}
+:root[data-theme="dark"] .hero-result-foot button{color:#9cc4ff}
+:root[data-theme="dark"] .catalog-bar{background:rgba(21,29,41,.94)}
+:root[data-theme="dark"] .catalog-bar.is-stuck{border-bottom-color:#2b3646;box-shadow:0 10px 24px #0004}
+:root[data-theme="dark"] .catalog-search input{background:#1c2634;border-color:#47566c;color:#f6f3ec}
+:root[data-theme="dark"] .catalog-search input::placeholder{color:#aebbd0}
+:root[data-theme="dark"] .catalog-search input:focus{border-color:#83b5ff;box-shadow:0 0 0 4px #83b5ff25}
+:root[data-theme="dark"] .catalog-search > svg{color:#b4c6e1}
+:root[data-theme="dark"] .catalog-search-clear{background:#334055;color:#eff4fc}
 :root[data-theme="dark"] .hero-result-panel{background:#1c2634;border-color:#45546a;box-shadow:0 12px 30px #0004}
 :root[data-theme="dark"] .hero-result-row{border-bottom-color:#344256}
 :root[data-theme="dark"] .hero-result-copy strong{color:#f6f3ec}
@@ -800,6 +832,15 @@ permalink: /artikel.html
 :root.no-js .hero-search input::placeholder{color:#aebbd0}
 :root.no-js .hero-search input:focus{border-color:#83b5ff;box-shadow:0 0 0 4px #83b5ff25}
 :root.no-js .clear-search{background:#334055;color:#eff4fc}
+:root.no-js .hero-result-foot{border-top-color:#344256;color:#b9c5d7}
+:root.no-js .hero-result-foot button{color:#9cc4ff}
+:root.no-js .catalog-bar{background:rgba(21,29,41,.94)}
+:root.no-js .catalog-bar.is-stuck{border-bottom-color:#2b3646;box-shadow:0 10px 24px #0004}
+:root.no-js .catalog-search input{background:#1c2634;border-color:#47566c;color:#f6f3ec}
+:root.no-js .catalog-search input::placeholder{color:#aebbd0}
+:root.no-js .catalog-search input:focus{border-color:#83b5ff;box-shadow:0 0 0 4px #83b5ff25}
+:root.no-js .catalog-search > svg{color:#b4c6e1}
+:root.no-js .catalog-search-clear{background:#334055;color:#eff4fc}
 :root.no-js .hero-result-panel{background:#1c2634;border-color:#45546a;box-shadow:0 12px 30px #0004}
 :root.no-js .hero-result-row{border-bottom-color:#344256}
 :root.no-js .hero-result-copy strong{color:#f6f3ec}
@@ -863,6 +904,8 @@ permalink: /artikel.html
 </style>
 <link rel="stylesheet" href="{{ '/assets/css/header.css' | relative_url }}">
   <script src="/assets/js/kabayan-dark-mascot.js?v=20261214-1"></script>
+  <link rel="stylesheet" href="/assets/css/kabayan-search.css?v=20261215-1">
+  <script src="/assets/js/kabayan-search.js?v=20261215-1" defer></script>
 </head>
 
 <body id="top">
@@ -933,11 +976,12 @@ permalink: /artikel.html
               aria-label="Cari artikel"
             >
             <button id="articleClearSearch" class="clear-search" type="button" aria-label="Hapus pencarian">×</button>
+            <div class="hero-result-panel" id="heroResults" aria-label="Hasil pencarian artikel" hidden>
+              <div class="hero-result-list" id="heroResultList"></div>
+              <div class="hero-result-foot"><span>Tidak ketemu? Cari juga di formulir, tools, dan hot news.</span><button type="button" id="openGlobalSearch">Buka pencarian lengkap</button></div>
+            </div>
           </div>
           <p class="hero-count" id="heroCount">{{ article_count }} artikel tersedia</p>
-          <div class="hero-result-panel" id="heroResults" aria-label="Hasil pencarian artikel" hidden>
-            <div class="hero-result-list" id="heroResultList"></div>
-          </div>
         </div>
 
         <div class="hero-stage" aria-hidden="true">
@@ -1024,6 +1068,13 @@ permalink: /artikel.html
           <div class="result-count" id="articleResultCount">{{ article_count }} artikel</div>
         </div>
 
+        <div id="catalogBarAnchor" aria-hidden="true"></div>
+        <div class="catalog-bar" id="catalogBar">
+        <div class="catalog-search">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <input id="articleBarSearch" type="search" placeholder="Cari artikel…" autocomplete="off" aria-label="Cari artikel">
+          <button id="articleBarClear" class="catalog-search-clear" type="button" aria-label="Hapus pencarian" hidden>×</button>
+        </div>
         <div class="filter-row" id="articleFilterRow" aria-label="Filter kategori artikel">
           <button class="filter-button active" type="button" data-category="all">Semua <span class="filter-count">{{ article_count }}</span></button>
           {% for kluster in kluster_list %}
@@ -1039,6 +1090,7 @@ permalink: /artikel.html
               <button class="filter-button" type="button" data-category="{{ category | downcase | escape }}">{{ category }} <span class="filter-count">{{ other_items.size }}</span></button>
             {% endunless %}
           {% endfor %}
+        </div>
         </div>
         <p class="cluster-intro" id="clusterIntro" aria-live="polite" hidden></p>
 
@@ -1143,6 +1195,10 @@ permalink: /artikel.html
         .trim();
 
       const heroResults = document.getElementById("heroResults");
+      const barInput = document.getElementById("articleBarSearch");
+      const barClear = document.getElementById("articleBarClear");
+      const catalogBar = document.getElementById("catalogBar");
+      let dropdownOpen = false;
       const heroResultList = document.getElementById("heroResultList");
       const escapeHtml = (value) => String(value || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
       const badgeFor = (category) => {
@@ -1178,7 +1234,7 @@ permalink: /artikel.html
 
       function renderHeroResults(term) {
         if (!heroResults) return;
-        heroResults.hidden = !term;
+        heroResults.hidden = !term || !dropdownOpen;
         if (!term) { heroResultList.innerHTML = ""; return; }
         const words = term.split(/\s+/).filter(Boolean);
         const found = entries
@@ -1198,6 +1254,8 @@ permalink: /artikel.html
 
         document.body.classList.toggle("search-active", Boolean(term));
         clearSearch.classList.toggle("visible", Boolean(searchInput.value));
+        if (barInput && barInput.value !== searchInput.value) barInput.value = searchInput.value;
+        if (barClear) barClear.hidden = !searchInput.value;
 
         cards.forEach((card) => {
           const category = normalizeText(card.dataset.category);
@@ -1254,15 +1312,72 @@ permalink: /artikel.html
         });
       });
 
-      searchInput.addEventListener("input", applyFilters);
-      searchInput.addEventListener("keydown", (event) => {
-        if (event.key === "Escape") { searchInput.value = ""; applyFilters(); event.preventDefault(); }
+      // Dua kotak pencarian (atas dan bilah yang menempel) berbagi satu nilai dan satu panel hasil.
+      function useInput(input) {
+        if (input !== searchInput) searchInput.value = input.value;
+        const host = input.parentElement;
+        if (heroResults.parentElement !== host) host.appendChild(heroResults);
+        const wasOpen = dropdownOpen && !heroResults.hidden;
+        dropdownOpen = Boolean(input.value.trim());
+        applyFilters();
+        syncHeroLayer();
+        if (dropdownOpen && !wasOpen && input === searchInput) {
+          const r = heroResults.getBoundingClientRect();
+          if (r.bottom > window.innerHeight - 12) window.scrollBy({ top: r.bottom - window.innerHeight + 16, behavior: "smooth" });
+        }
+        if (input === barInput) keepBarInView();
+      }
+      function keepBarInView() {
+        const anchor = document.getElementById("catalogBarAnchor");
+        const nav = document.querySelector(".site-nav");
+        if (!anchor) return;
+        const y = anchor.getBoundingClientRect().top + window.scrollY - (nav ? nav.getBoundingClientRect().height : 64);
+        if (window.scrollY > y) window.scrollTo(0, y);
+      }
+      function syncHeroLayer() {
+        const hero = document.querySelector(".article-hero");
+        if (hero) hero.classList.toggle("has-results", !heroResults.hidden && heroResults.parentElement === searchInput.parentElement);
+      }
+      function closeDropdown() { dropdownOpen = false; heroResults.hidden = true; syncHeroLayer(); }
+      [searchInput, barInput].filter(Boolean).forEach((input) => {
+        input.addEventListener("input", () => useInput(input));
+        input.addEventListener("focus", () => { if (input.value.trim()) useInput(input); });
+        input.addEventListener("keydown", (event) => {
+          if (event.key !== "Escape") return;
+          event.preventDefault();
+          if (dropdownOpen) closeDropdown();
+          else { input.value = ""; useInput(input); }
+        });
+      });
+      document.addEventListener("click", (event) => {
+        if (!dropdownOpen) return;
+        if (event.target.closest(".hero-search, .catalog-search")) return;
+        closeDropdown();
       });
       clearSearch.addEventListener("click", () => {
         searchInput.value = "";
         searchInput.focus();
-        applyFilters();
+        useInput(searchInput);
       });
+      if (barClear) barClear.addEventListener("click", () => {
+        barInput.value = "";
+        barInput.focus();
+        useInput(barInput);
+      });
+      const globalBtn = document.getElementById("openGlobalSearch");
+      if (globalBtn) globalBtn.addEventListener("click", () => {
+        closeDropdown();
+        if (window.KabayanSearch) window.KabayanSearch.open(searchInput.value);
+      });
+      if (catalogBar) {
+        const stuck = () => {
+          const nav = document.querySelector(".site-nav");
+          const navH = nav ? nav.getBoundingClientRect().height : 64;
+          catalogBar.classList.toggle("is-stuck", catalogBar.getBoundingClientRect().top <= navH + 1);
+        };
+        window.addEventListener("scroll", stuck, { passive: true });
+        stuck();
+      }
 
       document.querySelectorAll(".mobile-menu a").forEach((link) => {
         link.addEventListener("click", () => { mobileToggle.checked = false; });
