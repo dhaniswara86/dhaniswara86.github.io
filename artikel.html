@@ -213,6 +213,31 @@ permalink: /artikel.html
     }
     .clear-search.visible { display: grid; }
     .hero-count { margin: 11px 0 0; color: #858d98; font-size: 12px; }
+    .hero-search input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
+    .hero-result-panel[hidden] { display: none !important; }
+    .hero-result-panel { position: relative; z-index: 4; width: min(650px, 100%); margin-top: 9px; padding: 4px; border: 1px solid #dce2ea; border-radius: 16px; background: rgba(255,255,255,.98); box-shadow: 0 12px 30px rgba(21,44,76,.07); }
+    .hero-result-list { max-height: clamp(160px, 31svh, 300px); overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+    .hero-result-row { display: grid; grid-template-columns: 49px minmax(0,1fr) auto; gap: 10px; align-items: center; padding: 12px 9px; border-bottom: 1px solid #edf0f4; }
+    .hero-result-row:last-child { border-bottom: 0; }
+    .hero-result-icon { display: grid; place-items: center; width: 46px; height: 39px; border-radius: 10px; background: #edf3ff; color: #0a66ff; font-size: 10px; font-weight: 800; letter-spacing: .02em; }
+    .hero-result-icon.kup { background: #fff3e0; color: #b85d00; }
+    .hero-result-icon.ppn { background: #f3ecff; color: #7a3fd1; }
+    .hero-result-icon.pph { background: #eaf7ee; color: #248a3d; }
+    .hero-result-icon.op { background: #e6f6f7; color: #0d7c86; }
+    .hero-result-copy { min-width: 0; }
+    .hero-result-copy strong { display: block; color: #111318; font-size: 13px; font-weight: 700; line-height: 1.3; overflow-wrap: anywhere; }
+    .hero-result-copy strong mark { padding: 0 1px; border-radius: 3px; background: #fff1a8; color: inherit; }
+    .hero-result-copy small { display: block; margin-top: 4px; color: #68707c; font-size: 11px; line-height: 1.3; }
+    .hero-result-read { display: inline-flex; align-items: center; justify-content: center; min-height: 34px; padding: 7px 14px; border-radius: 9px; background: #0a66ff; color: #fff; font-size: 12px; font-weight: 650; text-decoration: none; white-space: nowrap; }
+    .hero-result-read:hover { background: #0855d6; }
+    .hero-result-empty { margin: 0; padding: 14px 12px; color: #68707c; font-size: 13px; line-height: 1.5; }
+    @media (max-width: 680px) {
+      .hero-result-row { grid-template-columns: 42px minmax(0,1fr) auto; gap: 7px; padding: 10px 6px; }
+      .hero-result-icon { width: 39px; height: 34px; }
+      .hero-result-read { padding: 7px 10px; font-size: 11px; }
+      .hero-result-copy strong { font-size: 12px; }
+      .hero-result-copy small { font-size: 10px; }
+    }
     .hero-stage {
       position: relative;
       min-height: 0;
@@ -700,6 +725,17 @@ permalink: /artikel.html
 :root[data-theme="dark"] .hero-search input::placeholder{color:#aebbd0}
 :root[data-theme="dark"] .hero-search input:focus{border-color:#83b5ff;box-shadow:0 0 0 4px #83b5ff25}
 :root[data-theme="dark"] .clear-search{background:#334055;color:#eff4fc}
+:root[data-theme="dark"] .hero-result-panel{background:#1c2634;border-color:#45546a;box-shadow:0 12px 30px #0004}
+:root[data-theme="dark"] .hero-result-row{border-bottom-color:#344256}
+:root[data-theme="dark"] .hero-result-copy strong{color:#f6f3ec}
+:root[data-theme="dark"] .hero-result-copy strong mark{background:#5b4f22;color:#fff3c4}
+:root[data-theme="dark"] .hero-result-copy small,:root[data-theme="dark"] .hero-result-empty{color:#b9c5d7}
+:root[data-theme="dark"] .hero-result-icon{background:#29466b;color:#c2d9ff}
+:root[data-theme="dark"] .hero-result-icon.kup{background:#4a3417;color:#ffc98a}
+:root[data-theme="dark"] .hero-result-icon.ppn{background:#3a2c5a;color:#d6c2ff}
+:root[data-theme="dark"] .hero-result-icon.pph{background:#244436;color:#a1e8b3}
+:root[data-theme="dark"] .hero-result-icon.op{background:#1f4448;color:#9ee3e8}
+:root[data-theme="dark"] .hero-result-read{background:#83b5ff;color:#0b1220}
 :root[data-theme="dark"] .hero-count{color:#b4bfce}
 :root[data-theme="dark"] .hero-paper{background:#202a38;border-color:#435168;box-shadow:0 22px 50px #0004}
 :root[data-theme="dark"] .paper-line{background:#52617a}
@@ -764,6 +800,17 @@ permalink: /artikel.html
 :root.no-js .hero-search input::placeholder{color:#aebbd0}
 :root.no-js .hero-search input:focus{border-color:#83b5ff;box-shadow:0 0 0 4px #83b5ff25}
 :root.no-js .clear-search{background:#334055;color:#eff4fc}
+:root.no-js .hero-result-panel{background:#1c2634;border-color:#45546a;box-shadow:0 12px 30px #0004}
+:root.no-js .hero-result-row{border-bottom-color:#344256}
+:root.no-js .hero-result-copy strong{color:#f6f3ec}
+:root.no-js .hero-result-copy strong mark{background:#5b4f22;color:#fff3c4}
+:root.no-js .hero-result-copy small,:root.no-js .hero-result-empty{color:#b9c5d7}
+:root.no-js .hero-result-icon{background:#29466b;color:#c2d9ff}
+:root.no-js .hero-result-icon.kup{background:#4a3417;color:#ffc98a}
+:root.no-js .hero-result-icon.ppn{background:#3a2c5a;color:#d6c2ff}
+:root.no-js .hero-result-icon.pph{background:#244436;color:#a1e8b3}
+:root.no-js .hero-result-icon.op{background:#1f4448;color:#9ee3e8}
+:root.no-js .hero-result-read{background:#83b5ff;color:#0b1220}
 :root.no-js .hero-count{color:#b4bfce}
 :root.no-js .hero-paper{background:#202a38;border-color:#435168;box-shadow:0 22px 50px #0004}
 :root.no-js .paper-line{background:#52617a}
@@ -888,6 +935,9 @@ permalink: /artikel.html
             <button id="articleClearSearch" class="clear-search" type="button" aria-label="Hapus pencarian">×</button>
           </div>
           <p class="hero-count" id="heroCount">{{ article_count }} artikel tersedia</p>
+          <div class="hero-result-panel" id="heroResults" aria-label="Hasil pencarian artikel" hidden>
+            <div class="hero-result-list" id="heroResultList"></div>
+          </div>
         </div>
 
         <div class="hero-stage" aria-hidden="true">
@@ -1092,6 +1142,56 @@ permalink: /artikel.html
         .replace(/[\u0300-\u036f]/g, "")
         .trim();
 
+      const heroResults = document.getElementById("heroResults");
+      const heroResultList = document.getElementById("heroResultList");
+      const escapeHtml = (value) => String(value || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+      const badgeFor = (category) => {
+        const c = normalizeText(category);
+        if (c.includes("coretax") || c.includes("akun")) return ["AKUN", "akun"];
+        if (c.includes("ppn")) return ["PPN", "ppn"];
+        if (c.includes("pph")) return ["PPh", "pph"];
+        if (c.includes("pribadi")) return ["OP", "op"];
+        if (c.includes("layanan") || c.includes("sanksi")) return ["KUP", "kup"];
+        return ["ART", ""];
+      };
+      const highlight = (text, term) => {
+        const safe = escapeHtml(text);
+        if (!term) return safe;
+        const plain = normalizeText(text);
+        const at = plain.indexOf(term);
+        if (at < 0 || plain.length !== text.length) return safe;
+        return escapeHtml(text.slice(0, at)) + "<mark>" + escapeHtml(text.slice(at, at + term.length)) + "</mark>" + escapeHtml(text.slice(at + term.length));
+      };
+      const entries = cards.map((card) => {
+        const link = card.querySelector("h3 a");
+        const meta = Array.from(card.querySelectorAll(".article-card-meta div")).map((d) => d.textContent.trim()).filter(Boolean);
+        const category = (card.querySelector(".article-category-chip") || {}).textContent || "Artikel Pajak";
+        return {
+          title: link ? link.textContent.trim() : "",
+          url: link ? link.getAttribute("href") : "#",
+          category: category.trim(),
+          reading: meta.find((m) => /menit/i.test(m)) || "",
+          search: normalizeText(card.dataset.search + " " + card.textContent),
+          titleNorm: normalizeText(link ? link.textContent : "")
+        };
+      });
+
+      function renderHeroResults(term) {
+        if (!heroResults) return;
+        heroResults.hidden = !term;
+        if (!term) { heroResultList.innerHTML = ""; return; }
+        const words = term.split(/\s+/).filter(Boolean);
+        const found = entries
+          .filter((e) => words.every((w) => e.search.includes(w)))
+          .sort((a, b) => (b.titleNorm.includes(term) - a.titleNorm.includes(term)));
+        heroCount.textContent = `${found.length} hasil ditemukan`;
+        heroResultList.innerHTML = found.length ? found.map((e) => {
+          const [code, css] = badgeFor(e.category);
+          const sub = [e.category, e.reading].filter(Boolean).map(escapeHtml).join(" · ");
+          return `<div class="hero-result-row"><span class="hero-result-icon ${css}" aria-hidden="true">${code}</span><span class="hero-result-copy"><strong>${highlight(e.title, term)}</strong><small>${sub}</small></span><a class="hero-result-read" href="${escapeHtml(e.url)}">Baca</a></div>`;
+        }).join("") : `<p class="hero-result-empty">Tidak ada artikel untuk “${escapeHtml(searchInput.value.trim())}”. Coba kata kunci lain, misalnya PPh, PPN, Coretax, atau SKB.</p>`;
+      }
+
       function applyFilters() {
         const term = normalizeText(searchInput.value);
         let visibleCount = 0;
@@ -1109,8 +1209,9 @@ permalink: /artikel.html
           if (visible) visibleCount += 1;
         });
 
+        renderHeroResults(term);
         resultCount.textContent = `${visibleCount} artikel`;
-        heroCount.textContent = term ? `${visibleCount} artikel ditemukan` : `${cards.length} artikel tersedia`;
+        if (!term) heroCount.textContent = `${cards.length} artikel tersedia`;
         emptyState.classList.toggle("visible", visibleCount === 0);
       }
 
@@ -1154,6 +1255,9 @@ permalink: /artikel.html
       });
 
       searchInput.addEventListener("input", applyFilters);
+      searchInput.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") { searchInput.value = ""; applyFilters(); event.preventDefault(); }
+      });
       clearSearch.addEventListener("click", () => {
         searchInput.value = "";
         searchInput.focus();
