@@ -5,7 +5,7 @@
   "use strict";
   if (window.KabayanSearch) return;
   const D = document, root = D.documentElement;
-  const INDEX_URL = "/assets/js/kabayan-home-index.js?v=20261216-1";
+  const INDEX_URL = "/assets/js/kabayan-home-index.js?v=20261216-2";
   const RECENT_KEY = "kabayan-search-recent";
   const isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
 
@@ -47,7 +47,9 @@
     [["lapor spt", "pelaporan"], ["spt"]],
     [["daftar npwp", "bikin npwp", "buat npwp"], ["pendaftaran"]],
     [["sedekah", "infak", "infaq", "zis", "amil", "baznas", "laz"], ["zakat"]],
-    [["persepuluhan", "perpuluhan", "persembahan", "kolekte", "dana punia"], ["sumbangan keagamaan"]]
+    [["persepuluhan", "perpuluhan", "persembahan", "kolekte", "dana punia"], ["sumbangan keagamaan"]],
+    [["norma", "nppn", "klu", "kode klu"], ["norma"]],
+    [["pekerjaan bebas", "freelance", "freelancer"], ["norma", "pekerjaan bebas"]]
   ];
 
   const norm = (v) => String(v || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "")

@@ -157,7 +157,7 @@
               <label for="${id}-norma">Persentase norma</label>
               <div class="cs-money"><span>%</span><input class="cs-input" id="${id}-norma" data-key="norma" inputmode="decimal" autocomplete="off" placeholder="50" value="${data.norma ?? ""}"></div>
             </div>
-            <p class="cs-hint" style="flex:1 1 240px;margin:0;align-self:center">Isi angka bruto di atas. Norma bergantung pada jenis kegiatan dan kota, dan hanya boleh dipakai bila bruto setahun di bawah Rp4,8 miliar dan sudah diberitahukan ke DJP. Lihat <a href="nppn.html">panduan NPPN</a>.</p>
+            <p class="cs-hint" style="flex:1 1 240px;margin:0;align-self:center">Isi angka bruto di atas. Norma bergantung pada jenis kegiatan dan kota, dan hanya boleh dipakai bila bruto setahun di bawah Rp4,8 miliar dan sudah diberitahukan ke DJP. Cari persentasenya di <a href="cek-norma-nppn.html" target="_blank" rel="noopener">Cek Norma NPPN ↗</a> atau baca <a href="nppn.html">panduan NPPN</a>.</p>
           </div>
         </div>` : ""}
       </div>
