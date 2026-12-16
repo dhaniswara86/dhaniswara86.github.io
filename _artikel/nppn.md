@@ -546,7 +546,7 @@ Lampiran PER-17/PJ/2015 memuat daftar KLU dan uraian kegiatan. Kode KLU dalam la
 <div class="nppn-tool-heading">
 <span class="jk-section-label">Alat bantu Kabayan</span>
 <h2>Cari KLU dan Persentase NPPN</h2>
-<p>Cari berdasarkan kode KLU atau nama kegiatan. Tabel menampilkan tiga persentase wilayah sebagaimana Lampiran I PER-17/PJ/2015.</p>
+<p>Cari berdasarkan kode KLU atau nama kegiatan. Tabel menampilkan tiga persentase wilayah sebagaimana Lampiran I PER-17/PJ/2015. Ingin pencarian yang lebih lengkap, termasuk sebutan sehari-hari dan hitungan neto? Buka <a href="/cek-norma-nppn.html">Cek Norma NPPN</a>.</p>
 </div>
 
 <div class="nppn-directory-card">
