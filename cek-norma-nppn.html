@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html class="no-js" lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Cek Norma NPPN: Cari Persentase KLU (PER-17/PJ/2015) | Kabayan</title>
+  <meta name="description" content="Cari persentase Norma Penghitungan Penghasilan Neto (NPPN) berdasarkan KLU atau nama kegiatan untuk 10 ibu kota provinsi, ibu kota provinsi lain, dan daerah lain, lalu hitung penghasilan neto dari omzet.">
+  <meta name="author" content="Angga Sukma Dhaniswara">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff">
+  <script>
+(() => {
+  const root = document.documentElement;
+  const key = "kabayan-theme";
+  const system = window.matchMedia("(prefers-color-scheme: dark)");
+  const valid = value => value === "light" || value === "dark" ? value : "auto";
+  let choice = "auto";
+  try { choice = valid(localStorage.getItem(key)); } catch (_) {}
+  root.classList.replace("no-js", "js");
+  function apply() {
+    const effective = choice === "auto" ? (system.matches ? "dark" : "light") : choice;
+    root.dataset.theme = effective;
+    root.dataset.themeChoice = choice;
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.content = effective === "dark" ? "#10151e" : "#ffffff";
+    document.querySelectorAll("[data-theme-option]").forEach(button => {
+      button.setAttribute("aria-pressed", String(button.dataset.themeOption === choice));
+    });
+  }
+  function setChoice(next) {
+    choice = valid(next);
+    try {
+      if (choice === "auto") localStorage.removeItem(key);
+      else localStorage.setItem(key, choice);
+    } catch (_) {}
+    apply();
+  }
+  if (system.addEventListener) system.addEventListener("change", apply);
+  else if (system.addListener) system.addListener(apply);
+  window.addEventListener("storage", event => {
+    if (event.key === key || event.key === null) {
+      try { choice = valid(localStorage.getItem(key)); } catch (_) { choice = "auto"; }
+      apply();
+    }
+  });
+  apply();
+  document.addEventListener("DOMContentLoaded", () => {
+    apply();
+    document.querySelectorAll("[data-theme-option]").forEach(button => {
+      button.addEventListener("click", () => setChoice(button.dataset.themeOption));
+    });
+  });
+})();
+</script>
+  <link rel="canonical" href="https://dhaniswara86.id/cek-norma-nppn.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Cek Norma NPPN | Kabayan">
+  <meta property="og:description" content="Cari persentase NPPN per KLU dan hitung penghasilan neto dari omzet.">
+  <meta property="og:url" content="https://dhaniswara86.id/cek-norma-nppn.html">
+  <meta property="og:locale" content="id_ID">
+  <link rel="stylesheet" href="assets/css/cek-norma-nppn.css?v=20261216-1">
+  <link rel="stylesheet" href="assets/css/header.css">
+  <link rel="stylesheet" href="/assets/css/kabayan-search.css?v=20261215-1">
+  <script src="/assets/js/kabayan-search.js?v=20261216-2" defer></script>
+  <script src="/assets/js/kabayan-dark-mascot.js?v=20261214-1"></script>
+</head>
+<body id="top">
+  <input class="mobile-nav-checkbox" type="checkbox" id="mobileNavToggle" aria-hidden="true" />
+
+  <header class="site-nav" id="siteNav">
+    <div class="nav-inner">
+      <a class="nav-brand" href="index.html" aria-label="Kabayan — Beranda">
+      <img class="brand-logo brand-logo-light" src="assets/img/kabayan-logo-light.svg" width="355" height="104" alt="">
+      <img class="brand-logo brand-logo-dark" src="assets/img/kabayan-logo-dark.svg" width="355" height="104" alt="">
+    </a>
+      <nav class="desktop-menu" aria-label="Navigasi utama">
+        <a href="buku.html">Buku</a>
+        <a href="formulir.html">Formulir</a>
+        <a aria-current="page" href="kalkulator.html">Tools Pajak</a>
+        <a href="aplikasi.html">Aplikasi</a>
+        <a href="artikel.html">Artikel</a>
+        <a class="nav-hotnews" href="hotnews.html"><span class="nav-hotnews-dot" aria-hidden="true"></span>Hot News</a>
+      </nav>
+      <div class="nav-actions">
+        
+        <label class="menu-toggle" for="mobileNavToggle" aria-label="Buka atau tutup menu" aria-controls="mobileMenu">
+          <span class="menu-icon-open" aria-hidden="true">☰</span><span class="menu-icon-close" aria-hidden="true">×</span>
+        </label>
+      </div>
+    </div>
+  </header>
+
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Navigasi mobile">
+    <div class="mobile-menu-head">Jelajahi Kabayan</div>
+    <a href="buku.html"><span>01</span>Buku</a>
+    <a href="formulir.html"><span>02</span>Formulir</a>
+    <a aria-current="page" href="kalkulator.html"><span>03</span>Tools Pajak</a>
+    <a href="aplikasi.html"><span>04</span>Aplikasi</a>
+    <a href="artikel.html"><span>05</span>Artikel</a>
+    <a href="hotnews.html"><span>06</span>Hot News</a>
+    
+  </nav>
+
+<main>
+<section class="nm-hero" id="atas">
+  <div class="nm-wrap nm-hero-grid">
+    <div class="nm-hero-copy">
+      <div class="nm-kicker">TOOLS PAJAK / REFERENSI</div>
+      <h1>Norma.<span>Cari persentasenya.</span></h1>
+      <p class="nm-lead">Cari persentase Norma Penghitungan Penghasilan Neto (NPPN) berdasarkan kode KLU atau nama kegiatan, lalu hitung penghasilan neto dari omzet Anda. Sumber: Lampiran I PER-17/PJ/2015.</p>
+      <div class="nm-region" role="radiogroup" aria-label="Lokasi kegiatan">
+        <span class="nm-region-label">Lokasi kegiatan</span>
+        <div class="nm-region-options">
+          <button type="button" role="radio" aria-checked="true" data-region="r10">10 ibu kota provinsi</button>
+          <button type="button" role="radio" aria-checked="false" data-region="rprov">Ibu kota provinsi lain</button>
+          <button type="button" role="radio" aria-checked="false" data-region="rlain">Daerah lain</button>
+        </div>
+        <span class="nm-region-help" id="regionHelp">Medan, Palembang, Jakarta, Bandung, Semarang, Surabaya, Denpasar, Manado, Makassar, dan Pontianak.</span>
+      </div>
+      <div class="nm-search-wrap">
+        <label class="nm-search" for="nmSearch">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <input id="nmSearch" type="search" autocomplete="off" placeholder="Contoh: dokter, jasa hukum, warung makan, 86201" aria-label="Cari KLU atau kegiatan" role="combobox" aria-controls="nmQuickList" aria-expanded="false">
+          <button id="nmClear" class="nm-clear" type="button" aria-label="Hapus pencarian" hidden>×</button>
+        </label>
+        <div class="nm-quick" id="nmQuick" hidden>
+          <p class="nm-quick-count" id="nmQuickCount" aria-live="polite"></p>
+          <p class="nm-quick-hint" id="nmQuickHint" hidden></p>
+          <div class="nm-quick-list" id="nmQuickList" role="listbox" aria-label="Hasil pencarian KLU"></div>
+          <a class="nm-quick-all" id="nmQuickAll" href="#daftar">Lihat semua di daftar ↓</a>
+        </div>
+      </div>
+      <div class="nm-stats">
+        <div><strong id="statKlu">1.434</strong><span>KLU dalam lampiran</span></div>
+        <div><strong>3</strong><span>Kelompok wilayah</span></div>
+        <div><strong>PER-17/PJ/2015</strong><span>Lampiran I</span></div>
+      </div>
+    </div>
+    <div class="nm-hero-visual" aria-hidden="true">
+      <div class="nm-halo"></div>
+      <img class="nm-mascot" src="assets/img/kabayan-kalkulator.webp" alt="" width="1122" height="1402">
+    </div>
+  </div>
+</section>
+
+<section class="nm-result-section" id="hasil" hidden>
+  <div class="nm-wrap">
+    <article class="nm-result" aria-labelledby="resTitle">
+      <div class="nm-result-head">
+        <div>
+          <span class="nm-result-klu" id="resKlu">KLU</span>
+          <h2 id="resTitle">Uraian kegiatan</h2>
+        </div>
+        <button type="button" class="nm-result-close" id="resClose" aria-label="Tutup hasil">×</button>
+      </div>
+      <div class="nm-rates" id="resRates"></div>
+      <div class="nm-calc">
+        <label for="nmGross">Peredaran bruto (omzet) setahun dari kegiatan ini</label>
+        <div class="nm-money"><span>Rp</span><input id="nmGross" type="text" inputmode="numeric" autocomplete="off" placeholder="600.000.000"></div>
+        <div class="nm-calc-out" id="nmCalcOut" aria-live="polite"></div>
+      </div>
+      <p class="nm-result-note">Penghasilan neto ini digabung dengan penghasilan lain (misalnya gaji), dikurangi PTKP, lalu dikenai tarif Pasal 17 (5%–35%). Untuk menghitung pajaknya sekaligus dengan bukti potong lain, gunakan <a href="cek-spt-saya.html">Cek SPT Saya</a> atau <a href="nppn.html#kalkulator">kalkulator di artikel NPPN</a>.</p>
+    </article>
+  </div>
+</section>
+
+<section class="nm-guide">
+  <div class="nm-wrap">
+    <div class="nm-guide-head">
+      <div><div class="nm-kicker">01 / SEBELUM MEMAKAI NORMA</div><h2>Norma bukan pilihan saat lapor SPT.</h2></div>
+      <p>Tiga hal yang paling sering terlewat. Penjelasan lengkap ada di artikel NPPN.</p>
+    </div>
+    <div class="nm-guide-grid">
+      <article><b>1</b><h3>Omzet di bawah Rp4,8 miliar</h3><p>NPPN hanya untuk orang pribadi yang menjalankan usaha atau pekerjaan bebas dengan peredaran bruto setahun di bawah Rp4,8 miliar. Pencatatan tetap wajib dibuat.</p></article>
+      <article><b>2</b><h3>Beritahukan paling lambat 31 Maret</h3><p>Pemberitahuan memakai NPPN disampaikan lewat Coretax paling lambat 31 Maret tahun pajak yang bersangkutan. Terlambat berarti dianggap memilih pembukuan.</p></article>
+      <article><b>3</b><h3>Cocokkan uraian, bukan hanya kode</h3><p>Kode KLU di lampiran 2015 bisa berbeda dengan klasifikasi usaha yang dipakai sekarang. Baca uraian kegiatannya dan pilih yang paling sesuai dengan pekerjaan Anda yang sebenarnya.</p></article>
+    </div>
+    <div class="nm-guide-links"><a class="primary" href="nppn.html">Baca panduan lengkap NPPN →</a><a href="nppn.html#pilih-jalur">NPPN, PPh final 0,5%, atau pembukuan?</a></div>
+  </div>
+</section>
+
+<section class="nm-catalog" id="daftar">
+  <div class="nm-wrap">
+    <div class="nm-kicker">02 / DAFTAR LENGKAP</div>
+    <h2 class="nm-catalog-title">Semua KLU dan persentasenya.</h2>
+    <div class="nm-toolbar">
+      <label class="nm-search nm-search-sm" for="nmTableSearch">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <input id="nmTableSearch" type="search" autocomplete="off" placeholder="Saring daftar: KLU atau kegiatan…" aria-label="Saring daftar">
+      </label>
+      <p class="nm-count" id="nmCount" aria-live="polite">Memuat data…</p>
+    </div>
+    <div class="nm-table-card">
+      <div class="nm-table-scroll">
+        <table>
+          <thead><tr><th class="c-klu">KLU</th><th>Uraian kegiatan</th><th class="c-rate" data-col="r10">10 ibu kota provinsi</th><th class="c-rate" data-col="rprov">Ibu kota provinsi lain</th><th class="c-rate" data-col="rlain">Daerah lain</th><th class="c-act"><span class="nm-sr">Aksi</span></th></tr></thead>
+          <tbody id="nmBody"></tbody>
+        </table>
+      </div>
+      <div class="nm-cards" id="nmCards"></div>
+      <div class="nm-empty" id="nmEmpty" hidden><strong>Tidak ada KLU yang cocok.</strong>Coba kata yang lebih umum, misalnya “jasa”, “perdagangan eceran”, atau lima digit kode KLU.</div>
+    </div>
+    <div class="nm-more-wrap"><button type="button" class="nm-more" id="nmMore">Tampilkan 50 lagi</button></div>
+  </div>
+</section>
+</main>
+
+
+<footer>
+  <div class="nm-foot-disc"><strong>Sumber:</strong> Lampiran I Peraturan Direktur Jenderal Pajak Nomor PER-17/PJ/2015 tentang Norma Penghitungan Penghasilan Neto. Alat ini merupakan bantuan edukasi; hasilnya perlu dicocokkan dengan kegiatan yang sebenarnya dan ketentuan yang berlaku.</div>
+  <div class="nm-foot-inner">
+    <p>© Kabayan · Tools Pajak.</p>
+    <div class="nm-foot-links"><a href="#top">Kembali ke atas ↑</a><a href="kalkulator.html">Tools Pajak ↗</a><a href="nppn.html">Artikel NPPN ↗</a></div>
+    <div class="theme-selector" role="group" aria-label="Pengaturan tema"><span class="theme-label">Tampilan</span><div class="theme-options"><button class="theme-option" type="button" data-theme-option="auto" aria-pressed="true">Otomatis</button><button class="theme-option" type="button" data-theme-option="light" aria-pressed="false">Terang</button><button class="theme-option" type="button" data-theme-option="dark" aria-pressed="false">Gelap</button></div></div>
+  </div>
+</footer>
+
+<script src="assets/js/nppn-data.js?v=20260819-1"></script>
+<script src="assets/js/cek-norma-nppn.js?v=20261216-1"></script>
+<script>
+  document.querySelectorAll(".mobile-menu a").forEach(function (a) { a.addEventListener("click", function () { document.getElementById("mobileNavToggle").checked = false; }); });
+  (function () { var nav = document.getElementById("siteNav"); if (!nav) return; var f = function () { nav.classList.toggle("is-scrolled", (window.scrollY || 0) > 8); }; window.addEventListener("scroll", f, { passive: true }); f(); })();
+</script>
+<script async data-goatcounter="https://dhaniswara86.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
