@@ -371,16 +371,35 @@
 <link rel="stylesheet" href="assets/css/header.css">
 
   <style id="kabayan-tools-2">
-    /* Sementara hanya 2 tools ditampilkan */
-    .tool-rail-inner{grid-template-columns:repeat(3,minmax(0,1fr))!important}
-    @media(max-width:760px){.tool-rail-inner{grid-template-columns:repeat(3,minmax(0,1fr))!important;overflow-x:visible!important;padding-left:0!important}}
+    /* Tools yang ditampilkan: 4 */
+    .tool-rail-inner{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+    @media(max-width:760px){.tool-rail-inner{grid-template-columns:repeat(2,minmax(0,1fr))!important;overflow-x:visible!important;padding-left:0!important}.tool-tab:nth-child(odd){border-left:1px solid #e8ecf1}.tool-tab:nth-child(-n+2){border-bottom:1px solid #e8ecf1}.tool-tab:last-child{margin-right:0!important}:root[data-theme="dark"] .tool-tab{border-color:#374354!important}}
+    .chapter-zakat .chapter-title{font-size:clamp(46px,5.4vw,80px)!important}
+    @media(max-width:760px){.chapter-zakat .chapter-title{font-size:clamp(38px,11vw,52px)!important}}
+    .chapter-zakat{background:#f1faf6}
+    .zakat-search{display:flex;align-items:center;gap:10px;margin-top:22px;padding:12px 14px;border:1px solid #cfe3d9;border-radius:14px;background:#fff;color:#111318;font-size:15px}
+    .zakat-search svg{width:17px;height:17px;color:#1f7a55;flex:none}
+    .zakat-list{display:grid;gap:10px;margin-top:16px}
+    .zakat-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:13px 14px;border:1px solid #e3ece7;border-radius:14px;background:#fbfdfc}
+    .zakat-row strong{display:block;color:#111318;font-size:14.5px;line-height:1.3}
+    .zakat-row small{display:block;margin-top:3px;color:#6b7580;font-size:12px;line-height:1.35}
+    .zakat-ok{padding:5px 10px;border-radius:999px;background:#e3f5ec;color:#16714a;font-size:11px;font-weight:800;white-space:nowrap}
+    .zakat-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+    .zakat-chips span{padding:5px 10px;border-radius:999px;background:#eef3f1;color:#3d4a44;font-size:11px;font-weight:700}
+    :root[data-theme="dark"] .chapter-zakat,:root.no-js .chapter-zakat{background:#132a24}
+    :root[data-theme="dark"] .zakat-search{background:#1b2532;border-color:#33505a;color:#eef3f8}
+    :root[data-theme="dark"] .zakat-row{background:#18222e;border-color:#2c3a4a}
+    :root[data-theme="dark"] .zakat-row strong{color:#f3f6fa}
+    :root[data-theme="dark"] .zakat-row small{color:#a9b5c4}
+    :root[data-theme="dark"] .zakat-ok{background:#1c3d30;color:#8fe0b6}
+    :root[data-theme="dark"] .zakat-chips span{background:#223040;color:#cfd9e4}
     .chapter-government .chapter-title{font-size:clamp(46px,5.4vw,80px)!important;overflow-wrap:anywhere}
     @media(max-width:760px){.chapter-government .chapter-title{font-size:clamp(38px,11vw,52px)!important}}
     #spt .calc-result div span{display:block;margin-bottom:4px}
   </style>
   <script src="/assets/js/kabayan-dark-mascot.js?v=20261214-1"></script>
   <link rel="stylesheet" href="/assets/css/kabayan-search.css?v=20261215-1">
-  <script src="/assets/js/kabayan-search.js?v=20261215-1" defer></script>
+  <script src="/assets/js/kabayan-search.js?v=20261216-1" defer></script>
 </head>
 <body id="top">
   <div class="page-progress" aria-hidden="true"><span id="pageProgressBar"></span></div>
@@ -453,6 +472,7 @@
         <a class="tool-tab" href="#instansi"><span class="tool-tab-number">01</span><strong>Pajak Instansi</strong></a>
         <a class="tool-tab" href="#xml"><span class="tool-tab-number">02</span><strong>Converter XML</strong></a>
         <a class="tool-tab" href="#spt"><span class="tool-tab-number">03</span><strong>Cek SPT Saya</strong></a>
+        <a class="tool-tab" href="#zakat"><span class="tool-tab-number">04</span><strong>Lembaga Zakat</strong></a>
         <!-- DISEMBUNYIKAN SEMENTARA: tab PPh Pasal 21 (#pph21), PPN (#ppn), Pengembalian Pendahuluan (#refund) -->
       </div>
     </section>
@@ -515,6 +535,29 @@
             <div class="calc-progress"><i></i></div>
             <div class="calc-divider"></div>
             <div class="calc-result"><div><span>Penyebab terbesar</span><strong>PTKP dipakai dua kali</strong></div><span>2 kantor + honor</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="tool-chapter chapter-zakat" id="zakat">
+      <div class="chapter-shell">
+        <div class="chapter-copy" data-reveal="left">
+          <span class="chapter-number">04</span><span class="chapter-kicker">Referensi · PER-4/PJ/2026</span>
+          <h2 class="chapter-title">Zakat.<br />Cek Lembaganya.</h2>
+          <p class="chapter-description">Zakat dan sumbangan keagamaan wajib hanya dapat dikurangkan dari penghasilan bruto bila dibayar ke lembaga yang terdaftar. Cari 228 badan/lembaga dari enam agama berdasarkan nama, agama, atau nomor keputusan.</p>
+          <a class="chapter-link" data-link="zakatList" href="badan-lembaga-per4pj2026.html">Cari lembaga <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="chapter-visual" data-reveal="right">
+          <div class="calc-window">
+            <div class="calc-window-head"><span>Cek Lembaga Zakat</span><span class="calc-status">PER-4/PJ/2026</span></div>
+            <div class="zakat-search"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>baznas</div>
+            <div class="zakat-list">
+              <div class="zakat-row"><span><strong>Badan Amil Zakat Nasional</strong><small>UU Nomor 23 Tahun 2011</small></span><span class="zakat-ok">✓ Terdaftar</span></div>
+              <div class="zakat-row"><span><strong>Badan Amil Zakat Nasional Provinsi</strong><small>KMA Nomor 186 Tahun 2016</small></span><span class="zakat-ok">✓ Terdaftar</span></div>
+            </div>
+            <div class="zakat-chips"><span>Islam</span><span>Kristen</span><span>Katolik</span><span>Buddha</span><span>Hindu</span><span>Khonghucu</span></div>
           </div>
         </div>
       </div>
@@ -615,6 +658,10 @@
             <summary><span class="scope-num">03</span><span class="scope-name">Cek SPT Saya</span><span class="scope-plus" aria-hidden="true"></span></summary>
             <div class="scope-body"><div><p>Perkiraan posisi SPT Tahunan PPh orang pribadi untuk karyawan dan penerima honor, beserta bukti potong yang menjadi penyebab selisih.</p><div class="tag-list"><span>Beberapa Pemberi Kerja</span><span>Honor Bukan Pegawai</span><span>PPh 21 DTP</span><span>Suami-Istri KK/PH/MT</span><span>NPPN</span><span>Kredit Pajak Luar Negeri</span></div></div><a class="scope-action" data-link="sptCheck" href="cek-spt-saya.html">Buka alat <span>↗</span></a></div>
           </details>
+          <details class="scope-item">
+            <summary><span class="scope-num">04</span><span class="scope-name">Lembaga Zakat &amp; Sumbangan Keagamaan</span><span class="scope-plus" aria-hidden="true"></span></summary>
+            <div class="scope-body"><div><p>Daftar resmi badan atau lembaga penerima zakat dan sumbangan keagamaan wajib yang dapat dikurangkan dari penghasilan bruto, lengkap dengan dasar keputusannya.</p><div class="tag-list"><span>PER-4/PJ/2026</span><span>PMK 114/2025</span><span>BAZNAS &amp; LAZ</span><span>6 Agama</span><span>228 Lembaga</span></div></div><a class="scope-action" data-link="zakatList" href="badan-lembaga-per4pj2026.html">Buka daftar <span>↗</span></a></div>
+          </details>
           <!-- DISEMBUNYIKAN SEMENTARA: PPh Pasal 21. Hapus baris komentar pembuka dan penutup ini untuk menampilkan kembali.
           <details class="scope-item">
             <summary><span class="scope-num">01</span><span class="scope-name">PPh Pasal 21</span><span class="scope-plus" aria-hidden="true"></span></summary>
@@ -668,7 +715,8 @@
       xmlConverter: "converter-xml-coretax.html",
       governmentTax: "pajak-instansi-satu-pintu.html",
       preliminaryRefund: "kalkulator-pengembalian-pendahuluan.html",
-      sptCheck: "cek-spt-saya.html"
+      sptCheck: "cek-spt-saya.html",
+      zakatList: "badan-lembaga-per4pj2026.html"
     };
 
     document.querySelectorAll("[data-link]").forEach((link) => {
