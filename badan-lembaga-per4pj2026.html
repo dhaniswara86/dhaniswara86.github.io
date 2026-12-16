@@ -177,6 +177,39 @@ footer{background:var(--navy);color:rgba(255,255,255,.68)}.disclaimer{width:min(
 :root[data-theme="dark"] .mobile-record-card h3{color:#f4f6f9}
 :root[data-theme="dark"] .mobile-value{color:#d6dee9}
 :root[data-theme="dark"] footer{background:#08111e}
+
+/* Hasil cepat di bawah kolom pencarian */
+.search-input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
+.hero-search-wrap{position:relative;max-width:720px}
+.hero-search-wrap .hero-search-box{max-width:none}
+.reference-hero.has-quick{overflow:clip visible;z-index:5}
+.reference-hero.has-quick .reference-hero-inner>div:first-child{position:relative;z-index:10}
+.quick-panel{position:absolute;top:calc(100% + 8px);left:0;right:0;z-index:40;padding:6px;border:1px solid #d6dfea;border-radius:18px;background:#fff;box-shadow:0 26px 60px rgba(8,42,82,.18)}
+.quick-panel[hidden]{display:none}
+.quick-count{margin:6px 10px 4px;color:#66717c;font-size:12px}
+.quick-list{max-height:min(360px,46vh);overflow:auto;overscroll-behavior:contain}
+.quick-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;padding:11px 10px;border:0;border-bottom:1px solid #edf0f4;border-radius:12px;background:none;color:#111214;font:inherit;text-align:left;cursor:pointer}
+.quick-row:last-child{border-bottom:0}
+.quick-row:hover,.quick-row.is-active{background:#eef4ff}
+.quick-row .agama-badge{min-width:74px;justify-content:center}
+.quick-copy{min-width:0}
+.quick-copy strong{display:block;font-size:14px;font-weight:700;line-height:1.3;overflow-wrap:anywhere}
+.quick-copy strong mark{padding:0 1px;border-radius:3px;background:#fff1a8;color:inherit}
+.quick-copy small{display:block;margin-top:3px;color:#66717c;font-size:12px;line-height:1.4}
+.quick-go{color:#0866d8;font-size:12px;font-weight:700;white-space:nowrap}
+.quick-empty{margin:0;padding:14px 10px;color:#5a6470;font-size:13.5px;line-height:1.55}
+.quick-all{display:block;margin-top:4px;padding:10px;border-top:1px solid #edf0f4;color:#0866d8;font-size:13px;font-weight:700;text-align:center}
+.quick-all:hover{text-decoration:underline}
+tr.flash td,.mobile-record-card.flash{animation:flashRow 2.2s ease}
+@keyframes flashRow{0%,35%{background:#fff3b0}100%{background:inherit}}
+@media(max-width:680px){.quick-row{grid-template-columns:minmax(0,1fr) auto;gap:8px}.quick-row .agama-badge{grid-column:1/-1;justify-self:start;min-width:0}.quick-go{grid-row:2;grid-column:2}.quick-copy{grid-column:1}}
+:root[data-theme="dark"] .quick-panel{background:#151e2a;border-color:#3a4759;box-shadow:0 26px 60px #0007}
+:root[data-theme="dark"] .quick-row{color:#f1f4f8;border-bottom-color:#2b3646}
+:root[data-theme="dark"] .quick-row:hover,:root[data-theme="dark"] .quick-row.is-active{background:#1f3354}
+:root[data-theme="dark"] .quick-copy small,:root[data-theme="dark"] .quick-count,:root[data-theme="dark"] .quick-empty{color:#aab6c6}
+:root[data-theme="dark"] .quick-copy strong mark{background:#5b4f22;color:#fff3c4}
+:root[data-theme="dark"] .quick-go,:root[data-theme="dark"] .quick-all{color:#9cc4ff}
+:root[data-theme="dark"] .quick-all{border-top-color:#2b3646}
 </style>
 <link rel="stylesheet" href="assets/css/header.css">
 <link rel="stylesheet" href="/assets/css/kabayan-search.css?v=20261215-1">
@@ -220,7 +253,7 @@ footer{background:var(--navy);color:rgba(255,255,255,.68)}.disclaimer{width:min(
   </nav>
 
 <main>
-<section class="reference-hero"><div class="reference-hero-inner"><div><div class="reference-kicker">TOOLS PAJAK / REFERENSI</div><h1>Badan &amp; lembaga.<span>Lebih cepat ditemukan.</span></h1><p class="reference-lead">Cari badan atau lembaga penerima zakat dan sumbangan keagamaan wajib yang dapat dikurangkan dari penghasilan bruto berdasarkan PER-4/PJ/2026.</p><label class="hero-search-box" for="heroSearch"><span aria-hidden="true" class="search-icon">⌕</span><input id="heroSearch" class="search-input" type="search" autocomplete="off" placeholder="Cari agama, nama badan/lembaga, atau nomor keputusan..." aria-label="Cari badan atau lembaga"><button id="heroClear" class="clear-search" type="button" aria-label="Hapus pencarian">×</button></label><div class="reference-stats"><div class="reference-stat"><strong>228</strong><span>Badan / lembaga</span></div><div class="reference-stat"><strong>6</strong><span>Agama</span></div><div class="reference-stat rule"><strong>PER-4/PJ/2026</strong><span>Daftar resmi lampiran</span></div></div></div><div class="reference-hero-visual" aria-hidden="true"><div class="reference-mendung"></div><div class="reference-halo"></div><img class="reference-kabayan" src="assets/img/kabayan-berdoa.webp" alt=""></div></div></section>
+<section class="reference-hero"><div class="reference-hero-inner"><div><div class="reference-kicker">TOOLS PAJAK / REFERENSI</div><h1>Badan &amp; lembaga.<span>Lebih cepat ditemukan.</span></h1><p class="reference-lead">Cari badan atau lembaga penerima zakat dan sumbangan keagamaan wajib yang dapat dikurangkan dari penghasilan bruto berdasarkan PER-4/PJ/2026.</p><div class="hero-search-wrap"><label class="hero-search-box" for="heroSearch"><span aria-hidden="true" class="search-icon">⌕</span><input id="heroSearch" class="search-input" type="search" autocomplete="off" role="combobox" aria-controls="quickList" aria-expanded="false" placeholder="Cari agama, nama badan/lembaga, atau nomor keputusan..." aria-label="Cari badan atau lembaga"><button id="heroClear" class="clear-search" type="button" aria-label="Hapus pencarian">×</button></label><div class="quick-panel" id="quickPanel" hidden><p class="quick-count" id="quickCount" aria-live="polite"></p><div class="quick-list" id="quickList" role="listbox" aria-label="Hasil pencarian lembaga"></div><a class="quick-all" id="quickAll" href="#daftar">Lihat semua di daftar ↓</a></div></div><div class="reference-stats"><div class="reference-stat"><strong>228</strong><span>Badan / lembaga</span></div><div class="reference-stat"><strong>6</strong><span>Agama</span></div><div class="reference-stat rule"><strong>PER-4/PJ/2026</strong><span>Daftar resmi lampiran</span></div></div></div><div class="reference-hero-visual" aria-hidden="true"><div class="reference-mendung"></div><div class="reference-halo"></div><img class="reference-kabayan" src="assets/img/kabayan-berdoa.webp" alt=""></div></div></section>
 
 <section class="guide-section" aria-labelledby="guideTitle"><div class="guide-inner">
 <div class="guide-head"><div><div class="reference-kicker">01 / SEBELUM MEMAKAI DAFTAR</div><h2 id="guideTitle">Zakat mengurangi penghasilan, bukan langsung mengurangi pajak.</h2></div><p>Ringkasan ketentuan PMK 114 Tahun 2025. Daftar lembaga resminya ditetapkan dalam PER-4/PJ/2026.</p></div>
@@ -276,8 +309,8 @@ function render(){
       cards+=`<div class="mobile-province-title">${esc(x.province)}</div>`;
       lastProvince=x.province;
     }
-    rows+=`<tr class="data-row"><td class="col-no">${esc(x.no)}</td><td class="col-agama"><span class="agama-badge">${esc(x.agama)}</span></td><td class="col-nama">${esc(x.nama)}</td><td class="col-keputusan">${esc(x.keputusan)}</td></tr>`;
-    cards+=`<article class="mobile-record-card"><div class="mobile-record-head"><span class="agama-badge">${esc(x.agama)}</span><h3>${esc(x.nama)}</h3></div><div class="mobile-record-body"><div class="mobile-field"><span class="mobile-label">No.</span><span class="mobile-value">${esc(x.no)}</span></div><div class="mobile-field"><span class="mobile-label">Nomor dan Tanggal</span><span class="mobile-value">${esc(x.keputusan)}</span></div></div></article>`;
+    rows+=`<tr class="data-row" data-idx="${DATA.indexOf(x)}"><td class="col-no">${esc(x.no)}</td><td class="col-agama"><span class="agama-badge">${esc(x.agama)}</span></td><td class="col-nama">${esc(x.nama)}</td><td class="col-keputusan">${esc(x.keputusan)}</td></tr>`;
+    cards+=`<article class="mobile-record-card" data-idx="${DATA.indexOf(x)}"><div class="mobile-record-head"><span class="agama-badge">${esc(x.agama)}</span><h3>${esc(x.nama)}</h3></div><div class="mobile-record-body"><div class="mobile-field"><span class="mobile-label">No.</span><span class="mobile-value">${esc(x.no)}</span></div><div class="mobile-field"><span class="mobile-label">Nomor dan Tanggal</span><span class="mobile-value">${esc(x.keputusan)}</span></div></div></article>`;
   }
   tableBody.innerHTML=rows;
   mobileCards.innerHTML=cards;
@@ -297,5 +330,47 @@ document.getElementById("printTable").addEventListener("click",()=>window.print(
 document.getElementById("mobileNavToggle").addEventListener("change",e=>{document.body.style.overflow=e.target.checked?"hidden":""});
 document.querySelectorAll(".mobile-menu a").forEach(a=>a.addEventListener("click",()=>{const t=document.getElementById("mobileNavToggle");t.checked=false;document.body.style.overflow=""}));
 render();
+
+/* Hasil cepat di bawah kolom pencarian atas */
+const quickPanel=document.getElementById("quickPanel"),quickList=document.getElementById("quickList"),quickCount=document.getElementById("quickCount"),quickAll=document.getElementById("quickAll"),hero=document.querySelector(".reference-hero");
+let quickActive=0,quickItems=[];
+function hl(text,q){const t=String(text),n=t.toLowerCase(),w=norm(q);if(!w||n.length!==t.length)return esc(t);const i=n.indexOf(w);if(i<0)return esc(t);return esc(t.slice(0,i))+"<mark>"+esc(t.slice(i,i+w.length))+"</mark>"+esc(t.slice(i+w.length))}
+function setQuickOpen(open){quickPanel.hidden=!open;hero.classList.toggle("has-quick",open);heroSearch.setAttribute("aria-expanded",String(open))}
+function renderQuick(){
+  const q=heroSearch.value.trim();
+  const wasOpen=!quickPanel.hidden;
+  if(!q){setQuickOpen(false);return}
+  quickItems=DATA.filter(matches);
+  quickActive=0;
+  const shown=quickItems.slice(0,40);
+  quickCount.textContent=quickItems.length?`${quickItems.length} lembaga ditemukan${activeReligion!=="all"?" (agama "+activeReligion+")":""}`:"";
+  quickList.innerHTML=shown.length?shown.map((x,i)=>`<button type="button" class="quick-row${i===0?" is-active":""}" role="option" id="quick-${i}" data-idx="${DATA.indexOf(x)}"><span class="agama-badge">${esc(x.agama)}</span><span class="quick-copy"><strong>${hl(x.nama,q)}</strong><small>${esc(x.section.replace(/^[A-Z]\.\s*/,""))}${x.province?" · "+esc(x.province):""}</small><small>${hl(x.keputusan,q)}</small></span><span class="quick-go">Lihat ↓</span></button>`).join(""):`<p class="quick-empty">Tidak ada badan/lembaga untuk “${esc(q)}”. Coba nama yang lebih pendek (misalnya “dompet” atau “rumah zakat”), atau nomor keputusannya. Lembaga yang tidak ada di daftar tidak dapat menjadi pengurang penghasilan bruto.</p>`;
+  quickAll.hidden=quickItems.length<=1;
+  quickAll.textContent=quickItems.length>40?`Lihat semua ${quickItems.length} di daftar ↓`:"Lihat di daftar lengkap ↓";
+  setQuickOpen(true);
+  if(!wasOpen){const r=quickPanel.getBoundingClientRect(),want=Math.min(r.bottom,r.top+260);if(want>innerHeight-12)window.scrollBy({top:want-innerHeight+24,behavior:"smooth"})}
+}
+function showRow(idx){
+  setQuickOpen(false);
+  const mobile=window.matchMedia("(max-width: 760px)").matches;
+  const el=document.querySelector(`${mobile?".mobile-record-card":"tr.data-row"}[data-idx="${idx}"]`)||document.querySelector(`[data-idx="${idx}"]:not(.quick-row)`);
+  if(!el){location.hash="daftar";return}
+  el.scrollIntoView({behavior:"smooth",block:"center"});
+  el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash");
+}
+heroSearch.addEventListener("input",renderQuick);
+heroSearch.addEventListener("focus",()=>{if(heroSearch.value.trim())renderQuick()});
+heroSearch.addEventListener("keydown",e=>{
+  if(quickPanel.hidden)return;
+  const rows=[...quickList.querySelectorAll(".quick-row")];
+  if(e.key==="Escape"){e.preventDefault();setQuickOpen(false);return}
+  if(!rows.length)return;
+  if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();quickActive=(quickActive+(e.key==="ArrowDown"?1:-1)+rows.length)%rows.length;rows.forEach((r,i)=>r.classList.toggle("is-active",i===quickActive));rows[quickActive].scrollIntoView({block:"nearest"});heroSearch.setAttribute("aria-activedescendant",rows[quickActive].id)}
+  if(e.key==="Enter"){e.preventDefault();showRow(rows[quickActive].dataset.idx)}
+});
+quickList.addEventListener("click",e=>{const r=e.target.closest(".quick-row");if(r)showRow(r.dataset.idx)});
+quickAll.addEventListener("click",()=>setQuickOpen(false));
+heroClear.addEventListener("click",()=>setQuickOpen(false));
+document.addEventListener("click",e=>{if(!quickPanel.hidden&&!e.target.closest(".hero-search-wrap"))setQuickOpen(false)});
 </script>
 </body></html>
