@@ -5,7 +5,7 @@
   "use strict";
   if (window.KabayanSearch) return;
   const D = document, root = D.documentElement;
-  const INDEX_URL = "/assets/js/kabayan-home-index.js?v=20261215-1";
+  const INDEX_URL = "/assets/js/kabayan-home-index.js?v=20261216-1";
   const RECENT_KEY = "kabayan-search-recent";
   const isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
 
@@ -19,7 +19,7 @@
     halaman: { label: "Halaman", code: "HAL", go: "Buka" }
   };
   const CATEGORY_TYPE = { "Artikel": "artikel", "Hot News": "hotnews", "Formulir": "formulir", "Kalkulator & Tools": "tools", "Buku Digital": "buku", "Koleksi": "halaman" };
-  const POPULAR = ["Lupa password Coretax", "SPT kurang bayar", "NPWP istri gabung suami", "Kode otorisasi DJP", "PPh final 0,5%", "Penghapusan sanksi"];
+  const POPULAR = ["Lupa password Coretax", "SPT kurang bayar", "NPWP istri gabung suami", "Kode otorisasi DJP", "PPh final 0,5%", "Lembaga zakat terdaftar", "Penghapusan sanksi"];
   const SHORTCUTS = [
     { title: "Cek SPT Saya", sub: "Perkiraan KB, LB, atau Nihil", url: "/cek-spt-saya.html" },
     { title: "Pajak Instansi Pemerintah", sub: "PPN dan PPh pengadaan", url: "/pajak-instansi-satu-pintu.html" },
@@ -45,7 +45,9 @@
     [["sertel", "sertifikat elektronik"], ["sertifikat elektronik", "kode otorisasi"]],
     [["istri", "suami"], ["istri", "suami"]],
     [["lapor spt", "pelaporan"], ["spt"]],
-    [["daftar npwp", "bikin npwp", "buat npwp"], ["pendaftaran"]]
+    [["daftar npwp", "bikin npwp", "buat npwp"], ["pendaftaran"]],
+    [["sedekah", "infak", "infaq", "zis", "amil", "baznas", "laz"], ["zakat"]],
+    [["persepuluhan", "perpuluhan", "persembahan", "kolekte", "dana punia"], ["sumbangan keagamaan"]]
   ];
 
   const norm = (v) => String(v || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "")
