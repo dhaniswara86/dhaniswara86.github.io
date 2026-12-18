@@ -10,19 +10,7 @@
 :root{--ink:#1d1d1f;--muted:#6e6e73;--line:#d2d2d7;--surface:#f5f5f7;--blue:#0071e3;--blue-soft:#eaf4ff;--green:#248a3d;--green-soft:#edf8f0;--red:#c9342f;--red-soft:#fff0ef;--orange:#a85800;--orange-soft:#fff5e8;--shadow:0 20px 60px rgba(27,49,81,.12);--max:1180px}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#fff;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;line-height:1.45;letter-spacing:-.01em}
 button,input,select{font:inherit}button{cursor:pointer}a{color:inherit}[hidden]{display:none!important}.hidden{display:none!important}
-.site-header{position:sticky;top:0;z-index:50;border-bottom:1px solid rgba(208,213,221,.75);background:rgba(255,255,255,.87);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
-.nav-wrap{width:min(var(--max),calc(100% - 32px));height:68px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:18px}
-.brand{display:inline-flex;align-items:center;gap:11px;text-decoration:none;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
-.brand-mark{width:38px;height:38px;display:grid;place-items:center;color:#fff;border-radius:13px;background:linear-gradient(145deg,#0b2345,#0071e3);box-shadow:0 8px 20px rgba(37,99,235,.28);font-size:13px;letter-spacing:.04em}
-.desktop-nav{display:flex;align-items:center;gap:4px}
-.desktop-nav a{padding:9px 12px;color:#424245;border-radius:10px;text-decoration:none;font-size:14px;font-weight:650}
-.desktop-nav a:hover,.desktop-nav a[aria-current="page"]{color:#0b2345;background:var(--blue-soft)}
-.menu-toggle{display:none;border:1px solid var(--line);background:#fff;border-radius:10px;width:42px;height:42px;font-size:18px;color:#333}
-.mobile-menu{display:none;flex-direction:column;padding:8px 16px 14px;border-bottom:1px solid var(--line);background:#fff}
-.mobile-menu.open{display:flex}
-.mobile-menu a{padding:11px 6px;color:#333;text-decoration:none;font-size:15px;border-bottom:1px solid #f0f0f2}
-.mobile-menu a[aria-current="page"]{color:#0071e3;font-weight:700}
-@media(max-width:860px){.desktop-nav{display:none}.menu-toggle{display:grid;place-items:center}}
+/* Header memakai assets/css/header.css (site-nav resmi Kabayan). */
 .hero{padding:54px 22px 34px;text-align:center;background:radial-gradient(circle at 12% 12%,rgba(0,113,227,.12),transparent 30%),linear-gradient(180deg,#fff,#f3f7ff)}
 .hero .eyebrow{display:inline-flex;align-items:center;gap:8px;margin:0 0 14px;padding:7px 11px;color:#0a5bbb;border:1px solid #cfe3fb;border-radius:999px;background:rgba(239,246,255,.92);font-size:12px;font-weight:780;letter-spacing:.035em;text-transform:uppercase}
 .hero .eyebrow:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 4px rgba(37,99,235,.12)}
@@ -53,19 +41,41 @@ td input,td select{width:100%;min-width:90px;padding:6px 8px;border:1px solid va
 footer{background:var(--surface);color:var(--muted);font-size:12px}.foot{width:min(var(--max),calc(100% - 36px));margin:auto;display:flex;justify-content:space-between;gap:16px;padding:20px 0}
 @media(max-width:700px){.foot{flex-direction:column}}
 </style>
+<link rel="stylesheet" href="assets/css/header.css">
+<link rel="stylesheet" href="assets/css/kabayan-search.css">
+<script src="assets/js/kabayan-search.js" defer></script>
 </head>
 <body id="top">
-<header class="site-header">
-  <div class="nav-wrap">
-    <a class="brand" href="index.html" aria-label="Beranda Kabayan"><span class="brand-mark">ASD</span><span>dhaniswara86</span></a>
-    <nav class="desktop-nav" aria-label="Navigasi utama">
-      <a href="index.html">Beranda</a><a href="buku.html">Buku</a><a href="formulir.html">Formulir</a><a href="aplikasi.html">Aplikasi</a><a aria-current="page" href="kalkulator.html">Tools Pajak</a><a href="artikel.html">Artikel</a><a href="index.html#tentang">Tentang</a>
+<input class="mobile-nav-checkbox" type="checkbox" id="mobileNavToggle" aria-hidden="true" />
+<header class="site-nav" id="siteNav">
+  <div class="nav-inner">
+    <a class="nav-brand" href="index.html" aria-label="Kabayan — Beranda">
+      <img class="brand-logo brand-logo-light" src="assets/img/kabayan-logo-light.svg" width="355" height="104" alt="">
+      <img class="brand-logo brand-logo-dark" src="assets/img/kabayan-logo-dark.svg" width="355" height="104" alt="">
+    </a>
+    <nav class="desktop-menu" aria-label="Navigasi utama">
+      <a href="buku.html">Buku</a>
+      <a href="formulir.html">Formulir</a>
+      <a aria-current="page" href="kalkulator.html">Tools Pajak</a>
+      <a href="aplikasi.html">Aplikasi</a>
+      <a href="artikel.html">Artikel</a>
+      <a class="nav-hotnews" href="hotnews.html"><span class="nav-hotnews-dot" aria-hidden="true"></span>Hot News</a>
     </nav>
-    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Buka menu" aria-expanded="false">☰</button>
+    <div class="nav-actions">
+      <label class="menu-toggle" for="mobileNavToggle" aria-label="Buka atau tutup menu" aria-controls="mobileMenu">
+        <span class="menu-icon-open" aria-hidden="true">☰</span><span class="menu-icon-close" aria-hidden="true">×</span>
+      </label>
+    </div>
   </div>
 </header>
-<nav class="mobile-menu" id="mobileMenu" aria-label="Navigasi seluler">
-  <a href="index.html">Beranda</a><a href="buku.html">Buku</a><a href="formulir.html">Formulir</a><a href="aplikasi.html">Aplikasi</a><a aria-current="page" href="kalkulator.html">Tools Pajak</a><a href="artikel.html">Artikel</a><a href="index.html#tentang">Tentang</a>
+<nav class="mobile-menu" id="mobileMenu" aria-label="Navigasi mobile">
+  <div class="mobile-menu-head">Jelajahi Kabayan</div>
+  <a href="buku.html"><span>01</span>Buku</a>
+  <a href="formulir.html"><span>02</span>Formulir</a>
+  <a aria-current="page" href="kalkulator.html"><span>03</span>Tools Pajak</a>
+  <a href="aplikasi.html"><span>04</span>Aplikasi</a>
+  <a href="artikel.html"><span>05</span>Artikel</a>
+  <a href="hotnews.html"><span>06</span>Hot News</a>
 </nav>
 <main>
 <section class="hero">
@@ -146,7 +156,6 @@ footer{background:var(--surface);color:var(--muted);font-size:12px}.foot{width:m
 (function(){
 'use strict';
 var P=window.PPH21, $=function(id){return document.getElementById(id);};
-(function(){var t=$('menuToggle'),m=$('mobileMenu');if(t&&m)t.addEventListener('click',function(){var o=m.classList.toggle('open');t.setAttribute('aria-expanded',o?'true':'false');});})();
 var state={rows:[],fileName:'',fmt:''};
 var PTKP_LIST=['','TK/0','TK/1','TK/2','TK/3','K/0','K/1','K/2','K/3'];
 var GOL_LIST=Object.keys(P.REFF.GOL);
