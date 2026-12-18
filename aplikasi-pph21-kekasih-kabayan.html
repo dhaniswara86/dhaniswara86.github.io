@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>Kabayan | PPh 21 Pegawai Tetap → XML BPMP Coretax</title>
+<meta name="description" content="Impor kertas kerja KeKaSih 21, hitung PPh 21 Pegawai Tetap metode TER, dan buat XML BPMP Coretax. Diproses lokal di browser. Mesin diadaptasi dari KeKaSih 21 (Rahmatullah Barkat) atas izin.">
+<style>
+:root{--ink:#1d1d1f;--muted:#6e6e73;--line:#d2d2d7;--surface:#f5f5f7;--blue:#0071e3;--blue-soft:#eaf4ff;--green:#248a3d;--green-soft:#edf8f0;--red:#c9342f;--red-soft:#fff0ef;--orange:#a85800;--orange-soft:#fff5e8;--shadow:0 20px 60px rgba(27,49,81,.12);--max:1180px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#fff;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;line-height:1.45;letter-spacing:-.01em}
+button,input,select{font:inherit}button{cursor:pointer}a{color:inherit}[hidden]{display:none!important}.hidden{display:none!important}
+.hero{padding:48px 22px 28px;text-align:center;background:radial-gradient(circle at 12% 12%,rgba(0,113,227,.12),transparent 30%),linear-gradient(180deg,#fff,#f3f7ff)}
+.hero .eyebrow{display:inline-flex;align-items:center;gap:8px;margin:0 0 12px;padding:7px 11px;color:#0a5bbb;border:1px solid #cfe3fb;border-radius:999px;background:rgba(239,246,255,.92);font-size:12px;font-weight:780;letter-spacing:.035em;text-transform:uppercase}
+.hero .eyebrow:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 4px rgba(37,99,235,.12)}
+.hero h1{margin:0;font-size:clamp(28px,5vw,46px);line-height:1.04;letter-spacing:-.04em}
+.hero p{max-width:720px;margin:13px auto 0;color:#424245;font-size:clamp(15px,2vw,17px)}
+.credit{margin-top:12px;font-size:12px;color:var(--muted)}
+.wrap{width:min(var(--max),calc(100% - 36px));margin:20px auto 70px;display:grid;gap:16px}
+.card{border:1px solid rgba(0,0,0,.08);border-radius:20px;background:#fff;box-shadow:var(--shadow);padding:22px}
+.card h2{margin:0 0 3px;font-size:19px;letter-spacing:-.02em}.card .sub{margin:0 0 16px;color:var(--muted);font-size:13px}
+.step{display:inline-flex;align-items:center;gap:8px;margin-bottom:10px;color:var(--blue);font-size:11px;font-weight:750;letter-spacing:.07em;text-transform:uppercase}.step b{width:22px;height:22px;display:grid;place-items:center;border-radius:7px;background:var(--blue-soft)}
+.badge{display:inline-flex;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700}.badge.ok{background:var(--green-soft);color:var(--green)}.badge.err{background:var(--red-soft);color:var(--red)}.badge.blue{background:var(--blue-soft);color:var(--blue)}
+.note{margin-top:12px;padding:11px 13px;border:1px solid #d8e9f9;border-radius:12px;background:#f4f9ff;color:#38536e;font-size:12px;line-height:1.5}
+.drop{display:flex;align-items:center;gap:14px;padding:20px;border:1.5px dashed var(--line);border-radius:16px;background:#fafafa;cursor:pointer;transition:.2s}.drop:hover,.drop.drag{border-color:var(--blue);background:var(--blue-soft)}
+.drop .ic{width:40px;height:40px;display:grid;place-items:center;border-radius:12px;background:#fff;border:1px solid var(--line);font-size:19px}
+.drop b{font-size:14px}.drop small{display:block;color:var(--muted);font-size:12px;margin-top:3px}
+.file-info{margin-top:12px;padding:10px 12px;border-radius:10px;background:var(--surface);font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:13px}
+label.fld{display:block;font-size:12px;font-weight:650;color:#303034}label.fld input,label.fld select{width:100%;margin-top:6px;min-height:42px;padding:9px 11px;border:1px solid var(--line);border-radius:11px;outline:none;font-size:14px}label.fld input:focus,label.fld select:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(0,113,227,.12)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:14px}
+.kpi{padding:13px;border:1px solid #e8e8ed;border-radius:13px;background:#fafafa}.kpi span{display:block;color:var(--muted);font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}.kpi strong{display:block;margin-top:6px;font-size:16px}
+.table-wrap{overflow:auto;border:1px solid #e8e8ed;border-radius:13px;max-height:60vh}
+table{border-collapse:collapse;width:100%;font-size:12.5px}th,td{padding:8px 10px;border-bottom:1px solid #eee;text-align:left;white-space:nowrap}th{background:#fafafa;position:sticky;top:0;font-size:11px;color:#444}td.num,th.num{text-align:right}
+.validation{margin-top:12px;padding:11px 13px;border-radius:12px;font-size:12.5px}.validation.ok{background:var(--green-soft);border:1px solid #b6ddc0;color:#1c5e2c}.validation.err{background:var(--red-soft);border:1px solid #f3b9b6;color:#7d1f1b}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{min-height:44px;display:inline-flex;align-items:center;gap:7px;padding:10px 18px;border:1px solid var(--blue);border-radius:999px;font-size:14px;font-weight:600;background:#fff;color:var(--blue);transition:.2s}.btn:hover{transform:translateY(-1px)}.btn.primary{background:var(--blue);color:#fff}.btn.secondary{border-color:#b9b9be;color:#424245}.btn.ghost{border-color:transparent;color:#666}.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+footer{background:var(--surface);color:var(--muted);font-size:12px}.foot{width:min(var(--max),calc(100% - 36px));margin:auto;display:flex;justify-content:space-between;gap:16px;padding:18px 0}
+@media(max-width:700px){.foot{flex-direction:column}}
+</style>
+<link rel="stylesheet" href="assets/css/header.css">
+<link rel="stylesheet" href="assets/css/kabayan-search.css">
+<script src="assets/js/kabayan-search.js" defer></script>
+</head>
+<body id="top">
+<input class="mobile-nav-checkbox" type="checkbox" id="mobileNavToggle" aria-hidden="true" />
+<header class="site-nav" id="siteNav">
+  <div class="nav-inner">
+    <a class="nav-brand" href="index.html" aria-label="Kabayan — Beranda">
+      <img class="brand-logo brand-logo-light" src="assets/img/kabayan-logo-light.svg" width="355" height="104" alt="">
+      <img class="brand-logo brand-logo-dark" src="assets/img/kabayan-logo-dark.svg" width="355" height="104" alt="">
+    </a>
+    <nav class="desktop-menu" aria-label="Navigasi utama">
+      <a href="buku.html">Buku</a><a href="formulir.html">Formulir</a><a aria-current="page" href="kalkulator.html">Tools Pajak</a><a href="aplikasi.html">Aplikasi</a><a href="artikel.html">Artikel</a><a class="nav-hotnews" href="hotnews.html"><span class="nav-hotnews-dot" aria-hidden="true"></span>Hot News</a>
+    </nav>
+    <div class="nav-actions">
+      <label class="menu-toggle" for="mobileNavToggle" aria-label="Buka atau tutup menu" aria-controls="mobileMenu"><span class="menu-icon-open" aria-hidden="true">☰</span><span class="menu-icon-close" aria-hidden="true">×</span></label>
+    </div>
+  </div>
+</header>
+<nav class="mobile-menu" id="mobileMenu" aria-label="Navigasi mobile">
+  <div class="mobile-menu-head">Jelajahi Kabayan</div>
+  <a href="buku.html"><span>01</span>Buku</a><a href="formulir.html"><span>02</span>Formulir</a><a aria-current="page" href="kalkulator.html"><span>03</span>Tools Pajak</a><a href="aplikasi.html"><span>04</span>Aplikasi</a><a href="artikel.html"><span>05</span>Artikel</a><a href="hotnews.html"><span>06</span>Hot News</a>
+</nav>
+<main>
+<section class="hero">
+  <p class="eyebrow">PPh 21 Pegawai Tetap · TER → XML BPMP</p>
+  <h1>Impor KeKaSih. Hitung TER. XML BPMP.</h1>
+  <p>Unggah kertas kerja KeKaSih 21 Anda, pilih masa pajak, lalu aplikasi menghitung PPh 21 Pegawai Tetap/Penerima Pensiun metode TER dan membuat XML BPMP Coretax. Seluruh proses berjalan lokal di browser — tidak ada data yang dikirim ke server.</p>
+  <p class="credit">Mesin perhitungan diadaptasi dari <b>KeKaSih 21</b> — Rahmatullah Barkat (@rahmatullahbarkat), digunakan atas izin.</p>
+</section>
+
+<div class="wrap">
+  <section class="card">
+    <span class="step"><b>1</b> Impor</span>
+    <h2>Unggah file KeKaSih 21</h2>
+    <p class="sub">Format .xlsm/.xlsx KeKaSih 21. Aplikasi membaca sheet "Data Pemotong" dan sheet bulanan (JAN–DES).</p>
+    <label class="drop" id="dropZone"><input id="fileInput" type="file" accept=".xlsm,.xlsx,.xls" hidden>
+      <span class="ic">⇧</span><div><b>Pilih atau tarik file KeKaSih ke sini</b><small>Diproses di perangkat ini; tidak diunggah.</small></div>
+    </label>
+    <div id="fileInfo" class="file-info hidden"></div>
+  </section>
+
+  <section id="cfgCard" class="card hidden">
+    <span class="step"><b>2</b> Konfigurasi</span>
+    <h2>Pemotong & masa pajak</h2>
+    <div class="grid">
+      <label class="fld">Jenis bukti potong<select id="mode"><option value="bpmp">BPMP — Pegawai Tetap bulanan (TER)</option><option value="bp21">BP21 — selain pegawai tetap</option><option value="a1">BP A1 — tahunan (Des/berhenti)</option></select></label>
+      <label class="fld" id="monthWrap">Masa Pajak<select id="month"></select></label>
+      <label class="fld">Tahun Pajak<input id="year" type="number" min="2000" max="2100"></label>
+      <label class="fld">NPWP Pemotong (16 digit)<input id="tin" inputmode="numeric" maxlength="16" placeholder="16 digit"></label>
+      <label class="fld">ID TKU Pemotong (22 digit)<input id="tku" inputmode="numeric" maxlength="22" placeholder="22 digit"></label>
+      <label class="fld">Tanggal Pemotongan<input id="wdate" type="date"></label>
+    </div>
+    <div class="note" id="modeNote"></div>
+  </section>
+
+  <section id="resCard" class="card hidden">
+    <span class="step"><b>3</b> Hasil &amp; verifikasi</span>
+    <h2>Perhitungan PPh 21 (TER)</h2>
+    <p class="sub">Kolom "Verifikasi" membandingkan hasil aplikasi dengan nilai PPh pada Excel KeKaSih Anda.</p>
+    <div class="kpis">
+      <div class="kpi"><span>Pegawai</span><strong id="kRows">0</strong></div>
+      <div class="kpi"><span>Total bruto</span><strong id="kGross">Rp0</strong></div>
+      <div class="kpi"><span>Total PPh 21</span><strong id="kPph">Rp0</strong></div>
+      <div class="kpi"><span>Cocok dgn Excel</span><strong id="kMatch">0/0</strong></div>
+    </div>
+    <div class="table-wrap"><table><thead id="thead"></thead><tbody id="tbody"></tbody></table></div>
+    <div id="valBox" class="validation"></div>
+    <div class="actions">
+      <button id="btnXml" class="btn primary">Unduh XML BPMP</button>
+      <button id="btnCsv" class="btn secondary">Unduh Rekap CSV</button>
+      <button id="btnReset" class="btn ghost">Reset</button>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="foot"><span>© Kabayan. Mesin PPh 21 diadaptasi dari KeKaSih 21 — Rahmatullah Barkat (atas izin).</span><a href="#top">Kembali ke atas ↑</a></div></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="assets/js/pph21-reff.js"></script>
+<script src="assets/js/pph21-engine.js"></script>
+<script src="assets/js/pph21-xml.js"></script>
+<script src="assets/js/pph21-import.js"></script>
+<script>
+(function(){
+'use strict';
+var E=window.PPH21_ENGINE, IMP=window.PPH21_IMPORT, XML=window.PPH21_XML, $=function(id){return document.getElementById(id);};
+var MONTHS=['JAN','FEB','MAR','APR','MEI','JUN','JUL','AGU','SEP','OKT','NOV','DES'];
+var state={wb:null,rows:[],fileName:''};
+var money=function(v){return 'Rp'+Math.round(Number(v)||0).toLocaleString('id-ID');};
+var xe=function(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');};
+var NOTES={bpmp:'BPMP mencakup <b>Pegawai Tetap</b> & <b>Penerima Pensiun Berkala</b> (metode TER, objek 21-100-01/02) untuk Masa Jan–Nov.',bp21:'BP21 mencakup <b>Bukan Pegawai/Tenaga Ahli</b> (DPP 50% progresif), <b>Peserta Kegiatan</b> (progresif), dan <b>Pegawai Tidak Tetap</b> (harian). Per masa pajak.',a1:'BP A1 adalah bukti potong <b>tahunan</b> (masa pajak akhir Desember/berhenti) dengan progresif Pasal 17 + disetahunkan. Dibaca dari sheet DES.'};
+function mode(){return $('mode').value;}
+function computeBP21Row(r){
+  if(r.grup==='bukan'){ var o=E.calcBukanPegawai(r.bruto,0); r.deemed=o.dpp; r.pph=o.pph; }
+  else if(r.grup==='peserta'){ r.deemed=r.bruto; r.pph=E.calcPesertaKegiatan(r.bruto,0).pph; }
+  else if(r.grup==='tidaktetap'){ var t=E.calcTidakTetap(r); r.deemed=r.bruto; r.pph=t.pph; }
+  else if(r.grup==='final-pesangon'){ r.deemed=r.bruto; r.pph=E.calcFinalPesangon(r.bruto,r.kumPesangon).pph; }
+  else if(r.grup==='final-pensiun'){ r.deemed=r.bruto; r.pph=E.calcFinalPensiun(r.bruto,r.kumPesangon).pph; }
+  else if(r.grup==='pesangon3'){ r.deemed=r.bruto; r.pph=E.calcPesangonTahun3(r.bruto).pph; }
+  else if(r.grup==='final-honor'){ var h=E.finalHonorGolongan(r.bruto,r.golongan); r.deemed=r.bruto; r.pph=h.pph; r.objek=h.obj; }
+  else { var x=E.calcTER(r.bruto,r.ptkp); r.deemed=r.bruto; r.pph=x.pph; }
+  r.ratePct = r.bruto>0 ? Math.round(r.pph/r.bruto*1e6)/1e4 : 0;
+}
+
+MONTHS.forEach(function(m,i){$('month').insertAdjacentHTML('beforeend','<option value="'+(i+1)+'">'+(i+1)+' — '+m+'</option>');});
+var now=new Date();$('month').value=Math.min(11,now.getMonth()+1);$('year').value=now.getFullYear();
+$('wdate').value=new Date(now-now.getTimezoneOffset()*60000).toISOString().slice(0,10);
+$('modeNote').innerHTML=NOTES.bpmp;
+
+function cfg(){
+  var m=+$('month').value, d=($('wdate').value||'').slice(0,10);
+  var dd=d?d.split('-').reverse().join('/'):'';
+  return {tin:($('tin').value||'').replace(/\D/g,''),idTkuPemotong:($('tku').value||'').replace(/\D/g,''),month:m,year:+$('year').value,date:dd};
+}
+
+function readFile(file){
+  $('fileInfo').classList.remove('hidden');$('fileInfo').textContent='Membaca '+file.name+'…';
+  var fr=new FileReader();
+  fr.onload=function(e){
+    try{
+      state.wb=XLSX.read(e.target.result,{type:'array'});
+      var pemotong=IMP.parseDataPemotong(state.wb);
+      if(pemotong.npwp) $('tin').value=pemotong.npwp;
+      if(pemotong.idTkuPemotong) $('tku').value=pemotong.idTkuPemotong;
+      state.fileName=file.name;
+      $('fileInfo').textContent=file.name+' • siap. Pilih masa pajak lalu klik Hitung.';
+      $('cfgCard').classList.remove('hidden');
+      compute();
+    }catch(err){ $('fileInfo').textContent='Gagal membaca: '+err.message; }
+  };
+  fr.readAsArrayBuffer(file);
+}
+
+function compute(){
+  if(!state.wb) return;
+  try{
+    if(mode()==='a1'){
+      var rows=IMP.parseA1(state.wb);
+      rows.forEach(function(r){ var a=E.calcA1(r); r.statusBP=a.statusBP; r.months=a.months; r.pphTerutang=a.pphTerutang; r.pphMasaAkhir=a.pphMasaAkhir; r.bruto=a.bruto; r.posisi=r.jabatan; });
+      state.rows=rows;
+    }else if(mode()==='bp21'){
+      var sb=MONTHS[(+$('month').value)-1];
+      var rb=IMP.parseBP21Month(state.wb,sb);
+      rb.forEach(computeBP21Row);
+      state.rows=rb;
+    }else{
+      var sheet=MONTHS[(+$('month').value)-1];
+      var r2=IMP.parseMonthPegawaiTetap(state.wb,sheet);
+      r2.forEach(function(r){ var t=E.calcTER(r.bruto,r.ptkp); r.ratePct=t.rate; r.pph=t.pph; r.posisi=r.jabatan; });
+      state.rows=r2;
+    }
+    $('resCard').classList.remove('hidden');
+    render();
+  }catch(err){ $('fileInfo').textContent='Gagal memproses: '+err.message; }
+}
+
+function render(){
+  var md=mode(), tb=$('tbody'); tb.innerHTML='';
+  $('thead').innerHTML = md==='a1'
+    ? '<tr><th>No</th><th>Nama</th><th>NIK/NPWP</th><th>PTKP</th><th>Status</th><th>Bln</th><th class="num">Bruto setahun</th><th class="num">PPh terutang</th><th class="num">PPh masa akhir</th><th class="num">PPh akhir (Excel)</th><th>Verifikasi</th></tr>'
+    : md==='bp21'
+    ? '<tr><th>No</th><th>Nama</th><th>NIK/NPWP</th><th>Jenis</th><th>Objek</th><th class="num">Bruto</th><th class="num">DPP</th><th class="num">Tarif</th><th class="num">PPh 21</th><th class="num">PPh Excel</th><th>Verifikasi</th></tr>'
+    : '<tr><th>No</th><th>Nama</th><th>NIK/NPWP</th><th>PTKP</th><th>Objek</th><th>Posisi</th><th class="num">Bruto</th><th class="num">Tarif</th><th class="num">PPh 21</th><th class="num">PPh Excel</th><th>Verifikasi</th></tr>';
+  var gross=0,pph=0,match=0;
+  var grupLbl={bukan:'Bukan Pegawai',peserta:'Peserta Kegiatan',tidaktetap:'Tidak Tetap',ter:'TER','final-pesangon':'Pesangon (final)','final-pensiun':'Uang Manfaat Pensiun (final)','pesangon3':'Pesangon Th.3+ (progresif)','final-honor':'Honor PNS (final)'};
+  state.rows.forEach(function(r,i){
+    var ok, cells;
+    if(md==='a1'){
+      gross+=r.bruto; pph+=(r.pphMasaAkhir||0);
+      ok=Math.round(r.pphMasaAkhir)===Math.round(r.oraPphMasaAkhir);
+      cells='<td>'+(i+1)+'</td><td>'+xe(r.nama)+'</td><td>'+xe(r.nik)+'</td><td>'+xe(r.ptkp)+'</td><td>'+xe(r.statusBP)+'</td><td>'+r.months+'</td><td class="num">'+money(r.bruto)+'</td><td class="num">'+money(r.pphTerutang)+'</td><td class="num"><b>'+money(r.pphMasaAkhir)+'</b></td><td class="num">'+money(r.oraPphMasaAkhir)+'</td>';
+    }else if(md==='bp21'){
+      gross+=r.bruto; pph+=(r.pph||0);
+      ok=Math.round(r.pph)===Math.round(r.pphExcel);
+      cells='<td>'+(i+1)+'</td><td>'+xe(r.nama)+'</td><td>'+xe(r.nik)+'</td><td>'+xe(grupLbl[r.grup]||r.grup)+'</td><td>'+xe(r.objek)+'</td><td class="num">'+money(r.bruto)+'</td><td class="num">'+money(r.deemed)+'</td><td class="num">'+(r.ratePct==null?'-':r.ratePct+'%')+'</td><td class="num"><b>'+money(r.pph)+'</b></td><td class="num">'+money(r.pphExcel)+'</td>';
+    }else{
+      gross+=r.bruto; pph+=(r.pph||0);
+      ok=Math.round(r.pph)===Math.round(r.pphExcel);
+      cells='<td>'+(i+1)+'</td><td>'+xe(r.nama)+'</td><td>'+xe(r.nik)+'</td><td>'+xe(r.ptkp)+'</td><td>'+xe(r.objek)+'</td><td>'+xe(r.posisi||'-')+'</td><td class="num">'+money(r.bruto)+'</td><td class="num">'+(r.ratePct==null?'-':r.ratePct+'%')+'</td><td class="num"><b>'+money(r.pph)+'</b></td><td class="num">'+money(r.pphExcel)+'</td>';
+    }
+    if(ok)match++;
+    tb.insertAdjacentHTML('beforeend','<tr>'+cells+'<td>'+(ok?'<span class="badge ok">cocok</span>':'<span class="badge err">beda</span>')+'</td></tr>');
+  });
+  $('kRows').textContent=state.rows.length;$('kGross').textContent=money(gross);$('kPph').textContent=money(pph);$('kMatch').textContent=match+'/'+state.rows.length;
+  var box=$('valBox');
+  if(!state.rows.length){box.className='validation err';box.textContent='Tidak ada data Pegawai Tetap/Pensiun.';}
+  else if(match===state.rows.length){box.className='validation ok';box.innerHTML='<b>Terverifikasi.</b> Seluruh '+state.rows.length+' perhitungan cocok dengan Excel KeKaSih Anda.';}
+  else {box.className='validation err';box.innerHTML='<b>'+(state.rows.length-match)+' baris berbeda dari Excel.</b> Periksa baris "beda" (mis. kasus gabung bukti potong/pindah kerja atau gross-up yang belum ditangani di fase ini).';}
+}
+
+function dl(name,content,type){var b=new Blob([content],{type:type}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},0);}
+
+$('btnXml').onclick=function(){
+  if(!state.rows.length)return;
+  var c=cfg();
+  if(!/^\d{15,16}$/.test(c.tin)){alert('Isi NPWP Pemotong (15–16 digit) dulu.');return;}
+  var xml, name, mm=String(c.month).padStart(2,'0');
+  if(mode()==='a1'){ xml=XML.buildBPA1(state.rows,c); name='BPA1_'+c.year+'.xml'; }
+  else if(mode()==='bp21'){ xml=XML.buildBP21(state.rows,c); name='BP21_'+c.year+'_'+mm+'.xml'; }
+  else { xml=XML.buildBPMP(state.rows,c); name='BPMP_'+c.year+'_'+mm+'.xml'; }
+  dl(name,xml,'application/xml;charset=utf-8');
+};
+$('btnCsv').onclick=function(){
+  if(!state.rows.length)return; var c=cfg(); var a1=mode()==='a1';
+  var esc=function(v){var s=String(v==null?'':v);return /[;"\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;};
+  var h,lines;
+  if(a1){
+    h=['No','Nama','NIK/NPWP','PTKP','Status','Bulan','Bruto setahun','PPh terutang','PPh masa akhir','PPh akhir Excel','Cocok'];
+    lines=state.rows.map(function(r,i){return [i+1,r.nama,r.nik,r.ptkp,r.statusBP,r.months,Math.round(r.bruto),Math.round(r.pphTerutang),Math.round(r.pphMasaAkhir),Math.round(r.oraPphMasaAkhir),Math.round(r.pphMasaAkhir)===Math.round(r.oraPphMasaAkhir)?'ya':'tidak'];});
+  }else if(mode()==='bp21'){
+    h=['No','Nama','NIK/NPWP','Jenis','Objek','Bruto','DPP','Tarif %','PPh 21','PPh Excel','Cocok'];
+    lines=state.rows.map(function(r,i){return [i+1,r.nama,r.nik,r.grup,r.objek,Math.round(r.bruto),Math.round(r.deemed),r.ratePct,Math.round(r.pph),Math.round(r.pphExcel),Math.round(r.pph)===Math.round(r.pphExcel)?'ya':'tidak'];});
+  }else{
+    h=['No','Nama','NIK/NPWP','PTKP','Objek','Posisi','Bruto','Tarif %','PPh 21','PPh Excel','Cocok'];
+    lines=state.rows.map(function(r,i){return [i+1,r.nama,r.nik,r.ptkp,r.objek,r.posisi,Math.round(r.bruto),r.ratePct,Math.round(r.pph),Math.round(r.pphExcel),Math.round(r.pph)===Math.round(r.pphExcel)?'ya':'tidak'];});
+  }
+  var csv='\uFEFF'+[h].concat(lines).map(function(r){return r.map(esc).join(';');}).join('\r\n');
+  var pfx=a1?'Rekap_BPA1_'+c.year:(mode()==='bp21'?'Rekap_BP21_'+c.year+'_'+String(c.month).padStart(2,'0'):'Rekap_BPMP_'+c.year+'_'+String(c.month).padStart(2,'0'));
+  dl(pfx+'.csv',csv,'text/csv;charset=utf-8');
+};
+$('btnReset').onclick=function(){state.wb=null;state.rows=[];$('fileInput').value='';$('fileInfo').classList.add('hidden');$('cfgCard').classList.add('hidden');$('resCard').classList.add('hidden');};
+$('fileInput').addEventListener('change',function(e){if(e.target.files[0])readFile(e.target.files[0]);});
+$('mode').addEventListener('change',function(){$('modeNote').innerHTML=NOTES[mode()];$('monthWrap').style.display=mode()==='a1'?'none':'';compute();});
+['month','year'].forEach(function(id){$(id).addEventListener('change',compute);});
+var dz=$('dropZone');['dragenter','dragover'].forEach(function(v){dz.addEventListener(v,function(e){e.preventDefault();dz.classList.add('drag');});});['dragleave','drop'].forEach(function(v){dz.addEventListener(v,function(e){e.preventDefault();dz.classList.remove('drag');});});
+dz.addEventListener('drop',function(e){if(e.dataTransfer.files[0])readFile(e.dataTransfer.files[0]);});
+})();
+</script>
+</body>
+</html>
