@@ -972,17 +972,40 @@ const converterGroups = [
     "items": [
       {
         "name": "Dok Lain Keluaran",
-        "modified": "30 November 2026",
-        "downloadUrl": "https://1drv.ms/x/c/256ee627553633e2/IQBpIytuRDwLTrWKxKqZcqyaAfK77KU5tfYPVBTMBYkqfX0?e=dRv3Pr&download=1",
+        "keywords": "dokumen lain keluaran DLK dokumen tertentu pajak keluaran",
+        "modified": "21 Desember 2026",
+        "downloadUrl": "https://1drv.ms/x/c/256ee627553633e2/IQBpIytuRDwLTrWKxKqZcqyaAfK77KU5tfYPVBTMBYkqfX0?download=1",
         "note": "",
-        "version": "Tidak dicantumkan",
+        "version": "1.1",
         "fileType": "XLSX",
         "fileTypeCode": "XLSX",
-        "sizeBytes": 25825,
-        "size": "25,8 KB"
+        "size": "26 KB"
+      },
+      {
+        "name": "Pengkreditan Faktur Masukan secara Massal",
+        "keywords": "kredit faktur masukan pajak masukan pengkreditan massal KreditFakturTemplate",
+        "modified": "21 Desember 2026",
+        "downloadUrl": "https://1drv.ms/x/c/256ee627553633e2/IQDVB_Q_z7w2QZiHvqRlVPSqAZ5n5K4Ys5Z8gUk_bAYEEZ0?e=MYDCKk&download=1",
+        "note": "",
+        "version": "1.0",
+        "fileType": "XLSX",
+        "fileTypeCode": "XLSX",
+        "size": "46 KB"
+      },
+      {
+        "name": "Pembatalan Faktur secara Massal",
+        "keywords": "batal faktur pembatalan faktur keluaran massal BatalFakturTemplate",
+        "modified": "21 Desember 2026",
+        "downloadUrl": "https://1drv.ms/x/c/256ee627553633e2/IQCop9eXSxmAR4MEnMCfrc_GAVnJUCA8IQCHDY2UUt-gtEE?e=TlDuex&download=1",
+        "note": "",
+        "version": "1.0",
+        "fileType": "XLSX",
+        "fileTypeCode": "XLSX",
+        "size": "43 KB"
       },
       {
         "name": "Dok Lain Masukan",
+        "keywords": "dokumen lain masukan DLM dokumen tertentu pajak masukan",
         "modified": "7 November 2024",
         "downloadUrl": "https://1drv.ms/x/c/256ee627553633e2/IQBLiIq4zSh5S4D96HlxsgdZAb1yy2nWzSB-PBdbNefBgPo?e=MyqPpf&download=1",
         "note": "",
@@ -994,6 +1017,7 @@ const converterGroups = [
       },
       {
         "name": "Retur Dok Lain Keluaran",
+        "keywords": "retur dokumen lain keluaran RDLK",
         "modified": "7 November 2024",
         "downloadUrl": "https://1drv.ms/x/c/256ee627553633e2/IQAQaTYr2UbaSLptZz_fUbYZAeAkVp9sRfa_SCcm6T7i4qY?e=v1ab4b&download=1",
         "note": "",
@@ -1005,6 +1029,7 @@ const converterGroups = [
       },
       {
         "name": "Retur Dok Lain Masukan",
+        "keywords": "retur dokumen lain masukan RDLM",
         "modified": "7 November 2024",
         "downloadUrl": "https://1drv.ms/x/c/256ee627553633e2/IQAHrkQbvyBwS7dBPV0lVFPuARpbXiYODZ20uds397-SwbQ?e=EOEvjI&download=1",
         "note": "",
@@ -1271,7 +1296,7 @@ const downloadIcon='<svg aria-hidden="true" width="15" height="15" viewBox="0 0 
 function link(url,label,cls='app-button'){if(!url)return '<span class="'+cls+' disabled">Belum tersedia</span>';const value=cleanUrl(url);return '<a class="'+cls+'" href="'+escapeHtml(value)+'"'+(value.startsWith('http')?' target="_blank" rel="noopener noreferrer"':'')+'>'+((cls==='direct-download')?downloadIcon:'')+escapeHtml(label)+'</a>'}
 const legacyFormat=a=>a.system||'Lainnya';
 function fileFormat(a){return a.kind==='converter'?a.fileTypeCode:legacyFormat(a)}
-function matchesQuery(a){const hay=normalize([a.name,a.description,a.group,a.kind==='converter'?'converter excel xml coretax '+(a.group||'').replace('PPh Pasal',''):'aplikasi lama pra-coretax',a.category,a.statusLabel,a.system,a.note,a.version,a.modified,a.fileType,a.size].join(' '));return normalize(query).trim().split(/\s+/).every(t=>hay.includes(t))}
+function matchesQuery(a){const hay=normalize([a.name,a.description,a.group,a.kind==='converter'?'converter excel xml coretax '+(a.group||'').replace('PPh Pasal',''):'aplikasi lama pra-coretax',a.category,a.statusLabel,a.system,a.note,a.version,a.modified,a.fileType,a.size,a.keywords].join(' '));return normalize(query).trim().split(/\s+/).every(t=>hay.includes(t))}
 const entriesFor=t=>t==='converter'?converterEntries:legacyEntries;
 function inCategory(a,key){return key==='all'||a.category===key||(a.kind==='legacy'&&key==='arsip'&&a.status==='archive')}
 function dateValue(s){const m=['januari','februari','maret','april','mei','juni','juli','agustus','september','oktober','november','desember'];const p=normalize(s).match(/(\d{1,2})\s+([a-z]+)\s+(\d{4})/);return p&&m.includes(p[2])?Date.UTC(+p[3],m.indexOf(p[2]),+p[1]):0}
