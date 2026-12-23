@@ -100,13 +100,26 @@ permalink: /panduan-visual.html
     .pv-btn-primary:hover{border-color:var(--hn-blue-ink);background:var(--hn-blue-ink);color:#fff}
     :root[data-theme="dark"] .pv-btn-primary,:root[data-theme="dark"] .pv-btn-primary:hover{color:#0b1220}
     @media (max-width:640px){.pv-grid{grid-template-columns:1fr}}
-    .pv-hero .hn-wrap{position:relative}
-    .pv-mascot{position:absolute;z-index:2;right:2%;bottom:calc(-1 * clamp(36px,5vw,60px));width:clamp(230px,24vw,330px);height:auto;pointer-events:none;user-select:none;filter:drop-shadow(0 24px 22px rgba(27,47,80,.16));animation:pvFloat 5.6s ease-in-out 1s infinite}
-    :root[data-theme="dark"] .pv-mascot{filter:drop-shadow(0 24px 30px rgba(0,0,0,.45))}
+    /* Hero mengikuti pola halaman Serba-Serbi/Aplikasi: satu layar penuh, dua kolom */
+    .pv-hero{min-height:calc(100svh - var(--nav-offset));display:flex;align-items:center;padding:0}
+    .pv-hero::after{display:none}
+    .pv-shell{position:relative;z-index:2;width:min(1480px,calc(100% - 48px));min-height:calc(100svh - var(--nav-offset));margin:0 auto;display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);align-items:center;gap:3vw;padding:clamp(18px,3svh,52px) 0 clamp(50px,6svh,68px)}
+    .pv-copy{padding-left:clamp(0px,2vw,28px)}
+    .pv-copy .hn-title{max-width:11em;font-size:clamp(40px,5.6vw,86px)}
+    .pv-copy .hn-dek{max-width:34em}
+    .pv-stage{position:relative;min-width:0;height:clamp(310px,calc(100svh - var(--nav-offset) - 112px),620px);display:grid;place-items:center;isolation:isolate}
+    .pv-cloud{position:absolute;z-index:-1;inset:0;margin:auto;width:min(54vw,760px);height:min(44vw,620px);max-height:100%;background:url("/assets/img/mega-mendung-cirebon.webp") center/contain no-repeat;opacity:.8}
+    :root[data-theme="dark"] .pv-cloud{opacity:.22}
+    .pv-mascot{position:absolute;inset:0;margin:auto;width:100%;height:100%;object-fit:contain;object-position:center bottom;pointer-events:none;user-select:none;filter:drop-shadow(0 28px 24px rgba(27,47,80,.16));animation:pvFloat 5.6s ease-in-out 1s infinite}
+    :root[data-theme="dark"] .pv-mascot{filter:drop-shadow(0 25px 30px rgba(0,0,0,.4))}
     @keyframes pvFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
     @media (prefers-reduced-motion:reduce){.pv-mascot{animation:none}}
-    @media (max-width:980px){.pv-mascot{width:clamp(170px,22vw,220px);right:0}}
-    @media (max-width:760px){.pv-mascot{display:none}}
+    @media (max-width:900px){
+      .pv-shell{grid-template-columns:minmax(0,1fr);align-content:center;gap:10px;width:min(100% - 28px,1480px);padding:clamp(20px,3svh,42px) 0 clamp(45px,5svh,65px)}
+      .pv-copy{padding-left:0}
+      .pv-stage{height:clamp(200px,calc(100svh - var(--nav-offset) - 470px),420px)}
+      .pv-cloud{width:min(96vw,620px);height:min(78vw,500px)}
+    }
   </style>
 </head>
 <body id="top" class="hn-page">
@@ -147,17 +160,22 @@ permalink: /panduan-visual.html
   </nav>
 
   <main>
-    <header class="hn-hero ar-hero pv-hero">
-      <div class="hn-wrap">
-        <nav class="hn-crumb hn-enter" aria-label="Lokasi halaman"><a href="{{ '/kalkulator.html' | relative_url }}">Serba-Serbi</a><span aria-hidden="true">/</span><span>Panduan Visual</span></nav>
-        <div class="hn-kicker pv-kicker hn-enter"><span class="hn-live" aria-hidden="true"></span>Panduan Visual &amp; Tutorial</div>
-        <h1 class="hn-title hn-enter">Ikuti langkahnya. <span class="pv-accent">Lihat gambarnya.</span></h1>
-        <p class="hn-dek hn-enter">Kumpulan tata cara bergambar untuk urusan Coretax dan layanan perpajakan. Setiap panduan bisa dibuka langsung di artikelnya atau diunduh sebagai PDF.</p>
-        <div class="ar-stats hn-enter">
-          <div><b>9</b><span>Panduan visual</span></div>
-          <div><b>4</b><span>Kategori</span></div>
+    <header class="hn-hero pv-hero">
+      <div class="pv-shell">
+        <div class="pv-copy">
+          <nav class="hn-crumb hn-enter" aria-label="Lokasi halaman"><a href="{{ '/kalkulator.html' | relative_url }}">Serba-Serbi</a><span aria-hidden="true">/</span><span>Panduan Visual</span></nav>
+          <div class="hn-kicker pv-kicker hn-enter"><span class="hn-live" aria-hidden="true"></span>Panduan Visual &amp; Tutorial</div>
+          <h1 class="hn-title hn-enter">Ikuti langkahnya. <span class="pv-accent">Lihat gambarnya.</span></h1>
+          <p class="hn-dek hn-enter">Kumpulan tata cara bergambar untuk urusan Coretax dan layanan perpajakan. Setiap panduan bisa dibuka langsung di artikelnya atau diunduh sebagai PDF.</p>
+          <div class="ar-stats hn-enter">
+            <div><b>9</b><span>Panduan visual</span></div>
+            <div><b>4</b><span>Kategori</span></div>
+          </div>
         </div>
-        <img class="pv-mascot" src="{{ '/assets/img/kabayan-ppt.webp' | relative_url }}" data-src-light="{{ '/assets/img/kabayan-ppt.webp' | relative_url }}" data-src-dark="{{ '/assets/img/kabayan-pptWHITE.webp' | relative_url }}" width="1122" height="1402" alt="" aria-hidden="true" fetchpriority="high" decoding="async">
+        <div class="pv-stage" aria-hidden="true">
+          <div class="pv-cloud"></div>
+          <img class="pv-mascot" src="{{ '/assets/img/kabayan-ppt.webp' | relative_url }}" data-src-light="{{ '/assets/img/kabayan-ppt.webp' | relative_url }}" data-src-dark="{{ '/assets/img/kabayan-pptWHITE.webp' | relative_url }}" width="1122" height="1402" alt="" aria-hidden="true" fetchpriority="high" decoding="async">
+        </div>
       </div>
     </header>
 
