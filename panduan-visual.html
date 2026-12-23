@@ -1,0 +1,384 @@
+---
+title: "Panduan Visual & Tutorial"
+description: "Kumpulan panduan visual langkah demi langkah Kabayan: Coretax, e-Faktur, akun dan role akses, layanan Wajib Pajak, dan instansi pemerintah."
+permalink: /panduan-visual.html
+---
+<!DOCTYPE html>
+<html class="no-js" lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>{{ page.title }} | Kabayan</title>
+  <meta name="description" content="{{ page.description | escape }}">
+  <meta name="author" content="Angga Sukma Dhaniswara">
+  <meta name="robots" content="index, follow">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff">
+  <script>
+(() => {
+  const root = document.documentElement;
+  const key = "kabayan-theme";
+  const system = window.matchMedia("(prefers-color-scheme: dark)");
+  const valid = value => value === "light" || value === "dark" ? value : "auto";
+  let choice = "auto";
+  try { choice = valid(localStorage.getItem(key)); } catch (_) {}
+  root.classList.replace("no-js", "js");
+  function apply() {
+    const effective = choice === "auto" ? (system.matches ? "dark" : "light") : choice;
+    root.dataset.theme = effective;
+    root.dataset.themeChoice = choice;
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.content = effective === "dark" ? "#10151e" : "#ffffff";
+    document.querySelectorAll("[data-theme-option]").forEach(button => {
+      button.setAttribute("aria-pressed", String(button.dataset.themeOption === choice));
+    });
+  }
+  function setChoice(next) {
+    choice = valid(next);
+    try {
+      if (choice === "auto") localStorage.removeItem(key);
+      else localStorage.setItem(key, choice);
+    } catch (_) {}
+    apply();
+  }
+  if (system.addEventListener) system.addEventListener("change", apply);
+  else if (system.addListener) system.addListener(apply);
+  window.addEventListener("storage", event => {
+    if (event.key === key || event.key === null) {
+      try { choice = valid(localStorage.getItem(key)); } catch (_) { choice = "auto"; }
+      apply();
+    }
+  });
+  apply();
+  document.addEventListener("DOMContentLoaded", () => {
+    apply();
+    document.querySelectorAll("[data-theme-option]").forEach(button => {
+      button.addEventListener("click", () => setChoice(button.dataset.themeOption));
+    });
+  });
+})();
+</script>
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ page.title | escape }} | Kabayan">
+  <meta property="og:description" content="{{ page.description | escape }}">
+  <meta property="og:url" content="{{ page.url | absolute_url }}">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:site_name" content="Kabayan">
+  <link rel="stylesheet" href="{{ '/assets/css/hotnews-post.css' | relative_url }}?v=20261213-2">
+  <link rel="stylesheet" href="{{ '/assets/css/header.css' | relative_url }}">
+  <link rel="stylesheet" href="/assets/css/kabayan-search.css?v=20261215-1">
+  <script src="/assets/js/kabayan-search.js?v=20261216-2" defer></script>
+  <style>
+    .pv-kicker{border-color:color-mix(in srgb,var(--hn-blue) 24%,transparent);background:var(--hn-blue-soft);color:var(--hn-blue-ink)}
+    .pv-kicker .hn-live,.pv-kicker .hn-live::after{background:var(--hn-blue)}
+    .pv-accent{background:linear-gradient(90deg,#0a66ff 0%,#2f80ff 45%,#11845b 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+    :root[data-theme="dark"] .pv-accent{background:linear-gradient(90deg,#83b5ff 0%,#a8ccff 50%,#7fd8a7 100%);-webkit-background-clip:text;background-clip:text}
+    .pv-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+    .pv-chip{appearance:none;cursor:pointer;padding:8px 14px;border:1px solid var(--hn-line);border-radius:999px;background:var(--hn-bg);color:var(--hn-muted);font:inherit;font-size:13.5px;font-weight:650;transition:background .18s,border-color .18s,color .18s}
+    .pv-chip:hover{border-color:var(--hn-line-2);color:var(--hn-ink)}
+    .pv-chip[aria-pressed="true"]{border-color:var(--hn-blue);background:var(--hn-blue-soft);color:var(--hn-blue-ink)}
+    .pv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px}
+    .pv-card{display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--hn-line);border-radius:22px;background:var(--hn-bg);transition:transform .25s var(--hn-ease),box-shadow .25s var(--hn-ease),border-color .25s}
+    .pv-card:hover{transform:translateY(-3px);border-color:var(--hn-line-2);box-shadow:0 22px 48px rgba(16,30,54,.1)}
+    .pv-card[hidden]{display:none}
+    .pv-thumb{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:var(--hn-soft);border-bottom:1px solid var(--hn-line)}
+    .pv-thumb img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s var(--hn-ease)}
+    .pv-card:hover .pv-thumb img{transform:scale(1.03)}
+    .pv-badge{position:absolute;top:12px;left:12px;padding:5px 10px;border-radius:999px;background:rgba(13,27,51,.78);color:#fff;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;backdrop-filter:blur(6px)}
+    .pv-body{display:flex;flex:1;flex-direction:column;padding:18px 20px 20px}
+    .pv-cat{color:var(--hn-blue-ink);font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+    .pv-body h3{margin:8px 0 0;font-size:19px;font-weight:750;letter-spacing:-.02em;line-height:1.28}
+    .pv-body h3 a{color:var(--hn-ink);text-decoration:none}
+    .pv-body h3 a:hover{color:var(--hn-blue)}
+    .pv-body p{flex:1;margin:8px 0 0;color:var(--hn-muted);font-size:14.5px;line-height:1.6}
+    .pv-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+    .pv-btn{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border:1px solid var(--hn-line);border-radius:999px;color:var(--hn-ink);font-size:13.5px;font-weight:700;text-decoration:none;transition:background .18s,border-color .18s,color .18s}
+    .pv-btn:hover{border-color:var(--hn-line-2);background:var(--hn-soft)}
+    .pv-btn-primary{border-color:var(--hn-blue);background:var(--hn-blue);color:#fff}
+    .pv-btn-primary:hover{border-color:var(--hn-blue-ink);background:var(--hn-blue-ink);color:#fff}
+    :root[data-theme="dark"] .pv-btn-primary,:root[data-theme="dark"] .pv-btn-primary:hover{color:#0b1220}
+    @media (max-width:640px){.pv-grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body id="top" class="hn-page">
+  <div class="hn-progress" id="hnProgress" aria-hidden="true"></div>
+  <input class="mobile-nav-checkbox" type="checkbox" id="mobileNavToggle" aria-hidden="true">
+
+  <header class="site-nav" id="siteNav">
+    <div class="nav-inner">
+      <a class="nav-brand" href="{{ '/index.html' | relative_url }}" aria-label="Kabayan — Beranda">
+        <img class="brand-logo brand-logo-light" src="{{ '/assets/img/kabayan-logo-light.svg' | relative_url }}" width="355" height="104" alt="">
+        <img class="brand-logo brand-logo-dark" src="{{ '/assets/img/kabayan-logo-dark.svg' | relative_url }}" width="355" height="104" alt="">
+      </a>
+      <nav class="desktop-menu" aria-label="Navigasi utama">
+        <a href="{{ '/buku.html' | relative_url }}">Buku</a>
+        <a href="{{ '/formulir.html' | relative_url }}">Formulir</a>
+        <a href="{{ '/aplikasi.html' | relative_url }}">Aplikasi</a>
+        <a href="{{ '/artikel.html' | relative_url }}">Artikel</a>
+        <a class="nav-hotnews" href="{{ '/hotnews.html' | relative_url }}"><span class="nav-hotnews-dot" aria-hidden="true"></span>Hot News</a>
+        <a data-serba-serbi aria-current="page" href="{{ '/kalkulator.html' | relative_url }}">Serba-Serbi</a>
+      </nav>
+      <div class="nav-actions">
+        <label class="menu-toggle" for="mobileNavToggle" aria-label="Buka atau tutup menu">
+          <span class="menu-icon-open" aria-hidden="true">☰</span>
+          <span class="menu-icon-close" aria-hidden="true">×</span>
+        </label>
+      </div>
+    </div>
+  </header>
+
+  <nav class="mobile-menu" aria-label="Navigasi mobile">
+    <div class="mobile-menu-head">Jelajahi Kabayan</div>
+    <a href="{{ '/buku.html' | relative_url }}"><span>01</span>Buku</a>
+    <a href="{{ '/formulir.html' | relative_url }}"><span>02</span>Formulir</a>
+    <a href="{{ '/aplikasi.html' | relative_url }}"><span>03</span>Aplikasi</a>
+    <a href="{{ '/artikel.html' | relative_url }}"><span>04</span>Artikel</a>
+    <a href="{{ '/hotnews.html' | relative_url }}"><span>05</span>Hot News</a>
+    <a data-serba-serbi aria-current="page" href="{{ '/kalkulator.html' | relative_url }}"><span>06</span>Serba-Serbi</a>
+  </nav>
+
+  <main>
+    <header class="hn-hero ar-hero">
+      <div class="hn-wrap">
+        <nav class="hn-crumb hn-enter" aria-label="Lokasi halaman"><a href="{{ '/kalkulator.html' | relative_url }}">Serba-Serbi</a><span aria-hidden="true">/</span><span>Panduan Visual</span></nav>
+        <div class="hn-kicker pv-kicker hn-enter"><span class="hn-live" aria-hidden="true"></span>Panduan Visual &amp; Tutorial</div>
+        <h1 class="hn-title hn-enter">Ikuti langkahnya. <span class="pv-accent">Lihat gambarnya.</span></h1>
+        <p class="hn-dek hn-enter">Kumpulan tata cara bergambar untuk urusan Coretax dan layanan perpajakan. Setiap panduan bisa dibuka langsung di artikelnya atau diunduh sebagai PDF.</p>
+        <div class="ar-stats hn-enter">
+          <div><b>9</b><span>Panduan visual</span></div>
+          <div><b>4</b><span>Kategori</span></div>
+        </div>
+      </div>
+    </header>
+
+    <section class="ar-body">
+      <div class="hn-wrap">
+        <div class="ar-toolbar" role="search">
+          <div class="ar-field">
+            <label for="guideSearch">Cari panduan</label>
+            <input id="guideSearch" type="search" placeholder="Cari judul atau topik, misalnya faktur, role, password..." autocomplete="off">
+          </div>
+          <button class="ar-reset" id="guideReset" type="button">Atur ulang</button>
+        </div>
+        <div class="pv-chips" role="group" aria-label="Filter kategori">
+          <button class="pv-chip" type="button" data-cat-filter="" aria-pressed="true">Semua</button>
+          <button class="pv-chip" type="button" data-cat-filter="e-Faktur" aria-pressed="false">e-Faktur</button>
+          <button class="pv-chip" type="button" data-cat-filter="Akun &amp; Role Akses" aria-pressed="false">Akun &amp; Role Akses</button>
+          <button class="pv-chip" type="button" data-cat-filter="Layanan Wajib Pajak" aria-pressed="false">Layanan Wajib Pajak</button>
+          <button class="pv-chip" type="button" data-cat-filter="Instansi Pemerintah" aria-pressed="false">Instansi Pemerintah</button>
+        </div>
+        <p class="ar-count" id="guideCount" aria-live="polite">9 panduan</p>
+
+        <div class="pv-grid">
+          <article class="pv-card" data-item data-cat="e-Faktur" data-search="unduh massal pdf faktur e-faktur unduh pdf faktur sekaligus dalam satu file zip berdasarkan tanggal faktur, lalu ambil hasilnya di menu monitoring. hot news">
+            <a class="pv-thumb" href="{{ '/hotnews/2026/12/coretax-fitur-massal-efaktur-ebupot/#panduan-visual-unduh-massal-faktur' | relative_url }}" tabindex="-1" aria-hidden="true">
+              <img src="{{ '/assets/unduh-massal-faktur/slide-01.webp' | relative_url }}" alt="" width="1600" height="900" loading="lazy" decoding="async">
+              <span class="pv-badge">Hot News</span>
+            </a>
+            <div class="pv-body">
+              <small class="pv-cat">e-Faktur</small>
+              <h3><a href="{{ '/hotnews/2026/12/coretax-fitur-massal-efaktur-ebupot/#panduan-visual-unduh-massal-faktur' | relative_url }}">Unduh Massal PDF Faktur</a></h3>
+              <p>Unduh PDF faktur sekaligus dalam satu file ZIP berdasarkan tanggal faktur, lalu ambil hasilnya di menu Monitoring.</p>
+              <div class="pv-actions">
+                <a class="pv-btn pv-btn-primary" href="{{ '/hotnews/2026/12/coretax-fitur-massal-efaktur-ebupot/#panduan-visual-unduh-massal-faktur' | relative_url }}">Lihat panduan <span aria-hidden="true">→</span></a>
+                <a class="pv-btn" href="{{ '/assets/pdf/Tata-Cara-Unduh-Massal-Faktur.pdf' | relative_url }}" target="_blank" rel="noopener noreferrer">PDF</a>
+              </div>
+            </div>
+          </article>
+          <article class="pv-card" data-item data-cat="Akun &amp; Role Akses" data-search="role penandatangan induk spt pph 21/26 akun &amp; role akses tetapkan role penandatangan spt masa pph 21/26 tanpa membuka akses ke rincian gaji pegawai. hot news">
+            <a class="pv-thumb" href="{{ '/hotnews/2026/08/coretax-role-baru-pph21-hanya-induk/#panduan-visual-role-induk' | relative_url }}" tabindex="-1" aria-hidden="true">
+              <img src="{{ '/assets/role-induk/slide-01.webp' | relative_url }}" alt="" width="1600" height="900" loading="lazy" decoding="async">
+              <span class="pv-badge">Hot News</span>
+            </a>
+            <div class="pv-body">
+              <small class="pv-cat">Akun &amp; Role Akses</small>
+              <h3><a href="{{ '/hotnews/2026/08/coretax-role-baru-pph21-hanya-induk/#panduan-visual-role-induk' | relative_url }}">Role Penandatangan Induk SPT PPh 21/26</a></h3>
+              <p>Tetapkan role penandatangan SPT Masa PPh 21/26 tanpa membuka akses ke rincian gaji pegawai.</p>
+              <div class="pv-actions">
+                <a class="pv-btn pv-btn-primary" href="{{ '/hotnews/2026/08/coretax-role-baru-pph21-hanya-induk/#panduan-visual-role-induk' | relative_url }}">Lihat panduan <span aria-hidden="true">→</span></a>
+                <a class="pv-btn" href="{{ '/assets/pdf/tata-cara-penambahan-akses-penandatangan-induk-spt.pdf' | relative_url }}" target="_blank" rel="noopener noreferrer">PDF</a>
+              </div>
+            </div>
+          </article>
+          <article class="pv-card" data-item data-cat="Akun &amp; Role Akses" data-search="pemberian role akses pegawai akun &amp; role akses berikan role akses coretax kepada pegawai melalui menu wakil/kuasa dan assign roles. artikel">
+            <a class="pv-thumb" href="{{ '/roleakses.html#presentasi-role-akses' | relative_url }}" tabindex="-1" aria-hidden="true">
+              <img src="{{ '/assets/roleakses/slide-01.webp' | relative_url }}" alt="" width="1600" height="900" loading="lazy" decoding="async">
+              <span class="pv-badge">Artikel</span>
+            </a>
+            <div class="pv-body">
+              <small class="pv-cat">Akun &amp; Role Akses</small>
+              <h3><a href="{{ '/roleakses.html#presentasi-role-akses' | relative_url }}">Pemberian Role Akses Pegawai</a></h3>
+              <p>Berikan role akses Coretax kepada pegawai melalui menu Wakil/Kuasa dan Assign Roles.</p>
+              <div class="pv-actions">
+                <a class="pv-btn pv-btn-primary" href="{{ '/roleakses.html#presentasi-role-akses' | relative_url }}">Lihat panduan <span aria-hidden="true">→</span></a>
+                <a class="pv-btn" href="{{ '/Tata_Cara_Pemberian_Role_Akses_Pegawai.pdf' | relative_url }}" target="_blank" rel="noopener noreferrer">PDF</a>
+              </div>
+            </div>
+          </article>
+          <article class="pv-card" data-item data-cat="Akun &amp; Role Akses" data-search="aktivasi akun wajib pajak akun &amp; role akses aktifkan akun wajib pajak di coretax langkah demi langkah sampai bisa masuk pertama kali. artikel">
+            <a class="pv-thumb" href="{{ '/aktivasi-akun-wajib-pajak-coretax.html#panduan-visual-aktivasi' | relative_url }}" tabindex="-1" aria-hidden="true">
+              <img src="{{ '/assets/img/aktivasi-akun/Aktivasi-01.webp' | relative_url }}" alt="" width="1600" height="900" loading="lazy" decoding="async">
+              <span class="pv-badge">Artikel</span>
+            </a>
+            <div class="pv-body">
+              <small class="pv-cat">Akun &amp; Role Akses</small>
+              <h3><a href="{{ '/aktivasi-akun-wajib-pajak-coretax.html#panduan-visual-aktivasi' | relative_url }}">Aktivasi Akun Wajib Pajak</a></h3>
+              <p>Aktifkan akun Wajib Pajak di Coretax langkah demi langkah sampai bisa masuk pertama kali.</p>
+              <div class="pv-actions">
+                <a class="pv-btn pv-btn-primary" href="{{ '/aktivasi-akun-wajib-pajak-coretax.html#panduan-visual-aktivasi' | relative_url }}">Lihat panduan <span aria-hidden="true">→</span></a>
+                <a class="pv-btn" href="{{ '/assets/pdf/Tata-Cara-Aktivasi-Akun-Wajib-Pajak.pdf' | relative_url }}" target="_blank" rel="noopener noreferrer">PDF</a>
+              </div>
+            </div>
+          </article>
+          <article class="pv-card" data-item data-cat="Akun &amp; Role Akses" data-search="lupa password coretax akun &amp; role akses atur ulang kata sandi coretax melalui fasilitas lupa kata sandi dan tautan yang dikirim ke email. artikel">
+            <a class="pv-thumb" href="{{ '/lupa-password-coretax.html#panduan-visual' | relative_url }}" tabindex="-1" aria-hidden="true">
+              <img src="{{ '/assets/lupa-password-coretax/slide-01.webp' | relative_url }}" alt="" width="1600" height="900" loading="lazy" decoding="async">
+              <span class="pv-badge">Artikel</span>
+            </a>
+            <div class="pv-body">
+              <small class="pv-cat">Akun &amp; Role Akses</small>
+              <h3><a href="{{ '/lupa-password-coretax.html#panduan-visual' | relative_url }}">Lupa Password Coretax</a></h3>
+              <p>Atur ulang kata sandi Coretax melalui fasilitas Lupa Kata Sandi dan tautan yang dikirim ke email.</p>
+              <div class="pv-actions">
+                <a class="pv-btn pv-btn-primary" href="{{ '/lupa-password-coretax.html#panduan-visual' | relative_url }}">Lihat panduan <span aria-hidden="true">→</span></a>
+                <a class="pv-btn" href="{{ '/assets/pdf/Tata-Cara-Lupa-Password-Coretax.pdf' | relative_url }}" target="_blank" rel="noopener noreferrer">PDF</a>
+              </div>
+            </div>
+          </article>
+          <article class="pv-card" data-item data-cat="Akun &amp; Role Akses" data-search="pengajuan kode otorisasi djp akun &amp; role akses ajukan kode otorisasi/sertifikat elektronik untuk menandatangani dokumen perpajakan di coretax. artikel">
+            <a class="pv-thumb" href="{{ '/sertifikat-elektronik-coretax.html#cara-mengajukan' | relative_url }}" tabindex="-1" aria-hidden="true">
+              <img src="{{ '/assets/sertifikat-elektronik/Sertel-01.webp' | relative_url }}" alt="" width="1600" height="900" loading="lazy" decoding="async">
+              <span class="pv-badge">Artikel</span>
+            </a>
+            <div class="pv-body">
+              <small class="pv-cat">Akun &amp; Role Akses</small>
+              <h3><a href="{{ '/sertifikat-elektronik-coretax.html#cara-mengajukan' | relative_url }}">Pengajuan Kode Otorisasi DJP</a></h3>
+              <p>Ajukan kode otorisasi/sertifikat elektronik untuk menandatangani dokumen perpajakan di Coretax.</p>
+              <div class="pv-actions">
+                <a class="pv-btn pv-btn-primary" href="{{ '/sertifikat-elektronik-coretax.html#cara-mengajukan' | relative_url }}">Lihat panduan <span aria-hidden="true">→</span></a>
+                <a class="pv-btn" href="{{ '/assets/pdf/Tata-Cara-Pengajuan-Sertifikat-Elektronik.pdf' | relative_url }}" target="_blank" rel="noopener noreferrer">PDF</a>
+              </div>
+            </div>
+          </article>
+          <article class="pv-card" data-item data-cat="Layanan Wajib Pajak" data-search="pengajuan penonaktifan npwp layanan wajib pajak ajukan permohonan wajib pajak non-efektif (npwp nonaktif) melalui coretax. artikel">
+            <a class="pv-thumb" href="{{ '/npwp-nonaktif.html#npnVisualGuide' | relative_url }}" tabindex="-1" aria-hidden="true">
+              <img src="{{ '/assets/img/npwp-nonaktif/panduan/npn-slide-01.webp' | relative_url }}" alt="" width="1600" height="900" loading="lazy" decoding="async">
+              <span class="pv-badge">Artikel</span>
+            </a>
+            <div class="pv-body">
+              <small class="pv-cat">Layanan Wajib Pajak</small>
+              <h3><a href="{{ '/npwp-nonaktif.html#npnVisualGuide' | relative_url }}">Pengajuan Penonaktifan NPWP</a></h3>
+              <p>Ajukan permohonan Wajib Pajak Non-Efektif (NPWP nonaktif) melalui Coretax.</p>
+              <div class="pv-actions">
+                <a class="pv-btn pv-btn-primary" href="{{ '/npwp-nonaktif.html#npnVisualGuide' | relative_url }}">Lihat panduan <span aria-hidden="true">→</span></a>
+                <a class="pv-btn" href="{{ '/assets/pdf/Tata-Cara-Penonaktifan-NPWP.pdf' | relative_url }}" target="_blank" rel="noopener noreferrer">PDF</a>
+              </div>
+            </div>
+          </article>
+          <article class="pv-card" data-item data-cat="Layanan Wajib Pajak" data-search="pengajuan penggunaan nppn layanan wajib pajak ajukan pemberitahuan penggunaan norma penghitungan penghasilan neto melalui coretax. artikel">
+            <a class="pv-thumb" href="{{ '/nppn.html#nppnVisualGuide' | relative_url }}" tabindex="-1" aria-hidden="true">
+              <img src="{{ '/assets/img/nppn/panduan/nppn-slide-01.webp' | relative_url }}" alt="" width="1600" height="900" loading="lazy" decoding="async">
+              <span class="pv-badge">Artikel</span>
+            </a>
+            <div class="pv-body">
+              <small class="pv-cat">Layanan Wajib Pajak</small>
+              <h3><a href="{{ '/nppn.html#nppnVisualGuide' | relative_url }}">Pengajuan Penggunaan NPPN</a></h3>
+              <p>Ajukan pemberitahuan penggunaan Norma Penghitungan Penghasilan Neto melalui Coretax.</p>
+              <div class="pv-actions">
+                <a class="pv-btn pv-btn-primary" href="{{ '/nppn.html#nppnVisualGuide' | relative_url }}">Lihat panduan <span aria-hidden="true">→</span></a>
+                <a class="pv-btn" href="{{ '/assets/pdf/Tata-Cara-Pengajuan-Norma-Penghitungan-Penghasilan-Neto.pdf' | relative_url }}" target="_blank" rel="noopener noreferrer">PDF</a>
+              </div>
+            </div>
+          </article>
+          <article class="pv-card" data-item data-cat="Instansi Pemerintah" data-search="alur pmk 80 untuk instansi pemerintah instansi pemerintah petakan alur fasilitas pajak proyek yang dibiayai hibah atau pinjaman luar negeri sesuai pmk 80/2024. artikel">
+            <a class="pv-thumb" href="{{ '/pmk80.html#pmk80InstansiGuide' | relative_url }}" tabindex="-1" aria-hidden="true">
+              <img src="{{ '/assets/img/pmk80/instansi/pmk80-instansi-slide-01.webp' | relative_url }}" alt="" width="1600" height="900" loading="lazy" decoding="async">
+              <span class="pv-badge">Artikel</span>
+            </a>
+            <div class="pv-body">
+              <small class="pv-cat">Instansi Pemerintah</small>
+              <h3><a href="{{ '/pmk80.html#pmk80InstansiGuide' | relative_url }}">Alur PMK 80 untuk Instansi Pemerintah</a></h3>
+              <p>Petakan alur fasilitas pajak proyek yang dibiayai hibah atau pinjaman luar negeri sesuai PMK 80/2024.</p>
+              <div class="pv-actions">
+                <a class="pv-btn pv-btn-primary" href="{{ '/pmk80.html#pmk80InstansiGuide' | relative_url }}">Lihat panduan <span aria-hidden="true">→</span></a>
+                <a class="pv-btn" href="{{ '/assets/pdf/Alur-pmk80-Instansi-Pemerintah.pdf' | relative_url }}" target="_blank" rel="noopener noreferrer">PDF</a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="ar-empty" id="guideEmpty" hidden>
+          <strong>Panduan tidak ditemukan</strong>
+          Gunakan kata kunci lain atau pilih kategori Semua.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="hn-footer">
+    <div class="disclaimer">
+      <strong>Disclaimer:</strong> Kabayan merupakan situs edukasi perpajakan pribadi dan bukan situs resmi Direktorat Jenderal Pajak atau instansi pemerintah. Informasi perlu diperiksa kembali dengan ketentuan dan tampilan sistem terbaru sebelum digunakan.
+    </div>
+    <div class="footer-inner">
+      <p>© <span id="currentYear">{{ site.time | date: "%Y" }}</span> Angga Sukma Dhaniswara.</p>
+      <div class="footer-links">
+        <a href="{{ '/index.html' | relative_url }}">Beranda</a>
+        <a href="{{ '/kalkulator.html' | relative_url }}">Serba-Serbi</a>
+        <a href="#top">Kembali ke atas</a>
+      </div>
+      <div class="theme-selector" role="group" aria-label="Pengaturan tema">
+        <span class="theme-label">Tampilan</span>
+        <div class="theme-options">
+          <button class="theme-option" type="button" data-theme-option="auto" aria-pressed="true" title="Ikuti tema perangkat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>Otomatis</button>
+          <button class="theme-option" type="button" data-theme-option="light" aria-pressed="false" title="Mode terang"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19m0-14-1.5 1.5m-11 11L5 19"/></svg>Terang</button>
+          <button class="theme-option" type="button" data-theme-option="dark" aria-pressed="false" title="Mode gelap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 14.2A9 9 0 0 1 9.8 3.2 9 9 0 1 0 20.8 14.2Z"/></svg>Gelap</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+  (() => {
+    const year = document.getElementById("currentYear");
+    if (year) year.textContent = new Date().getFullYear();
+    const toggle = document.getElementById("mobileNavToggle");
+    document.querySelectorAll(".mobile-menu a").forEach(a => a.addEventListener("click", () => { toggle.checked = false; }));
+    const siteNav = document.getElementById("siteNav"), progress = document.getElementById("hnProgress");
+    const chrome = () => {
+      const y = window.scrollY || 0;
+      siteNav.classList.toggle("is-scrolled", y > 8);
+      const max = document.documentElement.scrollHeight - innerHeight;
+      progress.style.width = (max > 0 ? Math.min(100, y / max * 100) : 0) + "%";
+    };
+    window.addEventListener("scroll", chrome, { passive: true }); chrome();
+
+    const input = document.getElementById("guideSearch"), reset = document.getElementById("guideReset");
+    const count = document.getElementById("guideCount"), empty = document.getElementById("guideEmpty");
+    const chips = Array.from(document.querySelectorAll("[data-cat-filter]"));
+    const items = Array.from(document.querySelectorAll("[data-item]"));
+    const norm = v => String(v || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+    let cat = "";
+    const params = new URLSearchParams(location.search);
+    if (params.get("q")) input.value = params.get("q");
+    function apply() {
+      const words = norm(input.value).split(/\s+/).filter(Boolean);
+      let shown = 0;
+      items.forEach(card => {
+        const ok = (!cat || card.dataset.cat === cat) && words.every(w => norm(card.dataset.search).includes(w));
+        card.hidden = !ok; if (ok) shown++;
+      });
+      chips.forEach(c => c.setAttribute("aria-pressed", String(c.dataset.catFilter === cat)));
+      count.textContent = (words.length || cat) ? shown + " dari " + items.length + " panduan" : items.length + " panduan";
+      empty.hidden = shown > 0;
+    }
+    chips.forEach(c => c.addEventListener("click", () => { cat = c.dataset.catFilter; apply(); }));
+    input.addEventListener("input", apply);
+    reset.addEventListener("click", () => { input.value = ""; cat = ""; apply(); input.focus(); });
+    apply();
+  })();
+  </script>
+  <script async data-goatcounter="https://dhaniswara86.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
+<script src="/assets/js/kabayan-serba-serbi.js?v=20261223-1" defer></script>
+</body>
+</html>
