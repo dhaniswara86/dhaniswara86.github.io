@@ -1,10 +1,21 @@
 /* Kabayan: ganti maskot ke versi WHITE saat mode gelap aktif.
-   Berlaku untuk kabayan-{buku,kalkulator,pengetahuan,berita,aplikasi,formulir}.webp */
+   Berlaku untuk kabayan-{buku,kalkulator,pengetahuan,berita,aplikasi,formulir,serbaserbi}.webp
+
+   Untuk menentukan gambar per tema secara eksplisit, beri atribut
+   data-src-light dan data-src-dark pada <img>. Gambar seperti ini
+   tidak ikut aturan otomatis WHITE di atas. */
 (() => {
   const root = document.documentElement;
-  const re = /kabayan-(buku|kalkulator|pengetahuan|berita|aplikasi|formulir)(WHITE)?\.webp/;
+  const re = /kabayan-(buku|kalkulator|pengetahuan|berita|aplikasi|formulir|serbaserbi)(WHITE)?\.webp/;
   const isDark = () => root.dataset.theme === "dark";
   const fix = img => {
+    const light = img.getAttribute("data-src-light");
+    const dark = img.getAttribute("data-src-dark");
+    if (light || dark) {
+      const want = isDark() ? (dark || light) : (light || dark);
+      if (img.getAttribute("src") !== want) img.setAttribute("src", want);
+      return;
+    }
     const src = img.getAttribute("src");
     if (!src) return;
     const m = src.match(re);
