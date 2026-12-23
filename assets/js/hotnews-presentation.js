@@ -8,7 +8,16 @@
     return;
   }
 
-  const captions = [
+  // Keterangan slide bisa diatur per artikel lewat atribut
+  // data-captions="Keterangan 1|Keterangan 2|...". Jika tidak ada,
+  // dipakai keterangan bawaan untuk artikel Role Induk.
+  const customCaptions =
+    (viewer.dataset.captions || "")
+      .split("|")
+      .map((text) => text.trim())
+      .filter(Boolean);
+
+  const captions = customCaptions.length ? customCaptions : [
     "Membuka laman Coretax dan melanjutkan ke halaman login",
     "Mengisi NIK atau NPWP PIC, kata sandi, verifikasi, dan masuk",
     "Memilih akun perusahaan atau Wajib Pajak yang diwakili",
