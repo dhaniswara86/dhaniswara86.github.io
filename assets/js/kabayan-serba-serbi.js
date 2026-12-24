@@ -372,33 +372,43 @@
     bar.appendChild(btn);
   }
 
-  /* ---------- Label "Baru" di Hot News ---------- */
-  var NEW_DAYS = 14;
+  /* ---------- Header pintar saat digulir ----------
+   * Semua halaman: setelah digulir 40 px, kapsul menyusut (kelas kh-scrolled).
+   * Halaman dengan atribut data-kh-autohide (artikel & Hot News): kapsul
+   * bersembunyi saat menggulir ke bawah dan muncul lagi saat menggulir ke atas.
+   */
+  function smartHeader() {
+    var header = document.querySelector("header.kh-header");
+    if (!header) return;
+    var autoHide = header.hasAttribute("data-kh-autohide");
+    var lastY = window.scrollY || 0;
+    var ticking = false;
 
-  function markHotNews() {
-    var hot = document.querySelectorAll(".kh-hot");
-    if (!hot.length || !window.fetch) return;
-    fetch("/hotnews-latest.json", { cache: "no-cache" })
-      .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (data) {
-        if (!data || !data.date) return;
-        var age = (Date.now() - new Date(data.date + "T00:00:00+07:00").getTime()) / 86400000;
-        if (!(age >= 0 && age <= NEW_DAYS)) return;
-        Array.prototype.forEach.call(hot, function (a) {
-          if (a.querySelector(".kh-new")) return;
-          var b = document.createElement("span");
-          b.className = "kh-new";
-          b.textContent = "Baru";
-          a.appendChild(b);
-          if (data.title) a.title = "Terbaru: " + data.title;
-        });
-      })
-      .catch(function () {});
+    function update() {
+      ticking = false;
+      var y = window.scrollY || 0;
+      header.classList.toggle("kh-scrolled", y > 40);
+      if (autoHide) {
+        if (y > lastY + 6 && y > 220 && !header.contains(document.activeElement)) {
+          header.classList.add("kh-hidden");
+        } else if (y < lastY - 6 || y < 140) {
+          header.classList.remove("kh-hidden");
+        }
+      }
+      if (Math.abs(y - lastY) > 6) lastY = y;
+    }
+
+    window.addEventListener("scroll", function () {
+      if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
+    }, { passive: true });
+    // Tetap tampil saat dipakai dengan keyboard.
+    header.addEventListener("focusin", function () { header.classList.remove("kh-hidden"); });
+    update();
   }
 
   function init() {
+    smartHeader();
     buildThemeToggle();
-    markHotNews();
     var links = document.querySelectorAll("a[data-serba-serbi]");
     if (!links.length) return;
     injectStyle();
