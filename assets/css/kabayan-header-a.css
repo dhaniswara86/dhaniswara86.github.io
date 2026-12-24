@@ -1,0 +1,161 @@
+/*
+ * Header Kabayan — Konsep A (pill mengambang)
+ * ------------------------------------------------------------------
+ * Dipasang di semua halaman. Kelas kh-* ditambahkan pada markup header
+ * yang sudah ada:
+ *   .kh-header  elemen <header>
+ *   .kh-bar     pembungkus logo + menu + aksi (menjadi kapsul)
+ *   .kh-brand   tautan logo
+ *   .kh-menu    menu desktop
+ *   .kh-hot     tautan Hot News
+ * Kapsul digambar sebagai lapisan ::before, sehingga tinggi header dan
+ * posisi isi halaman tidak berubah.
+ */
+
+:root {
+  --kh-navy: #2B3A67;
+  --kh-ink: #3d4766;
+  --kh-hover: #eef2f9;
+  --kh-pill: rgba(255, 255, 255, .86);
+  --kh-line: rgba(43, 58, 103, .10);
+  --kh-shadow: 0 10px 30px rgba(20, 32, 64, .08), 0 1px 2px rgba(20, 32, 64, .05);
+  --kh-red: #c62828;
+}
+:root[data-theme="dark"] {
+  --kh-navy: #9db8ff;
+  --kh-ink: #c9d2e6;
+  --kh-hover: rgba(255, 255, 255, .07);
+  --kh-pill: rgba(22, 28, 42, .82);
+  --kh-line: rgba(255, 255, 255, .09);
+  --kh-shadow: 0 12px 34px rgba(0, 0, 0, .45);
+  --kh-red: #ff6b6b;
+}
+
+/* Header: transparan, kapsul yang terlihat */
+html body header.kh-header.kh-header.kh-header,
+html body header.kh-header.kh-header.kh-header.is-scrolled,
+html body header.kh-header.kh-header.kh-header.scrolled {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+html body header.kh-header.kh-header.kh-header::before,
+html body header.kh-header.kh-header.kh-header::after { display: none !important; }
+
+html body .kh-bar {
+  position: relative !important;
+  isolation: isolate;
+}
+html body .kh-bar::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 6px -16px;
+  border-radius: 999px;
+  background: var(--kh-pill);
+  border: 1px solid var(--kh-line);
+  box-shadow: var(--kh-shadow);
+  -webkit-backdrop-filter: saturate(170%) blur(18px);
+  backdrop-filter: saturate(170%) blur(18px);
+  pointer-events: none;
+  transition: box-shadow .25s ease, background .25s ease;
+}
+html body header.kh-header.is-scrolled .kh-bar::before,
+html body header.kh-header.scrolled .kh-bar::before {
+  box-shadow: 0 14px 36px rgba(20, 32, 64, .13), 0 1px 2px rgba(20, 32, 64, .06);
+}
+
+/* Logo */
+html body .kh-brand { position: relative; z-index: 1; }
+
+/* Menu desktop */
+html body .kh-menu { gap: 2px !important; align-items: center !important; }
+html body .kh-bar.kh-bar .kh-menu.kh-menu > a {
+  position: relative;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 7px;
+  height: auto !important;
+  min-height: 0 !important;
+  box-sizing: border-box;
+  padding: 9px 14px !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: transparent;
+  color: var(--kh-ink) !important;
+  font-size: 14.5px !important;
+  font-weight: 500 !important;
+  line-height: 1 !important;
+  letter-spacing: -.005em !important;
+  text-decoration: none !important;
+  box-shadow: none !important;
+  opacity: 1 !important;
+  transition: background .18s ease, color .18s ease;
+}
+html body .kh-bar.kh-bar .kh-menu.kh-menu > a::after { display: none !important; }
+html body .kh-bar.kh-bar .kh-menu.kh-menu > a *:not(.kh-dot):not(svg):not(path) { color: inherit !important; }
+html body .kh-bar.kh-bar .kh-brand.kh-brand, html body .kh-bar.kh-bar .kh-brand.kh-brand span, html body .kh-bar.kh-bar .kh-brand.kh-brand strong, html body .kh-bar.kh-bar .kh-brand.kh-brand b { color: var(--kh-navy) !important; }
+html body .kh-bar.kh-bar .kh-menu.kh-menu > a:hover { background: var(--kh-hover) !important; color: var(--kh-navy) !important; }
+html body .kh-bar.kh-bar .kh-menu.kh-menu > a:focus-visible { outline: 2px solid #0a66ff; outline-offset: 2px; }
+
+/* Halaman aktif & Serba-Serbi terbuka: kapsul navy */
+html body .kh-bar.kh-bar .kh-menu.kh-menu > a[aria-current="page"],
+html body .kh-bar.kh-bar .kh-menu.kh-menu > a.active,
+html body .kh-bar.kh-bar .kh-menu.kh-menu > a.current,
+html body .kh-bar.kh-bar .kh-menu.kh-menu > a.is-active,
+html body .kh-bar.kh-bar .kh-menu.kh-menu > a[data-serba-serbi][aria-expanded="true"] {
+  background: var(--kh-navy) !important;
+  color: #fff !important;
+  font-weight: 600 !important;
+}
+html[data-theme="dark"] body .kh-bar.kh-bar .kh-menu.kh-menu > a[aria-current="page"],
+html[data-theme="dark"] body .kh-bar.kh-bar .kh-menu.kh-menu > a.active,
+html[data-theme="dark"] body .kh-bar.kh-bar .kh-menu.kh-menu > a.current,
+html[data-theme="dark"] body .kh-bar.kh-bar .kh-menu.kh-menu > a.is-active,
+html[data-theme="dark"] body .kh-bar.kh-bar .kh-menu.kh-menu > a[data-serba-serbi][aria-expanded="true"] {
+  color: #0d1424 !important;
+}
+
+/* Hot News: merah dengan titik berdenyut */
+html body .kh-bar.kh-bar .kh-menu.kh-menu > a.kh-hot { color: var(--kh-red) !important; font-weight: 600 !important; }
+html body .kh-bar.kh-bar .kh-menu.kh-menu > a.kh-hot[aria-current="page"],
+html body .kh-bar.kh-bar .kh-menu.kh-menu > a.kh-hot.active,
+html body .kh-bar.kh-bar .kh-menu.kh-menu > a.kh-hot.current { color: #fff !important; }
+html body .kh-hot .kh-dot {
+  width: 8px; height: 8px; flex-shrink: 0;
+  border-radius: 50%;
+  background: #e53935;
+  animation: khPulse 2s infinite;
+}
+@keyframes khPulse {
+  0% { box-shadow: 0 0 0 0 rgba(229, 57, 53, .45); }
+  70% { box-shadow: 0 0 0 7px rgba(229, 57, 53, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(229, 57, 53, 0); }
+}
+@media (prefers-reduced-motion: reduce) { .kh-hot .kh-dot { animation: none; } }
+
+/* Kotak cari */
+html body .kh-bar .ks-trigger {
+  border-radius: 999px !important;
+  min-height: 40px;
+}
+html body .kh-bar .ks-trigger-icon,
+html body .kh-bar .menu-toggle,
+html body .kh-bar .menu-button,
+html body .kh-bar .menu-btn,
+html body .kh-bar .nav-cta,
+html body .kh-bar .search-nav,
+html body .kh-bar .search-link,
+html body .kh-bar .saung-link {
+  border-radius: 999px !important;
+}
+
+/* Layar kecil: kapsul sedikit lebih rapat ke tepi */
+@media (max-width: 760px) {
+  html body .kh-bar::before { inset: 6px -8px; }
+}
+@media print {
+  html body .kh-bar::before { display: none; }
+}
