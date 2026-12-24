@@ -307,3 +307,194 @@ html body header.kh-hidden .kh-bar.kh-bar { transform: translateY(calc(-100% - 9
   html body .kh-bar.kh-bar .ks-trigger,
   .kh-theme { transition: none !important; }
 }
+
+/* ==================================================================
+ * Konsep E — Dock gelap
+ * Satu kapsul gelap selebar isinya, di tengah atas. Logo berupa ikon
+ * rumah, setiap menu berikon (ikon dipasang oleh kabayan-serba-serbi.js),
+ * halaman aktif berupa pil putih, cari dan tema berupa tombol bulat.
+ * Bagian ini menimpa tampilan Konsep A di atas; mekanisme posisi,
+ * mengecil saat digulir, dan bersembunyi tetap sama.
+ * ================================================================== */
+:root {
+  --kd-dock: #141a2e;
+  --kd-line: rgba(255, 255, 255, .06);
+  --kd-text: #c7cee0;
+  --kd-soft: rgba(255, 255, 255, .08);
+  --kd-soft-hover: rgba(255, 255, 255, .14);
+  --kd-sep: rgba(255, 255, 255, .14);
+  --kd-shadow: 0 18px 40px rgba(14, 22, 48, .28), 0 2px 6px rgba(14, 22, 48, .12);
+}
+:root[data-theme="dark"] {
+  --kd-dock: #1c2438;
+  --kd-line: rgba(255, 255, 255, .10);
+  --kd-shadow: 0 18px 44px rgba(0, 0, 0, .55);
+}
+
+html body header.kh-header { --kh-pill-h: 60px; --kh-pill-top: 20px; }
+
+/* Kapsul selebar isinya, di tengah */
+html body header.kh-header .kh-bar.kh-bar.kh-bar {
+  width: -moz-fit-content !important;
+  width: fit-content !important;
+  max-width: calc(100vw - 24px) !important;
+  padding-left: 6px !important;
+  padding-right: 6px !important;
+  gap: 4px !important;
+  justify-content: center !important;
+}
+html body header.kh-header .kh-bar.kh-bar.kh-bar::before {
+  background: var(--kd-dock);
+  border: 1px solid var(--kd-line);
+  box-shadow: var(--kd-shadow), inset 0 1px 0 rgba(255, 255, 255, .06);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+html body header.kh-header.kh-scrolled .kh-bar.kh-bar.kh-bar::before { box-shadow: var(--kd-shadow), inset 0 1px 0 rgba(255, 255, 255, .06); }
+
+/* Logo: ikon rumah dalam lingkaran */
+html body header.kh-header .kh-bar.kh-bar .kh-brand.kh-brand { display: inline-flex !important; align-items: center; justify-content: center; margin: 0 !important; padding: 0 !important; }
+html body header.kh-header .kh-bar.kh-bar .kh-brand.kh-brand > :not(.kh-mark) { display: none !important; }
+html body header.kh-header .kh-brand .kh-mark {
+  width: 48px; height: 48px;
+  flex-shrink: 0;
+  display: grid !important; place-items: center !important;
+  margin: 0 !important; padding: 0 !important;
+  line-height: 0 !important;
+  border-radius: 50%;
+  background: var(--kd-soft);
+  transition: background .18s ease, width .3s ease, height .3s ease;
+}
+html body .kh-brand:hover .kh-mark { background: var(--kd-soft-hover); }
+html body header.kh-header .kh-brand .kh-mark svg { display: block !important; width: 26px !important; height: 22px !important; margin: 0 !important; position: static !important; transform: none !important; }
+html body .kh-brand:focus-visible { outline: 2px solid #8fb4ff; outline-offset: 2px; border-radius: 50%; }
+
+/* Menu */
+html body header.kh-header .kh-bar.kh-bar .kh-menu.kh-menu {
+  flex: 0 0 auto !important;
+  gap: 2px !important;
+  margin: 0 6px !important;
+  padding: 0 8px !important;
+  background:
+    linear-gradient(var(--kd-sep), var(--kd-sep)) left center / 1px 24px no-repeat,
+    linear-gradient(var(--kd-sep), var(--kd-sep)) right center / 1px 24px no-repeat;
+}
+html body header.kh-header .kh-bar.kh-bar .kh-menu.kh-menu > a {
+  height: 48px !important;
+  padding: 0 16px !important;
+  gap: 8px !important;
+  color: var(--kd-text) !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  background: transparent !important;
+}
+html body header.kh-header .kh-bar.kh-bar .kh-menu.kh-menu > a:hover { background: var(--kd-soft) !important; color: #fff !important; }
+html body header.kh-header .kh-bar.kh-bar .kh-menu.kh-menu > a:focus-visible { outline: 2px solid #8fb4ff; outline-offset: 2px; }
+html body .kh-ico { flex-shrink: 0; display: block; }
+
+html body header.kh-header .kh-bar.kh-bar .kh-menu.kh-menu > a[aria-current="page"],
+html body header.kh-header .kh-bar.kh-bar .kh-menu.kh-menu > a.active,
+html body header.kh-header .kh-bar.kh-bar .kh-menu.kh-menu > a.current,
+html body header.kh-header .kh-bar.kh-bar .kh-menu.kh-menu > a.is-active,
+html body header.kh-header .kh-bar.kh-bar .kh-menu.kh-menu > a[data-serba-serbi][aria-expanded="true"],
+html[data-theme="dark"] body header.kh-header .kh-bar.kh-bar .kh-menu.kh-menu > a[aria-current="page"],
+html[data-theme="dark"] body header.kh-header .kh-bar.kh-bar .kh-menu.kh-menu > a.active,
+html[data-theme="dark"] body header.kh-header .kh-bar.kh-bar .kh-menu.kh-menu > a.current,
+html[data-theme="dark"] body header.kh-header .kh-bar.kh-bar .kh-menu.kh-menu > a.is-active,
+html[data-theme="dark"] body header.kh-header .kh-bar.kh-bar .kh-menu.kh-menu > a[data-serba-serbi][aria-expanded="true"] {
+  background: #fff !important;
+  color: #141a2e !important;
+  font-weight: 600 !important;
+  padding: 0 18px !important;
+}
+html body header.kh-header .kh-bar.kh-bar .kh-menu.kh-menu > a.kh-hot { color: var(--kd-text) !important; font-weight: 500 !important; }
+html body header.kh-header .kh-bar.kh-bar .kh-menu.kh-menu > a.kh-hot:hover { color: #fff !important; }
+html body header.kh-header .kh-bar.kh-bar .kh-menu.kh-menu > a.kh-hot[aria-current="page"],
+html body header.kh-header .kh-bar.kh-bar .kh-menu.kh-menu > a.kh-hot.active,
+html body header.kh-header .kh-bar.kh-bar .kh-menu.kh-menu > a.kh-hot.current { color: #141a2e !important; font-weight: 600 !important; }
+html body header.kh-header .kh-hot .kh-dot { background: #ff6b5e; }
+
+/* Cari dan tema: tombol bulat */
+html body header.kh-header .kh-bar.kh-bar .ks-trigger,
+html body header.kh-header .kh-bar.kh-bar .ks-trigger-icon,
+html body header.kh-header .kh-theme,
+html[data-theme="dark"] body header.kh-header .kh-bar.kh-bar .ks-trigger,
+html[data-theme="dark"] body header.kh-header .kh-theme {
+  width: 48px !important;
+  height: 48px !important;
+  padding: 0 !important;
+  justify-content: center !important;
+  border: 0 !important;
+  border-radius: 50% !important;
+  background: var(--kd-soft) !important;
+  color: #fff !important;
+}
+html body header.kh-header .kh-bar.kh-bar .ks-trigger:hover,
+html body header.kh-header .kh-bar.kh-bar .ks-trigger-icon:hover,
+html body header.kh-header .kh-theme:hover { background: var(--kd-soft-hover) !important; }
+html body header.kh-header .kh-bar.kh-bar .ks-trigger .ks-trigger-text,
+html body header.kh-header .kh-bar.kh-bar .ks-trigger kbd { display: none !important; }
+
+/* Tombol lain di kapsul (menu HP, tautan aksi khusus halaman) */
+html body header.kh-header .kh-bar.kh-bar .nav-actions,
+html body header.kh-header .kh-bar.kh-bar .header-actions { display: flex; align-items: center; gap: 4px; margin: 0 !important; color: #fff; }
+html body header.kh-header .kh-bar.kh-bar .menu-toggle,
+html body header.kh-header .kh-bar.kh-bar .menu-button,
+html body header.kh-header .kh-bar.kh-bar .menu-btn {
+  min-width: 48px; height: 48px;
+  border: 0 !important;
+  background: var(--kd-soft) !important;
+  color: #fff !important;
+  box-shadow: none !important;
+}
+html body header.kh-header .kh-bar.kh-bar .menu-toggle *,
+html body header.kh-header .kh-bar.kh-bar .menu-button *,
+html body header.kh-header .kh-bar.kh-bar .menu-btn * { color: #fff !important; }
+html body header.kh-header .kh-bar.kh-bar .nav-cta,
+html body header.kh-header .kh-bar.kh-bar .nav-minimal-cta,
+html body header.kh-header .kh-bar.kh-bar .search-nav,
+html body header.kh-header .kh-bar.kh-bar .search-link,
+html body header.kh-header .kh-bar.kh-bar .saung-link {
+  border-color: transparent !important;
+  background: var(--kd-soft) !important;
+  color: #fff !important;
+  box-shadow: none !important;
+}
+
+/* Saat digulir: kapsul 52 px */
+@media (min-width: 961px) {
+  html body header.kh-header.kh-scrolled:not(.kh-compact) { --kh-pill-h: 52px; --kh-pill-top: 10px; }
+  html body header.kh-header.kh-scrolled:not(.kh-compact) .kh-brand .kh-mark { width: 42px; height: 42px; }
+  html body header.kh-scrolled:not(.kh-compact) .kh-bar.kh-bar .kh-menu.kh-menu > a { height: 42px !important; padding: 0 14px !important; font-size: 14px !important; }
+  html body header.kh-scrolled:not(.kh-compact) .kh-bar.kh-bar .ks-trigger,
+  html body header.kh-scrolled:not(.kh-compact) .kh-theme { width: 42px !important; height: 42px !important; }
+  html body header.kh-scrolled:not(.kh-compact) .kh-bar.kh-bar.kh-bar { width: fit-content !important; padding-left: 5px !important; padding-right: 5px !important; }
+}
+
+/* Varian ringkas (halaman dengan bilah tepat di bawah header) */
+html body header.kh-header.kh-compact .kh-brand .kh-mark { width: 40px; height: 40px; }
+html body header.kh-compact .kh-bar.kh-bar .kh-menu.kh-menu > a { height: 40px !important; }
+html body header.kh-compact .kh-bar.kh-bar .ks-trigger,
+html body header.kh-compact .kh-theme { width: 40px !important; height: 40px !important; }
+
+/* Layar lebih sempit: ikon menu disembunyikan, lalu jarak dirapatkan */
+@media (max-width: 1180px) {
+  html body .kh-menu .kh-ico { display: none; }
+  html body header.kh-header .kh-bar.kh-bar .kh-menu.kh-menu > a { padding: 0 14px !important; }
+}
+@media (max-width: 1040px) {
+  html body header.kh-header .kh-bar.kh-bar .kh-menu.kh-menu > a { padding: 0 11px !important; }
+}
+@media (max-width: 960px) {
+  html body header.kh-header { --kh-pill-h: 56px; --kh-pill-top: 12px; }
+  html body header.kh-header .kh-bar.kh-bar.kh-bar { gap: 6px !important; }
+  html body header.kh-header .kh-brand .kh-mark { width: 44px; height: 44px; }
+  html body header.kh-header .kh-bar.kh-bar .ks-trigger-icon,
+  html body header.kh-header .kh-bar.kh-bar .menu-toggle,
+  html body header.kh-header .kh-bar.kh-bar .menu-button,
+  html body header.kh-header .kh-bar.kh-bar .menu-btn { width: 44px !important; min-width: 44px; height: 44px !important; }
+}
+@media print {
+  html body header.kh-header .kh-bar.kh-bar.kh-bar::before { display: none; }
+  html body .kh-mark { background: none; }
+}
