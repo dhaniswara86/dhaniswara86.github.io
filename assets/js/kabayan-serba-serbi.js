@@ -406,41 +406,7 @@
     update();
   }
 
-  /* ---------- Dock gelap (Konsep E): ikon logo dan ikon menu ---------- */
-  var DOCK_ICONS = {
-    buku: '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"></path><path d="M4 19V5"></path>',
-    formulir: '<path d="M14 3H6v18h12V7z"></path><path d="M14 3v4h4M9 13h6M9 17h6"></path>',
-    aplikasi: '<rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect>',
-    artikel: '<path d="M4 4h16v16H4z"></path><path d="M8 8h8M8 12h8M8 16h5"></path>',
-    serba: '<circle cx="12" cy="12" r="1.5"></circle><circle cx="5" cy="12" r="1.5"></circle><circle cx="19" cy="12" r="1.5"></circle>'
-  };
-  function decorateDock() {
-    var brand = document.querySelector("header.kh-header .kh-brand");
-    if (brand && !brand.querySelector(".kh-mark")) {
-      if (!brand.getAttribute("aria-label")) brand.setAttribute("aria-label", "Kabayan — Beranda");
-      var mark = document.createElement("span");
-      mark.className = "kh-mark";
-      mark.setAttribute("aria-hidden", "true");
-      mark.innerHTML = '<svg width="26" height="22" viewBox="0 0 200 160" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="16" focusable="false"><path d="M12 74 L56 58 L100 16 L144 58 L188 74" stroke="#ffffff"></path><path d="M56 78 V144 H144 V78" stroke="#ffffff"></path><path d="M90 144 V112 H110 V144" stroke="#E09F3E"></path></svg>';
-      brand.insertBefore(mark, brand.firstChild);
-    }
-    Array.prototype.forEach.call(document.querySelectorAll("header.kh-header .kh-menu > a"), function (a) {
-      if (a.querySelector(".kh-ico") || a.classList.contains("kh-hot")) return;
-      var href = (a.getAttribute("href") || "").toLowerCase();
-      var key = a.hasAttribute("data-serba-serbi") ? "serba"
-        : /buku/.test(href) ? "buku"
-        : /formulir/.test(href) ? "formulir"
-        : /aplikasi/.test(href) ? "aplikasi"
-        : /artikel/.test(href) ? "artikel" : null;
-      if (!key) return;
-      var span = document.createElement("span");
-      span.innerHTML = '<svg class="kh-ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + DOCK_ICONS[key] + "</svg>";
-      a.insertBefore(span.firstChild, a.firstChild);
-    });
-  }
-
   function init() {
-    decorateDock();
     smartHeader();
     buildThemeToggle();
     var links = document.querySelectorAll("a[data-serba-serbi]");
