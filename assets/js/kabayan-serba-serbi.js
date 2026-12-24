@@ -231,9 +231,9 @@
     document.body.appendChild(panel);
 
     var caret = document.createElement("span");
-    caret.className = "kss-caret";
+    caret.className = "kss-chev";
     caret.setAttribute("aria-hidden", "true");
-    caret.textContent = "\u25BE";
+    caret.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:block"><path d="M6 9l6 6 6-6"></path></svg>';
     link.appendChild(caret);
     link.setAttribute("aria-haspopup", "true");
     link.setAttribute("aria-expanded", "false");
@@ -245,9 +245,19 @@
     function place() {
       var r = link.getBoundingClientRect();
       var width = panel.offsetWidth || 740;
-      var left = Math.min(Math.max(12, r.right - width + 40), window.innerWidth - width - 12);
+      // Rata kanan dengan kapsul header (seperti mockup), bila ada.
+      var bar = link.closest(".kh-bar");
+      var anchorRight = bar ? bar.getBoundingClientRect().right : r.right + 40;
+      var left = Math.min(Math.max(12, anchorRight - width), window.innerWidth - width - 12);
+      var top = r.bottom + 18;
+      if (bar) {
+        var br = bar.getBoundingClientRect();
+        var compact = bar.closest(".kh-compact");
+        var h = compact ? br.height - 10 : (parseFloat(getComputedStyle(bar).getPropertyValue("--kh-pill-h")) || 68);
+        top = br.top + br.height / 2 + h / 2 + 14;
+      }
       panel.style.left = left + "px";
-      panel.style.top = (r.bottom + 18) + "px";
+      panel.style.top = top + "px";
     }
 
     function show() {
@@ -320,7 +330,75 @@
     window.addEventListener("resize", function () { if (open) place(); });
   }
 
+  /* ---------- Tombol tema bulat di header ---------- */
+  var THEME_KEY = "kabayan-theme";
+
+  function applyTheme(next) {
+    var root = document.documentElement;
+    try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+    root.dataset.theme = next;
+    root.dataset.themeChoice = next;
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.content = next === "dark" ? "#10151e" : "#ffffff";
+    Array.prototype.forEach.call(document.querySelectorAll("[data-theme-option]"), function (b) {
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-theme-option") === next));
+    });
+  }
+
+  function buildThemeToggle() {
+    var bar = document.querySelector(".kh-bar");
+    if (!bar || bar.querySelector(".kh-theme")) return;
+    // Hanya di halaman yang mendukung mode gelap, dan bila halaman belum
+    // punya tombol tema sendiri.
+    if (!document.documentElement.hasAttribute("data-theme")) return;
+    if (document.querySelector('#themeToggle, .k5-theme-toggle, script[src*="kabayan-theme-v5"]')) return;
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "kh-theme";
+    btn.innerHTML =
+      '<svg class="kh-moon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>' +
+      '<svg class="kh-sun" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>';
+    function label() {
+      var dark = document.documentElement.dataset.theme === "dark";
+      btn.setAttribute("aria-label", dark ? "Ganti ke mode terang" : "Ganti ke mode gelap");
+      btn.title = dark ? "Mode terang" : "Mode gelap";
+    }
+    btn.addEventListener("click", function () {
+      applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+      label();
+    });
+    new MutationObserver(label).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    label();
+    bar.appendChild(btn);
+  }
+
+  /* ---------- Label "Baru" di Hot News ---------- */
+  var NEW_DAYS = 14;
+
+  function markHotNews() {
+    var hot = document.querySelectorAll(".kh-hot");
+    if (!hot.length || !window.fetch) return;
+    fetch("/hotnews-latest.json", { cache: "no-cache" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (data) {
+        if (!data || !data.date) return;
+        var age = (Date.now() - new Date(data.date + "T00:00:00+07:00").getTime()) / 86400000;
+        if (!(age >= 0 && age <= NEW_DAYS)) return;
+        Array.prototype.forEach.call(hot, function (a) {
+          if (a.querySelector(".kh-new")) return;
+          var b = document.createElement("span");
+          b.className = "kh-new";
+          b.textContent = "Baru";
+          a.appendChild(b);
+          if (data.title) a.title = "Terbaru: " + data.title;
+        });
+      })
+      .catch(function () {});
+  }
+
   function init() {
+    buildThemeToggle();
+    markHotNews();
     var links = document.querySelectorAll("a[data-serba-serbi]");
     if (!links.length) return;
     injectStyle();
