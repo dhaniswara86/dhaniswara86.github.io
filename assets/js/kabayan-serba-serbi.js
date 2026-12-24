@@ -18,58 +18,93 @@
     {
       label: "Kalkulator Instansi Pemerintah",
       href: "/pajak-instansi-satu-pintu.html",
-      note: "PPh, PPN, dan kondisi khusus belanja instansi."
+      note: "PPh, PPN, dan kondisi khusus belanja instansi.",
+      color: "#0a66ff", tint: "#e6efff",
+      icon: '<rect x="5" y="3" width="14" height="18" rx="2"></rect><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"></path>'
     },
     {
       label: "Converter XML Otomatis",
       href: "/converter-xml-coretax.html",
-      note: "Ubah data Excel menjadi XML Coretax."
+      note: "Ubah data Excel menjadi XML Coretax.",
+      color: "#188038", tint: "#e8f6ef",
+      icon: '<path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"></path>'
     },
     {
       label: "Cek Lembaga Zakat/Sumbangan Keagamaan",
       href: "/badan-lembaga-per4pj2026.html",
-      note: "Daftar badan atau lembaga sesuai PER-4/PJ/2026."
+      note: "Daftar badan atau lembaga sesuai PER-4/PJ/2026.",
+      color: "#b26a00", tint: "#fdf3e2",
+      icon: '<path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"></path><path d="M9 12l2 2 4-4"></path>'
     },
     {
       label: "Cek NPPN",
       href: "/cek-norma-nppn.html",
-      note: "Persentase norma penghitungan per KLU."
+      note: "Persentase norma penghitungan per KLU.",
+      color: "#6a3fb5", tint: "#f1ebfb",
+      icon: '<path d="M19 5L5 19"></path><circle cx="7" cy="7" r="2.5"></circle><circle cx="17" cy="17" r="2.5"></circle>'
     },
     {
       label: "Panduan Visual/Tutorial",
       href: "/panduan-visual.html",
-      note: "Tata cara bergambar langkah demi langkah."
+      note: "Tata cara bergambar langkah demi langkah.",
+      color: "#c2185b", tint: "#fde8ee",
+      icon: '<rect x="3" y="4" width="18" height="13" rx="2"></rect><path d="M10 8.5v5l4-2.5z"></path><path d="M8 21h8"></path>'
     }
   ];
 
   var INDEX_URL = "/kalkulator.html";
 
+  // Kartu sorotan di sisi kanan dropdown desktop. Ubah di sini bila ada
+  // panduan atau alat baru yang ingin ditonjolkan.
+  var FEATURED = {
+    kicker: "Panduan terbaru",
+    title: "Unduh Massal PDF Faktur",
+    text: "14 langkah bergambar, dari login sampai file ZIP terunduh.",
+    href: "/hotnews/2026/12/coretax-fitur-massal-efaktur-ebupot/#panduan-visual-unduh-massal-faktur",
+    image: "/assets/unduh-massal-faktur/slide-06.webp"
+  };
+
+  function iconSvg(item, size) {
+    return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + item.icon + '</svg>';
+  }
+
   var CSS = [
     ".kss-caret{display:inline-block;margin-left:.28em;font-size:.72em;line-height:1;transition:transform .18s ease;vertical-align:.08em}",
     "[data-serba-serbi][aria-expanded='true'] .kss-caret{transform:rotate(180deg)}",
-    ".kss-panel{position:fixed;z-index:2147483000;min-width:300px;max-width:360px;padding:8px;border-radius:16px;",
-    "background:#fff;color:#1d1d1f;border:1px solid rgba(0,0,0,.08);box-shadow:0 18px 48px rgba(15,23,42,.16),0 2px 6px rgba(15,23,42,.06);",
-    "opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .16s ease,transform .16s ease,visibility 0s linear .16s;",
-    "font-family:inherit;text-align:left}",
-    ".kss-panel.kss-open{opacity:1;visibility:visible;transform:none;transition:opacity .16s ease,transform .16s ease}",
-    ".kss-panel a.kss-link{display:block;padding:10px 12px;border-radius:10px;color:inherit;text-decoration:none;line-height:1.3}",
-    ".kss-panel a.kss-link:hover,.kss-panel a.kss-link:focus-visible{background:rgba(0,113,227,.08);outline:none}",
-    ".kss-panel a.kss-link[aria-current='page']{background:rgba(0,113,227,.1)}",
-    ".kss-panel .kss-label{display:block;font-size:14px;font-weight:600;letter-spacing:-.01em}",
-    ".kss-panel .kss-note{display:block;margin-top:2px;font-size:12px;font-weight:400;color:#6e6e73}",
-    ".kss-panel .kss-all{display:block;margin-top:4px;padding:10px 12px 6px;border-top:1px solid rgba(0,0,0,.08);",
-    "font-size:13px;font-weight:600;color:#0066cc;text-decoration:none}",
-    ".kss-panel .kss-all:hover{text-decoration:underline}",
-    "html[data-theme='dark'] .kss-panel{background:#1c1c1e;color:#f5f5f7;border-color:rgba(255,255,255,.1);box-shadow:0 18px 48px rgba(0,0,0,.5)}",
-    "html[data-theme='dark'] .kss-panel .kss-note{color:#a1a1a6}",
-    "html[data-theme='dark'] .kss-panel a.kss-link:hover,html[data-theme='dark'] .kss-panel a.kss-link:focus-visible{background:rgba(41,151,255,.16)}",
-    "html[data-theme='dark'] .kss-panel .kss-all{color:#2997ff;border-top-color:rgba(255,255,255,.1)}",
+    ".kss-panel{position:fixed;z-index:2147483000;width:min(740px,calc(100vw - 24px));box-sizing:border-box;padding:12px;display:flex;gap:12px;border-radius:26px;",
+    "background:#fff;color:#141a2e;border:1px solid rgba(43,58,103,.1);box-shadow:0 30px 70px rgba(20,32,64,.16),0 4px 12px rgba(20,32,64,.06);",
+    "opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .18s ease,transform .18s ease,visibility 0s linear .18s;font-family:inherit;text-align:left}",
+    ".kss-panel.kss-open{opacity:1;visibility:visible;transform:none;transition:opacity .18s ease,transform .18s ease}",
+    ".kss-list{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}",
+    ".kss-head{padding:8px 12px 6px;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#6b7488}",
+    ".kss-panel a.kss-link{display:flex;align-items:center;gap:14px;padding:10px 12px;border-radius:16px;color:inherit;text-decoration:none;line-height:1.3}",
+    ".kss-panel a.kss-link:hover,.kss-panel a.kss-link:focus-visible{background:#f3f6fc;outline:none}",
+    ".kss-panel a.kss-link[aria-current='page']{background:#eaf0fb}",
+    ".kss-ico{flex-shrink:0;width:42px;height:42px;border-radius:12px;display:grid;place-items:center}",
+    ".kss-panel .kss-label{display:block;font-size:15px;font-weight:650;letter-spacing:-.01em}",
+    ".kss-panel .kss-note{display:block;margin-top:2px;font-size:13px;font-weight:400;color:#6b7488}",
+    ".kss-feat{width:232px;flex-shrink:0;box-sizing:border-box;padding:18px;display:flex;flex-direction:column;gap:10px;border-radius:18px;background:#2B3A67;color:#fff;text-decoration:none}",
+    ".kss-feat:hover .kss-feat-cta{text-decoration:underline}",
+    ".kss-feat-kicker{align-self:flex-start;padding:4px 10px;border-radius:999px;background:rgba(224,159,62,.22);color:#f6c27a;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}",
+    ".kss-feat img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;background:#fff}",
+    ".kss-feat-title{font-size:16.5px;font-weight:700;line-height:1.3}",
+    ".kss-feat-text{font-size:13px;line-height:1.5;color:#c5cde3}",
+    ".kss-all{margin-top:auto;font-size:14px;font-weight:700;color:#f6c27a!important;text-decoration:none}",
+    ".kss-all:hover{text-decoration:underline}",
+    "@media (max-width:820px){.kss-feat{display:none}}",
+    "html[data-theme='dark'] .kss-panel{background:#161c2a;color:#f2f4f8;border-color:rgba(255,255,255,.09);box-shadow:0 30px 70px rgba(0,0,0,.55)}",
+    "html[data-theme='dark'] .kss-panel .kss-note,html[data-theme='dark'] .kss-head{color:#9aa3b8}",
+    "html[data-theme='dark'] .kss-panel a.kss-link:hover,html[data-theme='dark'] .kss-panel a.kss-link:focus-visible,html[data-theme='dark'] .kss-panel a.kss-link[aria-current='page']{background:rgba(255,255,255,.06)}",
+    "html[data-theme='dark'] .kss-ico{filter:saturate(1.1) brightness(1.05)}",
+    "html[data-theme='dark'] .kss-feat{background:#22305a}",
     /* Mobile: submenu selalu terlihat, menjorok di bawah Serba-Serbi */
     "nav .kss-sub{display:flex;flex-direction:column;gap:0;margin:-2px 0 6px 0;padding:0 0 0 14px;border-left:2px solid rgba(0,113,227,.35)}",
     "nav .kss-sub > a.kss-sub-link{display:block!important;padding:8px 10px!important;font-size:14px!important;font-weight:500!important;",
     "line-height:1.35!important;letter-spacing:0!important;min-height:0!important;border:0!important;background:none!important;opacity:.86;text-decoration:none}",
     "nav .kss-sub > a.kss-sub-link:hover,nav .kss-sub > a.kss-sub-link[aria-current='page']{opacity:1}",
-    "nav .kss-sub > a.kss-sub-link[aria-current='page']{font-weight:700!important}"
+    "nav .kss-sub > a.kss-sub-link[aria-current='page']{font-weight:700!important}",
+    "nav .kss-sub > a.kss-sub-link{display:flex!important;align-items:center;gap:11px}",
+    "nav .kss-sub .kss-ico{width:32px;height:32px;border-radius:9px}"
   ].join("");
 
   function injectStyle() {
@@ -107,7 +142,15 @@
       var a = document.createElement("a");
       a.className = "kss-sub-link";
       a.href = item.href;
-      a.textContent = item.label;
+      var ico = document.createElement("span");
+      ico.className = "kss-ico";
+      ico.style.background = item.tint;
+      ico.style.color = item.color;
+      ico.innerHTML = iconSvg(item, 17);
+      var txt = document.createElement("span");
+      txt.textContent = item.label;
+      a.appendChild(ico);
+      a.appendChild(txt);
       if (samePage(item.href)) a.setAttribute("aria-current", "page");
       wrap.appendChild(a);
     });
@@ -127,28 +170,64 @@
     panel.setAttribute("role", "menu");
     panel.setAttribute("aria-label", "Serba-Serbi");
 
+    var listBox = document.createElement("div");
+    listBox.className = "kss-list";
+    var head = document.createElement("div");
+    head.className = "kss-head";
+    head.textContent = "Serba-Serbi";
+    listBox.appendChild(head);
+    panel.appendChild(listBox);
+
     SUBMENU.forEach(function (item) {
       var a = document.createElement("a");
       a.className = "kss-link";
       a.href = item.href;
       a.setAttribute("role", "menuitem");
       if (samePage(item.href)) a.setAttribute("aria-current", "page");
+      var ico = document.createElement("span");
+      ico.className = "kss-ico";
+      ico.style.background = item.tint;
+      ico.style.color = item.color;
+      ico.innerHTML = iconSvg(item, 21);
+      var body = document.createElement("span");
       var label = document.createElement("span");
       label.className = "kss-label";
       label.textContent = item.label;
       var note = document.createElement("span");
       note.className = "kss-note";
       note.textContent = item.note;
-      a.appendChild(label);
-      a.appendChild(note);
-      panel.appendChild(a);
+      body.appendChild(label);
+      body.appendChild(note);
+      a.appendChild(ico);
+      a.appendChild(body);
+      listBox.appendChild(a);
     });
 
+    var feat = document.createElement("div");
+    feat.className = "kss-feat";
+    var fk = document.createElement("span");
+    fk.className = "kss-feat-kicker";
+    fk.textContent = FEATURED.kicker;
+    var fl = document.createElement("a");
+    fl.href = FEATURED.href;
+    fl.setAttribute("role", "menuitem");
+    fl.style.cssText = "display:flex;flex-direction:column;gap:10px;color:inherit;text-decoration:none";
+    var fi = document.createElement("img");
+    fi.src = FEATURED.image; fi.alt = ""; fi.loading = "lazy"; fi.width = 400; fi.height = 225;
+    var ft = document.createElement("span");
+    ft.className = "kss-feat-title";
+    ft.textContent = FEATURED.title;
+    var fx = document.createElement("span");
+    fx.className = "kss-feat-text";
+    fx.textContent = FEATURED.text;
+    fl.appendChild(fi); fl.appendChild(ft); fl.appendChild(fx);
     var all = document.createElement("a");
     all.className = "kss-all";
     all.href = INDEX_URL;
-    all.textContent = "Lihat semua Serba-Serbi \u203A";
-    panel.appendChild(all);
+    all.setAttribute("role", "menuitem");
+    all.textContent = "Lihat semua Serba-Serbi \u2192";
+    feat.appendChild(fk); feat.appendChild(fl); feat.appendChild(all);
+    panel.appendChild(feat);
     document.body.appendChild(panel);
 
     var caret = document.createElement("span");
@@ -165,10 +244,10 @@
 
     function place() {
       var r = link.getBoundingClientRect();
-      var width = panel.offsetWidth || 320;
-      var left = Math.min(Math.max(8, r.left + r.width / 2 - width / 2), window.innerWidth - width - 8);
+      var width = panel.offsetWidth || 740;
+      var left = Math.min(Math.max(12, r.right - width + 40), window.innerWidth - width - 12);
       panel.style.left = left + "px";
-      panel.style.top = (r.bottom + 10) + "px";
+      panel.style.top = (r.bottom + 18) + "px";
     }
 
     function show() {
