@@ -43,7 +43,16 @@
     } else {
       return;
     }
-    if (window.scrollY > top) window.scrollTo({ top: Math.max(0, top) });
+    // "instant": html{scroll-behavior:smooth} membuat gulir beranimasi, dan
+    // animasi itu bisa terputus ketika halaman menyusut saat hasil disaring.
+    function jump() {
+      var t = anchor ? anchor.getBoundingClientRect().top + window.scrollY - stickyTop(bar) : top;
+      if (window.scrollY > t + 1) window.scrollTo({ top: Math.max(0, t), behavior: "instant" });
+    }
+    if (window.scrollY > top) {
+      jump();
+      window.requestAnimationFrame(jump);
+    }
   }
 
   window.KabayanListSearch = { keepInView: keepInView };
