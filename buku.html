@@ -436,6 +436,14 @@ footer{background:#f5f5f7;color:#6e6e73}
 }
 /* PSA 2026: supplemental catalog filter; original book scripts remain intact. */
 body.psa-filter-active #bookGrid .book-card:not([data-psa-book="true"]){display:none!important}
+
+/* Panel pencarian buku yang menempel (lihat kabayan-list-search.css) */
+.search-panel.kls-bar{padding:14px 16px 14px 18px}
+.search-panel.kls-bar .search-box>span{line-height:0}
+.search-panel.kls-bar .search-label{transition:opacity .2s ease}
+.search-panel.kls-bar.is-stuck .search-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.search-panel.kls-bar.is-stuck{padding:10px 12px}
+.search-panel.kls-bar.is-stuck .search-input{min-height:46px}
 </style>
 
 <style id="kabayan-light-dark">
@@ -559,6 +567,7 @@ body.psa-filter-active #bookGrid .book-card:not([data-psa-book="true"]){display:
   <link rel="stylesheet" href="/assets/css/kabayan-search.css?v=20261215-1">
   <script src="/assets/js/kabayan-search.js?v=20261216-2" defer></script>
 <link rel="stylesheet" href="/assets/css/kabayan-header-a.css?v=20261224-5">
+<link rel="stylesheet" href="/assets/css/kabayan-list-search.css?v=20261224-1">
 </head>
 <body id="top">
 <input class="mobile-nav-checkbox" id="mobileNavToggle" type="checkbox" aria-label="Buka atau tutup menu navigasi"/>
@@ -667,12 +676,12 @@ body.psa-filter-active #bookGrid .book-card:not([data-psa-book="true"]){display:
         </div>
       </div>
 
-      <div class="search-panel reveal">
+      <div class="search-panel kls-bar reveal" id="bookSearchPanel" data-kls-sticky>
         <label class="search-label" for="bookSearch">Cari di perpustakaan Kabayan</label>
         <div class="catalog-toolbar">
           <label class="search-box">
-            <span aria-hidden="true">⌕</span>
-            <input id="bookSearch" class="search-input" type="search" aria-label="Cari buku" placeholder="Cari judul, topik, atau kata kunci..."/>
+            <span aria-hidden="true"><svg class="kls-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg></span>
+            <input id="bookSearch" class="search-input" type="search" aria-label="Cari buku" placeholder="Cari di perpustakaan buku: judul, topik, atau kata kunci..."/>
           </label>
           <p class="result-count" id="resultCount">Memuat koleksi…</p>
         </div>
@@ -726,7 +735,7 @@ body.psa-filter-active #bookGrid .book-card:not([data-psa-book="true"]){display:
 </footer>
 
 <!-- Katalog tetap menggunakan data dan logic original. -->
-<script src="assets/js/buku.js"></script>
+<script src="assets/js/buku.js?v=20261224-1"></script>
   <script src="assets/js/psa-2026.js"></script>
 <script>
 (() => {
@@ -788,5 +797,6 @@ body.psa-filter-active #bookGrid .book-card:not([data-psa-book="true"]){display:
 <!-- GoatCounter: pencatatan kunjungan halaman -->
 <script async data-goatcounter="https://dhaniswara86.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
 <script src="/assets/js/kabayan-serba-serbi.js?v=20261224-3" defer></script>
+<script src="/assets/js/kabayan-list-search.js?v=20261224-2" defer></script>
 </body>
 </html>

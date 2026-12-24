@@ -1,0 +1,96 @@
+/*
+ * Pencarian daftar yang menempel — Kabayan
+ * ------------------------------------------------------------------
+ * Dipakai di halaman Aplikasi, Artikel, Hot News, dan Buku.
+ *   .kls-bar      bilah daftar yang menempel tepat di bawah kapsul header
+ *   .kls-search   kotak saring ringkas (ikon, input, jumlah hasil)
+ * Kelas .is-stuck ditambahkan oleh kabayan-list-search.js saat bilah
+ * sedang menempel.
+ */
+
+/* overflow-x: hidden pada body mematikan position: sticky. clip memberi
+   hasil yang sama (halaman tidak bisa digeser ke samping) tanpa efek itu.
+   Browser lama yang belum mengenal clip tetap memakai aturan halaman. */
+html body { overflow-x: clip; overflow-y: visible; }
+
+.kls-bar {
+  position: sticky;
+  top: 74px;
+  z-index: 30;
+  box-sizing: border-box;
+  padding: 10px 10px 10px 12px;
+  border: 1px solid #e3e8ef;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, .9);
+  -webkit-backdrop-filter: saturate(170%) blur(16px);
+  backdrop-filter: saturate(170%) blur(16px);
+  box-shadow: 0 10px 30px rgba(21, 44, 76, .06);
+  transition: box-shadow .2s ease;
+}
+.kls-bar.is-stuck { box-shadow: 0 14px 34px rgba(21, 44, 76, .12); }
+:root[data-theme="dark"] .kls-bar {
+  border-color: #334155;
+  background: rgba(17, 24, 36, .88);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .3);
+}
+
+.kls-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 1 1 280px;
+  min-width: 0;
+  max-width: 560px;
+}
+.kls-search-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #8a929e;
+  line-height: 0;
+  pointer-events: none;
+}
+.kls-search input {
+  width: 100%;
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: 10px 92px 10px 42px;
+  border: 1px solid #d9e0e9;
+  border-radius: 999px;
+  background: #f6f8fb;
+  color: #15181e;
+  font: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
+}
+.kls-search input:focus {
+  border-color: #0a66ff;
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(10, 102, 255, .09);
+}
+.kls-search-count {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #6e6e73;
+  font-size: 12px;
+  font-weight: 650;
+  white-space: nowrap;
+  pointer-events: none;
+}
+:root[data-theme="dark"] .kls-search input { background: #1c2634; color: #f6f3ec; border-color: #47566c; }
+:root[data-theme="dark"] .kls-search-icon,
+:root[data-theme="dark"] .kls-search-count { color: #b4c6e1; }
+
+/* Ikon SVG pengganti karakter "⌕" */
+.kls-icon { display: block; }
+
+@media (max-width: 960px) {
+  .kls-bar { top: 68px; }
+}
+@media (max-width: 760px) {
+  .kls-search { flex-basis: 100%; max-width: none; }
+}

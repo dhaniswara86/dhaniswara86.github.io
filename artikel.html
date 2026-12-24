@@ -223,7 +223,7 @@ permalink: /artikel.html
     .hero-result-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 2px; padding: 10px 10px 6px; border-top: 1px solid #edf0f4; color: #68707c; font-size: 12px; line-height: 1.4; }
     .hero-result-foot button { flex: none; padding: 4px 0; border: 0; background: none; color: #0a66ff; font: inherit; font-weight: 650; cursor: pointer; }
     .hero-result-foot button:hover { text-decoration: underline; }
-    .catalog-bar { position: sticky; top: var(--nav-offset, 64px); z-index: 30; display: flex; align-items: center; gap: 14px; margin: 0 -24px 34px; padding: 12px 24px; background: rgba(245,247,250,.94); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom: 1px solid transparent; transition: border-color .2s, box-shadow .2s; }
+    .catalog-bar { position: sticky; top: 74px; z-index: 30; display: flex; align-items: center; gap: 14px; margin: 0 -24px 34px; padding: 12px 24px; background: rgba(245,247,250,.94); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom: 1px solid transparent; transition: border-color .2s, box-shadow .2s; }
     .catalog-bar.is-stuck { border-bottom-color: #e1e6ed; box-shadow: 0 10px 24px rgba(16,30,54,.06); }
     .catalog-bar .filter-row { flex: 1; min-width: 0; margin: 0; }
     .catalog-search { position: relative; flex: 0 0 300px; }
@@ -729,6 +729,7 @@ permalink: /artikel.html
       *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
       .hero-eyebrow, .hero-title, .hero-description, .hero-search, .hero-count, .hero-mascot-wrap, .reveal { opacity: 1 !important; transform: none !important; }
     }
+      @media (max-width: 960px) { .catalog-bar { top: 68px; } }
   </style>
 <style id="kabayan-light-dark">
 :root{color-scheme:light}
@@ -907,6 +908,7 @@ permalink: /artikel.html
   <link rel="stylesheet" href="/assets/css/kabayan-search.css?v=20261215-1">
   <script src="/assets/js/kabayan-search.js?v=20261216-2" defer></script>
 <link rel="stylesheet" href="/assets/css/kabayan-header-a.css?v=20261224-5">
+<link rel="stylesheet" href="/assets/css/kabayan-list-search.css?v=20261224-1">
 </head>
 
 <body id="top">
@@ -968,11 +970,11 @@ permalink: /artikel.html
           </p>
 
           <div class="hero-search">
-            <span class="search-icon" aria-hidden="true">⌕</span>
+            <span class="search-icon" aria-hidden="true"><svg class="kls-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg></span>
             <input
               id="articleSearchInput"
               type="search"
-              placeholder="Cari PPh, PPN, Coretax, SKB, pengembalian pajak..."
+              placeholder="Cari di {{ article_count }} artikel: PPh, PPN, Coretax, SKB..."
               autocomplete="off"
               aria-label="Cari artikel"
             >
@@ -1372,9 +1374,8 @@ permalink: /artikel.html
       });
       if (catalogBar) {
         const stuck = () => {
-          const nav = document.querySelector(".site-nav");
-          const navH = nav ? nav.getBoundingClientRect().height : 64;
-          catalogBar.classList.toggle("is-stuck", catalogBar.getBoundingClientRect().top <= navH + 1);
+          const top = parseFloat(getComputedStyle(catalogBar).top) || 74;
+          catalogBar.classList.toggle("is-stuck", catalogBar.getBoundingClientRect().top <= top + 1);
         };
         window.addEventListener("scroll", stuck, { passive: true });
         stuck();
@@ -1415,5 +1416,6 @@ permalink: /artikel.html
   </script>
   <script async data-goatcounter="https://dhaniswara86.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
 <script src="/assets/js/kabayan-serba-serbi.js?v=20261224-3" defer></script>
+<script src="/assets/js/kabayan-list-search.js?v=20261224-2" defer></script>
 </body>
 </html>
