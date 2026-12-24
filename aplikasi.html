@@ -133,6 +133,14 @@ footer{background:#f5f5f7;color:#6e6e73}.disclaimer{width:min(var(--max),calc(10
 .converter-entry .file-format-badge{font-size:10px;font-weight:800;color:#248a3d;margin-left:8px}
 .converter-entry .file-format-badge.zip,.converter-entry .file-format-badge.rar{color:#b85d00}
 .converter-entry .file-format-badge.file{color:var(--muted)}
+
+/* Toolbar hasil menempel (lihat kabayan-list-search.css) */
+.download-toolbar.kls-bar{margin:0 0 16px;align-items:center}
+.download-toolbar.kls-bar>div:first-child{flex:0 1 auto;min-width:0}
+.download-toolbar.kls-bar h3{font-size:clamp(18px,1.7vw,24px)}
+.download-sidebar{top:74px}
+@media(max-width:960px){.download-sidebar{top:68px}}
+@media(max-width:760px){.download-toolbar.kls-bar.is-stuck>div:first-child,.download-toolbar.kls-bar.is-stuck .download-filters{display:none}}
 </style>
 <style id="mobile-nav-alignment-fix"></style>
 <style id="download-center-style">
@@ -429,6 +437,7 @@ footer{background:#f5f5f7;color:#6e6e73}.disclaimer{width:min(var(--max),calc(10
   <link rel="stylesheet" href="/assets/css/kabayan-search.css?v=20261215-1">
   <script src="/assets/js/kabayan-search.js?v=20261216-2" defer></script>
 <link rel="stylesheet" href="/assets/css/kabayan-header-a.css?v=20261224-5">
+<link rel="stylesheet" href="/assets/css/kabayan-list-search.css?v=20261224-1">
 </head>
 <body id="top">
 <div class="scroll-progress" id="scrollProgress"></div>
@@ -496,8 +505,9 @@ footer{background:#f5f5f7;color:#6e6e73}.disclaimer{width:min(var(--max),calc(10
         <a class="official-source" id="officialSource" href="https://pajak.go.id/id/kenali-coretax/spt-tahunan/template-xml" target="_blank" rel="noopener noreferrer">Sumber resmi DJP ↗</a>
       </aside>
       <div class="download-results">
-        <div class="download-toolbar">
+        <div class="download-toolbar kls-bar" id="catalogToolbar" data-kls-sticky>
           <div><h3 id="resultsTitle"></h3><p id="categoryCount" aria-live="polite"></p></div>
+          <label class="kls-search"><span class="kls-search-icon"><svg class="kls-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg></span><input id="catalogSearch" type="search" autocomplete="off" aria-label="Saring daftar aplikasi" placeholder="Saring daftar ini..."><span class="kls-search-count" id="catalogSearchCount" aria-live="polite"></span></label>
           <div class="download-filters">
             <label class="filter-label"><span>Format</span><select id="formatFilter" aria-label="Filter format file"></select></label>
             <label class="filter-label"><span>Urutkan</span><select id="sortFilter" aria-label="Urutkan file"><option value="original">Urutan asli</option><option value="newest">Terbaru</option><option value="az">Nama A–Z</option><option value="za">Nama Z–A</option></select></label>
@@ -1287,6 +1297,7 @@ const legacyCategories=[['all','Semua aplikasi'],['pendukung','Pendukung'],['esp
 const converterEntries=converterGroups.flatMap((g,i)=>g.items.map((item,j)=>({...item,group:g.name,category:String(i),id:'c-'+i+'-'+j,kind:'converter'})));
 const legacyEntries=applications.map((a,i)=>({...a,order:i+1,kind:'legacy'}));
 const total=converterEntries.length+legacyEntries.length;
+document.getElementById('searchInput').placeholder='Cari di '+total+' file: BPMP, e-Faktur, installer, atau aplikasi...';
 let tab='converter',category='0',query='',format='all',sort='original';
 const statusClassMap={active:'status-active',legacy:'status-legacy',archive:'status-archive',support:'status-support'};
 const normalize=v=>String(v??'').toLocaleLowerCase('id-ID').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
@@ -1329,7 +1340,7 @@ function render(){
   if(format!=='all'&&!formats.includes(format))format='all';
   $('formatFilter').innerHTML='<option value="all">'+(tab==='converter'?'Semua format':'Semua sistem')+'</option>'+formats.map(f=>'<option value="'+escapeHtml(f)+'">'+escapeHtml(f)+'</option>').join('');
   $('formatFilter').value=format;
-  const filtered=byCat.filter(a=>format==='all'||fileFormat(a)===format);
+  const filtered=byCat.filter(a=>(format==='all'||fileFormat(a)===format)&&matchesQuery(a));
   if(sort==='newest')filtered.sort((a,b)=>dateValue(b.modified)-dateValue(a.modified));
   if(sort==='az'||sort==='za')filtered.sort((a,b)=>a.name.localeCompare(b.name,'id')*(sort==='az'?1:-1));
   $('resultsTitle').textContent=categories.find(c=>c[0]===category)?.[1]||'Semua file';
@@ -1338,6 +1349,11 @@ function render(){
     $('catalogList').innerHTML=converterGroups.map((g,i)=>{const results=filtered.filter(a=>a.category===String(i));return results.length?'<h4 class="download-group-heading">'+escapeHtml(groupName(i))+'</h4>'+results.map(renderItem).join(''):''}).join('');
   }else $('catalogList').innerHTML=filtered.map(renderItem).join('');
   $('emptyState').classList.toggle('visible',!filtered.length);
+  const other=tab==='converter'?'legacy':'converter';
+  const otherHits=query?entriesFor(other).filter(matchesQuery).length:0;
+  $('emptyState').querySelector('p').textContent=query&&otherHits?'Tidak ada di tab ini, tetapi ada '+otherHits+' hasil di tab '+(other==='converter'?'Converter Coretax':'Aplikasi Lama')+'.':'Coba pilih kategori atau format file yang berbeda.';
+  if($('catalogSearch')&&document.activeElement!==$('catalogSearch'))$('catalogSearch').value=$('searchInput').value;
+  if($('catalogSearchCount'))$('catalogSearchCount').textContent=query?filtered.length+' hasil':'';
   $('downloadNotice').textContent=tab==='converter'?'Periksa versi converter sebelum digunakan untuk impor data di Coretax.':'Aplikasi Lama (Pra-Coretax) disediakan untuk kebutuhan administrasi data lama. Periksa sistem dan versi sebelum digunakan.';
 }
 function renderHeroResults(){
@@ -1354,7 +1370,7 @@ function renderHeroResults(){
     return '<div class="hero-result-row"><span class="hero-result-icon '+escapeHtml(css)+'">'+escapeHtml(type)+'</span><span class="hero-result-copy"><strong>'+escapeHtml(a.name)+'</strong><small>'+escapeHtml(group)+' · '+escapeHtml(a.size)+'</small></span>'+link(a.downloadUrl,'Unduh','hero-result-download')+'</div>';
   }).join(''):'<p class="hero-result-empty">Tidak ada hasil untuk “'+escapeHtml(query)+'”. Coba nama file, kode, atau jenis aplikasi lainnya.</p>';
 }
-function setQuery(value){query=value.trim();$('searchInput').value=value;renderHeroResults()}
+function setQuery(value){const was=query;query=value.trim();if(query&&!was&&category!=='all'){category='all';format='all'}$('searchInput').value=value;renderHeroResults();render()}
 $('heroSearchForm').addEventListener('submit',e=>{e.preventDefault();setQuery($('searchInput').value)});
 $('searchInput').addEventListener('input',()=>setQuery($('searchInput').value));
 $('searchInput').addEventListener('keydown',e=>{if(e.key==='Escape'){setQuery('');e.preventDefault()}});
@@ -1364,7 +1380,9 @@ $('categoryList').addEventListener('click',e=>{const b=e.target.closest('[data-c
 $('categorySelect').addEventListener('change',e=>{category=e.target.value;render()});
 $('formatFilter').addEventListener('change',e=>{format=e.target.value;render()});
 $('sortFilter').addEventListener('change',e=>{sort=e.target.value;render()});
-$('resetFilters').addEventListener('click',()=>{sort='original';category='all';format='all';$('sortFilter').value=sort;render()});
+$('resetFilters').addEventListener('click',()=>{sort='original';category='all';format='all';$('sortFilter').value=sort;setQuery('')});
+$('catalogSearch').addEventListener('input',()=>{setQuery($('catalogSearch').value);window.KabayanListSearch&&KabayanListSearch.keepInView($('catalogToolbar'),$('catalogList'))});
+$('catalogSearch').addEventListener('keydown',e=>{if(e.key==='Escape'&&$('catalogSearch').value){e.preventDefault();$('catalogSearch').value='';setQuery('')}});
 const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');revealObserver.unobserve(entry.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>revealObserver.observe(el));
 const siteNav=$('siteNav'),progress=$('scrollProgress');
@@ -1389,5 +1407,6 @@ render();renderHeroResults();onScroll();
 
 </script>
 <script src="/assets/js/kabayan-serba-serbi.js?v=20261224-3" defer></script>
+<script src="/assets/js/kabayan-list-search.js?v=20261224-2" defer></script>
 </body>
 </html>

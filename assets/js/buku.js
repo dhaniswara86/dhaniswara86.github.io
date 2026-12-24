@@ -286,7 +286,13 @@
     });
   });
 
-  searchInput?.addEventListener("input", applyFilters);
+  searchInput?.addEventListener("input", () => {
+    applyFilters();
+    // Hasil yang menyusut bisa meninggalkan layar: gulir ke awal koleksi.
+    if (window.KabayanListSearch) {
+      window.KabayanListSearch.keepInView(document.getElementById("bookSearchPanel"), bookGrid);
+    }
+  });
 
   const year = document.getElementById("currentYear");
   if (year) year.textContent = new Date().getFullYear();

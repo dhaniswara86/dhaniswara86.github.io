@@ -776,6 +776,10 @@ permalink: /hotnews.html
       .archive-stack { width: min(360px, calc(100vw - 80px)); }
     }
 
+  
+    /* Bilah katalog Hot News yang menempel (lihat kabayan-list-search.css) */
+    .hn-catalog-bar { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin: 0 0 34px; }
+    .hn-catalog-bar .filter-row { flex: 1 1 320px; min-width: 0; margin: 0; }
   </style>
 <style id="kabayan-light-dark">
 :root{color-scheme:light}
@@ -908,6 +912,7 @@ permalink: /hotnews.html
   <link rel="stylesheet" href="/assets/css/kabayan-search.css?v=20261215-1">
   <script src="/assets/js/kabayan-search.js?v=20261216-2" defer></script>
 <link rel="stylesheet" href="/assets/css/kabayan-header-a.css?v=20261224-5">
+<link rel="stylesheet" href="/assets/css/kabayan-list-search.css?v=20261224-1">
 </head>
 <body id="top">
   {% assign months = "Januari,Februari,Maret,April,Mei,Juni,Juli,Agustus,September,Oktober,November,Desember" | split: "," %}
@@ -968,8 +973,8 @@ permalink: /hotnews.html
           </p>
 
           <div class="hero-search hero-enter">
-            <span class="search-icon" aria-hidden="true">⌕</span>
-            <input id="hotnewsSearch" type="search" placeholder="Cari Coretax, regulasi, layanan, pengumuman..." autocomplete="off" aria-label="Cari Hot News">
+            <span class="search-icon" aria-hidden="true"><svg class="kls-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg></span>
+            <input id="hotnewsSearch" type="search" placeholder="Cari di {{ article_count }} Hot News: Coretax, regulasi, layanan..." autocomplete="off" aria-label="Cari Hot News">
             <button class="clear-search" id="clearHotnewsSearch" type="button" aria-label="Hapus pencarian">×</button>
           </div>
           <p class="hero-count hero-enter" id="heroCount">{{ article_count }} Hot News tersedia</p>
@@ -1052,6 +1057,8 @@ permalink: /hotnews.html
           <div class="result-count" id="hotnewsResultCount">{{ article_count }} Hot News</div>
         </div>
 
+        <div class="hn-catalog-bar kls-bar" id="hotnewsCatalogBar" data-kls-sticky>
+        <label class="kls-search"><span class="kls-search-icon"><svg class="kls-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg></span><input id="hotnewsBarSearch" type="search" autocomplete="off" aria-label="Saring Hot News" placeholder="Saring Hot News..."><span class="kls-search-count" id="hotnewsBarCount" aria-live="polite"></span></label>
         <div class="filter-row" id="hotnewsFilterRow" aria-label="Filter kategori Hot News">
           <button class="filter-button active" type="button" data-category="all">Semua</button>
           {% for category_item in hotnews_categories %}
@@ -1059,6 +1066,7 @@ permalink: /hotnews.html
               <button class="filter-button" type="button" data-category="{{ category_item | downcase | escape }}">{{ category_item }}</button>
             {% endif %}
           {% endfor %}
+        </div>
         </div>
 
         {% if remaining_count > 0 %}
@@ -1222,11 +1230,40 @@ permalink: /hotnews.html
         });
       });
 
-      searchInput.addEventListener("input", applyFilters);
+      // Kotak saring di bilah katalog: tersambung dengan kotak di hero.
+      const barSearch = document.getElementById("hotnewsBarSearch");
+      const barCount = document.getElementById("hotnewsBarCount");
+      const catalogBar = document.getElementById("hotnewsCatalogBar");
+      function syncBar() {
+        if (!barSearch) return;
+        if (document.activeElement !== barSearch) barSearch.value = searchInput.value;
+        const shown = items.filter((item) => !item.hidden).length;
+        barCount.textContent = normalizeText(searchInput.value) ? `${shown} hasil` : "";
+      }
+      if (barSearch) {
+        barSearch.addEventListener("input", () => {
+          searchInput.value = barSearch.value;
+          applyFilters();
+          syncBar();
+          if (window.KabayanListSearch) window.KabayanListSearch.keepInView(catalogBar, document.getElementById("hotnewsGrid") || catalogBar.nextElementSibling);
+        });
+        barSearch.addEventListener("keydown", (event) => {
+          if (event.key === "Escape" && barSearch.value) {
+            barSearch.value = "";
+            searchInput.value = "";
+            applyFilters();
+            syncBar();
+          }
+        });
+      }
+      filterButtons.forEach((button) => button.addEventListener("click", syncBar));
+
+      searchInput.addEventListener("input", () => { applyFilters(); syncBar(); });
       clearSearch.addEventListener("click", () => {
         searchInput.value = "";
         searchInput.focus();
         applyFilters();
+        syncBar();
       });
 
       document.querySelectorAll(".mobile-menu a").forEach((link) => {
@@ -1264,5 +1301,6 @@ permalink: /hotnews.html
     })();
   </script>
 <script src="/assets/js/kabayan-serba-serbi.js?v=20261224-3" defer></script>
+<script src="/assets/js/kabayan-list-search.js?v=20261224-2" defer></script>
 </body>
 </html>
