@@ -512,3 +512,120 @@ html body header.kh-header.kh-hidden .kh-bar.kh-bar.kh-bar { transform: none !im
 @media print {
   html body header.kh-header.kh-header.kh-header.kh-header { position: static !important; background: none !important; }
 }
+
+/* ==================================================================
+ * Konsep G — Konsep D dengan bahan kaca ala Apple
+ * Susunan tetap Konsep D (bilah penuh, menu bernomor, garis bawah),
+ * hanya bahannya: kaca buram tembus pandang, kilau di tepi atas, garis
+ * cahaya di tepi bawah, kotak cari dan tombol tema berbahan kaca, garis
+ * aktif yang berpendar, dan panel Serba-Serbi berbahan kaca.
+ * Mengikuti "Kurangi transparansi" di perangkat pengunjung.
+ * ================================================================== */
+:root {
+  --kg-bar: rgba(255, 255, 255, .52);
+  --kg-spec: rgba(255, 255, 255, .75);
+  --kg-edge: rgba(255, 255, 255, .85);
+  --kg-drop: 0 10px 30px rgba(24, 48, 110, .10);
+  --kg-field: rgba(255, 255, 255, .55);
+  --kg-field-edge: rgba(255, 255, 255, .78);
+  --kg-panel: rgba(255, 255, 255, .62);
+  --kg-lens: rgba(255, 255, 255, .78);
+}
+:root[data-theme="dark"] {
+  --kg-bar: rgba(18, 24, 40, .52);
+  --kg-spec: rgba(255, 255, 255, .14);
+  --kg-edge: rgba(255, 255, 255, .14);
+  --kg-drop: 0 10px 30px rgba(0, 0, 0, .35);
+  --kg-field: rgba(255, 255, 255, .08);
+  --kg-field-edge: rgba(255, 255, 255, .16);
+  --kg-panel: rgba(24, 30, 48, .66);
+  --kg-lens: rgba(255, 255, 255, .12);
+}
+
+html body header.kh-header.kh-header.kh-header.kh-header,
+html body header.kh-header.kh-header.kh-header.kh-header.is-scrolled,
+html body header.kh-header.kh-header.kh-header.kh-header.scrolled,
+html body header.kh-header.kh-header.kh-header.kh-header.kh-scrolled {
+  background: linear-gradient(180deg, var(--kg-spec) 0%, rgba(255, 255, 255, 0) 55%), var(--kg-bar) !important;
+  border-bottom: 0 !important;
+  -webkit-backdrop-filter: blur(28px) saturate(180%) !important;
+  backdrop-filter: blur(28px) saturate(180%) !important;
+  box-shadow: inset 0 1px 0 var(--kg-edge), inset 0 -1px 0 var(--kg-edge), var(--kg-drop) !important;
+}
+
+/* Garis aktif berpendar */
+html body header.kh-header .kh-bar.kh-bar .kh-menu.kh-menu > a[aria-current="page"],
+html body header.kh-header .kh-bar.kh-bar .kh-menu.kh-menu > a.active,
+html body header.kh-header .kh-bar.kh-bar .kh-menu.kh-menu > a.current,
+html body header.kh-header .kh-bar.kh-bar .kh-menu.kh-menu > a.is-active,
+html body header.kh-header .kh-bar.kh-bar .kh-menu.kh-menu > a[data-serba-serbi][aria-expanded="true"],
+html[data-theme="dark"] body header.kh-header .kh-bar.kh-bar .kh-menu.kh-menu > a[aria-current="page"],
+html[data-theme="dark"] body header.kh-header .kh-bar.kh-bar .kh-menu.kh-menu > a.active,
+html[data-theme="dark"] body header.kh-header .kh-bar.kh-bar .kh-menu.kh-menu > a.current,
+html[data-theme="dark"] body header.kh-header .kh-bar.kh-bar .kh-menu.kh-menu > a.is-active,
+html[data-theme="dark"] body header.kh-header .kh-bar.kh-bar .kh-menu.kh-menu > a[data-serba-serbi][aria-expanded="true"] {
+  box-shadow: inset 0 -3px 0 var(--kd-accent), 0 10px 14px -12px var(--kd-accent) !important;
+}
+html body header.kh-header .kh-bar.kh-bar .kh-menu.kh-menu > a.kh-hot[aria-current="page"],
+html body header.kh-header .kh-bar.kh-bar .kh-menu.kh-menu > a.kh-hot.active {
+  box-shadow: inset 0 -3px 0 var(--kd-hot), 0 10px 14px -12px var(--kd-hot) !important;
+}
+
+/* Kotak cari: kapsul kaca */
+html body header.kh-header .kh-bar.kh-bar .ks-trigger,
+html[data-theme="dark"] body header.kh-header .kh-bar.kh-bar .ks-trigger,
+html body header.kh-header.kh-scrolled .kh-bar.kh-bar .ks-trigger {
+  width: 230px !important;
+  height: 42px !important;
+  padding: 0 16px !important;
+  border: 1px solid var(--kg-field-edge) !important;
+  border-radius: 999px !important;
+  background: var(--kg-field) !important;
+  box-shadow: inset 0 1px 2px rgba(20, 30, 60, .08) !important;
+}
+html body header.kh-header .kh-bar.kh-bar .ks-trigger:hover { border-color: var(--kd-accent) !important; }
+
+/* Tombol tema: kaca bulat */
+html body header.kh-header .kh-theme,
+html[data-theme="dark"] body header.kh-header .kh-theme {
+  width: 42px !important;
+  height: 42px !important;
+  border: 1px solid var(--kg-field-edge) !important;
+  background: var(--kg-field) !important;
+  box-shadow: inset 0 1px 0 var(--kg-edge) !important;
+}
+
+/* Panel Serba-Serbi berbahan kaca */
+html body .kss-panel,
+html[data-theme="dark"] body .kss-panel {
+  background: linear-gradient(160deg, var(--kg-spec) 0%, rgba(255, 255, 255, 0) 40%), var(--kg-panel);
+  -webkit-backdrop-filter: blur(30px) saturate(180%);
+  backdrop-filter: blur(30px) saturate(180%);
+  border: 1px solid var(--kg-edge);
+  box-shadow: 0 30px 70px rgba(20, 32, 64, .18), inset 0 1px 0 var(--kg-edge);
+}
+html[data-theme="dark"] body .kss-panel { box-shadow: 0 30px 70px rgba(0, 0, 0, .55), inset 0 1px 0 var(--kg-edge); }
+html body .kss-panel a.kss-link:hover,
+html body .kss-panel a.kss-link:focus-visible,
+html body .kss-panel a.kss-link[aria-current="page"] { background: var(--kg-lens); box-shadow: inset 0 1px 0 var(--kg-edge); }
+
+@media (max-width: 1180px) {
+  html body header.kh-header .kh-bar.kh-bar .ks-trigger,
+  html body header.kh-header.kh-scrolled .kh-bar.kh-bar .ks-trigger { width: 42px !important; padding: 0 !important; justify-content: center !important; }
+}
+
+/* Kurangi transparansi / browser tanpa backdrop-filter: bahan padat */
+@media (prefers-reduced-transparency: reduce) {
+  html body header.kh-header.kh-header.kh-header.kh-header,
+  html body header.kh-header.kh-header.kh-header.kh-header.kh-scrolled { background: #ffffff !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; box-shadow: inset 0 -1px 0 #e6e9f0 !important; }
+  html[data-theme="dark"] body header.kh-header.kh-header.kh-header.kh-header,
+  html[data-theme="dark"] body header.kh-header.kh-header.kh-header.kh-header.kh-scrolled { background: #10151e !important; box-shadow: inset 0 -1px 0 rgba(255,255,255,.09) !important; }
+  html body .kss-panel { background: #ffffff; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  html[data-theme="dark"] body .kss-panel { background: #161c2a; }
+}
+@supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  html body header.kh-header.kh-header.kh-header.kh-header { background: rgba(255, 255, 255, .94) !important; }
+  html[data-theme="dark"] body header.kh-header.kh-header.kh-header.kh-header { background: rgba(16, 21, 30, .95) !important; }
+  html body .kss-panel { background: #ffffff; }
+  html[data-theme="dark"] body .kss-panel { background: #161c2a; }
+}
