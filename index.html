@@ -61,7 +61,7 @@
 <meta property="og:title" content="Kabayan — Urusan Pajak. Satu Tempat.">
 <meta property="og:description" content="Temukan formulir, kalkulator, converter, referensi, aplikasi, dan materi perpajakan Kabayan.">
 <meta property="og:url" content="https://dhaniswara86.id/">
-<link rel="preload" as="image" href="assets/img/kabayan-pengetahuan-minimal.webp" type="image/webp" fetchpriority="high">
+<link rel="preload" as="image" href="assets/img/kabayan-index.webp" type="image/webp" fetchpriority="high">
 <style>
 :root{
   --ink:#0b0d12;
@@ -452,37 +452,32 @@ footer{background:#f5f7fa;color:#6f7781}
 </style>
 <link rel="stylesheet" href="assets/css/header.css">
   <script src="/assets/js/kabayan-dark-mascot.js?v=20261223-1"></script>
-  <script src="/assets/js/kabayan-mascot-life.js?v=20261225-1" defer></script>
+  <script src="/assets/js/kabayan-mascot-life.js?v=20261225-2" defer></script>
   <link rel="stylesheet" href="/assets/css/kabayan-search.css?v=20261215-1">
   <script src="/assets/js/kabayan-search.js?v=20261225-3" defer></script>
 <link rel="stylesheet" href="/assets/css/kabayan-header-a.css?v=20261225-1">
 <link rel="stylesheet" href="/assets/css/kabayan-scroll-cue.css?v=20261225-2">
 <style>
-/* Konsep A: maskot sedang memilih ruang (gelembung ide) */
-.hero-idea{position:absolute;z-index:4;right:-7%;top:-1%;display:flex;align-items:center;gap:10px;min-width:200px;padding:10px 16px 10px 10px;border:1px solid rgba(10,102,255,.18);border-radius:18px;background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 14px 34px rgba(10,40,90,.14);color:#111318;text-decoration:none;opacity:0;transform:translateY(10px) scale(.96);animation:ideaIn .6s var(--ease) 1.5s forwards;transition:border-color .25s ease,box-shadow .25s ease}
-.hero-idea::after{content:"";position:absolute;left:30px;bottom:-8px;width:15px;height:15px;background:inherit;border-right:1px solid rgba(10,102,255,.18);border-bottom:1px solid rgba(10,102,255,.18);transform:rotate(45deg)}
-.hero-idea-icon{flex:none;width:44px;height:44px;object-fit:contain}
-.hero-idea-text{display:grid;gap:1px;line-height:1.2}
-.hero-idea small{color:#5f6b79;font-size:10.5px;font-weight:800;letter-spacing:.09em}
-.hero-idea strong{font-size:17px;font-weight:760;letter-spacing:-.025em}
-.hero-idea em{color:#0a66ff;font-size:12px;font-style:normal;font-weight:700}
-.hero-idea:hover,.hero-idea:focus-visible{border-color:rgba(10,102,255,.45);box-shadow:0 18px 40px rgba(10,102,255,.18)}
-.hero-idea:focus-visible{outline:3px solid rgba(10,102,255,.32);outline-offset:3px}
-.hero-idea.swap .hero-idea-icon,.hero-idea.swap .hero-idea-text{animation:ideaSwap .5s var(--ease)}
-.hero-mascot.nod{animation:mascotNod .6s ease}
-@keyframes ideaIn{to{opacity:1;transform:none}}
-@keyframes ideaSwap{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+/* Maskot memegang papan: papan menampilkan ruang yang sedang dipilih */
+.hero-mascot-wrap{container-type:size}
+.hero-figure{position:absolute;left:50%;bottom:0;z-index:3;width:min(100cqw,calc(100cqh * 1122 / 1402));aspect-ratio:1122/1402;translate:-50% 0;transform-origin:50% 96%;container-type:inline-size}
+.hero-figure .hero-mascot{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;object-fit:contain}
+.hero-board{position:absolute;z-index:4;left:21.6%;top:40.6%;width:56.6%;height:16.5%;display:flex;align-items:center;gap:3.2cqw;padding:0 3.4cqw 0 4.4cqw;border-radius:1.8cqw;color:#111318;text-decoration:none;overflow:hidden;transition:background-color .25s ease}
+.hero-board-icon{flex:none;width:13.5cqw;height:13.5cqw;object-fit:contain}
+.hero-board-text{display:grid;gap:.25cqw;min-width:0;line-height:1.12}
+.hero-board small{color:#5f6b79;font-size:max(7.5px,2.3cqw);font-weight:800;letter-spacing:.09em}
+.hero-board strong{overflow:hidden;font-size:max(12px,5.2cqw);font-weight:780;letter-spacing:-.03em;white-space:nowrap;text-overflow:ellipsis}
+.hero-board em{color:#0a66ff;font-size:max(8.5px,2.8cqw);font-style:normal;font-weight:700}
+.hero-board:hover,.hero-board:focus-visible{background:rgba(10,102,255,.07)}
+.hero-board:focus-visible{outline:3px solid rgba(10,102,255,.45);outline-offset:2px}
+.hero-board-icon,.hero-board-text{opacity:0;animation:boardIn .6s var(--ease) 1.4s forwards}
+.hero-board.swap .hero-board-icon,.hero-board.swap .hero-board-text{opacity:1;animation:boardSwap .5s var(--ease)}
+.hero-figure.nod{animation:mascotNod .6s ease}
+@keyframes boardIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes boardSwap{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
 @keyframes mascotNod{0%,100%{transform:rotate(0)}45%{transform:rotate(1.6deg)}}
-.hero-mascot{transform-origin:50% 96%}
-:root[data-theme="dark"] .hero-idea{border-color:#374354;background:rgba(28,38,52,.86);color:#f6f3ec;box-shadow:0 14px 34px #0006}
-:root[data-theme="dark"] .hero-idea::after{border-color:#374354}
-:root[data-theme="dark"] .hero-idea small{color:#b4bfce}
-:root[data-theme="dark"] .hero-idea em{color:#83b5ff}
-@media(prefers-color-scheme:dark){:root.no-js .hero-idea{border-color:#374354;background:rgba(28,38,52,.86);color:#f6f3ec}:root.no-js .hero-idea::after{border-color:#374354}:root.no-js .hero-idea small{color:#b4bfce}:root.no-js .hero-idea em{color:#83b5ff}}
-@media(max-width:900px){.hero-idea{right:-4%;top:-2%}}
-@media(max-width:640px){.hero-idea{right:-6%;top:-6%;min-width:0;gap:8px;padding:6px 12px 6px 6px;border-radius:14px}.hero-idea-icon{width:32px;height:32px}.hero-idea strong{font-size:14px}.hero-idea small{font-size:9.5px}.hero-idea em{font-size:11px}.hero-idea::after{left:22px;width:12px;height:12px;bottom:-7px}}
-@media(prefers-reduced-motion:reduce){.hero-idea{animation:none;opacity:1;transform:none}.hero-idea.swap .hero-idea-icon,.hero-idea.swap .hero-idea-text,.hero-mascot.nod{animation:none}}
-@media print{.hero-idea{display:none}}
+@container (max-width:260px){.hero-board{gap:2cqw;padding:0 2.4cqw 0 3cqw}.hero-board small,.hero-board em{display:none}.hero-board-icon{width:15cqw;height:15cqw}.hero-board strong{font-size:max(10px,5.6cqw)}}
+@media(prefers-reduced-motion:reduce){.hero-board-icon,.hero-board-text{animation:none;opacity:1}.hero-board.swap .hero-board-icon,.hero-board.swap .hero-board-text,.hero-figure.nod{animation:none}}
 </style>
 </head>
 <body id="top">
@@ -515,7 +510,7 @@ footer{background:#f5f7fa;color:#6f7781}
     </div>
     <div class="hero-stage">
       <div class="hero-cloud" aria-hidden="true"></div>
-      <div class="hero-mascot-wrap"><img class="hero-mascot" src="assets/img/kabayan-pengetahuan-minimal.webp" data-src-light="assets/img/kabayan-pengetahuan-minimal.webp" data-src-dark="assets/img/kabayan-pengetahuan-minimalWHITE.webp" width="1198" height="1313" decoding="async" fetchpriority="high" alt=""><a class="hero-idea" id="heroIdea" href="buku.html" aria-label="Ruang pilihan Kabayan: Buku Digital"><img class="hero-idea-icon" src="assets/img/icon-ruang-buku-digital-320.webp" width="320" height="320" alt=""><span class="hero-idea-text"><small>01 / RUANG</small><strong>Buku Digital</strong><em>Masuk ruang →</em></span></a></div>
+      <div class="hero-mascot-wrap"><div class="hero-figure"><img class="hero-mascot" src="assets/img/kabayan-index.webp" data-src-light="assets/img/kabayan-index.webp" data-src-dark="assets/img/kabayan-indexWHITE.webp" width="1122" height="1402" decoding="async" fetchpriority="high" alt=""><a class="hero-board" id="heroIdea" href="buku.html" aria-label="Ruang pilihan Kabayan: Buku Digital"><img class="hero-board-icon" src="assets/img/icon-ruang-buku-digital-320.webp" width="320" height="320" alt=""><span class="hero-board-text"><small>01 / RUANG</small><strong>Buku Digital</strong><em>Masuk ruang →</em></span></a></div></div>
     </div>
   </div>
   <a class="hero-scroll ks-scroll" href="#ruang"><span class="ks-mouse" aria-hidden="true"><i></i></span><span class="ks-text">Jelajahi Kabayan</span><span class="ks-chevrons" aria-hidden="true"><i></i><i></i></span></a>
@@ -712,11 +707,11 @@ footer{background:#f5f7fa;color:#6f7781}
 </script>
 <script src="/assets/js/kabayan-serba-serbi.js?v=20261225-1" defer></script>
 <script>
-/* Konsep A: gelembung ide berganti ruang, seolah maskot sedang memilih */
+/* Papan maskot berganti ruang, seolah Kabayan sedang memilih */
 (() => {
   const el = document.getElementById("heroIdea");
   const hero = document.querySelector(".hero");
-  const mascot = document.querySelector(".hero-mascot");
+  const mascot = document.querySelector(".hero-figure");
   if (!el || !hero) return;
   const rooms = [
     ["01","Buku Digital","buku.html","buku-digital"],
@@ -726,7 +721,7 @@ footer{background:#f5f7fa;color:#6f7781}
     ["05","Hot News","hotnews.html","hot-news"],
     ["06","Serba-Serbi","kalkulator.html","kalkulator"]
   ];
-  const icon = el.querySelector(".hero-idea-icon"), small = el.querySelector("small"), strong = el.querySelector("strong");
+  const icon = el.querySelector(".hero-board-icon"), small = el.querySelector("small"), strong = el.querySelector("strong");
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     el.href = "#ruang"; small.textContent = "MAU KE MANA?"; strong.textContent = "Pilih ruang"; el.querySelector("em").textContent = "Lihat semua ruang ↓";
     el.setAttribute("aria-label", "Pilih ruang Kabayan"); icon.src = "assets/img/icon-ruang-kalkulator-320.webp";
