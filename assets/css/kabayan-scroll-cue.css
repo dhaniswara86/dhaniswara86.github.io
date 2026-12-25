@@ -1,0 +1,42 @@
+/*
+ * Ajakan gulir "Jelajahi …" — Kabayan
+ * Pil kaca dengan motion: masuk dari bawah, mengambang, kilau menyapu,
+ * cincin berdenyut, roda tetikus bergulir, dan dua chevron mengalir.
+ * Pakai: <a class="hero-scroll ks-scroll" href="#…">
+ *          <span class="ks-mouse" aria-hidden="true"><i></i></span>
+ *          <span class="ks-text">Jelajahi …</span>
+ *          <span class="ks-chevrons" aria-hidden="true"><i></i><i></i></span></a>
+ * Kelas hero-scroll dipertahankan agar aturan sembunyi per halaman tetap berlaku.
+ */
+:where(a.ks-scroll){display:inline-flex}
+a.ks-scroll{--ks-c:#0866d8;position:absolute;z-index:10;bottom:22px;left:50%;align-items:center;gap:10px;margin:0;padding:9px 16px 9px 12px;border:1px solid rgba(8,102,216,.18);border-radius:999px;background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(12px) saturate(1.4);backdrop-filter:blur(12px) saturate(1.4);color:#3a4654;font-size:12px;font-weight:800;line-height:1.2;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;white-space:nowrap;box-shadow:0 10px 30px rgba(8,42,82,.12);overflow:hidden;isolation:isolate;transform:translateX(-50%);animation:ksIn .8s cubic-bezier(.2,.8,.2,1) .4s both,ksFloat 3.2s ease-in-out 1.2s infinite;transition:box-shadow .25s ease,color .25s ease,border-color .25s ease}
+a.ks-scroll::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:-60%;width:45%;background:linear-gradient(100deg,transparent,rgba(8,102,216,.16),transparent);transform:skewX(-18deg);animation:ksShine 3.6s ease-in-out 1.4s infinite}
+a.ks-scroll::after{content:"";position:absolute;inset:-1px;z-index:-2;border-radius:inherit;box-shadow:0 0 0 0 rgba(8,102,216,.35);animation:ksPulse 2.4s ease-out 1.4s infinite}
+a.ks-scroll:hover,a.ks-scroll:focus-visible{color:var(--ks-c);border-color:rgba(8,102,216,.45);box-shadow:0 14px 36px rgba(8,102,216,.22);outline:0}
+a.ks-scroll:hover .ks-chevrons i{animation-duration:.9s}
+.ks-mouse{position:relative;flex:none;width:16px;height:24px;border:2px solid var(--ks-c);border-radius:10px}
+.ks-mouse i{position:absolute;top:4px;left:50%;width:3px;height:6px;margin-left:-1.5px;border-radius:2px;background:var(--ks-c);animation:ksWheel 1.6s cubic-bezier(.6,0,.4,1) infinite}
+.ks-chevrons{position:relative;flex:none;width:12px;height:18px}
+.ks-chevrons i{position:absolute;left:1px;width:9px;height:9px;border-right:2px solid var(--ks-c);border-bottom:2px solid var(--ks-c);transform:rotate(45deg);opacity:0;animation:ksChev 1.6s ease-in-out infinite}
+.ks-chevrons i:first-child{top:0}
+.ks-chevrons i:last-child{top:6px;animation-delay:.2s}
+/* disembunyikan saat panel hasil pencarian hero terbuka */
+.has-results a.ks-scroll{visibility:hidden}
+@keyframes ksIn{from{opacity:0;transform:translate(-50%,16px)}to{opacity:1;transform:translate(-50%,0)}}
+@keyframes ksFloat{0%,100%{translate:0 0}50%{translate:0 -4px}}
+@keyframes ksShine{0%{left:-60%}55%,100%{left:130%}}
+@keyframes ksPulse{0%{box-shadow:0 0 0 0 rgba(8,102,216,.32)}80%,100%{box-shadow:0 0 0 14px rgba(8,102,216,0)}}
+@keyframes ksPulseDark{0%{box-shadow:0 0 0 0 rgba(131,181,255,.3)}80%,100%{box-shadow:0 0 0 14px rgba(131,181,255,0)}}
+@keyframes ksWheel{0%{transform:translateY(0);opacity:1}70%{transform:translateY(8px);opacity:0}71%{transform:translateY(0);opacity:0}100%{opacity:1}}
+@keyframes ksChev{0%{opacity:0;transform:translateY(-4px) rotate(45deg)}50%{opacity:1}100%{opacity:0;transform:translateY(5px) rotate(45deg)}}
+:root[data-theme="dark"] a.ks-scroll,:root.no-js a.ks-scroll{--ks-c:#83b5ff;background:rgba(21,30,42,.78);border-color:rgba(131,181,255,.25);color:#cfd8e4;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+:root[data-theme="dark"] a.ks-scroll::before{background:linear-gradient(100deg,transparent,rgba(131,181,255,.18),transparent)}
+:root[data-theme="dark"] a.ks-scroll::after{animation-name:ksPulseDark}
+@media(max-width:760px){a.ks-scroll{bottom:12px;padding:8px 14px 8px 10px;font-size:11px}}
+/* Ponsel pendek: hanya ikon agar tidak menutupi maskot; teks tetap terbaca pembaca layar */
+@media(max-width:760px) and (max-height:720px){a.ks-scroll{bottom:8px;gap:6px;padding:7px 10px}a.ks-scroll .ks-text{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
+@media(prefers-reduced-motion:reduce){
+  a.ks-scroll,a.ks-scroll::before,a.ks-scroll::after,.ks-mouse i,.ks-chevrons i{animation:none}
+  .ks-chevrons i{opacity:1}
+}
+@media print{a.ks-scroll{display:none!important}}
