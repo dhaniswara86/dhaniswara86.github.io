@@ -37,11 +37,18 @@
       icon: '<path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"></path><path d="M9 12l2 2 4-4"></path>'
     },
     {
-      label: "Cek NPPN",
+      label: "Cek Tarif Norma Penghitungan Penghasilan Neto",
       href: "/cek-norma-nppn.html",
       note: "Persentase norma penghitungan per KLU.",
       color: "#6a3fb5", tint: "#f1ebfb",
       icon: '<path d="M19 5L5 19"></path><circle cx="7" cy="7" r="2.5"></circle><circle cx="17" cy="17" r="2.5"></circle>'
+    },
+    {
+      label: "Cek KAP & KJS",
+      href: "/kap-kjs-per8tahun2026.html",
+      note: "Kode Akun Pajak dan Kode Jenis Setoran PER-8/PJ/2026.",
+      color: "#5b3cc4", tint: "#efeafc",
+      icon: '<path d="M4 7h16M4 12h16M4 17h10"></path><path d="M17 15.5l2 2 3-3.5"></path>'
     },
     {
       label: "Kalkulator P3B",
