@@ -2106,6 +2106,10 @@
             <div class="kb-hero-tools">
               <button class="kb-tool" id="copyLinkButton" type="button">Salin tautan</button>
               <span aria-hidden="true">·</span>
+              <a class="kb-tool" id="waShareLink" href="https://wa.me/?text={{ page.url | absolute_url | url_encode }}" target="_blank" rel="noopener">Bagikan ke WhatsApp</a>
+              <span aria-hidden="true">·</span>
+              <button class="kb-tool" id="nativeShareButton" type="button" hidden>Bagikan…</button>
+              <span aria-hidden="true" id="nativeShareSep" hidden>·</span>
               <button class="kb-tool" type="button" onclick="window.print()">Cetak</button>
             </div>
           </div>
@@ -2518,6 +2522,19 @@
       var year = byId("currentYear");
       if (year) year.textContent = new Date().getFullYear();
 
+      var waLink = byId("waShareLink");
+      if (waLink) {
+        var shareTitle = (document.querySelector("h1") || {}).textContent || document.title;
+        waLink.href = "https://wa.me/?text=" + encodeURIComponent(shareTitle.replace(/\s+/g, " ").trim() + " — " + location.href.split("#")[0]);
+      }
+      var nativeShare = byId("nativeShareButton");
+      if (nativeShare && navigator.share) {
+        nativeShare.hidden = false;
+        var sep = byId("nativeShareSep"); if (sep) sep.hidden = false;
+        nativeShare.addEventListener("click", function () {
+          navigator.share({ title: document.title, url: location.href.split("#")[0] }).catch(function () {});
+        });
+      }
       var copyButton = byId("copyLinkButton");
       if (copyButton) {
         copyButton.addEventListener("click", function () {
