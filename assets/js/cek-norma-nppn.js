@@ -8,29 +8,45 @@
     rprov: "Ibu kota provinsi selain sepuluh kota di atas.",
     rlain: "Daerah selain ibu kota provinsi."
   };
-  /* Sebutan sehari-hari → kata yang ada di uraian lampiran. note = penjelasan bila tidak ada uraian yang persis sama. */
+  /* Sebutan sehari-hari → kata di uraian lampiran.
+     k = kata yang diketik, a = kata tambahan yang dicari, p = KLU yang ditaruh paling atas,
+     n = catatan bila lampiran tidak memuat uraian yang persis sama atau ada aturan lain. */
+  const NEAR = "Lampiran PER-17/PJ/2015 tidak memuat uraian khusus untuk pekerjaan ini. KLU terdekat ditampilkan di bawah; pilih yang paling sesuai dengan pekerjaan Anda.";
   const SYNONYMS = [
-    [["dokter umum", "dokter spesialis", "dokter"], ["praktik dokter"]],
-    [["dokter gigi", "drg"], ["dokter gigi"]],
-    [["bidan", "perawat", "fisioterapis"], ["paramedis"]],
-    [["pengacara", "advokat", "lawyer", "notaris", "ppat", "konsultan hukum"], ["jasa hukum"]],
-    [["akuntan", "konsultan pajak", "pembukuan"], ["akuntansi"]],
-    [["konsultan"], ["konsultan", "konsultasi"]],
-    [["arsitek"], ["arsitekur", "arsitektur"]],
-    [["desainer", "designer", "desain grafis"], ["perancangan khusus"]],
-    [["programmer", "developer", "software", "aplikasi"], ["pemrograman komputer"]],
-    [["seniman", "penyanyi", "musisi", "aktor", "aktris", "artis", "pelukis", "penari", "pemain film"], ["pekerja seni"]],
-    [["youtuber", "influencer", "selebgram", "kreator", "konten", "content creator", "endorse", "endorsement", "blogger", "vlogger", "tiktoker"], ["pekerja seni", "periklanan", "jasa profesional"], "Lampiran PER-17/PJ/2015 tidak memuat uraian khusus untuk kreator konten. Kegiatan yang mungkin terdekat ditampilkan di bawah; pilih yang paling sesuai dengan pekerjaan Anda."],
-    [["wartawan", "jurnalis"], ["jurnalis"]],
-    [["guru les", "les privat", "bimbel", "tutor"], ["bimbingan belajar"]],
-    [["warung", "warteg", "rumah makan"], ["warung makan"]],
-    [["resto", "kafe", "cafe"], ["restoran"]],
-    [["jualan online", "olshop", "online shop", "marketplace", "toko online"], ["eceran melalui"]],
-    [["toko", "jualan", "dagang", "pedagang"], ["perdagangan eceran"]],
-    [["makelar", "broker", "agen properti"], ["perantara", "real estat"]],
-    [["salon", "kecantikan"], ["salon kecantikan"]],
-    [["tukang cukur", "barbershop", "barber", "pangkas"], ["pangkas rambut"]],
-    [["agen asuransi"], ["agen asuransi"]]
+    { k: ["dokter umum", "dokter spesialis", "dokter"], a: ["praktik dokter"], p: ["86201", "86202"] },
+    { k: ["dokter gigi", "drg"], a: ["dokter gigi"], p: ["86203"] },
+    { k: ["bidan", "perawat", "fisioterapis"], a: ["paramedis"] },
+    { k: ["pengacara", "advokat", "lawyer", "notaris", "ppat", "konsultan hukum"], a: ["jasa hukum"], p: ["69100"] },
+    { k: ["akuntan", "konsultan pajak", "pembukuan"], a: ["akuntansi"], p: ["69200"] },
+    { k: ["konsultan"], a: ["konsultan", "konsultasi"], p: ["70209"] },
+    { k: ["arsitek"], a: ["arsitekur", "arsitektur"], p: ["71100"] },
+    { k: ["desainer", "designer", "desain grafis"], a: ["perancangan khusus"] },
+    { k: ["programmer", "developer", "software", "aplikasi"], a: ["pemrograman komputer"], p: ["62010"] },
+    { k: ["seniman", "penyanyi", "musisi", "aktor", "aktris", "artis", "pelukis", "penari", "pemain film"], a: ["pekerja seni"], p: ["90002"] },
+    { k: ["youtuber", "influencer", "selebgram", "kreator", "konten", "content creator", "endorse", "endorsement", "blogger", "vlogger", "tiktoker"], a: ["pekerja seni", "periklanan", "jasa profesional"], p: ["90002", "73100"], n: "Lampiran PER-17/PJ/2015 tidak memuat uraian khusus untuk kreator konten. Kegiatan yang mungkin terdekat ditampilkan di bawah; pilih yang paling sesuai dengan pekerjaan Anda." },
+    { k: ["penulis", "pengarang", "penerjemah", "translator", "editor", "freelance", "freelancer", "pekerja lepas", "psikolog", "konselor"], a: ["jasa profesional", "jasa perorangan lainnya"], p: ["74909", "96999"], n: NEAR },
+    { k: ["fotografer", "fotografi", "videografer", "juru foto"], a: ["jasa profesional"], p: ["74909", "90009"], n: NEAR },
+    { k: ["mc", "pembawa acara", "pembicara", "motivator", "trainer", "moderator"], a: ["pekerja seni", "jasa profesional"], p: ["90002", "74909"], n: NEAR },
+    { k: ["dosen", "pengajar"], a: ["bimbingan belajar"], p: ["85495"], n: "Honor mengajar dari kampus, sekolah, atau instansi biasanya sudah dipotong PPh Pasal 21 oleh pemberi kerja dan tidak dihitung dengan norma. Untuk mengajar privat atau bimbingan belajar sendiri, KLU terdekat ditampilkan di bawah." },
+    { k: ["wartawan", "jurnalis"], a: ["jurnalis"] },
+    { k: ["guru les", "les privat", "bimbel", "tutor", "guru privat", "guru"], a: ["bimbingan belajar"], p: ["85495"] },
+    { k: ["warung", "warteg", "rumah makan"], a: ["warung makan"], p: ["56102"] },
+    { k: ["resto", "kafe", "cafe"], a: ["restoran"] },
+    { k: ["katering", "catering", "jasa boga"], a: ["jasa boga"], p: ["56210"] },
+    { k: ["jualan online", "olshop", "online shop", "marketplace", "toko online", "dropshipper", "dropship", "reseller"], a: ["eceran melalui"] },
+    { k: ["toko", "jualan", "dagang", "pedagang"], a: ["perdagangan eceran"] },
+    { k: ["makelar", "broker", "agen properti"], a: ["perantara", "real estat"] },
+    { k: ["salon", "kecantikan"], a: ["salon kecantikan"], p: ["96112"] },
+    { k: ["tukang cukur", "barbershop", "barber", "pangkas"], a: ["pangkas rambut"] },
+    { k: ["laundry", "londri", "cuci baju", "binatu"], a: ["binatu"], p: ["96200"] },
+    { k: ["bengkel", "montir", "bengkel mobil"], a: ["reparasi mobil", "reparasi dan perawatan sepeda motor"], p: ["45201", "45407"] },
+    { k: ["bengkel motor"], a: ["reparasi dan perawatan sepeda motor"], p: ["45407"] },
+    { k: ["sopir", "supir", "driver", "ojol", "ojek online", "taksi online", "rental mobil"], a: ["angkutan sewa", "angkutan taksi", "angkutan ojek"], p: ["49422", "49421", "49424"] },
+    { k: ["nelayan"], a: ["penangkapan ikan"], p: ["03132"] },
+    { k: ["apoteker", "apotek", "apotik"], a: ["farmasi di apotik"], p: ["47722"] },
+    { k: ["kontraktor", "pemborong", "renovasi", "jasa konstruksi"], a: ["konstruksi gedung"], p: ["41011"], n: "Penghasilan dari jasa konstruksi umumnya dikenai PPh final berdasarkan PP 9 Tahun 2022, sehingga tidak dihitung dengan norma. Periksa ketentuan jasa konstruksi sebelum memakai persentase di bawah." },
+    { k: ["kos", "kost", "kos kosan", "kost kostan", "indekos", "rumah kos", "sewa rumah", "sewa kamar", "kontrakan"], a: ["penyediaan akomodasi"], p: ["55900", "55130"], n: "Penghasilan dari menyewakan tanah dan/atau bangunan, termasuk kamar kos dan rumah kontrakan, umumnya dikenai PPh final 10%, bukan dihitung dengan norma. Bila Anda menyediakan layanan penginapan, KLU terdekat ditampilkan di bawah." },
+    { k: ["agen asuransi"], a: ["agen asuransi"] }
   ];
   let region = "r10";
   try { const saved = localStorage.getItem("kabayan-nppn-region"); if (REGIONS[saved]) region = saved; } catch (_) {}
@@ -42,7 +58,7 @@
   const rp = (v) => "Rp" + nf.format(Math.round(v));
   const esc = (v) => String(v == null ? "" : v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const norm = (v) => String(v || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
-  DATA.forEach((x) => { x.n = norm(x.klu + " " + x.uraian); });
+  DATA.forEach((x) => { x.n = norm(x.klu + " " + x.uraian); x.w = x.n.split(" "); });
   const title = (u) => String(u || "").toLowerCase().replace(/(^|[\s(/,-])([a-z])/g, (m, a, b) => a + b.toUpperCase())
     .replace(/\b(Dan|Atau|Yang|Di|Ke|Dari|Untuk|Oleh|Dengan|Tidak|Lainnya|Pada|Serta)\b/g, (w) => w.toLowerCase());
   const highlight = (text, terms) => {
@@ -58,29 +74,50 @@
     return out + (open ? "</mark>" : "");
   };
 
+  /* Nilai kecocokan satu token dengan satu uraian:
+     3 = kata utuh, 2 = awal kata, 1 = di tengah kata (hanya untuk token ≥ 4 huruf), 0 = tidak cocok. */
+  function tokenScore(x, t) {
+    if (x.w.includes(t)) return 3;
+    if (x.w.some((w) => w.startsWith(t))) return 2;
+    if (t.length >= 4 && x.n.includes(t)) return 1;
+    return 0;
+  }
+
   function search(raw) {
     const q = norm(raw);
     if (!q) return { q, list: DATA, terms: [], note: "", extra: [] };
     if (/^\d+$/.test(q)) return { q, list: DATA.filter((x) => x.klu.startsWith(q)), terms: [q], note: "", extra: [] };
-    const variants = [q], hints = [];
-    let note = "";
-    SYNONYMS.forEach(([keys, adds, n]) => {
-      const hit = keys.some((k) => q === k || (" " + q + " ").includes(" " + k + " "));
+    const padded = " " + q + " ";
+    const variants = [q], hints = [], pins = [];
+    let note = "", synHit = false;
+    SYNONYMS.forEach((e) => {
+      const hit = e.k.some((k) => q === k || padded.includes(" " + k + " "));
       if (!hit) return;
-      adds.forEach((a) => { if (!variants.includes(a)) { variants.push(a); hints.push(a); } });
-      if (n && !note) note = n;
+      synHit = true;
+      (e.a || []).forEach((a) => { if (!variants.includes(a)) { variants.push(a); hints.push(a); } });
+      (e.p || []).forEach((c) => { if (!pins.includes(c)) pins.push(c); });
+      if (e.n && !note) note = e.n;
     });
     const score = new Map();
+    const put = (x, s) => { if (!score.has(x) || score.get(x) < s) score.set(x, s); };
     variants.forEach((v, vi) => {
-      const tk = v.split(" ");
+      const tk = v.split(" ").filter(Boolean);
       DATA.forEach((x) => {
-        if (!tk.every((t) => x.n.includes(t))) return;
-        let s = vi === 0 ? 100 : 60;
-        if ((" " + x.n).includes(" " + v)) s += 10;
+        let m = 0;
+        for (const t of tk) { const ts = tokenScore(x, t); if (!ts) return; m += ts; }
+        // Bila sebutan sehari-hari dikenali, kecocokan potongan kata dari kata aslinya
+        // (misalnya "kos" di "kosmetik", "dokter" di "kedokteran") tidak ditampilkan.
+        if (vi === 0 && synHit && m < tk.length * 3) return;
+        let s = (vi === 0 ? 100 : 60) + m * 5;
+        const n = " " + x.n + " ";
+        if (n.includes(" " + v + " ")) s += 15;
+        else if (n.includes(" " + v)) s += 8;
+        s -= Math.min(10, x.uraian.length / 20);
         if (rate(x[region]) !== null) s += 2;
-        if (!score.has(x) || score.get(x) < s) score.set(x, s);
+        put(x, s);
       });
     });
+    pins.forEach((c, k) => { const x = DATA.find((d) => d.klu === c); if (x) put(x, 1000 - k); });
     const list = Array.from(score.entries()).sort((a, b) => b[1] - a[1] || a[0].i - b[0].i).map(([x]) => x);
     const terms = [];
     variants.forEach((v) => v.split(" ").forEach((w) => { if (w.length > 1 && !terms.includes(w)) terms.push(w); }));
@@ -185,10 +222,31 @@
     const g = Number(String(gross.value).replace(/\D/g, "")) || 0;
     if (r === null) { out.innerHTML = '<div class="nm-warn">Lampiran tidak memberikan persentase NPPN untuk KLU ini pada ' + esc(REGIONS[region].toLowerCase()) + ". Kegiatan ini tidak dapat dihitung dengan norma; gunakan pembukuan atau periksa KLU lain yang lebih sesuai.</div>"; return; }
     if (!g) { out.innerHTML = '<div class="nm-calc-line"><span>Penghasilan neto = omzet × ' + fmtRate(r) + "</span><strong>Isi omzet di atas</strong></div>"; return; }
-    let html = '<div class="nm-calc-line"><span>Peredaran bruto</span><strong>' + rp(g) + '</strong></div><div class="nm-calc-line"><span>Persentase norma (' + esc(REGIONS[region].toLowerCase()) + ")</span><strong>× " + fmtRate(r) + '</strong></div><div class="nm-calc-line total"><span>Penghasilan neto</span><strong>' + rp(g * r / 100) + "</strong></div>";
-    if (g >= 4800000000) html += '<div class="nm-warn">Peredaran bruto Rp4,8 miliar atau lebih: NPPN tidak dapat dipakai. Penghasilan neto harus dihitung dengan pembukuan.</div>';
+    const neto = Math.round(g * r / 100);
+    let html = '<div class="nm-calc-line"><span>Peredaran bruto</span><strong>' + rp(g) + '</strong></div><div class="nm-calc-line"><span>Persentase norma (' + esc(REGIONS[region].toLowerCase()) + ")</span><strong>× " + fmtRate(r) + '</strong></div><div class="nm-calc-line total"><span>Penghasilan neto</span><strong>' + rp(neto) + "</strong></div>";
+    if (g >= 4800000000) {
+      html += '<div class="nm-warn">Peredaran bruto Rp4,8 miliar atau lebih: NPPN tidak dapat dipakai. Penghasilan neto harus dihitung dengan pembukuan.</div>';
+    } else {
+      const ptkp = Number(ptkpSel.value) || 0;
+      const label = ptkpSel.options[ptkpSel.selectedIndex].text.split(" — ")[0];
+      const pkp = Math.max(0, Math.floor((neto - ptkp) / 1000) * 1000);
+      const tax = pph17(pkp);
+      html += '<div class="nm-calc-line"><span>Dikurangi PTKP ' + esc(label) + '</span><strong>− ' + rp(ptkp) + '</strong></div>'
+        + '<div class="nm-calc-line"><span>Penghasilan kena pajak</span><strong>' + rp(pkp) + '</strong></div>'
+        + '<div class="nm-calc-line tax"><span>Perkiraan PPh setahun <small>tarif Pasal 17</small></span><strong>' + rp(tax) + '</strong></div>';
+    }
     out.innerHTML = html;
   }
+  /* Tarif Pasal 17 ayat (1) huruf a UU PPh s.t.d.t.d. UU HPP */
+  function pph17(pkp) {
+    const layers = [[60000000, 0.05], [190000000, 0.15], [250000000, 0.25], [4500000000, 0.30], [Infinity, 0.35]];
+    let rest = pkp, tax = 0;
+    for (const [w, t] of layers) { const part = Math.min(rest, w); tax += part * t; rest -= part; if (rest <= 0) break; }
+    return Math.round(tax);
+  }
+  const ptkpSel = $("nmPtkp");
+  try { const sv = localStorage.getItem("kabayan-nppn-ptkp"); if (sv !== null && ptkpSel.options[+sv]) ptkpSel.selectedIndex = +sv; } catch (_) {}
+  ptkpSel.addEventListener("change", () => { try { localStorage.setItem("kabayan-nppn-ptkp", String(ptkpSel.selectedIndex)); } catch (_) {} calc(); });
   gross.addEventListener("input", () => {
     const d = gross.value.replace(/\D/g, "");
     gross.value = d ? nf.format(Number(d)) : "";

@@ -58,7 +58,7 @@
   <meta property="og:description" content="Cari persentase NPPN per KLU dan hitung penghasilan neto dari omzet.">
   <meta property="og:url" content="https://dhaniswara86.id/cek-norma-nppn.html">
   <meta property="og:locale" content="id_ID">
-  <link rel="stylesheet" href="assets/css/cek-norma-nppn.css?v=20261216-1">
+  <link rel="stylesheet" href="assets/css/cek-norma-nppn.css?v=20261225-1">
   <link rel="stylesheet" href="assets/css/header.css">
   <link rel="stylesheet" href="/assets/css/kabayan-search.css?v=20261215-1">
   <script src="/assets/js/kabayan-search.js?v=20261216-2" defer></script>
@@ -109,15 +109,6 @@
       <div class="nm-kicker">SERBA-SERBI / REFERENSI</div>
       <h1>Norma.<span>Cari persentasenya.</span></h1>
       <p class="nm-lead">Cari persentase Norma Penghitungan Penghasilan Neto (NPPN) berdasarkan kode KLU atau nama kegiatan, lalu hitung penghasilan neto dari omzet Anda. Sumber: Lampiran I PER-17/PJ/2015.</p>
-      <div class="nm-region" role="radiogroup" aria-label="Lokasi kegiatan">
-        <span class="nm-region-label">Lokasi kegiatan</span>
-        <div class="nm-region-options">
-          <button type="button" role="radio" aria-checked="true" data-region="r10">10 ibu kota provinsi</button>
-          <button type="button" role="radio" aria-checked="false" data-region="rprov">Ibu kota provinsi lain</button>
-          <button type="button" role="radio" aria-checked="false" data-region="rlain">Daerah lain</button>
-        </div>
-        <span class="nm-region-help" id="regionHelp">Medan, Palembang, Jakarta, Bandung, Semarang, Surabaya, Denpasar, Manado, Makassar, dan Pontianak.</span>
-      </div>
       <div class="nm-search-wrap">
         <label class="nm-search" for="nmSearch">
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
@@ -130,6 +121,15 @@
           <div class="nm-quick-list" id="nmQuickList" role="listbox" aria-label="Hasil pencarian KLU"></div>
           <a class="nm-quick-all" id="nmQuickAll" href="#daftar">Lihat semua di daftar ↓</a>
         </div>
+      </div>
+      <div class="nm-region" role="radiogroup" aria-label="Lokasi kegiatan">
+        <span class="nm-region-label">Lokasi kegiatan</span>
+        <div class="nm-region-options">
+          <button type="button" role="radio" aria-checked="true" data-region="r10">10 ibu kota provinsi</button>
+          <button type="button" role="radio" aria-checked="false" data-region="rprov">Ibu kota provinsi lain</button>
+          <button type="button" role="radio" aria-checked="false" data-region="rlain">Daerah lain</button>
+        </div>
+        <span class="nm-region-help" id="regionHelp">Medan, Palembang, Jakarta, Bandung, Semarang, Surabaya, Denpasar, Manado, Makassar, dan Pontianak.</span>
       </div>
       <div class="nm-stats">
         <div><strong id="statKlu">1.434</strong><span>KLU dalam lampiran</span></div>
@@ -157,10 +157,25 @@
       <div class="nm-rates" id="resRates"></div>
       <div class="nm-calc">
         <label for="nmGross">Peredaran bruto (omzet) setahun dari kegiatan ini</label>
-        <div class="nm-money"><span>Rp</span><input id="nmGross" type="text" inputmode="numeric" autocomplete="off" placeholder="600.000.000"></div>
+        <div class="nm-calc-inputs">
+          <div class="nm-money"><span>Rp</span><input id="nmGross" type="text" inputmode="numeric" autocomplete="off" placeholder="600.000.000"></div>
+          <div class="nm-ptkp">
+            <label for="nmPtkp">Status PTKP <span>(untuk perkiraan PPh)</span></label>
+            <select id="nmPtkp">
+              <option value="54000000">TK/0 — Rp54.000.000</option>
+              <option value="58500000">TK/1 — Rp58.500.000</option>
+              <option value="63000000">TK/2 — Rp63.000.000</option>
+              <option value="67500000">TK/3 — Rp67.500.000</option>
+              <option value="58500000">K/0 — Rp58.500.000</option>
+              <option value="63000000">K/1 — Rp63.000.000</option>
+              <option value="67500000">K/2 — Rp67.500.000</option>
+              <option value="72000000">K/3 — Rp72.000.000</option>
+            </select>
+          </div>
+        </div>
         <div class="nm-calc-out" id="nmCalcOut" aria-live="polite"></div>
       </div>
-      <p class="nm-result-note">Penghasilan neto ini digabung dengan penghasilan lain (misalnya gaji), dikurangi PTKP, lalu dikenai tarif Pasal 17 (5%–35%). Untuk menghitung pajaknya sekaligus dengan bukti potong lain, gunakan <a href="cek-spt-saya.html">Cek SPT Saya</a> atau <a href="nppn.html#kalkulator">kalkulator di artikel NPPN</a>.</p>
+      <p class="nm-result-note">Perkiraan PPh di atas hanya untuk penghasilan dari kegiatan ini. Bila ada penghasilan lain (misalnya gaji), semuanya digabung dulu sebelum dikurangi PTKP dan dikenai tarif Pasal 17 (5%–35%), lalu dikurangi pajak yang sudah dipotong pihak lain. Untuk menghitungnya sekaligus, gunakan <a href="cek-spt-saya.html">Cek SPT Saya</a> atau <a href="nppn.html#kalkulator">kalkulator di artikel NPPN</a>.</p>
     </article>
   </div>
 </section>
@@ -217,7 +232,7 @@
 </footer>
 
 <script src="assets/js/nppn-data.js?v=20260819-1"></script>
-<script src="assets/js/cek-norma-nppn.js?v=20261216-1"></script>
+<script src="assets/js/cek-norma-nppn.js?v=20261225-1"></script>
 <script>
   document.querySelectorAll(".mobile-menu a").forEach(function (a) { a.addEventListener("click", function () { document.getElementById("mobileNavToggle").checked = false; }); });
   (function () { var nav = document.getElementById("siteNav"); if (!nav) return; var f = function () { nav.classList.toggle("is-scrolled", (window.scrollY || 0) > 8); }; window.addEventListener("scroll", f, { passive: true }); f(); })();
