@@ -406,3 +406,65 @@ footer{background:var(--navy);color:rgba(255,255,255,.7)}
 .pb-tag.new{background:#e3f4f1;color:#00695c}
 :root[data-theme="dark"] .pb-tag.fix{background:#3a2c14;color:#ffd79a}
 :root[data-theme="dark"] .pb-tag.new{background:#123530;color:#8fe0cf}
+
+/* ===== Hero layar penuh (25-12-2026) ===== */
+.nm-hero{position:relative;min-height:calc(100vh - var(--nav-offset,64px));min-height:calc(100svh - var(--nav-offset,64px));display:flex;align-items:center}
+.nm-hero > .nm-wrap{width:min(1320px,calc(100% - 48px))}
+.nm-hero-grid{padding:clamp(24px,4svh,56px) 0 clamp(72px,10svh,104px)}
+@media(min-width:961px){
+  .nm-hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3vw}
+  .nm-hero-visual{min-height:min(660px,calc(100svh - 150px))}
+  .nm-mascot{max-height:min(620px,calc(100svh - 170px))}
+  .nm-halo{width:min(46vw,760px);height:min(40vw,640px)}
+}
+@media(max-width:960px){
+  .nm-hero-grid{padding-bottom:84px}
+  .nm-hero-visual{min-height:380px;justify-content:center}
+  .nm-halo{left:50%}
+  .nm-mascot{max-height:360px}
+}
+@media(max-width:760px){
+  .nm-hero{align-items:flex-start}
+  .nm-lead{margin-top:14px}
+  .nm-stats{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:16px;border-radius:14px}
+  .nm-stats div{min-height:0;padding:10px}
+  .nm-stats strong{font-size:16px}
+  .nm-stats span{font-size:10.5px;line-height:1.3}
+  .nm-hero-visual{display:flex;margin-top:4px;min-height:clamp(190px,calc(100svh - 650px),300px)}
+  .nm-mascot{max-height:clamp(180px,calc(100svh - 660px),290px)}
+  .nm-halo{width:360px;height:290px}
+  .nm-hero-grid{padding-bottom:70px}
+}
+
+/* ===== "Jelajahi tarif": pil kaca dengan motion ===== */
+.pb-scroll{--c:var(--blue);position:absolute;z-index:10;bottom:22px;left:50%;display:inline-flex;align-items:center;gap:10px;padding:9px 16px 9px 12px;border:1px solid rgba(8,102,216,.18);border-radius:999px;background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(12px) saturate(1.4);backdrop-filter:blur(12px) saturate(1.4);color:#3a4654;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;box-shadow:0 10px 30px rgba(8,42,82,.12);overflow:hidden;isolation:isolate;transform:translateX(-50%);animation:pbIn .8s cubic-bezier(.2,.8,.2,1) .4s both,pbFloat 3.2s ease-in-out 1.2s infinite;transition:box-shadow .25s ease,color .25s ease,border-color .25s ease}
+/* kilau yang menyapu pil */
+.pb-scroll::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:-60%;width:45%;background:linear-gradient(100deg,transparent,rgba(8,102,216,.16),transparent);transform:skewX(-18deg);animation:pbShine 3.6s ease-in-out 1.4s infinite}
+/* cincin berdenyut */
+.pb-scroll::after{content:"";position:absolute;inset:-1px;z-index:-2;border-radius:inherit;box-shadow:0 0 0 0 rgba(8,102,216,.35);animation:pbPulse 2.4s ease-out 1.4s infinite}
+.pb-scroll:hover,.pb-scroll:focus-visible{color:var(--c);border-color:rgba(8,102,216,.45);box-shadow:0 14px 36px rgba(8,102,216,.22);outline:0}
+.pb-scroll:hover .pb-chevrons i{animation-duration:.9s}
+/* ikon tetikus dengan roda bergulir */
+.pb-mouse{position:relative;flex:none;width:16px;height:24px;border:2px solid var(--c);border-radius:10px}
+.pb-mouse i{position:absolute;top:4px;left:50%;width:3px;height:6px;margin-left:-1.5px;border-radius:2px;background:var(--c);animation:pbWheel 1.6s cubic-bezier(.6,0,.4,1) infinite}
+/* dua chevron mengalir ke bawah */
+.pb-chevrons{position:relative;flex:none;width:12px;height:18px}
+.pb-chevrons i{position:absolute;left:1px;width:9px;height:9px;border-right:2px solid var(--c);border-bottom:2px solid var(--c);transform:rotate(45deg);opacity:0;animation:pbChev 1.6s ease-in-out infinite}
+.pb-chevrons i:first-child{top:0}
+.pb-chevrons i:last-child{top:6px;animation-delay:.2s}
+@keyframes pbIn{from{opacity:0;transform:translate(-50%,16px)}to{opacity:1;transform:translate(-50%,0)}}
+@keyframes pbFloat{0%,100%{translate:0 0}50%{translate:0 -4px}}
+@keyframes pbShine{0%{left:-60%}55%,100%{left:130%}}
+@keyframes pbPulse{0%{box-shadow:0 0 0 0 rgba(8,102,216,.32)}80%,100%{box-shadow:0 0 0 14px rgba(8,102,216,0)}}
+@keyframes pbWheel{0%{transform:translateY(0);opacity:1}70%{transform:translateY(8px);opacity:0}71%{transform:translateY(0);opacity:0}100%{opacity:1}}
+@keyframes pbChev{0%{opacity:0;transform:translateY(-4px) rotate(45deg)}50%{opacity:1}100%{opacity:0;transform:translateY(5px) rotate(45deg)}}
+:root[data-theme="dark"] .pb-scroll{--c:#83b5ff;background:rgba(21,30,42,.78);border-color:rgba(131,181,255,.25);color:#cfd8e4;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+:root[data-theme="dark"] .pb-scroll::before{background:linear-gradient(100deg,transparent,rgba(131,181,255,.18),transparent)}
+:root[data-theme="dark"] .pb-scroll::after{animation-name:pbPulseDark}
+@keyframes pbPulseDark{0%{box-shadow:0 0 0 0 rgba(131,181,255,.3)}80%,100%{box-shadow:0 0 0 14px rgba(131,181,255,0)}}
+@media(max-width:760px){.pb-scroll{bottom:12px;padding:8px 14px 8px 10px;font-size:11px}}
+@media(prefers-reduced-motion:reduce){
+  .pb-scroll,.pb-scroll::before,.pb-scroll::after,.pb-mouse i,.pb-chevrons i{animation:none}
+  .pb-chevrons i{opacity:1}
+}
+@media print{.pb-scroll{display:none!important}}
