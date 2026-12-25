@@ -9,6 +9,8 @@
   var DATA = (window.P3B_DATA || []).slice().sort(function (a, b) { return a.n.localeCompare(b.n, "id"); });
   var SRC = window.P3B_SOURCE || {};
   var DOMESTIC = 20;
+  /* Tarif UU PPh: 20% (Pasal 26), kecuali bunga obligasi WPLN selain BUT 10% (UU Cipta Kerja jo. PP 9/2021). */
+  function domesticRate() { return radio("pbType") === "int" && radio("pbIntKind") === "bond" ? 10 : DOMESTIC; }
   var STORE = "kabayan-p3b";
   var TYPE_LABEL = { div: "Dividen", int: "Bunga", roy: "Royalti", jasa: "Jasa", bpt: "Laba BUT (branch profit tax)" };
 
@@ -97,6 +99,8 @@
     var note = [];
     if (c.v.length > 1) note.push("Tabel DJP mencantumkan " + c.v.length + " baris untuk " + c.n + ". Kalkulator memakai baris renegosiasi terbaru; pilih baris lain bila naskah yang berlaku untuk Anda berbeda.");
     if (c.limited) note.push(c.limited);
+    if (c.fix) note.push("Koreksi audit: " + c.fix);
+    if (c.added) note.push("P3B ini berlaku menurut daftar P3B DJP, tetapi belum tercantum di tabel tarif DJP. Tarif diambil dari naskah P3B; cocokkan sebelum dipakai.");
     els.countryNote.innerHTML = note.map(esc).join(" ");
     els.countryNote.hidden = !note.length;
   }
@@ -115,12 +119,13 @@
       var holder = radio("pbHolder"), share = dec(els.share.value);
       var hasDirect = v.dd < v.dp;
       var direct = false;
-      if (hasDirect && holder === "co") {
+      if (hasDirect && v.dConfirm) direct = els.directConfirm.checked;
+      else if (hasDirect && holder === "co") {
         if (v.dThr != null) direct = share >= v.dThr;
         else direct = els.directConfirm.checked;
       }
       r.rate = direct ? v.dd : v.dp;
-      r.label = direct ? "Dividen kepemilikan langsung" : "Dividen portofolio";
+      r.label = v.dConfirm ? (direct ? "Dividen, tarif rendah" : "Dividen, tarif umum") : (direct ? "Dividen kepemilikan langsung" : "Dividen portofolio");
       if (hasDirect) {
         if (direct) r.notes.push(v.dNote || "Tarif dividen khusus dipakai karena penerima dinyatakan memenuhi syarat kepemilikan menurut naskah P3B.");
         else if (holder === "co" && v.dThr != null) r.notes.push("Tarif " + pct(v.dd) + " baru berlaku bila kepemilikan langsung paling sedikit " + pct(v.dThr) + ". " + v.dNote);
@@ -129,6 +134,7 @@
       var useI = v.is != null && els.intSpecial.checked;
       r.rate = useI ? v.is : v.ig;
       r.label = useI ? "Bunga, tarif khusus" : "Bunga, tarif umum";
+      if (radio("pbIntKind") === "bond") r.notes.push("Bunga obligasi yang diterima WPLN selain BUT dikenai PPh Pasal 26 sebesar 10% atau sesuai tarif P3B (UU Cipta Kerja jo. PP 9/2021). Tarif yang lebih rendah di antara keduanya yang dipakai.");
       if (v.is != null) r.notes.push(v.isNote);
     } else if (type === "roy") {
       var useR = v.rs != null && els.roySpecial.checked;
@@ -157,7 +163,7 @@
     }
     if (v.note && type !== "bpt") r.notes.push(v.note);
     if (v.note && type === "bpt" && /kapal/.test(v.note)) r.notes.push(v.note);
-    if (r.rate > DOMESTIC) r.notes.push("Tarif P3B lebih tinggi dari tarif UU PPh, jadi yang dipotong tetap tarif UU PPh 20%.");
+    if (r.rate > domesticRate()) r.notes.push("Tarif P3B lebih tinggi dari tarif UU PPh, jadi yang dipotong tetap tarif UU PPh " + pct(domesticRate()) + ".");
     return r;
   }
 
@@ -168,9 +174,11 @@
 
     // Dividen
     var hasDirect = v.dd < v.dp, holder = radio("pbHolder");
-    els.shareWrap.hidden = !(hasDirect && holder === "co" && v.dThr != null);
-    els.directConfirmWrap.hidden = !(hasDirect && holder === "co" && v.dThr == null);
+    els.shareWrap.hidden = !(hasDirect && holder === "co" && v.dThr != null && !v.dConfirm);
+    els.directConfirmWrap.hidden = !(hasDirect && (v.dConfirm || (holder === "co" && v.dThr == null)));
+    $("pbDirectConfirmText").textContent = v.dConfirm || "Penerima memenuhi syarat kepemilikan untuk tarif dividen khusus menurut naskah P3B.";
     if (!hasDirect) els.divNote.textContent = "P3B RI–" + c.n + " memakai satu tarif dividen (" + pct(v.dp) + "), berapa pun kepemilikannya.";
+    else if (v.dConfirm) els.divNote.textContent = v.dNote;
     else if (v.dThr != null) els.divNote.textContent = "Tarif " + pct(v.dd) + " bila penerima perusahaan dengan kepemilikan langsung minimal " + pct(v.dThr) + "; selain itu " + pct(v.dp) + ".";
     else els.divNote.textContent = "Tabel DJP mencantumkan tarif kepemilikan langsung " + pct(v.dd) + " tanpa menyebut ambang kepemilikan. Cocokkan syaratnya dengan naskah P3B.";
 
@@ -227,15 +235,16 @@
     var amount = num(els.amount.value);
     var isBpt = type === "bpt";
     var grossUp = els.grossUp.checked && !isBpt;
-    var treatyCap = Math.min(t.rate, DOMESTIC);
+    var DOM = domesticRate();
+    var treatyCap = Math.min(t.rate, DOM);
     var applyTreaty = req.ok && !t.na && !t.peBlock;
-    var applied = applyTreaty ? treatyCap : DOMESTIC;
+    var applied = applyTreaty ? treatyCap : DOM;
 
     els.resIso.textContent = c.iso;
     els.resKicker.textContent = TYPE_LABEL[type] + (v.label ? " · " + v.label : "");
     els.resTitle.textContent = c.n;
 
-    els.rateDom.innerHTML = '<span>Tanpa P3B</span><strong>' + pct(DOMESTIC) + '</strong><small>' + (isBpt ? "Pasal 26 ayat (4) UU PPh" : "PPh Pasal 26 UU PPh") + '</small>';
+    els.rateDom.innerHTML = '<span>Tanpa P3B</span><strong>' + pct(DOM) + '</strong><small>' + (isBpt ? "Pasal 26 ayat (4) UU PPh" : (DOM === 10 ? "Bunga obligasi, PP 9/2021" : "PPh Pasal 26 UU PPh")) + '</small>';
     var treatyStr = t.peBlock ? "—" : (t.na ? "—" : pct(t.rate));
     els.rateTreaty.innerHTML = '<span>Dengan P3B</span><strong>' + treatyStr + '</strong><small>' + esc(t.label) + '</small>';
     els.rateDom.classList.toggle("is-on", !applyTreaty);
@@ -247,9 +256,9 @@
     if (t.peBlock) {
       st = '<p class="pb-st warn"><strong>Dihitung lewat BUT.</strong> PPh 26 atas jasa tidak dipotong dengan cara ini bila penerima punya BUT di Indonesia.</p>';
     } else if (t.na) {
-      st = '<p class="pb-st warn"><strong>Tarif UU PPh 20% yang dipakai.</strong> ' + (t.bptNone ? 'Tabel DJP tidak mencantumkan tarif branch profit tax untuk P3B ini.' : 'P3B dengan negara ini tidak mengatur jenis penghasilan ini.') + '</p>';
+      st = '<p class="pb-st warn"><strong>Tarif UU PPh ' + pct(DOM) + ' yang dipakai.</strong> ' + (t.bptNone ? 'Tabel DJP tidak mencantumkan tarif branch profit tax untuk P3B ini.' : 'P3B dengan negara ini tidak mengatur jenis penghasilan ini.') + '</p>';
     } else if (!req.ok) {
-      st = '<p class="pb-st warn"><strong>Tarif P3B belum bisa dipakai.</strong> ' + (req.total - req.missing.length) + ' dari ' + req.total + ' syarat ditandai, jadi pemotongan memakai tarif ' + pct(DOMESTIC) + '. Lengkapi syarat di langkah 4.</p>';
+      st = '<p class="pb-st warn"><strong>Tarif P3B belum bisa dipakai.</strong> ' + (req.total - req.missing.length) + ' dari ' + req.total + ' syarat ditandai, jadi pemotongan memakai tarif ' + pct(DOM) + '. Lengkapi syarat di langkah 4.</p>';
     } else {
       st = '<p class="pb-st ok"><strong>Tarif P3B ' + pct(treatyCap) + ' dapat dipakai.</strong> Semua syarat ditandai terpenuhi.</p>';
     }
@@ -262,8 +271,8 @@
     } else if (t.peBlock) {
       lines = "";
     } else {
-      var dom = taxFor(DOMESTIC, amount, grossUp);
-      var tr = taxFor(applyTreaty ? treatyCap : DOMESTIC, amount, grossUp);
+      var dom = taxFor(DOM, amount, grossUp);
+      var tr = taxFor(applyTreaty ? treatyCap : DOM, amount, grossUp);
       var treatyIdeal = taxFor(treatyCap, amount, grossUp);
       var cur = tr;
       lines += line(isBpt ? "Dasar pengenaan" : (grossUp ? "Dasar pemotongan (setelah gross-up)" : "Jumlah bruto"), rp(cur.base));
@@ -276,10 +285,10 @@
           ? line("Lebih hemat dibanding tanpa P3B", rp(saving), "save")
           : line("Potensi hemat bila syarat lengkap", rp(saving), "save muted");
       }
-      last = { c: c, v: v, type: type, t: t, applied: applied, applyTreaty: applyTreaty, cur: cur, grossUp: grossUp, isBpt: isBpt, saving: saving, amount: amount };
+      last = { dom: DOM, c: c, v: v, type: type, t: t, applied: applied, applyTreaty: applyTreaty, cur: cur, grossUp: grossUp, isBpt: isBpt, saving: saving, amount: amount };
     }
     els.lines.innerHTML = lines;
-    if (!amount || t.peBlock) last = { c: c, v: v, type: type, t: t, applied: applied, applyTreaty: applyTreaty, cur: null, isBpt: isBpt };
+    if (!amount || t.peBlock) last = { dom: DOM, c: c, v: v, type: type, t: t, applied: applied, applyTreaty: applyTreaty, cur: null, isBpt: isBpt };
 
     // Catatan
     var notes = t.notes.slice();
@@ -400,16 +409,17 @@
       i: cell(v.ig, v.is), r: cell(v.rg, v.rs)
     };
   }
+  function tag(c) { return c.fix ? ' <span class="pb-tag fix">koreksi</span>' : (c.added ? ' <span class="pb-tag new">baru</span>' : ""); }
   function renderTable() {
     var q = tsearch.value;
     var list = q.trim() ? searchCountries(q) : DATA;
     body.innerHTML = list.map(function (c) {
       var d = rowData(c);
-      return '<tr class="nm-row"><td><b class="pb-iso">' + c.iso + '</b> ' + hl(c.n, q) + ' <span class="pb-muted">' + hl(c.en, q) + (c.v.length > 1 ? " · " + c.v.length + " baris" : "") + (c.limited ? " · terbatas" : "") + '</span></td><td class="c-rate">' + d.bpt + '</td><td class="c-rate">' + d.dp + '</td><td class="c-rate">' + d.dd + '</td><td class="c-rate">' + d.i + '</td><td class="c-rate">' + d.r + '</td><td class="c-act"><button type="button" class="nm-pick" data-iso="' + c.iso + '">Hitung</button></td></tr>';
+      return '<tr class="nm-row"><td><b class="pb-iso">' + c.iso + '</b> ' + hl(c.n, q) + ' <span class="pb-muted">' + hl(c.en, q) + (c.v.length > 1 ? " · " + c.v.length + " baris" : "") + (c.limited ? " · terbatas" : "") + '</span>' + tag(c) + '</td><td class="c-rate">' + d.bpt + '</td><td class="c-rate">' + d.dp + '</td><td class="c-rate">' + d.dd + '</td><td class="c-rate">' + d.i + '</td><td class="c-rate">' + d.r + '</td><td class="c-act"><button type="button" class="nm-pick" data-iso="' + c.iso + '">Hitung</button></td></tr>';
     }).join("");
     cards.innerHTML = list.map(function (c) {
       var d = rowData(c);
-      return '<div class="nm-card"><div class="nm-card-top"><div><b>' + c.iso + '</b><h3>' + hl(c.n, q) + '</h3></div><button type="button" class="nm-pick" data-iso="' + c.iso + '">Hitung</button></div><div class="pb-card-rates"><span><b>' + d.dp + '</b>Dividen</span><span><b>' + d.i + '</b>Bunga</span><span><b>' + d.r + '</b>Royalti</span><span><b>' + d.bpt + '</b>BPT</span></div></div>';
+      return '<div class="nm-card"><div class="nm-card-top"><div><b>' + c.iso + '</b>' + tag(c) + '<h3>' + hl(c.n, q) + '</h3></div><button type="button" class="nm-pick" data-iso="' + c.iso + '">Hitung</button></div><div class="pb-card-rates"><span><b>' + d.dp + '</b>Dividen</span><span><b>' + d.i + '</b>Bunga</span><span><b>' + d.r + '</b>Royalti</span><span><b>' + d.bpt + '</b>BPT</span></div></div>';
     }).join("");
     empty.hidden = list.length > 0;
     count.textContent = list.length + " dari " + DATA.length + " negara";
@@ -427,7 +437,7 @@
     out.push("Kalkulator P3B — Kabayan");
     out.push("Negara penerima: " + L.c.n + (L.v.label ? " (" + L.v.label + ")" : ""));
     out.push("Jenis penghasilan: " + TYPE_LABEL[L.type]);
-    out.push("Tarif tanpa P3B: " + pct(DOMESTIC) + " | Tarif P3B: " + (L.t.na || L.t.peBlock ? "—" : pct(L.t.rate)));
+    out.push("Tarif tanpa P3B: " + pct(L.dom || DOMESTIC) + " | Tarif P3B: " + (L.t.na || L.t.peBlock ? "—" : pct(L.t.rate)));
     out.push("Tarif yang dipakai: " + pct(L.applied) + (L.applyTreaty ? " (P3B)" : " (UU PPh)"));
     if (L.cur) {
       out.push((L.isBpt ? "Dasar pengenaan: " : "Dasar pemotongan: ") + rp(L.cur.base));
