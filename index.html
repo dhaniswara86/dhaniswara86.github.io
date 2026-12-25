@@ -61,7 +61,7 @@
 <meta property="og:title" content="Kabayan — Urusan Pajak. Satu Tempat.">
 <meta property="og:description" content="Temukan formulir, kalkulator, converter, referensi, aplikasi, dan materi perpajakan Kabayan.">
 <meta property="og:url" content="https://dhaniswara86.id/">
-<link rel="preload" as="image" href="assets/img/kabayan-index.webp?v=2" type="image/webp" fetchpriority="high">
+<link rel="preload" as="image" href="assets/img/kabayan-index.webp?v=3" type="image/webp" fetchpriority="high">
 <style>
 :root{
   --ink:#0b0d12;
@@ -452,7 +452,7 @@ footer{background:#f5f7fa;color:#6f7781}
 </style>
 <link rel="stylesheet" href="assets/css/header.css">
   <script src="/assets/js/kabayan-dark-mascot.js?v=20261223-1"></script>
-  <script src="/assets/js/kabayan-mascot-life.js?v=20261225-3" defer></script>
+  <script src="/assets/js/kabayan-mascot-life.js?v=20261225-4" defer></script>
   <link rel="stylesheet" href="/assets/css/kabayan-search.css?v=20261215-1">
   <script src="/assets/js/kabayan-search.js?v=20261225-3" defer></script>
 <link rel="stylesheet" href="/assets/css/kabayan-header-a.css?v=20261225-1">
@@ -462,25 +462,28 @@ footer{background:#f5f7fa;color:#6f7781}
 .hero-mascot-wrap{container-type:size}
 .hero-figure{position:absolute;left:50%;bottom:0;z-index:3;width:min(100cqw,calc(100cqh * 900 / 1199));aspect-ratio:900/1199;translate:-50% 0;transform-origin:50% 96%;container-type:inline-size}
 .hero-figure .hero-mascot{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;object-fit:contain}
-.hero-board{position:absolute;z-index:2;left:46.8%;top:12.4%;width:50.3%;height:18.4%;display:flex;align-items:center;justify-content:center;gap:2.4cqw;padding:0 2.8cqw;border-radius:2.2cqw;pointer-events:auto;color:#111318;text-decoration:none;overflow:hidden;transition:background-color .25s ease}
+.hero-board{position:absolute;z-index:5;left:46.8%;top:12.4%;width:50.3%;height:18.4%;display:flex;align-items:center;justify-content:center;gap:2.4cqw;padding:0 2.8cqw;border-radius:2.2cqw;pointer-events:auto;color:#111318;text-decoration:none;overflow:hidden;transition:background-color .25s ease}
 .hero-board-icon{flex:none;width:10.5cqw;height:10.5cqw;object-fit:contain}
 .hero-board-text{display:grid;justify-items:center;gap:.25cqw;min-width:0;line-height:1.12;text-align:center}
-.hero-board small{color:#5f6b79;font-size:max(7px,2.1cqw);font-weight:800;letter-spacing:.09em}
-.hero-board strong{overflow:hidden;font-size:max(11px,4.5cqw);font-weight:780;letter-spacing:-.03em;white-space:nowrap;text-overflow:ellipsis}
-.hero-board em{color:#0a66ff;font-size:max(8px,2.5cqw);font-style:normal;font-weight:700}
-.hero-board:hover,.hero-board:focus-visible{background:rgba(10,102,255,.07)}
-.hero-board:focus-visible{outline:3px solid rgba(10,102,255,.45);outline-offset:2px}
+.hero-board small{color:rgba(255,255,255,.66);font-size:max(7px,2.1cqw);font-weight:800;letter-spacing:.09em}
+.hero-board strong{overflow:hidden;color:#fff;font-size:max(11px,4.5cqw);font-weight:780;letter-spacing:-.03em;white-space:nowrap;text-overflow:ellipsis}
+.hero-board em{color:#ffd45c;font-size:max(8px,2.5cqw);font-style:normal;font-weight:700}
+.hero-board:hover,.hero-board:focus-visible{background:rgba(255,255,255,.07)}
+.hero-board:focus-visible{outline:3px solid rgba(255,212,92,.7);outline-offset:2px}
 .hero-board-icon,.hero-board-text{opacity:0;animation:boardIn .6s var(--ease) 1.4s forwards}
 .hero-board.swap .hero-board-icon,.hero-board.swap .hero-board-text{opacity:1;animation:boardSwap .5s var(--ease)}
-.hero-sign{position:absolute;inset:0;z-index:4;transform-origin:71.83% 35.95%;pointer-events:none}
-.hero-sign-img{position:absolute;inset:0;width:100%;height:100%;user-select:none;filter:drop-shadow(0 18px 18px rgba(27,47,80,.12))}
-:root[data-theme="dark"] .hero-sign-img{filter:drop-shadow(0 18px 22px #0005)}
-.hero-sign.wiggle{animation:signWiggle .95s cubic-bezier(.36,.07,.19,.97)}
+.hero-board{transition:opacity .14s ease,background-color .25s ease}
+.hero-figure .hero-mascot{transition:opacity .14s ease}
+.hero-figure .hero-mascot-down{opacity:0}
+.hero-figure.down .hero-mascot-down{opacity:1}
+.hero-figure.down .hero-mascot-up{opacity:0}
+.hero-figure.down .hero-board{opacity:0;pointer-events:none}
+.hero-figure.up{animation:boardUp .5s cubic-bezier(.3,1.5,.5,1)}
 @keyframes boardIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @keyframes boardSwap{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
-@keyframes signWiggle{0%,100%{transform:rotate(0)}16%{transform:rotate(-5deg)}36%{transform:rotate(4deg)}56%{transform:rotate(-2.4deg)}76%{transform:rotate(1.1deg)}}
+@keyframes boardUp{0%{transform:translateY(1.2%)}55%{transform:translateY(-1%)}100%{transform:none}}
 @container (max-width:300px){.hero-board{flex-direction:column;gap:.6cqw;padding:0 2cqw}.hero-board small,.hero-board em{display:none}.hero-board-icon{width:9cqw;height:9cqw}.hero-board strong{font-size:max(9px,4.6cqw)}}
-@media(prefers-reduced-motion:reduce){.hero-board-icon,.hero-board-text{animation:none;opacity:1}.hero-board.swap .hero-board-icon,.hero-board.swap .hero-board-text,.hero-sign.wiggle{animation:none}}
+@media(prefers-reduced-motion:reduce){.hero-board-icon,.hero-board-text{animation:none;opacity:1}.hero-board.swap .hero-board-icon,.hero-board.swap .hero-board-text,.hero-figure.up{animation:none}}
 </style>
 </head>
 <body id="top">
@@ -513,7 +516,7 @@ footer{background:#f5f7fa;color:#6f7781}
     </div>
     <div class="hero-stage">
       <div class="hero-cloud" aria-hidden="true"></div>
-      <div class="hero-mascot-wrap"><div class="hero-figure"><img class="hero-mascot" src="assets/img/kabayan-index.webp?v=2" data-src-light="assets/img/kabayan-index.webp?v=2" data-src-dark="assets/img/kabayan-indexWHITE.webp?v=2" width="900" height="1199" decoding="async" fetchpriority="high" alt=""><div class="hero-sign"><img class="hero-sign-img" src="assets/img/kabayan-index-papan.webp" width="900" height="1199" decoding="async" alt=""><a class="hero-board" id="heroIdea" href="buku.html" aria-label="Ruang pilihan Kabayan: Buku Digital"><img class="hero-board-icon" src="assets/img/icon-ruang-buku-digital-320.webp" width="320" height="320" alt=""><span class="hero-board-text"><small>01 / RUANG</small><strong>Buku Digital</strong><em>Masuk ruang →</em></span></a></div></div></div>
+      <div class="hero-mascot-wrap"><div class="hero-figure"><img class="hero-mascot hero-mascot-up" src="assets/img/kabayan-index.webp?v=3" data-src-light="assets/img/kabayan-index.webp?v=3" data-src-dark="assets/img/kabayan-indexWHITE.webp?v=3" width="900" height="1199" decoding="async" fetchpriority="high" alt=""><img class="hero-mascot hero-mascot-down" src="assets/img/kabayan-index-terpejam.webp?v=3" data-src-light="assets/img/kabayan-index-terpejam.webp?v=3" data-src-dark="assets/img/kabayan-index-terpejamWHITE.webp?v=3" width="900" height="1199" decoding="async" alt=""><a class="hero-board" id="heroIdea" href="buku.html" aria-label="Ruang pilihan Kabayan: Buku Digital"><img class="hero-board-icon" src="assets/img/icon-ruang-buku-digital-320.webp" width="320" height="320" alt=""><span class="hero-board-text"><small>01 / RUANG</small><strong>Buku Digital</strong><em>Masuk ruang →</em></span></a></div></div>
     </div>
   </div>
   <a class="hero-scroll ks-scroll" href="#ruang"><span class="ks-mouse" aria-hidden="true"><i></i></span><span class="ks-text">Jelajahi Kabayan</span><span class="ks-chevrons" aria-hidden="true"><i></i><i></i></span></a>
@@ -714,7 +717,7 @@ footer{background:#f5f7fa;color:#6f7781}
 (() => {
   const el = document.getElementById("heroIdea");
   const hero = document.querySelector(".hero");
-  const mascot = document.querySelector(".hero-sign");
+  const fig = document.querySelector(".hero-figure");
   if (!el || !hero) return;
   const rooms = [
     ["01","Buku Digital","buku.html","buku-digital"],
@@ -731,17 +734,23 @@ footer{background:#f5f7fa;color:#6f7781}
     return;
   }
   rooms.forEach(r => { const im = new Image(); im.src = "assets/img/icon-ruang-" + r[3] + "-320.webp"; });
-  let i = 0;
+  let i = 0, busy = false;
+  /* Ganti ruang: Kabayan menurunkan papan sambil tertawa, lalu mengangkatnya lagi dengan ruang berikutnya. */
   setInterval(() => {
-    if (hero.classList.contains("is-paused") || el.matches(":hover") || el === document.activeElement) return;
-    i = (i + 1) % rooms.length;
-    const [no, name, href, img] = rooms[i];
-    el.href = href; icon.src = "assets/img/icon-ruang-" + img + "-320.webp";
-    small.textContent = no + " / RUANG"; strong.textContent = name;
-    el.setAttribute("aria-label", "Ruang pilihan Kabayan: " + name);
-    el.classList.remove("swap"); void el.offsetWidth; el.classList.add("swap");
-    if (mascot) { mascot.classList.remove("wiggle"); void mascot.offsetWidth; mascot.classList.add("wiggle"); }
-  }, 2600);
+    if (busy || hero.classList.contains("is-paused") || el.matches(":hover") || el === document.activeElement) return;
+    busy = true;
+    fig.classList.remove("up"); fig.classList.add("down");
+    setTimeout(() => {
+      i = (i + 1) % rooms.length;
+      const [no, name, href, img] = rooms[i];
+      el.href = href; icon.src = "assets/img/icon-ruang-" + img + "-320.webp";
+      small.textContent = no + " / RUANG"; strong.textContent = name;
+      el.setAttribute("aria-label", "Ruang pilihan Kabayan: " + name);
+      fig.classList.remove("down"); void fig.offsetWidth; fig.classList.add("up");
+      el.classList.remove("swap"); void el.offsetWidth; el.classList.add("swap");
+      busy = false;
+    }, 620);
+  }, 3200);
 })();
 </script>
 </body>
