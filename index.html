@@ -108,6 +108,18 @@ main{padding-top:var(--nav-offset)}
 .hero-primary{border:1px solid #e2ae22;background:linear-gradient(135deg,#ffdb69 0%,#f4c542 58%,#e9b72f 100%);color:#17140b;box-shadow:0 10px 25px rgba(199,146,14,.2);transition:transform .22s var(--ease),box-shadow .22s ease,filter .22s ease}
 .hero-primary:hover{transform:translateY(-2px);box-shadow:0 15px 32px rgba(199,146,14,.27);filter:saturate(1.04)}
 .hero-secondary{border:1px solid #dbe1e9;background:#fff;color:#222831}
+.hero-primary,.hero-secondary{position:relative;overflow:hidden;isolation:isolate;-webkit-tap-highlight-color:transparent}
+.hero-primary span,.hero-secondary span{display:inline-block;transition:transform .3s var(--ease)}
+.hero-primary::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 28%,rgba(255,255,255,.6) 50%,transparent 72%);transform:translateX(-130%);transition:transform .75s var(--ease)}
+.hero-primary:hover::before,.hero-primary:focus-visible::before{transform:translateX(130%)}
+.hero-primary:hover span,.hero-primary:focus-visible span{animation:heroNudgeDown .9s var(--ease) infinite}
+@keyframes heroNudgeDown{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+.hero-secondary{transition:transform .22s var(--ease),border-color .22s ease,box-shadow .22s ease,color .22s ease,background .22s ease}
+.hero-secondary:hover,.hero-secondary:focus-visible{transform:translateY(-2px);border-color:rgba(10,102,255,.45);color:#0a4fc4;box-shadow:0 10px 24px rgba(10,102,255,.12)}
+.hero-secondary:hover span,.hero-secondary:focus-visible span{transform:translate(3px,3px)}
+.hero-primary:active,.hero-secondary:active{transform:translateY(0) scale(.97);transition-duration:.08s}
+.hero-primary:focus-visible,.hero-secondary:focus-visible{outline:3px solid rgba(10,102,255,.32);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.hero-primary:hover span,.hero-primary:focus-visible span{animation:none}.hero-primary::before{display:none}.hero-primary:active,.hero-secondary:active{transform:none}}
 .hero-stage{position:relative;height:clamp(230px,calc(100vh - var(--nav-offset) - 130px),650px);height:clamp(230px,calc(100svh - var(--nav-offset) - 130px),650px);min-height:0;display:grid;place-items:center;isolation:isolate}
 .hero-cloud{position:absolute;z-index:-2;width:min(58vw,790px);height:min(47vw,95%);background:url("assets/img/mega-mendung-cirebon.webp") center/contain no-repeat;opacity:.72;animation:cloudDrift 12s ease-in-out infinite}
 @keyframes cloudDrift{0%,100%{transform:translate3d(-6px,0,0) scale(1)}50%{transform:translate3d(8px,-6px,0) scale(1.015)}}
@@ -271,6 +283,7 @@ footer{background:#f5f7fa;color:#6f7781}
   :root[data-theme="dark"] .hero-title .accent{background:linear-gradient(90deg,#82b5ff 0%,#5ebcfd 42%,#76dbe0 70%,#ffc91b 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
   :root[data-theme="dark"] .hero-description{color:#bdc9da}
   :root[data-theme="dark"] .hero-secondary{background:#202a38;border-color:#47566c;color:var(--ink)}
+  :root[data-theme="dark"] .hero-secondary:hover,:root[data-theme="dark"] .hero-secondary:focus-visible{border-color:#83b5ff;color:#d6e6ff;background:#24344a;box-shadow:0 10px 24px #0006}
   :root[data-theme="dark"] .hero-cloud{opacity:.28}
   :root[data-theme="dark"] .hero-mascot{filter:drop-shadow(0 25px 30px #0006)}
   :root[data-theme="dark"] .rooms{background:#151d29}
@@ -336,6 +349,7 @@ footer{background:#f5f7fa;color:#6f7781}
   :root.no-js .hero-title .accent{background:linear-gradient(90deg,#82b5ff 0%,#5ebcfd 42%,#76dbe0 70%,#ffc91b 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
   :root.no-js .hero-description{color:#bdc9da}
   :root.no-js .hero-secondary{background:#202a38;border-color:#47566c;color:var(--ink)}
+  :root.no-js .hero-secondary:hover,:root.no-js .hero-secondary:focus-visible{border-color:#83b5ff;color:#d6e6ff;background:#24344a;box-shadow:0 10px 24px #0006}
   :root.no-js .hero-cloud{opacity:.28}
   :root.no-js .hero-mascot{filter:drop-shadow(0 25px 30px #0006)}
   :root.no-js .rooms{background:#151d29}
