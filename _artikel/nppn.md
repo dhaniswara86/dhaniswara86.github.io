@@ -24,7 +24,7 @@ tags:
   - Pencatatan
 
 author: "Angga Sukma Dhaniswara"
-date_modified: 2026-12-13
+date_modified: 2026-12-25
 reading_time: "3 menit untuk ringkasan · 15 menit lengkap"
 legal_basis: "Pasal 14 UU PPh; PP 55/2022 s.t.d.d. PP 20/2026; PMK 81/2024 s.t.d.d. PMK 1/2026; PER-17/PJ/2015"
 
@@ -55,11 +55,11 @@ sidebar_note: "NPPN bukan tarif pajak. Persentase norma digunakan untuk menentuk
 
 custom_css:
   - /assets/css/jasakonstruksi.css?v=20260818-1
-  - /assets/css/nppn.css?v=20261213-1
+  - /assets/css/nppn.css?v=20261225-1
 
 custom_js:
   - /assets/js/nppn-data.js?v=20260819-1
-  - /assets/js/nppn.js?v=20260820-10
+  - /assets/js/nppn.js?v=20261225-1
 ---
 
 <div class="jk-article nppn-article">
@@ -88,96 +88,6 @@ custom_js:
 <p>Omzet harus di bawah Rp4,8 miliar. Pedagang biasanya lebih ringan dengan PPh final 0,5%. NPPN paling relevan bagi pekerja bebas seperti dokter, konsultan, dan kreator konten.</p>
 </article>
 </div>
-</section>
-
-<section id="pilih-jalur">
-<h2>NPPN atau PPh Final 0,5%? Pilih Jalur Anda</h2>
-
-<p>Bagi orang pribadi yang punya usaha atau praktik sendiri, ada tiga cara pajak penghasilannya dihitung. Mana yang berlaku bergantung pada <strong>jenis pekerjaan</strong> dan <strong>besar omzet</strong> Anda.</p>
-
-<div class="nppn-compare nppn-compare-3">
-<div class="nppn-compare-card">
-<span>Jalur A · PPh Final 0,5%</span>
-<h3>Pedagang dan pelaku usaha</h3>
-<p>Untuk usaha seperti toko, warung, kuliner, konveksi, atau jualan online dengan omzet sampai Rp4,8 miliar setahun. Pajaknya 0,5% dari omzet, dan omzet Rp500 juta pertama dalam setahun tidak kena pajak. Tidak perlu menghitung penghasilan bersih.</p>
-</div>
-<div class="nppn-compare-card">
-<span>Jalur B · NPPN</span>
-<h3>Pekerja bebas, atau pengusaha yang tidak memakai Jalur A</h3>
-<p>Omzet di bawah Rp4,8 miliar. Penghasilan bersih = omzet × persentase norma, lalu dikenai tarif biasa 5%–35% bersama penghasilan lain (misalnya gaji). Wajib diberitahukan paling lambat 31 Maret dan tetap membuat pencatatan.</p>
-</div>
-<div class="nppn-compare-card">
-<span>Jalur C · Pembukuan</span>
-<h3>Omzet Rp4,8 miliar ke atas, atau tidak memberitahukan NPPN</h3>
-<p>Penghasilan bersih dihitung dari laporan keuangan: omzet dikurangi biaya yang sebenarnya. Pembukuan wajib bila omzet setahun mencapai Rp4,8 miliar atau lebih.</p>
-</div>
-</div>
-
-<div class="jk-callout jk-callout-blue">
-<strong>Pekerja bebas tidak bisa memakai PPh final 0,5%.</strong>
-<p>Sejak PP 55/2022 (dan sebelumnya PP 23/2018), penghasilan orang pribadi dari jasa sehubungan dengan pekerjaan bebas dikecualikan dari PPh final 0,5%. Contohnya dokter, pengacara, notaris, akuntan, arsitek, konsultan, penilai, aktuaris, pembicara, pengajar, penulis, penerjemah, artis, dan model. PP 20/2026 memperluas daftarnya, antara lain dengan <strong>pembuat konten daring</strong> (influencer, selebgram, blogger, vlogger), pelukis, pemahat, tenaga ahli sejenis lainnya, serta pihak yang mencarikan pelanggan seperti perantara. Bagi mereka, pilihannya hanya NPPN atau pembukuan.</p>
-</div>
-
-<div class="nppn-example-box">
-<span class="nppn-card-label">Perbandingan angka</span>
-<h3>Warung makan dengan omzet Rp800 juta setahun</h3>
-<p>Pemilik orang pribadi, status TK/0, warung di daerah di luar ibu kota provinsi. Norma untuk warung makan (KLU 56102) di daerah lainnya adalah 20%.</p>
-<div class="jk-calculation-line"><span><strong>Jalur A · PPh final 0,5%</strong></span><strong></strong></div>
-<div class="jk-calculation-line"><span>Omzet di atas Rp500 juta: Rp300 juta × 0,5%</span><strong>Rp1.500.000</strong></div>
-<div class="jk-calculation-line"><span><strong>Jalur B · NPPN</strong></span><strong></strong></div>
-<div class="jk-calculation-line"><span>Penghasilan bersih: Rp800 juta × 20%</span><strong>Rp160.000.000</strong></div>
-<div class="jk-calculation-line"><span>Penghasilan kena pajak: Rp160 juta − PTKP TK/0 Rp54 juta</span><strong>Rp106.000.000</strong></div>
-<div class="jk-calculation-line"><span>PPh: 5% × Rp60 juta + 15% × Rp46 juta</span><strong>Rp9.900.000</strong></div>
-<p class="nppn-example-note">Pada contoh ini PPh final jauh lebih ringan. Karena itu, bagi pedagang dan pelaku usaha, NPPN biasanya baru relevan bila tidak lagi memakai PPh final, misalnya karena memilih dikenai tarif umum. Hitung kondisi Anda sendiri dengan <a href="#kalkulator">kalkulator di bawah</a>.</p>
-</div>
-</section>
-
-<section id="cek-cepat">
-<h2>Cek Cepat: Apakah Saya Dapat Menggunakan NPPN?</h2>
-<p>
-Butuh jawaban cepat? Jawab 5 pertanyaan berikut dengan <strong>Ya</strong> atau <strong>Tidak</strong>. Kabayan akan memeriksa secara awal apakah Anda memenuhi syarat menggunakan NPPN. Bagian-bagian selanjutnya menjelaskan setiap syarat secara rinci.
-</p>
-
-<div class="nppn-checker" id="nppnEligibilityChecker">
-<div class="nppn-checker-top">
-<div>
-<span class="nppn-checker-eyebrow">Pemeriksaan NPPN</span>
-<strong id="nppnEligibilityProgressText">Pertanyaan 1 dari 5</strong>
-</div>
-<span class="nppn-checker-count" id="nppnEligibilityCount" aria-hidden="true">1/5</span>
-</div>
-
-<div class="nppn-checker-progress" aria-hidden="true">
-<span id="nppnEligibilityProgressBar"></span>
-</div>
-
-<div class="nppn-checker-stage" id="nppnEligibilityStage" aria-live="polite">
-<div class="nppn-checker-question" id="nppnEligibilityQuestion"></div>
-
-<div class="nppn-checker-actions" id="nppnEligibilityActions">
-<button type="button" class="nppn-answer-button nppn-answer-yes" data-nppn-answer="yes">
-<span>Ya</span>
-</button>
-<button type="button" class="nppn-answer-button nppn-answer-no" data-nppn-answer="no">
-<span>Tidak</span>
-</button>
-</div>
-
-<button type="button" class="nppn-checker-back" id="nppnEligibilityBack" hidden>
-← Pertanyaan sebelumnya
-</button>
-</div>
-
-<div class="nppn-checker-result" id="nppnEligibilityResult" hidden aria-live="polite"></div>
-
-<noscript>
-<p class="nppn-checker-noscript">Aktifkan JavaScript untuk menggunakan pemeriksaan interaktif ini.</p>
-</noscript>
-</div>
-
-<p class="nppn-checker-note">
-Hasil ini merupakan pemeriksaan awal berdasarkan jawaban Anda. NPPN digunakan untuk penghasilan yang dihitung dengan mekanisme tidak final dan tetap harus memperhatikan kondisi perpajakan yang sebenarnya.
-</p>
 </section>
 
 <section id="pengertian">
@@ -262,7 +172,7 @@ NPPN boleh dipakai bila <strong>keempat syarat</strong> berikut terpenuhi. Wajib
 </svg>
 </div>
 <h3>Omzet di bawah batas</h3>
-<p>Peredaran bruto dari kegiatan usaha dan/atau pekerjaan bebas kurang dari Rp4,8 miliar dalam satu Tahun Pajak.</p>
+<p>Jumlah peredaran bruto dari seluruh usaha dan/atau pekerjaan bebas kurang dari Rp4,8 miliar setahun. <a href="#batas-omzet">Cara mengujinya</a>.</p>
 </article>
 
 <article class="nppn-eligibility-card">
@@ -333,8 +243,8 @@ Untuk suami-istri dengan pemisahan harta dan penghasilan atau istri yang memilih
 <article class="jk-mistake-item">
 <span class="jk-mistake-number">3</span>
 <div>
-<strong>WP yang sudah masuk pembukuan dan tidak dapat kembali ke NPPN</strong>
-<p>PMK 81/2024 mengatur pembatasan bagi WP OP tertentu yang sejak Tahun Pajak 2022 telah menyelenggarakan pembukuan.</p>
+<strong>WP yang sudah pernah menyelenggarakan pembukuan</strong>
+<p>Sejak Tahun Pajak 2022, WP OP yang pernah menyelenggarakan pembukuan, termasuk karena dianggap memilih pembukuan akibat terlambat memberitahukan, tidak dapat kembali memakai NPPN. <a href="#konsekuensi">Lihat konsekuensinya</a>.</p>
 </div>
 </article>
 </div>
@@ -345,6 +255,101 @@ Untuk suami-istri dengan pemisahan harta dan penghasilan atau istri yang memilih
 WP OP tertentu yang menjalankan usaha/pekerjaan bebas tetapi seluruh peredaran brutonya dikenai PPh final dan/atau bukan objek pajak serta memenuhi batas yang ditentukan dapat melakukan pencatatan tanpa pemberitahuan penggunaan NPPN. Jadi, pencatatan dan penggunaan NPPN tidak selalu merupakan hal yang sama.
 </p>
 </div>
+</section>
+
+<section id="pilih-jalur">
+<h2>NPPN atau PPh Final 0,5%? Pilih Jalur Anda</h2>
+
+<p>Bagi orang pribadi yang punya usaha atau praktik sendiri, ada tiga cara pajak penghasilannya dihitung. Mana yang berlaku bergantung pada <strong>jenis pekerjaan</strong> dan <strong>besar omzet</strong> Anda.</p>
+
+<div class="nppn-compare nppn-compare-3">
+<div class="nppn-compare-card">
+<span>Jalur A · PPh Final 0,5%</span>
+<h3>Pedagang dan pelaku usaha</h3>
+<p>Untuk usaha seperti toko, warung, kuliner, konveksi, atau jualan online dengan omzet sampai Rp4,8 miliar setahun. Pajaknya 0,5% dari omzet, dan omzet Rp500 juta pertama dalam setahun tidak kena pajak. Tidak perlu menghitung penghasilan bersih.</p>
+</div>
+<div class="nppn-compare-card">
+<span>Jalur B · NPPN</span>
+<h3>Pekerja bebas, atau pengusaha yang tidak memakai Jalur A</h3>
+<p>Omzet di bawah Rp4,8 miliar. Penghasilan bersih = omzet × persentase norma, lalu dikenai tarif biasa 5%–35% bersama penghasilan lain (misalnya gaji). Wajib diberitahukan paling lambat 31 Maret dan tetap membuat pencatatan.</p>
+</div>
+<div class="nppn-compare-card">
+<span>Jalur C · Pembukuan</span>
+<h3>Omzet Rp4,8 miliar ke atas, atau tidak memberitahukan NPPN</h3>
+<p>Penghasilan bersih dihitung dari laporan keuangan: omzet dikurangi biaya yang sebenarnya. Pembukuan wajib bila omzet setahun mencapai Rp4,8 miliar atau lebih.</p>
+</div>
+</div>
+
+<div class="jk-callout jk-callout-blue">
+<strong>Pekerja bebas tidak bisa memakai PPh final 0,5%.</strong>
+<p>Sejak PP 55/2022 (dan sebelumnya PP 23/2018), penghasilan orang pribadi dari jasa sehubungan dengan pekerjaan bebas dikecualikan dari PPh final 0,5%. Contohnya dokter, pengacara, notaris, akuntan, arsitek, konsultan, penilai, aktuaris, pembicara, pengajar, penulis, penerjemah, artis, dan model. PP 20/2026 memperluas daftarnya, antara lain dengan <strong>pembuat konten daring</strong> (influencer, selebgram, blogger, vlogger), pelukis, pemahat, tenaga ahli sejenis lainnya, serta pihak yang mencarikan pelanggan seperti perantara. Bagi mereka, pilihannya hanya NPPN atau pembukuan.</p>
+</div>
+
+<div class="nppn-example-box">
+<span class="nppn-card-label">Perbandingan angka</span>
+<h3>Warung makan dengan omzet Rp800 juta setahun</h3>
+<p>Pemilik orang pribadi, status TK/0, warung di daerah di luar ibu kota provinsi. Norma untuk warung makan (KLU 56102) di daerah lainnya adalah 20%.</p>
+<div class="jk-calculation-line"><span><strong>Jalur A · PPh final 0,5%</strong></span><strong></strong></div>
+<div class="jk-calculation-line"><span>Omzet di atas Rp500 juta: Rp300 juta × 0,5%</span><strong>Rp1.500.000</strong></div>
+<div class="jk-calculation-line"><span><strong>Jalur B · NPPN</strong></span><strong></strong></div>
+<div class="jk-calculation-line"><span>Penghasilan bersih: Rp800 juta × 20%</span><strong>Rp160.000.000</strong></div>
+<div class="jk-calculation-line"><span>Penghasilan kena pajak: Rp160 juta − PTKP TK/0 Rp54 juta</span><strong>Rp106.000.000</strong></div>
+<div class="jk-calculation-line"><span>PPh: 5% × Rp60 juta + 15% × Rp46 juta</span><strong>Rp9.900.000</strong></div>
+<p class="nppn-example-note">Pada contoh ini PPh final jauh lebih ringan. Karena itu, bagi pedagang dan pelaku usaha, NPPN biasanya baru relevan bila tidak lagi memakai PPh final, misalnya karena memilih dikenai tarif umum. Hitung kondisi Anda sendiri dengan <a href="#kalkulator">kalkulator di bawah</a>.</p>
+</div>
+
+<div class="jk-callout jk-callout-blue">
+<strong>NPPN bukan tarif, dan tidak dicampur dengan penghasilan final.</strong>
+<p>NPPN hanya cara menentukan penghasilan neto; hasilnya masuk ke penghitungan PPh tahunan nonfinal dengan tarif Pasal 17. Penghasilan yang sudah dikenai PPh final (misalnya omzet usaha yang memakai PPh final 0,5%) tidak dihitung lagi dengan NPPN.</p>
+</div>
+</section>
+
+<section id="cek-cepat">
+<h2>Cek Cepat: Apakah Saya Dapat Menggunakan NPPN?</h2>
+<p>
+Butuh jawaban cepat? Jawab 5 pertanyaan berikut dengan <strong>Ya</strong> atau <strong>Tidak</strong>. Kabayan akan memeriksa secara awal apakah Anda memenuhi syarat menggunakan NPPN, berdasarkan syarat-syarat di atas.
+</p>
+
+<div class="nppn-checker" id="nppnEligibilityChecker">
+<div class="nppn-checker-top">
+<div>
+<span class="nppn-checker-eyebrow">Pemeriksaan NPPN</span>
+<strong id="nppnEligibilityProgressText">Pertanyaan 1 dari 5</strong>
+</div>
+<span class="nppn-checker-count" id="nppnEligibilityCount" aria-hidden="true">1/5</span>
+</div>
+
+<div class="nppn-checker-progress" aria-hidden="true">
+<span id="nppnEligibilityProgressBar"></span>
+</div>
+
+<div class="nppn-checker-stage" id="nppnEligibilityStage" aria-live="polite">
+<div class="nppn-checker-question" id="nppnEligibilityQuestion"></div>
+
+<div class="nppn-checker-actions" id="nppnEligibilityActions">
+<button type="button" class="nppn-answer-button nppn-answer-yes" data-nppn-answer="yes">
+<span>Ya</span>
+</button>
+<button type="button" class="nppn-answer-button nppn-answer-no" data-nppn-answer="no">
+<span>Tidak</span>
+</button>
+</div>
+
+<button type="button" class="nppn-checker-back" id="nppnEligibilityBack" hidden>
+← Pertanyaan sebelumnya
+</button>
+</div>
+
+<div class="nppn-checker-result" id="nppnEligibilityResult" hidden aria-live="polite"></div>
+
+<noscript>
+<p class="nppn-checker-noscript">Aktifkan JavaScript untuk menggunakan pemeriksaan interaktif ini.</p>
+</noscript>
+</div>
+
+<p class="nppn-checker-note">
+Hasil ini merupakan pemeriksaan awal berdasarkan jawaban Anda. NPPN digunakan untuk penghasilan yang dihitung dengan mekanisme tidak final dan tetap harus memperhatikan kondisi perpajakan yang sebenarnya.
+</p>
 </section>
 
 <section id="kapan">
@@ -558,6 +563,17 @@ Lampiran PER-17/PJ/2015 memuat daftar KLU dan uraian kegiatan. Kode KLU dalam la
 <button type="button" class="nppn-clear-button" id="nppnDirectoryClear">Hapus pencarian</button>
 </div>
 
+<div class="nppn-quick-terms" aria-label="Pencarian cepat">
+<span>Coba:</span>
+<button type="button" data-nppn-term="dokter">Dokter</button>
+<button type="button" data-nppn-term="jasa hukum">Jasa hukum</button>
+<button type="button" data-nppn-term="akuntansi">Akuntan &amp; konsultan pajak</button>
+<button type="button" data-nppn-term="pemrograman">Programmer</button>
+<button type="button" data-nppn-term="periklanan">Periklanan &amp; konten</button>
+<button type="button" data-nppn-term="warung makan">Warung makan</button>
+<button type="button" data-nppn-term="kelontong">Toko kelontong</button>
+</div>
+
 <div class="nppn-directory-meta">
 <span id="nppnDirectoryCount">Memuat data NPPN…</span>
 <span>Sumber: Lampiran I PER-17/PJ/2015</span>
@@ -632,6 +648,7 @@ Setelah jenis kegiatan dan persentasenya diketahui, penghitungan dilakukan berta
 <div class="jk-calculation-line"><span>Penghasilan neto konten: 50% × Rp120 juta</span><strong>Rp60.000.000</strong></div>
 <div class="jk-calculation-line"><span>Jumlah penghasilan neto</span><strong>Rp156.000.000</strong></div>
 <div class="jk-calculation-line"><span>Dikurangi PTKP TK/0</span><strong>− Rp54.000.000</strong></div>
+<div class="jk-calculation-line"><span>Penghasilan kena pajak</span><strong>Rp102.000.000</strong></div>
 <div class="jk-calculation-line"><span>PPh: 5% × Rp60 juta + 15% × Rp42 juta</span><strong>Rp9.300.000</strong></div>
 <div class="jk-calculation-line"><span>Dikurangi PPh 21 dari kantor</span><strong>− Rp2.100.000</strong></div>
 <div class="jk-calculation-line"><span><strong>Kurang bayar di SPT Tahunan</strong></span><strong>Rp7.200.000</strong></div>
@@ -787,27 +804,6 @@ PMK 81/2024 mengatur buku, catatan, dokumen dasar pencatatan, dan dokumen lain t
 </div>
 </section>
 
-<section id="nppn-vs-final">
-<h2>NPPN Tidak Sama dengan PPh Final UMKM</h2>
-
-<div class="nppn-compare">
-<div class="nppn-compare-card">
-<span>NPPN</span>
-<h3>Cara menentukan penghasilan neto</h3>
-<p>Penghasilan bruto dikalikan persentase norma. Hasilnya kemudian masuk ke penghitungan PPh tahunan nonfinal.</p>
-</div>
-<div class="nppn-compare-card">
-<span>PPh Final</span>
-<h3>Mekanisme pengenaan pajak final</h3>
-<p>Pajak atas penghasilan tertentu dihitung dan bersifat final sesuai ketentuan khusus. Penghasilan final tidak dihitung kembali menggunakan NPPN.</p>
-</div>
-</div>
-
-<p>
-Karena itu, jangan menggunakan persentase norma sebagai tarif pajak dan jangan mencampur penghasilan yang bersifat final dengan penghasilan yang harus dihitung menggunakan NPPN. Untuk memilih jalur yang tepat, lihat <a href="#pilih-jalur">NPPN atau PPh Final 0,5%?</a>
-</p>
-</section>
-
 <section id="kesalahan">
 <h2>Kesalahan yang Sering Terjadi</h2>
 
@@ -820,7 +816,6 @@ Karena itu, jangan menggunakan persentase norma sebagai tarif pajak dan jangan m
 <article class="jk-mistake-item"><span class="jk-mistake-number">6</span><div><strong>Salah menentukan KLU</strong><p>Baca uraian kegiatan pada lampiran dan cocokkan dengan substansi kegiatan, bukan hanya kode yang terlihat mirip.</p></div></article>
 </div>
 </section>
-
 
 <section id="kesimpulan">
 <div class="jk-closing-box">
@@ -868,5 +863,6 @@ NPPN adalah fasilitas penyederhanaan penghitungan penghasilan neto bagi WP Orang
 Artikel ini merupakan pendapat pribadi penulis yang disusun sesuai dengan pemahaman dan regulasi yang berlaku saat tulisan ini dibuat. Dalam hal terdapat perbedaan, dimohon agar tetap mengacu kepada ketentuan yang terbaru.
 </p>
 </section>
+
 
 </div>
