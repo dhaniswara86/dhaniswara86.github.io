@@ -2,26 +2,29 @@
    Berlaku untuk kabayan-{buku,kalkulator,pengetahuan,berita,aplikasi,formulir,serbaserbi}.webp
 
    Untuk menentukan gambar per tema secara eksplisit, beri atribut
-   data-src-light dan data-src-dark pada <img>. Gambar seperti ini
-   tidak ikut aturan otomatis WHITE di atas. */
+   data-src-light dan data-src-dark (serta data-srcset-light/-dark bila
+   memakai srcset) pada <img>. Gambar seperti ini tidak ikut aturan
+   otomatis WHITE di atas. */
 (() => {
   const root = document.documentElement;
-  const re = /kabayan-(buku|kalkulator|pengetahuan|berita|aplikasi|formulir|serbaserbi)(WHITE)?\.webp/;
+  const re = /kabayan-(buku|kalkulator|pengetahuan|berita|aplikasi|formulir|serbaserbi)(WHITE)?\.webp/g;
   const isDark = () => root.dataset.theme === "dark";
+  const set = (img, attr, want) => { if (want && img.getAttribute(attr) !== want) img.setAttribute(attr, want); };
   const fix = img => {
     const light = img.getAttribute("data-src-light");
     const dark = img.getAttribute("data-src-dark");
     if (light || dark) {
-      const want = isDark() ? (dark || light) : (light || dark);
-      if (img.getAttribute("src") !== want) img.setAttribute("src", want);
+      const sl = img.getAttribute("data-srcset-light"), sd = img.getAttribute("data-srcset-dark");
+      /* srcset lebih dulu agar browser tidak sempat memuat versi lain. */
+      if (sl || sd) set(img, "srcset", isDark() ? (sd || sl) : (sl || sd));
+      set(img, "src", isDark() ? (dark || light) : (light || dark));
       return;
     }
+    const swap = v => v.replace(re, (m, name) => "kabayan-" + name + (isDark() ? "WHITE" : "") + ".webp");
+    const srcset = img.getAttribute("srcset");
+    if (srcset) set(img, "srcset", swap(srcset));
     const src = img.getAttribute("src");
-    if (!src) return;
-    const m = src.match(re);
-    if (!m) return;
-    const want = src.replace(re, "kabayan-" + m[1] + (isDark() ? "WHITE" : "") + ".webp");
-    if (want !== src) img.setAttribute("src", want);
+    if (src) set(img, "src", swap(src));
   };
   const all = () => document.querySelectorAll("img").forEach(fix);
 
