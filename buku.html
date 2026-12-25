@@ -157,6 +157,17 @@ main{padding-top:var(--nav-offset)}
 .btn-primary:hover{background:#f4be32;border-color:#f4be32;transform:translateY(-2px);box-shadow:0 16px 34px rgba(244,190,50,.28)}
 .btn-secondary{border:1px solid #d8e0eb;background:#fff;color:#15181e}
 .btn-secondary:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(20,35,55,.08)}
+.hero-actions .btn-primary,.hero-actions .btn-secondary{position:relative;overflow:hidden;isolation:isolate;-webkit-tap-highlight-color:transparent;transition:transform .22s var(--ease),box-shadow .22s ease,border-color .22s ease,color .22s ease,background .22s ease}
+.hero-actions .btn-primary span,.hero-actions .btn-secondary span{display:inline-block;transition:transform .3s var(--ease)}
+.hero-actions .btn-primary::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 28%,rgba(255,255,255,.6) 50%,transparent 72%);transform:translateX(-130%);transition:transform .75s var(--ease)}
+.hero-actions .btn-primary:hover::before,.hero-actions .btn-primary:focus-visible::before{transform:translateX(130%)}
+.hero-actions .btn-primary:hover span,.hero-actions .btn-primary:focus-visible span{animation:bukuNudgeDown .9s var(--ease) infinite}
+@keyframes bukuNudgeDown{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+.hero-actions .btn-secondary:hover,.hero-actions .btn-secondary:focus-visible{transform:translateY(-2px);border-color:rgba(10,102,255,.45);color:#0a4fc4;box-shadow:0 10px 24px rgba(10,102,255,.12)}
+.hero-actions .btn-secondary:hover span,.hero-actions .btn-secondary:focus-visible span{transform:translateX(-4px)}
+.hero-actions .btn-primary:active,.hero-actions .btn-secondary:active{transform:translateY(0) scale(.97);transition-duration:.08s}
+.hero-actions .btn-primary:focus-visible,.hero-actions .btn-secondary:focus-visible{outline:3px solid rgba(10,102,255,.32);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.hero-actions .btn-primary:hover span,.hero-actions .btn-primary:focus-visible span{animation:none}.hero-actions .btn-primary::before{display:none}.hero-actions .btn-primary:active,.hero-actions .btn-secondary:active{transform:none}}
 .hero-stage{position:relative;width:100%;min-width:0;min-height:0;height:clamp(180px,calc(100svh - var(--nav-offset) - 140px),650px);display:grid;place-items:center;isolation:isolate}
 .hero-cloud{
   position:absolute;z-index:-1;width:min(54vw,760px);height:min(44vw,95%);
@@ -460,6 +471,7 @@ body.psa-filter-active #bookGrid .book-card:not([data-psa-book="true"]){display:
 :root[data-theme="dark"] .btn-primary{color:#17140b}
 :root[data-theme="dark"] .btn-secondary{background:#202a38;border-color:#47566c;color:#f6f3ec}
 :root[data-theme="dark"] .btn-secondary:hover{background:#283343;box-shadow:0 12px 28px #0003}
+:root[data-theme="dark"] .hero-actions .btn-secondary:hover,:root[data-theme="dark"] .hero-actions .btn-secondary:focus-visible{border-color:#83b5ff;color:#d6e6ff;background:#24344a;box-shadow:0 10px 24px #0006}
 :root[data-theme="dark"] .hero-cloud,:root[data-theme="dark"] .motion-ready .hero-cloud{opacity:.28}
 :root[data-theme="dark"] .hero-mascot{filter:drop-shadow(0 25px 30px #0006)}
 :root[data-theme="dark"] .hero-scroll{background:#202a38;color:#bdc9da;box-shadow:0 7px 24px #0002}
@@ -509,6 +521,7 @@ body.psa-filter-active #bookGrid .book-card:not([data-psa-book="true"]){display:
 :root.no-js .btn-primary{color:#17140b}
 :root.no-js .btn-secondary{background:#202a38;border-color:#47566c;color:#f6f3ec}
 :root.no-js .btn-secondary:hover{background:#283343;box-shadow:0 12px 28px #0003}
+:root.no-js .hero-actions .btn-secondary:hover,:root.no-js .hero-actions .btn-secondary:focus-visible{border-color:#83b5ff;color:#d6e6ff;background:#24344a;box-shadow:0 10px 24px #0006}
 :root.no-js .hero-cloud,:root.no-js .motion-ready .hero-cloud{opacity:.28}
 :root.no-js .hero-mascot{filter:drop-shadow(0 25px 30px #0006)}
 :root.no-js .hero-scroll{background:#202a38;color:#bdc9da;box-shadow:0 7px 24px #0002}
@@ -617,7 +630,7 @@ body.psa-filter-active #bookGrid .book-card:not([data-psa-book="true"]){display:
         <p class="hero-description">Modul, petunjuk teknis, dan referensi perpajakan yang disusun untuk membantu memahami prosedur dan praktik dengan langkah yang lebih jelas.</p>
         <div class="hero-actions">
           <a class="btn-primary" href="#koleksi">Lihat Koleksi <span aria-hidden="true">↓</span></a>
-          <a class="btn-secondary" href="index.html">Kembali ke Kabayan</a>
+          <a class="btn-secondary" href="index.html"><span aria-hidden="true">←</span> Kembali ke Kabayan</a>
         </div>
       </div>
       <div class="hero-stage" aria-label="Kabayan membawa buku pajak">
