@@ -636,7 +636,12 @@ html body .kss-panel a.kss-link[aria-current="page"] { background: var(--kg-lens
 .kh-header { view-transition-name: kb-header; }
 ::view-transition-old(root) { animation: kbVtOut .16s ease-in both; }
 ::view-transition-new(root) { animation: kbVtIn .3s cubic-bezier(.2,.7,.2,1) both; }
-::view-transition-group(kb-header) { animation-duration: .2s; }
+/* Header tidak ikut dianimasikan: langsung tampil di posisi halaman baru
+   (mencegah header "melompat" saat halaman tujuan dibuka di tengah, mis. #ruang). */
+::view-transition-group(kb-header),
+::view-transition-old(kb-header),
+::view-transition-new(kb-header) { animation: none; }
+::view-transition-old(kb-header) { display: none; }
 @keyframes kbVtOut { to { opacity: 0; } }
 @keyframes kbVtIn { from { opacity: 0; transform: translateY(10px); } }
 @media (prefers-reduced-motion: reduce) {
