@@ -2014,6 +2014,7 @@
   <link rel="stylesheet" href="/assets/css/kabayan-search.css?v=20261215-1">
   <script src="/assets/js/kabayan-search.js?v=20261226-1" defer></script>
   <script src="/assets/js/kabayan-baru.js?v=20261226-1" defer></script>
+  <script src="/assets/js/kabayan-toc-mobile.js?v=20261226-1" defer></script>
 <link rel="stylesheet" href="/assets/css/kabayan-header-a.css?v=20261226-2">
 </head>
 
@@ -2485,31 +2486,25 @@
 
         activate(headings[0].id);
 
-        if ("IntersectionObserver" in window) {
-          var observer = new IntersectionObserver(
-            function (entries) {
-              var visible = entries.filter(function (entry) {
-                return entry.isIntersecting;
-              });
-
-              visible.sort(function (a, b) {
-                return a.boundingClientRect.top - b.boundingClientRect.top;
-              });
-
-              if (visible.length) {
-                activate(visible[0].target.id);
-              }
-            },
-            {
-              rootMargin: "-18% 0px -68% 0px",
-              threshold: [0, 1]
-            }
-          );
-
-          headings.forEach(function (heading) {
-            observer.observe(heading);
-          });
+        /* Bagian aktif = judul terakhir yang sudah melewati ~30% tinggi layar.
+           Dihitung saat menggulir (juga saat melompat lewat daftar isi). */
+        var spyTick = false;
+        var currentId = headings[0].id;
+        function spy() {
+          spyTick = false;
+          var line = window.innerHeight * 0.3;
+          var id = headings[0].id;
+          for (var i = 0; i < headings.length; i++) {
+            if (headings[i].getBoundingClientRect().top - line <= 0) id = headings[i].id; else break;
+          }
+          if ((window.innerHeight + window.scrollY) >= document.documentElement.scrollHeight - 4) id = headings[headings.length - 1].id;
+          if (id !== currentId) { currentId = id; activate(id); }
         }
+        window.addEventListener("scroll", function () {
+          if (!spyTick) { spyTick = true; requestAnimationFrame(spy); }
+        }, { passive: true });
+        window.addEventListener("hashchange", function () { setTimeout(spy, 60); });
+        setTimeout(spy, 0);
       }
     }
 
