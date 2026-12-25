@@ -44,6 +44,13 @@
       icon: '<path d="M19 5L5 19"></path><circle cx="7" cy="7" r="2.5"></circle><circle cx="17" cy="17" r="2.5"></circle>'
     },
     {
+      label: "Kalkulator P3B",
+      href: "/kalkulator-p3b.html",
+      note: "Tarif tax treaty untuk PPh Pasal 26.",
+      color: "#00796b", tint: "#e3f4f1",
+      icon: '<circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"></path>'
+    },
+    {
       label: "Panduan Visual/Tutorial",
       href: "/panduan-visual.html",
       note: "Tata cara bergambar langkah demi langkah.",
