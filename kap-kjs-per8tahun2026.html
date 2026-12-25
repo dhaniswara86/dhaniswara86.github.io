@@ -650,6 +650,13 @@ footer{background:var(--kab-navy);color:rgba(255,255,255,.66)}
 
 /* mega-mendung ringan untuk ponsel */
 @media (max-width:760px){.reference-mendung{background-image:linear-gradient(rgba(255,255,255,.60),rgba(255,255,255,.60)),url("assets/img/w900/mega-mendung-cirebon.webp")}}
+
+.kab-toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));z-index:90;translate:-50% 0;padding:11px 18px;border-radius:999px;background:#111827;color:#fff;font-size:13px;font-weight:700;box-shadow:0 14px 34px rgba(0,0,0,.22);opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .2s ease,transform .2s ease}
+.kab-toast.is-on{opacity:1;transform:none}
+:root[data-theme="dark"] .kab-toast{background:#e9eef6;color:#0d1420}
+code.copyable-code{cursor:copy}
+.mobile-copy-actions{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+@media(prefers-reduced-motion:reduce){.kab-toast{transition:none}}
 </style>
 
 <link rel="stylesheet" href="/assets/css/kabayan-header-a.css?v=20261226-2">
@@ -2127,7 +2134,7 @@ footer{background:var(--kab-navy);color:rgba(255,255,255,.66)}
 
       const actions = document.createElement("div");
       actions.className = "mobile-copy-actions";
-      actions.append(createCopyButton("KAP", record.kap), createCopyButton("KJS", record.kjs));
+      actions.append(createCopyButton("KAP", record.kap), createCopyButton("KJS", record.kjs), createCopyButton("KAP-KJS", record.kap + "-" + record.kjs));
 
       card.append(head, body, actions);
       fragment.appendChild(card);
@@ -2169,6 +2176,22 @@ footer{background:var(--kab-navy);color:rgba(255,255,255,.66)}
     resultCount.textContent = matches.length + " kombinasi KAP–KJS";
   }
 
+  /* Pemberitahuan kecil di bawah layar setelah kode disalin. */
+  let toastEl = null, toastTimer = 0;
+  function showToast(value) {
+    if (!toastEl) {
+      toastEl = document.createElement("div");
+      toastEl.className = "kab-toast";
+      toastEl.setAttribute("role", "status");
+      toastEl.setAttribute("aria-live", "polite");
+      document.body.appendChild(toastEl);
+    }
+    toastEl.textContent = "✓ " + value + " disalin";
+    toastEl.classList.add("is-on");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove("is-on"), 1600);
+  }
+
   async function copyValue(value, element) {
     const originalText = element?.dataset?.originalLabel || element?.textContent;
 
@@ -2185,6 +2208,7 @@ footer{background:var(--kab-navy);color:rgba(255,255,255,.66)}
       textarea.remove();
     }
 
+    showToast(value);
     if (!element) return;
     element.classList.add("is-copied");
     if (element.tagName === "BUTTON") element.textContent = "Tersalin ✓";
