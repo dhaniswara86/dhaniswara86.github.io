@@ -215,6 +215,35 @@ tr.flash td,.mobile-record-card.flash{animation:flashRow 2.2s ease}
 <link rel="stylesheet" href="/assets/css/kabayan-search.css?v=20261215-1">
 <script src="/assets/js/kabayan-search.js?v=20261216-2" defer></script>
 <link rel="stylesheet" href="/assets/css/kabayan-header-a.css?v=20261225-1">
+<link rel="stylesheet" href="/assets/css/kabayan-list-search.css?v=20261225-1">
+<style id="zakat-perbaikan-20261225">
+/* Ikon cari berupa gambar, sejajar dengan halaman lain */
+.search-icon{display:inline-flex;font-size:0;line-height:0}
+.search-icon .search-svg{display:block;width:18px;height:18px}
+/* Catatan dan status di hasil cepat */
+.quick-note{margin:4px 6px 6px;padding:10px 12px;border-radius:12px;background:#fff6df;color:#6b4a00;font-size:12.5px;line-height:1.5}
+.quick-note[hidden]{display:none}
+.quick-status{display:inline-flex;margin-top:6px;padding:2px 8px;border-radius:999px;background:#e8f6ee;color:#13693d;font-size:11px;font-weight:700}
+.quick-empty strong{display:block;margin-bottom:4px;color:#1b2430;font-size:14px}
+.empty-state strong{display:block}
+/* Bilah saring menempel di bawah header */
+.toolbar.kls-bar{margin-bottom:15px}
+:root[data-theme="dark"] .quick-note{background:#3a2c14;color:#ffd79a}
+:root[data-theme="dark"] .quick-status{background:#123526;color:#8fe0b4}
+:root[data-theme="dark"] .quick-empty strong{color:#eef2f7}
+@media(max-width:860px){
+  .toolbar{grid-template-columns:minmax(0,1fr) auto auto!important}
+  .toolbar-search{grid-column:1/-1!important}
+  .toolbar select{grid-column:1}
+  .toolbar-button{width:auto!important;min-height:46px;padding:10px 14px}
+}
+@media(max-width:680px){
+  .toolbar{grid-template-columns:minmax(0,1fr) auto!important}
+  .toolbar #printTable{display:none}
+  .toolbar.is-stuck select,.toolbar.is-stuck .toolbar-button{display:none}
+  .result-bar p:last-child{display:none}
+}
+</style>
 </head>
 <body id="top">
   <input class="mobile-nav-checkbox" type="checkbox" id="mobileNavToggle" aria-hidden="true" />
@@ -254,7 +283,7 @@ tr.flash td,.mobile-record-card.flash{animation:flashRow 2.2s ease}
   </nav>
 
 <main>
-<section class="reference-hero"><div class="reference-hero-inner"><div><div class="reference-kicker">SERBA-SERBI / REFERENSI</div><h1>Badan &amp; lembaga.<span>Lebih cepat ditemukan.</span></h1><p class="reference-lead">Cari badan atau lembaga penerima zakat dan sumbangan keagamaan wajib yang dapat dikurangkan dari penghasilan bruto berdasarkan PER-4/PJ/2026.</p><div class="hero-search-wrap"><label class="hero-search-box" for="heroSearch"><span aria-hidden="true" class="search-icon">⌕</span><input id="heroSearch" class="search-input" type="search" autocomplete="off" role="combobox" aria-controls="quickList" aria-expanded="false" placeholder="Cari agama, nama badan/lembaga, atau nomor keputusan..." aria-label="Cari badan atau lembaga"><button id="heroClear" class="clear-search" type="button" aria-label="Hapus pencarian">×</button></label><div class="quick-panel" id="quickPanel" hidden><p class="quick-count" id="quickCount" aria-live="polite"></p><div class="quick-list" id="quickList" role="listbox" aria-label="Hasil pencarian lembaga"></div><a class="quick-all" id="quickAll" href="#daftar">Lihat semua di daftar ↓</a></div></div><div class="reference-stats"><div class="reference-stat"><strong>228</strong><span>Badan / lembaga</span></div><div class="reference-stat"><strong>6</strong><span>Agama</span></div><div class="reference-stat rule"><strong>PER-4/PJ/2026</strong><span>Daftar resmi lampiran</span></div></div></div><div class="reference-hero-visual" aria-hidden="true"><div class="reference-mendung"></div><div class="reference-halo"></div><img class="reference-kabayan" src="assets/img/kabayan-berdoa.webp" alt=""></div></div></section>
+<section class="reference-hero"><div class="reference-hero-inner"><div><div class="reference-kicker">SERBA-SERBI / REFERENSI</div><h1>Badan &amp; lembaga.<span>Lebih cepat ditemukan.</span></h1><p class="reference-lead">Cari badan atau lembaga penerima zakat dan sumbangan keagamaan wajib yang dapat dikurangkan dari penghasilan bruto berdasarkan PER-4/PJ/2026.</p><div class="hero-search-wrap"><label class="hero-search-box" for="heroSearch"><span aria-hidden="true" class="search-icon"><svg class="search-svg" viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><input id="heroSearch" class="search-input" type="search" autocomplete="off" role="combobox" aria-controls="quickList" aria-expanded="false" placeholder="Contoh: BAZNAS Kota Bandung, Lazismu, Dompet Dhuafa, NU Care" aria-label="Cari badan atau lembaga"><button id="heroClear" class="clear-search" type="button" aria-label="Hapus pencarian">×</button></label><div class="quick-panel" id="quickPanel" hidden><p class="quick-count" id="quickCount" aria-live="polite"></p><p class="quick-note" id="quickNote" hidden></p><div class="quick-list" id="quickList" role="listbox" aria-label="Hasil pencarian lembaga"></div><a class="quick-all" id="quickAll" href="#daftar">Lihat semua di daftar ↓</a></div></div><div class="reference-stats"><div class="reference-stat"><strong>228</strong><span>Badan / lembaga</span></div><div class="reference-stat"><strong>6</strong><span>Agama</span></div><div class="reference-stat rule"><strong>PER-4/PJ/2026</strong><span>Daftar resmi lampiran</span></div></div></div><div class="reference-hero-visual" aria-hidden="true"><div class="reference-mendung"></div><div class="reference-halo"></div><img class="reference-kabayan" src="assets/img/kabayan-berdoa.webp" alt=""></div></div></section>
 
 <section class="guide-section" aria-labelledby="guideTitle"><div class="guide-inner">
 <div class="guide-head"><div><div class="reference-kicker">01 / SEBELUM MEMAKAI DAFTAR</div><h2 id="guideTitle">Zakat mengurangi penghasilan, bukan langsung mengurangi pajak.</h2></div><p>Ringkasan ketentuan PMK 114 Tahun 2025. Daftar lembaga resminya ditetapkan dalam PER-4/PJ/2026.</p></div>
@@ -269,9 +298,9 @@ tr.flash td,.mobile-record-card.flash{animation:flashRow 2.2s ease}
 <section class="filter-section" aria-label="Filter agama"><div class="filter-inner"><p class="filter-title">Filter berdasarkan agama</p><div class="religion-chips" id="religionChips"><button class="religion-chip is-active" type="button" data-religion="all">Semua Agama</button><button class="religion-chip" type="button" data-religion="Islam">Islam</button><button class="religion-chip" type="button" data-religion="Kristen">Kristen</button><button class="religion-chip" type="button" data-religion="Katolik">Katolik</button><button class="religion-chip" type="button" data-religion="Buddha">Buddha</button><button class="religion-chip" type="button" data-religion="Hindu">Hindu</button><button class="religion-chip" type="button" data-religion="Khonghucu">Khonghucu</button></div></div></section>
 
 <section class="catalog-section" id="daftar"><div class="catalog-inner"><div class="catalog-heading"><div class="reference-kicker">02 / DAFTAR BADAN &amp; LEMBAGA</div><h2>Temukan lembaga yang Anda perlukan.</h2><p>Susunan daftar mengikuti kelompok pada Lampiran PER-4/PJ/2026. Gunakan filter agama atau pencarian untuk mempersempit hasil.</p></div>
-<div class="toolbar"><label class="toolbar-search" for="tableSearch"><span aria-hidden="true" class="search-icon">⌕</span><input id="tableSearch" class="search-input" type="search" autocomplete="off" placeholder="Cari agama / nama lembaga / nomor keputusan..." aria-label="Cari dalam daftar"></label><select id="religionSelect" aria-label="Pilih agama"><option value="all">Semua Agama</option><option value="Islam">Islam</option><option value="Kristen">Kristen</option><option value="Katolik">Katolik</option><option value="Buddha">Buddha</option><option value="Hindu">Hindu</option><option value="Khonghucu">Khonghucu</option></select><button id="resetFilters" class="toolbar-button secondary" type="button">Tampilkan Semua</button><button id="printTable" class="toolbar-button" type="button">Cetak Tabel</button></div>
-<div class="result-bar"><p id="resultCount">Memuat data...</p><p>Filter menggunakan nama agama.</p></div>
-<div class="table-card"><div class="table-header"><div><h3>Badan/Lembaga Penerima Zakat &amp; Sumbangan Keagamaan</h3><p>Susunan mengikuti Lampiran PER-4/PJ/2026</p></div><span class="table-badge">Kabayan / PER-4/PJ/2026</span></div><div class="table-scroll"><table aria-label="Daftar badan atau lembaga berdasarkan PER-4/PJ/2026"><thead><tr><th class="col-no">No.</th><th class="col-agama">Agama</th><th class="col-nama">Nama Badan/Lembaga</th><th class="col-keputusan">Nomor dan Tanggal</th></tr></thead><tbody id="tableBody"></tbody></table></div><div class="mobile-card-list" id="mobileCards"></div><div class="empty-state" id="emptyState"><strong>Data tidak ditemukan.</strong>Coba gunakan nama agama, nama lembaga, atau nomor keputusan yang berbeda.</div></div>
+<div class="toolbar kls-bar" id="catalogToolbar" data-kls-sticky><label class="toolbar-search" for="tableSearch"><span aria-hidden="true" class="search-icon"><svg class="search-svg" viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><input id="tableSearch" class="search-input" type="search" autocomplete="off" placeholder="Saring daftar: nama lembaga, agama, atau nomor keputusan" aria-label="Cari dalam daftar"></label><select id="religionSelect" aria-label="Pilih agama"><option value="all">Semua Agama</option><option value="Islam">Islam</option><option value="Kristen">Kristen</option><option value="Katolik">Katolik</option><option value="Buddha">Buddha</option><option value="Hindu">Hindu</option><option value="Khonghucu">Khonghucu</option></select><button id="resetFilters" class="toolbar-button secondary" type="button">Reset</button><button id="printTable" class="toolbar-button" type="button">Cetak</button></div>
+<div class="result-bar"><p id="resultCount">Memuat data...</p><p>Semua lembaga di daftar ini dapat menerima zakat atau sumbangan keagamaan wajib yang dapat dikurangkan.</p></div>
+<div class="table-card"><div class="table-header"><div><h3>Badan/Lembaga Penerima Zakat &amp; Sumbangan Keagamaan</h3><p>Susunan mengikuti Lampiran PER-4/PJ/2026</p></div><span class="table-badge">Kabayan / PER-4/PJ/2026</span></div><div class="table-scroll"><table aria-label="Daftar badan atau lembaga berdasarkan PER-4/PJ/2026"><thead><tr><th class="col-no">No.</th><th class="col-agama">Agama</th><th class="col-nama">Nama Badan/Lembaga</th><th class="col-keputusan">Nomor dan Tanggal</th></tr></thead><tbody id="tableBody"></tbody></table></div><div class="mobile-card-list" id="mobileCards"></div><div class="empty-state" id="emptyState"><strong>Tidak tercantum dalam Lampiran PER-4/PJ/2026.</strong>Coba nama resmi yang tertulis di bukti setor, sebagian namanya, atau nomor keputusannya. Lembaga di luar daftar tidak dapat menjadi pengurang penghasilan bruto.</div></div>
 </div></section>
 </main>
 
@@ -292,7 +321,73 @@ let activeReligion="all",query="";
 
 function esc(v){return String(v).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#039;")}
 function norm(v){return String(v||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/\s+/g," ").trim()}
-function matches(x){if(activeReligion!=="all"&&x.agama!==activeReligion)return false;if(!query)return true;return norm([x.agama,x.nama,x.keputusan,x.section,x.province].join(" ")).includes(norm(query))}
+/* ---------- Mesin pencarian ----------
+   Setiap kata dicocokkan sendiri-sendiri (urutan bebas). Kata utuh dan awal kata
+   didahulukan; potongan di tengah kata hanya untuk kata 4 huruf ke atas.
+   Sebutan populer dan singkatan diterjemahkan ke nama resmi di lampiran. */
+const toks=v=>norm(v).replace(/[^a-z0-9/]+/g," ").trim();
+DATA.forEach((x,i)=>{x.i=i;x.n=toks([x.nama,x.agama,x.section,x.province,x.keputusan].join(" "));x.w=x.n.split(" ");x.nn=toks(x.nama)});
+const byName=t=>DATA.filter(x=>x.nn.includes(toks(t)));
+const ALIASES=[
+  {k:["lazismu","laz muhammadiyah","muhammadiyah"],a:["infaq shadaqah muhammadiyah"]},
+  {k:["nu care","nucare","lazisnu","lazis nu","nahdlatul ulama","nu"],a:["shadaqah nahdlatul ulama"]},
+  {k:["izi","inisiatif zakat"],a:["inisiatif zakat indonesia"]},
+  {k:["dt peduli","daarut tauhiid","daarut tauhid","darut tauhid","daruttauhid","dt"],a:["darut tauhid peduli"]},
+  {k:["bsi maslahat","bsm","bsi","maslahat","bsm umat"],a:["bangun sejahtera indonesia maslahat"]},
+  {k:["dompet dhuafa","dd"],a:["dompet dhuafa republika"]},
+  {k:["rumah zakat","rz"],a:["rumah zakat indonesia"]},
+  {k:["bmh","baitul maal hidayatullah","hidayatullah"],a:["baitul maal hidayatullah"]},
+  {k:["persis","persatuan islam"],a:["persatuan islam"]},
+  {k:["dmi","dewan masjid"],a:["dewan masjid indonesia"]},
+  {k:["tzu chi","tzuchi"],a:["buddha tzu chi"]},
+  {k:["pkpu","human initiative","pos keadilan"],a:[],n:"Nama ini tidak tercantum dalam Lampiran PER-4/PJ/2026. Bila lembaga yang Anda tuju memakai nama yayasan lain, cari nama resmi yang tertulis di bukti setor Anda."},
+  {k:["gereja","perpuluhan","persembahan","kolekte"],a:[],r:["Kristen","Katolik"],n:"Sumbangan keagamaan Kristen dan Katolik dapat dikurangkan dari penghasilan bruto hanya bila dibayarkan ke lembaga yang tercantum di bawah ini, bukan langsung ke gereja."},
+  {k:["pura","punia","dana punia","parisada","phdi"],a:[],r:["Hindu"],n:"Sumbangan keagamaan wajib Hindu dapat dikurangkan hanya bila dibayarkan ke lembaga yang tercantum di bawah ini."},
+  {k:["vihara","wihara","dana paramita","walubi"],a:[],r:["Buddha"],n:"Dana sosial keagamaan Buddha dapat dikurangkan hanya bila dibayarkan ke lembaga yang tercantum di bawah ini."},
+  {k:["klenteng","kelenteng","khonghucu","konghucu"],a:[],r:["Khonghucu"],n:"Sumbangan keagamaan wajib Khonghucu dapat dikurangkan hanya bila dibayarkan ke lembaga yang tercantum di bawah ini."},
+  {k:["masjid","mesjid","musala","mushola"],a:[],n:"Infak atau sedekah yang diberikan langsung ke masjid tidak dapat dikurangkan, kecuali melalui badan atau lembaga yang tercantum dalam daftar ini."}
+];
+const BAZNAS_NOTE="BAZNAS di semua provinsi dan kabupaten/kota sudah tercakup dalam daftar ini, termasuk BAZNAS di daerah Anda. Nama daerahnya memang tidak ditulis satu per satu di lampiran.";
+function tokenScore(x,t){if(x.w.includes(t))return 3;if(x.w.some(w=>w.startsWith(t)))return 2;if(t.length>=4&&x.n.includes(t))return 1;return 0}
+let lastSearch={q:null};
+function search(raw){
+  const q=toks(raw);
+  if(lastSearch.q===q)return lastSearch;
+  const res={q,list:[],set:new Set(),note:"",extra:[]};
+  if(!q){lastSearch=res;return res}
+  const padded=" "+q+" ",variants=[q],pins=[],pinReligions=[];let alias=false;
+  ALIASES.forEach(e=>{if(!e.k.some(k=>q===k||padded.includes(" "+k+" ")))return;alias=true;e.a.forEach(a=>{if(!variants.includes(a)){variants.push(a);res.extra.push(a)}});(e.r||[]).forEach(r=>pinReligions.push(r));if(e.n&&!res.note)res.note=e.n});
+  const words=q.split(" ");
+  // "baznas kota bandung", "baznas provinsi jawa barat", "badan amil zakat kabupaten ..."
+  const isBaznas=words.includes("baznas")||q.includes("badan amil zakat");
+  if(isBaznas){
+    const rest=words.filter(w=>!["baznas","badan","amil","zakat","nasional"].includes(w));
+    const prov=rest.includes("provinsi"),kab=rest.some(w=>["kabupaten","kab","kota","kabupaten/kota"].includes(w));
+    const base=DATA.filter(x=>x.section.startsWith("A."));
+    const order=prov&&!kab?[1,0,2]:(kab||rest.length)?[2,1,0]:[0,1,2];
+    order.forEach(k=>base[k]&&pins.push(base[k]));
+    if(rest.length&&!res.note)res.note=BAZNAS_NOTE;
+  }
+  const score=new Map(),put=(x,s)=>{if(!score.has(x)||score.get(x)<s)score.set(x,s)};
+  variants.forEach((v,vi)=>{
+    const tk=v.split(" ").filter(Boolean);
+    DATA.forEach(x=>{
+      let m=0;for(const t of tk){const ts=tokenScore(x,t);if(!ts)return;m+=ts}
+      if(vi===0&&(alias||isBaznas)&&m<tk.length*3)return;
+      let s=(vi===0?100:120)+m*5;
+      if((" "+x.nn+" ").includes(" "+v+" "))s+=20;else if((" "+x.n+" ").includes(" "+v+" "))s+=10;
+      s-=Math.min(8,x.nama.length/20);
+      put(x,s);
+    });
+  });
+  pinReligions.forEach((r,k)=>DATA.filter(x=>x.agama===r).forEach((x,j)=>put(x,900-k*10-j)));
+  pins.forEach((x,k)=>put(x,1000-k));
+  res.list=[...score.entries()].sort((a,b)=>b[1]-a[1]||a[0].i-b[0].i).map(([x])=>x);
+  res.set=new Set(res.list);
+  lastSearch=res;return res;
+}
+function religionOK(x){return activeReligion==="all"||x.agama===activeReligion}
+function matches(x){if(!religionOK(x))return false;if(!query.trim())return true;return search(query).set.has(x)}
 
 function render(){
   const filtered=DATA.filter(matches);
@@ -322,7 +417,7 @@ function render(){
 function setQuery(v,source){query=v;if(source!==heroSearch)heroSearch.value=v;if(source!==tableSearch)tableSearch.value=v;render()}
 function setReligion(v){activeReligion=v;religionSelect.value=v;religionChips.forEach(b=>b.classList.toggle("is-active",b.dataset.religion===v));render()}
 heroSearch.addEventListener("input",e=>setQuery(e.target.value,heroSearch));
-tableSearch.addEventListener("input",e=>setQuery(e.target.value,tableSearch));
+tableSearch.addEventListener("input",e=>{setQuery(e.target.value,tableSearch);if(window.KabayanListSearch)KabayanListSearch.keepInView(document.getElementById("catalogToolbar"),document.getElementById("tableBody"))});
 heroClear.addEventListener("click",()=>{setQuery("",null);heroSearch.focus()});
 religionSelect.addEventListener("change",e=>setReligion(e.target.value));
 religionChips.forEach(b=>b.addEventListener("click",()=>setReligion(b.dataset.religion)));
@@ -333,19 +428,19 @@ document.querySelectorAll(".mobile-menu a").forEach(a=>a.addEventListener("click
 render();
 
 /* Hasil cepat di bawah kolom pencarian atas */
-const quickPanel=document.getElementById("quickPanel"),quickList=document.getElementById("quickList"),quickCount=document.getElementById("quickCount"),quickAll=document.getElementById("quickAll"),hero=document.querySelector(".reference-hero");
+const quickNote=document.getElementById("quickNote"),quickPanel=document.getElementById("quickPanel"),quickList=document.getElementById("quickList"),quickCount=document.getElementById("quickCount"),quickAll=document.getElementById("quickAll"),hero=document.querySelector(".reference-hero");
 let quickActive=0,quickItems=[];
-function hl(text,q){const t=String(text),n=t.toLowerCase(),w=norm(q);if(!w||n.length!==t.length)return esc(t);const i=n.indexOf(w);if(i<0)return esc(t);return esc(t.slice(0,i))+"<mark>"+esc(t.slice(i,i+w.length))+"</mark>"+esc(t.slice(i+w.length))}
+function hl(text,q){const t=String(text),low=t.toLowerCase();const sr=search(q);const terms=[];[sr.q,...sr.extra].join(" ").split(" ").forEach(w=>{if(w.length>1&&!terms.includes(w))terms.push(w)});const mk=new Array(t.length).fill(false);terms.forEach(w=>{let i=low.indexOf(w);while(i>=0){const before=i===0||!/[a-z0-9]/.test(low[i-1]);if(before||w.length>=4)for(let k=i;k<i+w.length;k++)mk[k]=true;i=low.indexOf(w,i+w.length)}});let out="",open=false;for(let i=0;i<t.length;i++){if(mk[i]&&!open){out+="<mark>";open=true}if(!mk[i]&&open){out+="</mark>";open=false}out+=esc(t[i])}return out+(open?"</mark>":"")}
 function setQuickOpen(open){quickPanel.hidden=!open;hero.classList.toggle("has-quick",open);heroSearch.setAttribute("aria-expanded",String(open))}
 function renderQuick(){
   const q=heroSearch.value.trim();
   const wasOpen=!quickPanel.hidden;
   if(!q){setQuickOpen(false);return}
-  quickItems=DATA.filter(matches);
+  const sr=search(q);quickItems=sr.list.filter(religionOK);
   quickActive=0;
   const shown=quickItems.slice(0,40);
-  quickCount.textContent=quickItems.length?`${quickItems.length} lembaga ditemukan${activeReligion!=="all"?" (agama "+activeReligion+")":""}`:"";
-  quickList.innerHTML=shown.length?shown.map((x,i)=>`<button type="button" class="quick-row${i===0?" is-active":""}" role="option" id="quick-${i}" data-idx="${DATA.indexOf(x)}"><span class="agama-badge">${esc(x.agama)}</span><span class="quick-copy"><strong>${hl(x.nama,q)}</strong><small>${esc(x.section.replace(/^[A-Z]\.\s*/,""))}${x.province?" · "+esc(x.province):""}</small><small>${hl(x.keputusan,q)}</small></span><span class="quick-go">Lihat ↓</span></button>`).join(""):`<p class="quick-empty">Tidak ada badan/lembaga untuk “${esc(q)}”. Coba nama yang lebih pendek (misalnya “dompet” atau “rumah zakat”), atau nomor keputusannya. Lembaga yang tidak ada di daftar tidak dapat menjadi pengurang penghasilan bruto.</p>`;
+  quickCount.textContent=quickItems.length?`${quickItems.length} lembaga ditemukan${activeReligion!=="all"?" (agama "+activeReligion+")":""}`:"";quickNote.hidden=!sr.note;quickNote.textContent=sr.note||"";
+  quickList.innerHTML=shown.length?shown.map((x,i)=>`<button type="button" class="quick-row${i===0?" is-active":""}" role="option" id="quick-${i}" data-idx="${DATA.indexOf(x)}"><span class="agama-badge">${esc(x.agama)}</span><span class="quick-copy"><strong>${hl(x.nama,q)}</strong><small>${esc(x.section.replace(/^[A-Z]\.\s*/,""))}${x.province?" · "+esc(x.province):""}</small><small>${hl(x.keputusan,q)}</small><span class="quick-status">✓ Terdaftar · dapat dikurangkan</span></span><span class="quick-go">Lihat ↓</span></button>`).join(""):`<div class="quick-empty"><strong>“${esc(q)}” tidak tercantum dalam Lampiran PER-4/PJ/2026.</strong>Zakat atau sumbangan ke lembaga di luar daftar tidak dapat dikurangkan dari penghasilan bruto. Coba nama resmi yang tertulis di bukti setor, sebagian namanya (misalnya “dompet” atau “rumah zakat”), atau nomor keputusannya.</div>`;
   quickAll.hidden=quickItems.length<=1;
   quickAll.textContent=quickItems.length>40?`Lihat semua ${quickItems.length} di daftar ↓`:"Lihat di daftar lengkap ↓";
   setQuickOpen(true);
@@ -375,4 +470,5 @@ heroClear.addEventListener("click",()=>setQuickOpen(false));
 document.addEventListener("click",e=>{if(!quickPanel.hidden&&!e.target.closest(".hero-search-wrap"))setQuickOpen(false)});
 </script>
 <script src="/assets/js/kabayan-serba-serbi.js?v=20261224-5" defer></script>
+<script src="/assets/js/kabayan-list-search.js?v=20261224-3" defer></script>
 </body></html>
