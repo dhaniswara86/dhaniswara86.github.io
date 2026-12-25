@@ -1,3 +1,6 @@
+---
+# Diproses Jekyll agar kartu Hot News di "Pilih Ruang" menampilkan judul terbaru otomatis.
+---
 <!DOCTYPE html>
 <html class="no-js" lang="id">
 <head>
@@ -380,7 +383,42 @@ footer{background:#f5f7fa;color:#6f7781}
   :root.no-js .disclaimer strong,:root.no-js .footer-links a{color:var(--ink)}
 
 }
-@media(min-width:441px){.room-grid>.room-card:last-child{grid-column:span 2}}
+@media(min-width:641px){.room-grid>.room-wide{grid-column:span 2}}
+/* Kartu Hot News lebar: identitas di kiri, 3 judul terbaru di kanan */
+.room-stretch{color:inherit;text-decoration:none}
+.room-stretch::before{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit}
+.room-stretch:focus{outline:none}.room-stretch:focus-visible::before{outline:3px solid rgba(226,71,60,.35);outline-offset:-3px;border-radius:24px}
+.room-card.room-wide{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);grid-template-areas:"idx list" "vis list" "name list" "note list";grid-template-rows:auto 1fr auto auto;column-gap:24px;align-items:start}
+.room-wide .room-index{grid-area:idx;justify-self:start}.room-wide .room-visual{grid-area:vis}.room-wide .room-name{grid-area:name}.room-wide .room-note{grid-area:note}
+.room-latest{grid-area:list;align-self:center;position:relative;z-index:2;display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.room-latest a{display:grid;gap:3px;padding:11px 14px;border:1px solid rgba(226,71,60,.14);border-radius:14px;background:rgba(255,255,255,.78);color:#1b2230;text-decoration:none;transition:border-color .2s ease,background .2s ease,transform .2s ease}
+.room-latest a:hover{border-color:rgba(226,71,60,.4);background:#fff;transform:translateX(3px)}
+.room-latest a:focus-visible{outline:3px solid rgba(226,71,60,.3);outline-offset:2px}
+.room-latest time{color:#b83229;font-size:10px;font-weight:780;letter-spacing:.08em;text-transform:uppercase}
+.room-latest span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13px;font-weight:650;line-height:1.35;letter-spacing:-.01em}
+:root[data-theme="dark"] .room-latest a{border-color:#65414b;background:rgba(16,21,30,.45);color:var(--ink)}
+:root[data-theme="dark"] .room-latest a:hover{border-color:#ff9a95;background:rgba(16,21,30,.7)}
+:root[data-theme="dark"] .room-latest time{color:#ffb8b2}
+@media(prefers-color-scheme:dark){:root.no-js .room-latest a{border-color:#65414b;background:rgba(16,21,30,.45);color:var(--ink)}:root.no-js .room-latest time{color:#ffb8b2}}
+/* Ponsel: daftar ringkas, ikon kecil di kiri */
+@media(max-width:640px){
+  .room-grid{grid-template-columns:1fr;gap:10px}
+  .room-card{min-height:0;display:grid;grid-template-columns:54px minmax(0,1fr);grid-template-areas:"vis idx" "vis name" "vis note";grid-template-rows:auto;column-gap:14px;row-gap:0;align-items:center;padding:14px 62px 14px 14px;border-radius:18px}
+  .room-card:hover{transform:translateY(-2px)}
+  .room-card::after{top:50%;right:14px;bottom:auto;width:36px;height:36px;transform:translateY(-50%)}
+  .room-card:hover::after{transform:translate(2px,calc(-50% - 2px))}
+  .room-index,.room-wide .room-index{grid-area:idx;justify-self:start;min-height:0;padding:3px 8px;font-size:8.5px}
+  .room-visual,.room-wide .room-visual{grid-area:vis;width:54px;height:54px}
+  .room-visual img{width:50px;height:50px}
+  .room-name,.room-wide .room-name{grid-area:name;margin-top:4px;font-size:17px}
+  .room-note,.room-wide .room-note{grid-area:note;margin-top:2px;padding-right:0;font-size:11.5px;line-height:1.4}
+  .room-card.room-wide{grid-template-columns:54px minmax(0,1fr);grid-template-areas:"vis idx" "vis name" "vis note" "list list";grid-template-rows:auto;column-gap:14px}
+  .room-card.room-wide::after{top:14px;transform:none}
+  .room-card.room-wide:hover::after{transform:translate(2px,-2px)}
+  .room-latest{margin:12px -48px 0 0;gap:6px}
+  .room-latest a{padding:9px 12px;border-radius:12px}
+  .room-latest span{font-size:12.5px}
+}
 .footer-inner{flex-wrap:wrap}
 .theme-selector{display:none}
 .js .theme-selector{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
@@ -446,13 +484,14 @@ footer{background:#f5f7fa;color:#6f7781}
       <p>Tujuh ruang utama Kabayan dirancang untuk kebutuhan yang berbeda. Pilih langsung bila Anda sudah tahu yang dicari, atau lanjutkan ke bagian tujuan bila belum yakin harus mulai dari mana.</p>
     </div>
     <div class="room-grid reveal">
-      <a class="room-card" href="formulir.html"><span class="room-index">01 / ADMINISTRASI</span><div class="room-visual"><img src="assets/img/icon-ruang-formulir.webp" width="320" height="320" loading="lazy" decoding="async" alt="Ikon Formulir"></div><strong class="room-name">Formulir</strong><span class="room-note">Dokumen, PDF, Excel, dan form interaktif.</span></a>
-      <a class="room-card" href="kalkulator.html"><span class="room-index">02 / HITUNG</span><div class="room-visual"><img src="assets/img/icon-ruang-kalkulator.webp" width="320" height="320" loading="lazy" decoding="async" alt="Ikon Serba-Serbi"></div><strong class="room-name">Serba-Serbi</strong><span class="room-note">Hitung dan petakan kewajiban pajak.</span></a>
-      <a class="room-card" href="converter-xml-coretax.html"><span class="room-index">03 / CORETAX</span><div class="room-visual"><img src="assets/img/icon-ruang-converter.webp" width="320" height="320" loading="lazy" decoding="async" alt="Ikon Converter XML"></div><strong class="room-name">Converter</strong><span class="room-note">Excel menjadi XML Coretax.</span></a>
-      <a class="room-card" href="buku.html"><span class="room-index">04 / REFERENSI</span><div class="room-visual"><img src="assets/img/icon-ruang-buku-digital.webp" width="320" height="320" loading="lazy" decoding="async" alt="Ikon Buku Digital"></div><strong class="room-name">Buku Digital</strong><span class="room-note">Modul, e-book, dan petunjuk teknis.</span></a>
-      <a class="room-card" href="aplikasi.html"><span class="room-index">05 / PERANGKAT</span><div class="room-visual"><img src="assets/img/icon-ruang-aplikasi.webp" width="320" height="320" loading="lazy" decoding="async" alt="Ikon Aplikasi"></div><strong class="room-name">Aplikasi</strong><span class="room-note">Installer dan perangkat pendukung.</span></a>
-      <a class="room-card" href="artikel.html"><span class="room-index">06 / PENJELASAN</span><div class="room-visual"><img src="assets/img/icon-ruang-artikel.webp" width="320" height="320" loading="lazy" decoding="async" alt="Ikon Artikel"></div><strong class="room-name">Artikel</strong><span class="room-note">Regulasi dan prosedur yang lebih mudah dipahami.</span></a>
-      <a class="room-card hot" href="hotnews.html"><span class="room-index">07 / UPDATE</span><div class="room-visual"><img src="assets/img/icon-ruang-hot-news.webp" width="320" height="320" loading="lazy" decoding="async" alt="Ikon Hot News"></div><strong class="room-name">Hot News</strong><span class="room-note">Pembaruan perpajakan terbaru.</span></a>
+      <a class="room-card" href="buku.html"><span class="room-index">01 / REFERENSI</span><div class="room-visual"><img src="assets/img/icon-ruang-buku-digital.webp" width="320" height="320" loading="lazy" decoding="async" alt="Ikon Buku Digital"></div><strong class="room-name">Buku Digital</strong><span class="room-note">Modul, e-book, dan petunjuk teknis.</span></a>
+      <a class="room-card" href="formulir.html"><span class="room-index">02 / ADMINISTRASI</span><div class="room-visual"><img src="assets/img/icon-ruang-formulir.webp" width="320" height="320" loading="lazy" decoding="async" alt="Ikon Formulir"></div><strong class="room-name">Formulir</strong><span class="room-note">Dokumen, PDF, Excel, dan form interaktif.</span></a>
+      <a class="room-card" href="aplikasi.html"><span class="room-index">03 / PERANGKAT</span><div class="room-visual"><img src="assets/img/icon-ruang-aplikasi.webp" width="320" height="320" loading="lazy" decoding="async" alt="Ikon Aplikasi"></div><strong class="room-name">Aplikasi</strong><span class="room-note">Installer dan perangkat pendukung.</span></a>
+      <a class="room-card" href="artikel.html"><span class="room-index">04 / PENJELASAN</span><div class="room-visual"><img src="assets/img/icon-ruang-artikel.webp" width="320" height="320" loading="lazy" decoding="async" alt="Ikon Artikel"></div><strong class="room-name">Artikel</strong><span class="room-note">Regulasi dan prosedur yang lebih mudah dipahami.</span></a>
+      <div class="room-card hot room-wide"><span class="room-index">05 / UPDATE</span><div class="room-visual"><img src="assets/img/icon-ruang-hot-news.webp" width="320" height="320" loading="lazy" decoding="async" alt="Ikon Hot News"></div><strong class="room-name"><a class="room-stretch" href="hotnews.html">Hot News</a></strong><span class="room-note">Pembaruan perpajakan terbaru.</span>
+        {% assign bulan = "Jan,Feb,Mar,Apr,Mei,Jun,Jul,Agu,Sep,Okt,Nov,Des" | split: "," %}<ul class="room-latest" aria-label="Hot News terbaru">{% for post in site.posts limit: 3 %}{% assign m = post.date | date: "%-m" | minus: 1 %}<li><a href="{{ post.url | relative_url }}"><time datetime="{{ post.date | date: "%Y-%m-%d" }}">{{ post.date | date: "%-d" }} {{ bulan[m] }} {{ post.date | date: "%Y" }}</time><span>{{ post.title }}</span></a></li>{% endfor %}</ul></div>
+      <a class="room-card" href="kalkulator.html"><span class="room-index">06 / HITUNG</span><div class="room-visual"><img src="assets/img/icon-ruang-kalkulator.webp" width="320" height="320" loading="lazy" decoding="async" alt="Ikon Serba-Serbi"></div><strong class="room-name">Serba-Serbi</strong><span class="room-note">Hitung dan petakan kewajiban pajak.</span></a>
+      <a class="room-card" href="converter-xml-coretax.html"><span class="room-index">CORETAX</span><div class="room-visual"><img src="assets/img/icon-ruang-converter.webp" width="320" height="320" loading="lazy" decoding="async" alt="Ikon Converter XML"></div><strong class="room-name">Converter</strong><span class="room-note">Excel menjadi XML Coretax.</span></a>
 
     </div>
   </div>
