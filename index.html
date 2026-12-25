@@ -449,6 +449,49 @@ footer{background:#f5f7fa;color:#6f7781}
 :root[data-theme="dark"] .theme-option[aria-pressed="true"]{background:#f4c542;border-color:#f4c542;color:#17140b;box-shadow:none}
 :root[data-theme="dark"] .theme-option:hover:not([aria-pressed="true"]){background:#374354}
 @media(max-width:640px){.theme-option{min-height:42px;padding-inline:10px}}
+
+/* Wizard "Mulai dari Tujuan" */
+.wiz{width:min(var(--max),100%);margin:0 auto 26px;padding:30px clamp(20px,3vw,40px) 32px;border:1px solid #e4e9f1;border-radius:30px;background:#fff;box-shadow:0 22px 60px rgba(16,32,62,.07)}
+.wiz-head{display:flex;align-items:flex-start;justify-content:space-between;gap:18px}
+.wiz-kicker{color:#0a66ff;font-size:11px;font-weight:800;letter-spacing:.14em}
+.wiz h3{margin:8px 0 0;color:#0a0c11;font-size:clamp(22px,2.4vw,30px);font-weight:780;letter-spacing:-.035em;line-height:1.12}
+.wiz-reset{flex:none;padding:9px 14px;border:1px solid #d9e0ea;border-radius:999px;background:#fff;color:#3b4553;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.wiz-reset:hover{border-color:#0a66ff;color:#0a66ff}
+.wiz-steps{display:flex;gap:8px;margin:20px 0 22px;padding:0;list-style:none;counter-reset:ws}
+.wiz-steps li{counter-increment:ws;display:flex;align-items:center;gap:7px;padding:6px 12px 6px 7px;border-radius:999px;background:#f1f4f8;color:#7a8492;font-size:12px;font-weight:700}
+.wiz-steps li::before{content:counter(ws);display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#dfe5ee;color:#5f6b79;font-size:11px}
+.wiz-steps li.is-on{background:#e8f0ff;color:#0a4fd1}.wiz-steps li.is-on::before{background:#0a66ff;color:#fff}
+.wiz-steps li.is-done::before{content:"✓";background:#18a058;color:#fff}
+.wiz-q{margin:0 0 14px;color:#27303c;font-size:16px;font-weight:700}
+.wiz-opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.wiz-opt{display:flex;align-items:center;gap:12px;min-height:64px;padding:12px 16px;border:1px solid #e1e7ef;border-radius:18px;background:#fafbfd;color:#151a22;font:inherit;text-align:left;cursor:pointer;transition:border-color .2s ease,background .2s ease,transform .2s ease}
+.wiz-opt:hover{border-color:#0a66ff;background:#fff;transform:translateY(-2px)}
+.wiz-opt:focus-visible,.wiz-res a:focus-visible,.wiz-reset:focus-visible{outline:3px solid rgba(10,102,255,.35);outline-offset:2px}
+.wiz-opt .wi{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:#e8f0ff;font-size:19px}
+.wiz-opt strong{display:block;font-size:15px;font-weight:750;letter-spacing:-.01em}
+.wiz-opt small{display:block;margin-top:2px;color:#6b7482;font-size:12px;line-height:1.35}
+.wiz-res{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.wiz-res a{position:relative;display:grid;gap:6px;padding:18px 48px 18px 18px;border:1px solid #e1e7ef;border-radius:20px;background:linear-gradient(180deg,#fff,#f7f9fc);color:#121720;text-decoration:none;transition:border-color .2s ease,transform .2s ease,box-shadow .2s ease}
+.wiz-res a:hover{border-color:#0a66ff;transform:translateY(-2px);box-shadow:0 14px 30px rgba(10,102,255,.1)}
+.wiz-res a::after{content:"↗";position:absolute;right:16px;top:16px;color:#0a66ff;font-weight:800}
+.wiz-res .wt{width:max-content;padding:3px 9px;border-radius:999px;background:#eef3fb;color:#40506a;font-size:10px;font-weight:800;letter-spacing:.09em;text-transform:uppercase}
+.wiz-res .wt.alat{background:#e6f6ee;color:#127a45}.wiz-res .wt.formulir{background:#fff3e0;color:#a35a00}.wiz-res .wt.buku{background:#f1ebff;color:#5b3cc4}
+.wiz-res strong{font-size:16px;font-weight:760;letter-spacing:-.02em;line-height:1.25}
+.wiz-res span.wd{color:#6b7482;font-size:13px;line-height:1.45}
+.wiz-anim{animation:wizIn .35s cubic-bezier(.2,.7,.2,1)}
+@keyframes wizIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(max-width:640px){.wiz{padding:22px 16px 20px;border-radius:24px}.wiz-head{flex-direction:column;gap:12px}.wiz-steps{flex-wrap:wrap;margin:16px 0}.wiz-opts,.wiz-res{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.wiz-anim{animation:none}.wiz-opt,.wiz-res a{transition:none}}
+:root[data-theme="dark"] .wiz{border-color:#2a3546;background:#151c27;box-shadow:none}
+:root[data-theme="dark"] .wiz h3,:root[data-theme="dark"] .wiz-q,:root[data-theme="dark"] .wiz-opt,:root[data-theme="dark"] .wiz-res a{color:#eef2f8}
+:root[data-theme="dark"] .wiz-reset{border-color:#334055;background:#1b2432;color:#c7d0dd}
+:root[data-theme="dark"] .wiz-steps li{background:#1e2735;color:#93a0b3}:root[data-theme="dark"] .wiz-steps li::before{background:#2c384b;color:#b6c1d1}
+:root[data-theme="dark"] .wiz-steps li.is-on{background:#16305a;color:#a9c8ff}
+:root[data-theme="dark"] .wiz-opt,:root[data-theme="dark"] .wiz-res a{border-color:#2c384b;background:#1a2230}
+:root[data-theme="dark"] .wiz-opt:hover,:root[data-theme="dark"] .wiz-res a:hover{border-color:#5b9bff;background:#1e283a}
+:root[data-theme="dark"] .wiz-opt .wi{background:#1f3357}
+:root[data-theme="dark"] .wiz-opt small,:root[data-theme="dark"] .wiz-res span.wd{color:#9aa6b8}
+:root[data-theme="dark"] .wiz-res .wt{background:#243046;color:#b9c6da}
 /* mega-mendung ringan untuk ponsel */
 @media (max-width:760px){.hero-cloud{background-image:url("assets/img/w900/mega-mendung-cirebon.webp")}.chapter-visual::before{background-image:url("assets/img/w900/mega-mendung-cirebon.webp")}.learning-visual::before{background-image:url("assets/img/w900/mega-mendung-cirebon.webp")}.about::after{background-image:url("assets/img/w900/mega-mendung-cirebon.webp")}}
 </style>
@@ -458,6 +501,7 @@ footer{background:#f5f7fa;color:#6f7781}
   <link rel="stylesheet" href="/assets/css/kabayan-search.css?v=20261215-1">
   <script src="/assets/js/kabayan-search.js?v=20261226-1" defer></script>
   <script src="/assets/js/kabayan-baru.js?v=20261226-1" defer></script>
+  <script src="/assets/js/kabayan-wizard.js?v=20261226-1" defer></script>
 <link rel="stylesheet" href="/assets/css/kabayan-header-a.css?v=20261226-2">
 <link rel="stylesheet" href="/assets/css/kabayan-scroll-cue.css?v=20261225-2">
 </head>
@@ -521,6 +565,17 @@ footer{background:#f5f7fa;color:#6f7781}
   <div class="goals-head reveal">
     <div><div class="section-kicker">MULAI DARI TUJUAN</div><h2>Apa yang ingin<br>Anda selesaikan?</h2></div>
     <p>Tidak perlu menghafal nama menu. Pilih yang ingin Anda kerjakan, lalu ikuti tautannya langsung ke alat atau materi yang tepat.</p>
+  </div>
+
+  <div class="wiz reveal" id="wizTujuan" aria-labelledby="wizTitle">
+    <div class="wiz-head">
+      <div><span class="wiz-kicker">BANTU SAYA MEMILIH</span><h3 id="wizTitle">Jawab dua pertanyaan, Kabayan tunjukkan jalannya.</h3></div>
+      <button class="wiz-reset" type="button" hidden>↺ Mulai lagi</button>
+    </div>
+    <ol class="wiz-steps" aria-hidden="true"><li class="is-on">Anda</li><li>Tujuan</li><li>Rekomendasi</li></ol>
+    <div class="wiz-body" aria-live="polite">
+      <noscript><p class="wiz-q">Fitur ini memerlukan JavaScript. Silakan gunakan bagian di bawah.</p></noscript>
+    </div>
   </div>
 
   <article class="chapter chapter-admin reveal">
