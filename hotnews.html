@@ -913,11 +913,12 @@ permalink: /hotnews.html
   <script src="/assets/js/kabayan-mascot-life.js?v=20261226-1" defer></script>
   <link rel="stylesheet" href="/assets/css/kabayan-search.css?v=20261215-1">
   <script src="/assets/js/kabayan-search.js?v=20261226-1" defer></script>
-<link rel="stylesheet" href="/assets/css/kabayan-header-a.css?v=20261225-1">
+  <script src="/assets/js/kabayan-baru.js?v=20261226-1" defer></script>
+<link rel="stylesheet" href="/assets/css/kabayan-header-a.css?v=20261226-1">
 <link rel="stylesheet" href="/assets/css/kabayan-list-search.css?v=20261225-1">
 <link rel="stylesheet" href="/assets/css/kabayan-scroll-cue.css?v=20261225-2">
 </head>
-<body id="top">
+<body id="top" data-baru-lihat="hotnews">
   {% assign months = "Januari,Februari,Maret,April,Mei,Juni,Juli,Agustus,September,Oktober,November,Desember" | split: "," %}
   {% assign posts = site.posts %}
   {% assign article_count = posts | size %}
@@ -1023,7 +1024,7 @@ permalink: /hotnews.html
             <h2>Yang perlu diketahui.</h2>
           </div>
 
-          <article class="featured-card reveal" data-hotnews-item data-featured-item data-category="{{ featured_post.category | default: 'Hot News' | downcase | escape }}" data-search="{{ featured_post.title }} {{ featured_post.excerpt }} {{ featured_post.category }} {{ featured_post.tags | join: ' ' }}">
+          <article class="featured-card reveal" data-hotnews-item data-featured-item data-baru="hotnews" data-date="{{ featured_post.date | date: '%Y-%m-%d' }}" data-url="{{ featured_post.url | relative_url }}" data-category="{{ featured_post.category | default: 'Hot News' | downcase | escape }}" data-search="{{ featured_post.title }} {{ featured_post.excerpt }} {{ featured_post.category }} {{ featured_post.tags | join: ' ' }}">
             <div class="featured-copy">
               <span class="featured-category"><span class="live-dot" aria-hidden="true"></span>{{ featured_post.category | default: "Hot News" }}</span>
               <h3>{{ featured_post.title }}</h3>
@@ -1077,7 +1078,7 @@ permalink: /hotnews.html
             {% for post in site.posts offset: 1 %}
               {% assign post_month_number = post.date | date: "%-m" | minus: 1 %}
               {% capture search_text %}{{ post.title }} {{ post.excerpt }} {{ post.category }} {{ post.tags | join: " " }}{% endcapture %}
-              <article class="article-card reveal" data-hotnews-item data-catalog-card data-category="{{ post.category | default: 'Hot News' | downcase | escape }}" data-search="{{ search_text | strip_html | normalize_whitespace | downcase | escape }}">
+              <article class="article-card reveal" data-hotnews-item data-catalog-card data-baru="hotnews" data-date="{{ post.date | date: '%Y-%m-%d' }}" data-url="{{ post.url | relative_url }}" data-category="{{ post.category | default: 'Hot News' | downcase | escape }}" data-search="{{ search_text | strip_html | normalize_whitespace | downcase | escape }}">
                 <div>
                   <div class="article-card-top"><span class="article-category-chip">{{ post.category | default: "Hot News" }}</span></div>
                   <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>

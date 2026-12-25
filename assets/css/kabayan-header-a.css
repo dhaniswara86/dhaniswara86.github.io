@@ -629,3 +629,16 @@ html body .kss-panel a.kss-link[aria-current="page"] { background: var(--kg-lens
   html body .kss-panel { background: #ffffff; }
   html[data-theme="dark"] body .kss-panel { background: #161c2a; }
 }
+
+/* Transisi halus antar-halaman (browser yang mendukung View Transitions).
+   Header tetap di tempat; isi halaman memudar dan naik sedikit. */
+@view-transition { navigation: auto; }
+.kh-header { view-transition-name: kb-header; }
+::view-transition-old(root) { animation: kbVtOut .16s ease-in both; }
+::view-transition-new(root) { animation: kbVtIn .3s cubic-bezier(.2,.7,.2,1) both; }
+::view-transition-group(kb-header) { animation-duration: .2s; }
+@keyframes kbVtOut { to { opacity: 0; } }
+@keyframes kbVtIn { from { opacity: 0; transform: translateY(10px); } }
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+}
