@@ -8,7 +8,9 @@
    sehingga tidak bentrok dengan animasi transform yang sudah ada di tiap halaman.
 
    Semua berhenti saat maskot tidak terlihat, tab disembunyikan, atau
-   pengunjung memilih "kurangi gerakan". */
+   pengunjung memilih "kurangi gerakan". Gambar terpejam dimuat setelah
+   halaman selesai, hanya untuk maskot yang terlihat, dalam resolusi yang
+   sama dengan yang tampil (srcset), dan dilewati dalam mode hemat data. */
 (() => {
   if (!window.matchMedia || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
@@ -35,35 +37,53 @@
     .filter(img => reOpen.test(img.getAttribute("src") || "") || reClosed.test(img.getAttribute("src") || ""));
   if (!mascots.length) return;
 
-  const closedOf = src => src.replace(reOpen, (m, n, w) => "kabayan-" + n + "-terpejam" + (w || "") + ".webp");
+  const reOpenG = new RegExp(reOpen.source, "g"), reClosedG = new RegExp(reClosed.source, "g");
+  const closedOf = v => v.replace(reOpenG, (m, n, w) => "kabayan-" + n + "-terpejam" + (w || "") + ".webp");
+  const openOfStr = v => v.replace(reClosedG, (m, n) => "kabayan-" + n + (isDark() ? "WHITE" : "") + ".webp");
   /* Saat kembali membuka mata, ikuti tema yang berlaku sekarang. */
-  const openOf = img => {
+  const openAttrs = img => {
     const light = img.getAttribute("data-src-light"), dark = img.getAttribute("data-src-dark");
-    if (light || dark) return isDark() ? (dark || light) : (light || dark);
-    return img.getAttribute("src").replace(reClosed, (m, n) => "kabayan-" + n + (isDark() ? "WHITE" : "") + ".webp");
+    const sl = img.getAttribute("data-srcset-light"), sd = img.getAttribute("data-srcset-dark");
+    const srcset = img.getAttribute("srcset");
+    return {
+      src: (light || dark) ? (isDark() ? (dark || light) : (light || dark)) : openOfStr(img.getAttribute("src")),
+      srcset: (sl || sd) ? (isDark() ? (sd || sl) : (sl || sd)) : (srcset ? openOfStr(srcset) : null)
+    };
+  };
+  const apply = (img, a) => {
+    if (a.srcset && img.getAttribute("srcset") !== a.srcset) img.setAttribute("srcset", a.srcset);
+    if (img.getAttribute("src") !== a.src) img.setAttribute("src", a.src);
   };
 
-  const ready = new Map();   /* src terpejam -> sudah dimuat */
-  const preload = src => {
-    if (ready.has(src)) return;
-    ready.set(src, false);
+  /* Versi terpejam baru dimuat setelah halaman selesai, supaya tidak berebut
+     jaringan dengan isi halaman. Dilewati bila pengunjung memakai mode hemat data. */
+  const conn = navigator.connection || {};
+  if (conn.saveData) return;
+  let allowLoad = document.readyState === "complete";
+  const ready = new Map();   /* url terpejam -> sudah dimuat */
+  const preload = url => {
+    if (!allowLoad || !url || ready.has(url)) return;
+    ready.set(url, false);
     const im = new Image();
     im.decoding = "async";
-    im.onload = () => (im.decode ? im.decode().catch(() => {}) : Promise.resolve()).then(() => ready.set(src, true));
-    im.src = src;
+    im.onload = () => (im.decode ? im.decode().catch(() => {}) : Promise.resolve()).then(() => ready.set(url, true));
+    im.src = url;
   };
+  /* Muat versi terpejam dengan resolusi yang sama dengan yang sedang tampil. */
+  const want = img => closedOf(img.currentSrc || img.src || "");
+  const prep = img => { if (!reClosed.test(img.currentSrc || "")) preload(want(img)); };
 
   const state = new Map();
   const visible = img => state.get(img).inView && !document.hidden;
 
   const shut = (img, ms) => new Promise(res => {
-    const open = img.getAttribute("src");
-    if (reClosed.test(open)) return res();
-    const closed = closedOf(open);
-    preload(closed);
-    if (!ready.get(closed)) return res();
-    img.setAttribute("src", closed);
-    setTimeout(() => { img.setAttribute("src", openOf(img)); res(); }, ms);
+    if (reClosed.test(img.getAttribute("src") || "")) return res();
+    const cur = want(img);
+    prep(img);
+    if (!ready.get(cur)) return res();
+    const open = openAttrs(img);
+    apply(img, { src: closedOf(open.src), srcset: open.srcset ? closedOf(open.srcset) : null });
+    setTimeout(() => { apply(img, openAttrs(img)); res(); }, ms);
   });
 
   const blinkLoop = img => {
@@ -91,13 +111,12 @@
   };
 
   const io = "IntersectionObserver" in window
-    ? new IntersectionObserver(list => list.forEach(e => { const st = state.get(e.target); if (st) st.inView = e.isIntersecting; }), { threshold: .2 })
+    ? new IntersectionObserver(list => list.forEach(e => { const st = state.get(e.target); if (st) { st.inView = e.isIntersecting; if (e.isIntersecting) prep(e.target); } }), { threshold: .2 })
     : null;
 
   mascots.forEach(img => {
     state.set(img, { inView: !io });
     if (io) io.observe(img);
-    preload(closedOf(img.getAttribute("src")));
     blinkLoop(img);
 
     if (!img.classList.contains("hero-mascot")) return;
@@ -108,10 +127,17 @@
     setTimeout(() => moveLoop(img, g), 1800);
   });
 
-  /* Ganti tema: siapkan versi terpejam yang baru. */
+  const prepAll = () => mascots.forEach(img => { if (state.get(img).inView) prep(img); });
+  const start = () => {
+    allowLoad = true;
+    (window.requestIdleCallback || (f => setTimeout(f, 600)))(prepAll);
+    if (io) mascots.forEach(img => { io.unobserve(img); io.observe(img); });
+  };
+  if (allowLoad) start(); else window.addEventListener("load", () => setTimeout(start, 400), { once: true });
+
+  /* Ganti tema: kembalikan mata terbuka dan siapkan versi terpejam yang baru. */
   new MutationObserver(() => mascots.forEach(img => {
-    const src = img.getAttribute("src");
-    if (reClosed.test(src)) img.setAttribute("src", openOf(img));
-    preload(closedOf(img.getAttribute("src")));
+    if (reClosed.test(img.getAttribute("src") || "")) apply(img, openAttrs(img));
+    setTimeout(() => prep(img), 300);
   })).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
 })();

@@ -475,3 +475,12 @@
   window.KabayanSearch = { open, close, search: (q) => load().then(() => search(q)) };
   if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", mountTriggers); else mountTriggers();
 })();
+
+/* Simpan aset Kabayan di perangkat agar kunjungan berikutnya lebih cepat
+   dan halaman yang pernah dibuka tetap bisa dibaca saat jaringan buruk. */
+(() => {
+  if (!("serviceWorker" in navigator) || location.protocol !== "https:") return;
+  window.addEventListener("load", () => {
+    setTimeout(() => navigator.serviceWorker.register("/sw.js").catch(() => {}), 1500);
+  }, { once: true });
+})();
