@@ -92,15 +92,13 @@
     els.version.innerHTML = "";
     c.v.forEach(function (v, i) {
       var o = document.createElement("option");
-      o.value = i; o.textContent = v.label || "Baris tabel DJP";
+      o.value = i; o.textContent = v.label || "Naskah berlaku";
       els.version.appendChild(o);
     });
     els.versionWrap.hidden = c.v.length < 2;
     var note = [];
-    if (c.v.length > 1) note.push("Tabel DJP mencantumkan " + c.v.length + " baris untuk " + c.n + ". Kalkulator memakai baris renegosiasi terbaru; pilih baris lain bila naskah yang berlaku untuk Anda berbeda.");
     if (c.limited) note.push(c.limited);
-    if (c.fix) note.push("Koreksi audit: " + c.fix);
-    if (c.added) note.push("P3B ini berlaku menurut daftar P3B DJP, tetapi belum tercantum di tabel tarif DJP. Tarif diambil dari naskah P3B; cocokkan sebelum dipakai.");
+    if (c.info) note.push(c.info);
     els.countryNote.innerHTML = note.map(esc).join(" ");
     els.countryNote.hidden = !note.length;
   }
@@ -155,11 +153,11 @@
     } else if (type === "bpt") {
       if (v.bpt == null) {
         r.bptNone = true; r.na = true; r.rate = DOMESTIC; r.label = v.bptText || "Tidak diatur";
-        r.notes.push("Tabel DJP mencatat BPT untuk " + c.n + ": " + (v.bptText || "tidak diatur") + ". Kalkulator memakai tarif UU PPh 20%; periksa naskah P3B untuk perlakuan yang tepat.");
+        r.notes.push("P3B RI–" + c.n + " tidak mengatur tarif branch profit tax, sehingga berlaku tarif UU PPh 20%.");
       } else {
         r.rate = v.bpt; r.label = "Branch profit tax";
       }
-      if (v.kbh === "Ya") r.notes.push("Tabel DJP menandai adanya pengecualian untuk perusahaan dengan Kontrak Bagi Hasil (KBH) migas. Bila BUT ini terikat KBH, tarif BPT dapat mengikuti kontrak.");
+      if (v.kbh === "Ya") r.notes.push("P3B ini memuat pengecualian untuk perusahaan dengan Kontrak Bagi Hasil (KBH) migas. Bila BUT ini terikat KBH, tarif BPT dapat mengikuti kontrak.");
     }
     if (v.note && type !== "bpt") r.notes.push(v.note);
     if (v.note && type === "bpt" && /kapal/.test(v.note)) r.notes.push(v.note);
@@ -180,7 +178,7 @@
     if (!hasDirect) els.divNote.textContent = "P3B RI–" + c.n + " memakai satu tarif dividen (" + pct(v.dp) + "), berapa pun kepemilikannya.";
     else if (v.dConfirm) els.divNote.textContent = v.dNote;
     else if (v.dThr != null) els.divNote.textContent = "Tarif " + pct(v.dd) + " bila penerima perusahaan dengan kepemilikan langsung minimal " + pct(v.dThr) + "; selain itu " + pct(v.dp) + ".";
-    else els.divNote.textContent = "Tabel DJP mencantumkan tarif kepemilikan langsung " + pct(v.dd) + " tanpa menyebut ambang kepemilikan. Cocokkan syaratnya dengan naskah P3B.";
+    else els.divNote.textContent = "Tarif " + pct(v.dd) + " berlaku untuk kepemilikan langsung tertentu. Ambang kepemilikannya perlu dicocokkan dengan naskah P3B.";
 
     // Bunga
     els.intSpecialWrap.hidden = v.is == null;
@@ -198,7 +196,7 @@
     if (c.jasa) els.jasaSpecialText.innerHTML = "Imbalan termasuk <strong>jasa teknik/manajemen/konsultasi</strong> yang diatur pasal khusus P3B RI–" + esc(c.n) + " (" + esc(pct(c.jasa.rate)) + ").";
     els.jasaNote.textContent = pe
       ? "Bila ada BUT, imbalan jasa menjadi penghasilan BUT dan dikenai PPh badan seperti wajib pajak dalam negeri, ditambah branch profit tax atas laba setelah pajak. Pilih \u201cLaba BUT\u201d untuk menghitung branch profit tax."
-      : (c.jasa ? c.jasa.note : "P3B RI–" + c.n + " tidak memuat pasal khusus jasa teknik dalam catatan DJP.");
+      : (c.jasa ? c.jasa.note : "P3B RI–" + c.n + " tidak memuat pasal khusus imbalan jasa teknik.");
 
     // BPT
     els.bptNote.textContent = (v.bpt != null ? "Tarif branch profit tax dalam P3B RI–" + c.n + ": " + pct(v.bpt) + ". " : "") +
@@ -256,7 +254,7 @@
     if (t.peBlock) {
       st = '<p class="pb-st warn"><strong>Dihitung lewat BUT.</strong> PPh 26 atas jasa tidak dipotong dengan cara ini bila penerima punya BUT di Indonesia.</p>';
     } else if (t.na) {
-      st = '<p class="pb-st warn"><strong>Tarif UU PPh ' + pct(DOM) + ' yang dipakai.</strong> ' + (t.bptNone ? 'Tabel DJP tidak mencantumkan tarif branch profit tax untuk P3B ini.' : 'P3B dengan negara ini tidak mengatur jenis penghasilan ini.') + '</p>';
+      st = '<p class="pb-st warn"><strong>Tarif UU PPh ' + pct(DOM) + ' yang dipakai.</strong> ' + (t.bptNone ? 'P3B ini tidak mengatur tarif branch profit tax.' : 'P3B dengan negara ini tidak mengatur jenis penghasilan ini.') + '</p>';
     } else if (!req.ok) {
       st = '<p class="pb-st warn"><strong>Tarif P3B belum bisa dipakai.</strong> ' + (req.total - req.missing.length) + ' dari ' + req.total + ' syarat ditandai, jadi pemotongan memakai tarif ' + pct(DOM) + '. Lengkapi syarat di langkah 4.</p>';
     } else {
@@ -356,7 +354,7 @@
       var v = c.v[0];
       var sub = c.limited ? "Hanya lalu lintas internasional" : "Dividen " + pct(Math.min(v.dd, v.dp)) + (v.dd < v.dp ? "–" + pct(v.dp) : "") + " · Bunga " + pct(v.ig) + " · Royalti " + pct(v.rg);
       return '<button type="button" class="nm-q' + (i === active ? " is-active" : "") + '" role="option" data-iso="' + c.iso + '"><span class="nm-q-klu">' + c.iso + '</span><span class="nm-q-copy"><strong>' + hl(c.n, q) + '</strong><small>' + hl(c.en, q) + ' · ' + esc(sub) + '</small></span><span class="nm-q-rate">Pilih</span></button>';
-    }).join("") : '<p class="nm-quick-empty"><strong>Negara tidak ada di tabel tarif DJP.</strong><br>Bila Indonesia tidak punya P3B dengan negara itu, PPh Pasal 26 dipotong 20%.</p>';
+    }).join("") : '<p class="nm-quick-empty"><strong>Negara ini tidak punya P3B yang berlaku dengan Indonesia.</strong><br>Bila Indonesia tidak punya P3B dengan negara itu, PPh Pasal 26 dipotong 20%.</p>';
     quick.hidden = false;
     hero.classList.add("has-quick");
     search.setAttribute("aria-expanded", "true");
@@ -409,17 +407,16 @@
       i: cell(v.ig, v.is), r: cell(v.rg, v.rs)
     };
   }
-  function tag(c) { return c.fix ? ' <span class="pb-tag fix">koreksi</span>' : (c.added ? ' <span class="pb-tag new">baru</span>' : ""); }
   function renderTable() {
     var q = tsearch.value;
     var list = q.trim() ? searchCountries(q) : DATA;
     body.innerHTML = list.map(function (c) {
       var d = rowData(c);
-      return '<tr class="nm-row"><td><b class="pb-iso">' + c.iso + '</b> ' + hl(c.n, q) + ' <span class="pb-muted">' + hl(c.en, q) + (c.v.length > 1 ? " · " + c.v.length + " baris" : "") + (c.limited ? " · terbatas" : "") + '</span>' + tag(c) + '</td><td class="c-rate">' + d.bpt + '</td><td class="c-rate">' + d.dp + '</td><td class="c-rate">' + d.dd + '</td><td class="c-rate">' + d.i + '</td><td class="c-rate">' + d.r + '</td><td class="c-act"><button type="button" class="nm-pick" data-iso="' + c.iso + '">Hitung</button></td></tr>';
+      return '<tr class="nm-row"><td><b class="pb-iso">' + c.iso + '</b> ' + hl(c.n, q) + ' <span class="pb-muted">' + hl(c.en, q) + (c.v.length > 1 ? " · " + c.v.length + " baris" : "") + (c.limited ? " · terbatas" : "") + '</span></td><td class="c-rate">' + d.bpt + '</td><td class="c-rate">' + d.dp + '</td><td class="c-rate">' + d.dd + '</td><td class="c-rate">' + d.i + '</td><td class="c-rate">' + d.r + '</td><td class="c-act"><button type="button" class="nm-pick" data-iso="' + c.iso + '">Hitung</button></td></tr>';
     }).join("");
     cards.innerHTML = list.map(function (c) {
       var d = rowData(c);
-      return '<div class="nm-card"><div class="nm-card-top"><div><b>' + c.iso + '</b>' + tag(c) + '<h3>' + hl(c.n, q) + '</h3></div><button type="button" class="nm-pick" data-iso="' + c.iso + '">Hitung</button></div><div class="pb-card-rates"><span><b>' + d.dp + '</b>Dividen</span><span><b>' + d.i + '</b>Bunga</span><span><b>' + d.r + '</b>Royalti</span><span><b>' + d.bpt + '</b>BPT</span></div></div>';
+      return '<div class="nm-card"><div class="nm-card-top"><div><b>' + c.iso + '</b><h3>' + hl(c.n, q) + '</h3></div><button type="button" class="nm-pick" data-iso="' + c.iso + '">Hitung</button></div><div class="pb-card-rates"><span><b>' + d.dp + '</b>Dividen</span><span><b>' + d.i + '</b>Bunga</span><span><b>' + d.r + '</b>Royalti</span><span><b>' + d.bpt + '</b>BPT</span></div></div>';
     }).join("");
     empty.hidden = list.length > 0;
     count.textContent = list.length + " dari " + DATA.length + " negara";
@@ -444,7 +441,7 @@
       out.push("PPh dipotong: " + rp(L.cur.tax));
       if (!L.isBpt) out.push("Diterima penerima: " + rp(L.cur.net));
     }
-    out.push("Sumber tarif: " + (SRC.label || "DJP") + ", diakses " + (SRC.accessed || "") + ".");
+    out.push("Sumber tarif: " + (SRC.label || "naskah P3B") + ", diakses " + (SRC.accessed || "") + ".");
     var text = out.join("\n");
     var btn = this;
     var done = function () { btn.textContent = "Tersalin ✓"; setTimeout(function () { btn.textContent = "Salin ringkasan"; }, 1800); };

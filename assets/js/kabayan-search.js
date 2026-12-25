@@ -5,7 +5,7 @@
   "use strict";
   if (window.KabayanSearch) return;
   const D = document, root = D.documentElement;
-  const INDEX_URL = "/assets/js/kabayan-home-index.js?v=20261225-1";
+  const INDEX_URL = "/assets/js/kabayan-home-index.js?v=20261225-2";
   const RECENT_KEY = "kabayan-search-recent";
   const isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
 
