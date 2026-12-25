@@ -37,18 +37,11 @@
       icon: '<path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"></path><path d="M9 12l2 2 4-4"></path>'
     },
     {
-      label: "Cek NPPN",
+      label: "Cek Tarif Norma Penghitungan Penghasilan Neto",
       href: "/cek-norma-nppn.html",
       note: "Persentase norma penghitungan per KLU.",
       color: "#6a3fb5", tint: "#f1ebfb",
       icon: '<path d="M19 5L5 19"></path><circle cx="7" cy="7" r="2.5"></circle><circle cx="17" cy="17" r="2.5"></circle>'
-    },
-    {
-      label: "Kalkulator P3B",
-      href: "/kalkulator-p3b.html",
-      note: "Tarif tax treaty untuk PPh Pasal 26.",
-      color: "#00796b", tint: "#e3f4f1",
-      icon: '<circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"></path>'
     },
     {
       label: "Cek KAP & KJS",
@@ -56,6 +49,13 @@
       note: "Kode Akun Pajak dan Kode Jenis Setoran PER-8/PJ/2026.",
       color: "#5b3cc4", tint: "#efeafc",
       icon: '<path d="M4 7h16M4 12h16M4 17h10"></path><path d="M17 15.5l2 2 3-3.5"></path>'
+    },
+    {
+      label: "Kalkulator P3B",
+      href: "/kalkulator-p3b.html",
+      note: "Tarif tax treaty untuk PPh Pasal 26.",
+      color: "#00796b", tint: "#e3f4f1",
+      icon: '<circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"></path>'
     },
     {
       label: "Panduan Visual/Tutorial",
