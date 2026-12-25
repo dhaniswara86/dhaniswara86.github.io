@@ -910,12 +910,13 @@ permalink: /artikel.html
   <script src="/assets/js/kabayan-mascot-life.js?v=20261226-1" defer></script>
   <link rel="stylesheet" href="/assets/css/kabayan-search.css?v=20261215-1">
   <script src="/assets/js/kabayan-search.js?v=20261226-1" defer></script>
-<link rel="stylesheet" href="/assets/css/kabayan-header-a.css?v=20261225-1">
+  <script src="/assets/js/kabayan-baru.js?v=20261226-1" defer></script>
+<link rel="stylesheet" href="/assets/css/kabayan-header-a.css?v=20261226-1">
 <link rel="stylesheet" href="/assets/css/kabayan-list-search.css?v=20261225-1">
 <link rel="stylesheet" href="/assets/css/kabayan-scroll-cue.css?v=20261225-2">
 </head>
 
-<body id="top">
+<body id="top" data-baru-lihat="artikel">
   {% assign articles = site.artikel | sort: "date" | reverse %}
   {% assign article_count = articles | size %}
   {% assign article_categories = articles | map: "category" | compact | uniq | sort %}
@@ -1035,7 +1036,7 @@ permalink: /artikel.html
                 {% assign latest_count = latest_count | plus: 1 %}
                 {% assign bulan_index = item.date | date: "%-m" | minus: 1 %}
                 <li>
-                  <a href="{{ item.url | relative_url }}">
+                  <a href="{{ item.url | relative_url }}" data-baru="artikel" data-date="{{ item.date | date: '%Y-%m-%d' }}">
                     <span class="latest-date">{{ item.date | date: "%-d" }} {{ bulan_id[bulan_index] }} {{ item.date | date: "%Y" }}</span>
                     <strong>{{ item.title }}</strong>
                     <span class="latest-cat">{{ item.category }}</span>
