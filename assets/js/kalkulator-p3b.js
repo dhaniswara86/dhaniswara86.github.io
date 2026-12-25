@@ -393,13 +393,6 @@
   quickList.addEventListener("click", function (e) { var b = e.target.closest("[data-iso]"); if (b) choose(b.dataset.iso); });
   clearBtn.addEventListener("click", function () { search.value = ""; closeQuick(); clearBtn.hidden = true; search.focus(); });
   document.addEventListener("click", function (e) { if (!e.target.closest(".nm-search-wrap")) closeQuick(); });
-  document.querySelectorAll(".pb-float[data-iso]").forEach(function (b) {
-    b.addEventListener("click", function () {
-      var map = { SG: "int", JP: "roy", CN: "div", AE: "int", HK: "roy", US: "roy" };
-      if (map[b.dataset.iso]) setRadio("pbType", map[b.dataset.iso]);
-      choose(b.dataset.iso);
-    });
-  });
 
   /* ---------- Tabel ---------- */
   var body = $("pbBody"), cards = $("pbCards"), empty = $("pbEmpty"), count = $("pbCount"), tsearch = $("pbTableSearch");
