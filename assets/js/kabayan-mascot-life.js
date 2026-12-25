@@ -13,7 +13,7 @@
   if (!window.matchMedia || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
   const root = document.documentElement;
-  const NAMES = "pengetahuan-minimal|buku|formulir|aplikasi|pengetahuan|berita|serbaserbi";
+  const NAMES = "pengetahuan-minimal|artikel|buku|formulir|aplikasi|pengetahuan|berita|serbaserbi";
   const reOpen = new RegExp("kabayan-(" + NAMES + ")(WHITE)?\\.webp");
   const reClosed = new RegExp("kabayan-(" + NAMES + ")-terpejam(WHITE)?\\.webp");
   const isDark = () => root.dataset.theme === "dark";
@@ -25,6 +25,7 @@
     buku:       [[{ rotate: "0deg" }, { rotate: "-2.2deg" }, { rotate: "1.8deg" }, { rotate: "-1deg" }, { rotate: "0deg" }], 2600, 3500, 6000],
     formulir:   [[{ rotate: "0deg" }, { rotate: "-3.2deg", offset: .3 }, { rotate: "-3.2deg", offset: .7 }, { rotate: "0deg" }], 2000, 4500, 7000],
     aplikasi:   [[{ translate: "0 0" }, { translate: "0 -16px", offset: .22 }, { translate: "0 0", offset: .42 }, { translate: "0 -8px", offset: .6 }, { translate: "0 0", offset: .78 }, { translate: "0 0" }], 1300, 4500, 7000],
+    artikel:    [[{ rotate: "0deg", translate: "0 0" }, { rotate: "2.6deg", translate: "8px 0", offset: .35 }, { rotate: "2.6deg", translate: "8px 0", offset: .7 }, { rotate: "0deg", translate: "0 0" }], 2200, 4500, 7000],
     pengetahuan:[[{ rotate: "0deg", translate: "0 0" }, { rotate: "2.6deg", translate: "8px 0", offset: .35 }, { rotate: "2.6deg", translate: "8px 0", offset: .7 }, { rotate: "0deg", translate: "0 0" }], 2200, 4500, 7000],
     berita:     [[{ scale: "1 1", translate: "0 0" }, { scale: "1.03 .96", translate: "0 0", offset: .15 }, { scale: ".98 1.03", translate: "0 -12px", offset: .38 }, { scale: "1 1", translate: "0 0", offset: .6 }, { scale: "1.015 .985", translate: "0 0", offset: .72 }, { scale: "1 1", translate: "0 0" }], 1200, 4000, 6500],
     serbaserbi: [[{ translate: "0 0" }, { translate: "-9px 0", offset: .25 }, { translate: "9px 0", offset: .65 }, { translate: "0 0" }], 2200, 4000, 6500]
