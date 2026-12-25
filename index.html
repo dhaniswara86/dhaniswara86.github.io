@@ -456,6 +456,33 @@ footer{background:#f5f7fa;color:#6f7781}
   <script src="/assets/js/kabayan-search.js?v=20261225-3" defer></script>
 <link rel="stylesheet" href="/assets/css/kabayan-header-a.css?v=20261225-1">
 <link rel="stylesheet" href="/assets/css/kabayan-scroll-cue.css?v=20261225-2">
+<style>
+/* Konsep A: maskot sedang memilih ruang (gelembung ide) */
+.hero-idea{position:absolute;z-index:4;right:-7%;top:-1%;display:flex;align-items:center;gap:10px;min-width:200px;padding:10px 16px 10px 10px;border:1px solid rgba(10,102,255,.18);border-radius:18px;background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 14px 34px rgba(10,40,90,.14);color:#111318;text-decoration:none;opacity:0;transform:translateY(10px) scale(.96);animation:ideaIn .6s var(--ease) 1.5s forwards;transition:border-color .25s ease,box-shadow .25s ease}
+.hero-idea::after{content:"";position:absolute;left:30px;bottom:-8px;width:15px;height:15px;background:inherit;border-right:1px solid rgba(10,102,255,.18);border-bottom:1px solid rgba(10,102,255,.18);transform:rotate(45deg)}
+.hero-idea-icon{flex:none;width:44px;height:44px;object-fit:contain}
+.hero-idea-text{display:grid;gap:1px;line-height:1.2}
+.hero-idea small{color:#5f6b79;font-size:10.5px;font-weight:800;letter-spacing:.09em}
+.hero-idea strong{font-size:17px;font-weight:760;letter-spacing:-.025em}
+.hero-idea em{color:#0a66ff;font-size:12px;font-style:normal;font-weight:700}
+.hero-idea:hover,.hero-idea:focus-visible{border-color:rgba(10,102,255,.45);box-shadow:0 18px 40px rgba(10,102,255,.18)}
+.hero-idea:focus-visible{outline:3px solid rgba(10,102,255,.32);outline-offset:3px}
+.hero-idea.swap .hero-idea-icon,.hero-idea.swap .hero-idea-text{animation:ideaSwap .5s var(--ease)}
+.hero-mascot.nod{animation:mascotNod .6s ease}
+@keyframes ideaIn{to{opacity:1;transform:none}}
+@keyframes ideaSwap{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+@keyframes mascotNod{0%,100%{transform:rotate(0)}45%{transform:rotate(1.6deg)}}
+.hero-mascot{transform-origin:50% 96%}
+:root[data-theme="dark"] .hero-idea{border-color:#374354;background:rgba(28,38,52,.86);color:#f6f3ec;box-shadow:0 14px 34px #0006}
+:root[data-theme="dark"] .hero-idea::after{border-color:#374354}
+:root[data-theme="dark"] .hero-idea small{color:#b4bfce}
+:root[data-theme="dark"] .hero-idea em{color:#83b5ff}
+@media(prefers-color-scheme:dark){:root.no-js .hero-idea{border-color:#374354;background:rgba(28,38,52,.86);color:#f6f3ec}:root.no-js .hero-idea::after{border-color:#374354}:root.no-js .hero-idea small{color:#b4bfce}:root.no-js .hero-idea em{color:#83b5ff}}
+@media(max-width:900px){.hero-idea{right:-4%;top:-2%}}
+@media(max-width:640px){.hero-idea{right:-6%;top:-6%;min-width:0;gap:8px;padding:6px 12px 6px 6px;border-radius:14px}.hero-idea-icon{width:32px;height:32px}.hero-idea strong{font-size:14px}.hero-idea small{font-size:9.5px}.hero-idea em{font-size:11px}.hero-idea::after{left:22px;width:12px;height:12px;bottom:-7px}}
+@media(prefers-reduced-motion:reduce){.hero-idea{animation:none;opacity:1;transform:none}.hero-idea.swap .hero-idea-icon,.hero-idea.swap .hero-idea-text,.hero-mascot.nod{animation:none}}
+@media print{.hero-idea{display:none}}
+</style>
 </head>
 <body id="top">
 <a class="skip-link" href="#mainContent">Lewati ke konten utama</a>
@@ -485,9 +512,9 @@ footer{background:#f5f7fa;color:#6f7781}
       <p class="hero-description">Cari yang dibutuhkan, pahami langkahnya, lalu selesaikan urusan pajak dengan lebih mudah.</p>
       <div class="hero-actions"><a class="hero-primary" href="#ruang">Pilih Ruang <span aria-hidden="true">↓</span></a><a class="hero-secondary" href="#tujuan">Mulai dari Tujuan <span aria-hidden="true">↘</span></a></div>
     </div>
-    <div class="hero-stage" aria-hidden="true">
-      <div class="hero-cloud"></div>
-      <div class="hero-mascot-wrap"><img class="hero-mascot" src="assets/img/kabayan-pengetahuan-minimal.webp" data-src-light="assets/img/kabayan-pengetahuan-minimal.webp" data-src-dark="assets/img/kabayan-pengetahuan-minimalWHITE.webp" width="1198" height="1313" decoding="async" fetchpriority="high" alt=""></div>
+    <div class="hero-stage">
+      <div class="hero-cloud" aria-hidden="true"></div>
+      <div class="hero-mascot-wrap"><img class="hero-mascot" src="assets/img/kabayan-pengetahuan-minimal.webp" data-src-light="assets/img/kabayan-pengetahuan-minimal.webp" data-src-dark="assets/img/kabayan-pengetahuan-minimalWHITE.webp" width="1198" height="1313" decoding="async" fetchpriority="high" alt=""><a class="hero-idea" id="heroIdea" href="buku.html" aria-label="Ruang pilihan Kabayan: Buku Digital"><img class="hero-idea-icon" src="assets/img/icon-ruang-buku-digital-320.webp" width="320" height="320" alt=""><span class="hero-idea-text"><small>01 / RUANG</small><strong>Buku Digital</strong><em>Masuk ruang →</em></span></a></div>
     </div>
   </div>
   <a class="hero-scroll ks-scroll" href="#ruang"><span class="ks-mouse" aria-hidden="true"><i></i></span><span class="ks-text">Jelajahi Kabayan</span><span class="ks-chevrons" aria-hidden="true"><i></i><i></i></span></a>
@@ -683,5 +710,40 @@ footer{background:#f5f7fa;color:#6f7781}
 })();
 </script>
 <script src="/assets/js/kabayan-serba-serbi.js?v=20261225-1" defer></script>
+<script>
+/* Konsep A: gelembung ide berganti ruang, seolah maskot sedang memilih */
+(() => {
+  const el = document.getElementById("heroIdea");
+  const hero = document.querySelector(".hero");
+  const mascot = document.querySelector(".hero-mascot");
+  if (!el || !hero) return;
+  const rooms = [
+    ["01","Buku Digital","buku.html","buku-digital"],
+    ["02","Formulir","formulir.html","formulir"],
+    ["03","Aplikasi","aplikasi.html","aplikasi"],
+    ["04","Artikel","artikel.html","artikel"],
+    ["05","Hot News","hotnews.html","hot-news"],
+    ["06","Serba-Serbi","kalkulator.html","kalkulator"]
+  ];
+  const icon = el.querySelector(".hero-idea-icon"), small = el.querySelector("small"), strong = el.querySelector("strong");
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    el.href = "#ruang"; small.textContent = "MAU KE MANA?"; strong.textContent = "Pilih ruang"; el.querySelector("em").textContent = "Lihat semua ruang ↓";
+    el.setAttribute("aria-label", "Pilih ruang Kabayan"); icon.src = "assets/img/icon-ruang-kalkulator-320.webp";
+    return;
+  }
+  rooms.forEach(r => { const im = new Image(); im.src = "assets/img/icon-ruang-" + r[3] + "-320.webp"; });
+  let i = 0;
+  setInterval(() => {
+    if (hero.classList.contains("is-paused") || el.matches(":hover") || el === document.activeElement) return;
+    i = (i + 1) % rooms.length;
+    const [no, name, href, img] = rooms[i];
+    el.href = href; icon.src = "assets/img/icon-ruang-" + img + "-320.webp";
+    small.textContent = no + " / RUANG"; strong.textContent = name;
+    el.setAttribute("aria-label", "Ruang pilihan Kabayan: " + name);
+    el.classList.remove("swap"); void el.offsetWidth; el.classList.add("swap");
+    if (mascot) { mascot.classList.remove("nod"); void mascot.offsetWidth; mascot.classList.add("nod"); }
+  }, 2600);
+})();
+</script>
 </body>
 </html>
