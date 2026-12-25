@@ -13,7 +13,7 @@
   if (!window.matchMedia || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
   const root = document.documentElement;
-  const NAMES = "pengetahuan-minimal|buku|formulir|aplikasi|pengetahuan|berita|serbaserbi";
+  const NAMES = "index|pengetahuan-minimal|buku|formulir|aplikasi|pengetahuan|berita|serbaserbi";
   const reOpen = new RegExp("kabayan-(" + NAMES + ")(WHITE)?\\.webp");
   const reClosed = new RegExp("kabayan-(" + NAMES + ")-terpejam(WHITE)?\\.webp");
   const isDark = () => root.dataset.theme === "dark";
