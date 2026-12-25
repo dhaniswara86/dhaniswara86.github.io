@@ -55,7 +55,7 @@ sidebar_note: "NPPN bukan tarif pajak. Persentase norma digunakan untuk menentuk
 
 custom_css:
   - /assets/css/jasakonstruksi.css?v=20260818-1
-  - /assets/css/nppn.css?v=20261225-1
+  - /assets/css/nppn.css?v=20261225-2
 
 custom_js:
   - /assets/js/nppn-data.js?v=20260819-1
