@@ -76,22 +76,16 @@
 
     const items = [
       ["#pengertian", "Apa itu NPPN"],
-      ["#siapa-boleh", "Siapa yang dapat menggunakan"],
-      ["#batas-omzet", "Batas Rp4,8 miliar"],
-      ["#siapa-tidak", "Siapa yang tidak menggunakan"],
-      ["#kapan", "Batas waktu"],
-      ["#cara-pemberitahuan", "Pemberitahuan Coretax"],
-      ["#konsekuensi", "Konsekuensi"],
-      ["#persentase", "Persentase NPPN"],
-      ["#cari-nppn", "Cari KLU dan norma"],
+      ["#siapa-boleh", "Siapa yang dapat memakai"],
+      ["#pilih-jalur", "NPPN atau PPh final 0,5%"],
+      ["#cek-cepat", "Cek cepat"],
+      ["#kapan", "Batas waktu dan cara"],
+      ["#konsekuensi", "Jika terlambat"],
+      ["#persentase", "Persentase dan cari KLU"],
       ["#cara-hitung", "Cara menghitung"],
       ["#kalkulator", "Kalkulator NPPN"],
-      ["#lebih-satu-usaha", "Lebih dari satu usaha"],
       ["#pencatatan", "Pencatatan"],
-      ["#nppn-vs-final", "NPPN vs PPh Final"],
       ["#kesalahan", "Kesalahan umum"],
-      ["#cek-cepat", "Cek cepat"],
-      ["#kesimpulan", "Intinya"],
       ["#dasar-hukum", "Dasar hukum"]
     ];
 
@@ -105,18 +99,20 @@
       .filter(Boolean);
 
     const updateActive = () => {
-      const marker = window.scrollY + 145;
       let activeId = sections[0]?.id || "";
 
       sections.forEach((section) => {
-        if (section.offsetTop <= marker) activeId = section.id;
+        if (section.getBoundingClientRect().top <= 145) activeId = section.id;
       });
 
       links.forEach((link) => {
-        link.classList.toggle(
-          "active",
-          link.getAttribute("href") === "#" + activeId
-        );
+        const on = link.getAttribute("href") === "#" + activeId;
+        // Layout menandai tautan aktif dengan .is-active; skrip ini
+        // memakai .active. Keduanya diselaraskan agar hanya satu yang menyala.
+        link.classList.toggle("active", on);
+        link.classList.toggle("is-active", on);
+        if (on) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
       });
     };
 
@@ -138,6 +134,14 @@
     let limit = 15;
     let currentResults = searchableData;
 
+    // Saat kotak pencarian kosong, tampilkan kegiatan yang paling sering
+    // dicari, bukan baris pertama lampiran (pertanian).
+    const FEATURED = ["86201", "86202", "86203", "69100", "69200", "71100",
+      "62010", "73100", "90002", "56102", "47192", "96112"];
+    const featuredData = FEATURED
+      .map((klu) => searchableData.find((item) => item.klu === klu))
+      .filter(Boolean);
+
     const rateBlock = (value, label, key) => `
       <div class="nppn-directory-rate nppn-directory-rate-${key}" role="cell">
         <span class="nppn-directory-rate-label">${escapeHtml(label)}</span>
@@ -154,7 +158,7 @@
         ? searchableData.filter((item) =>
             tokens.every((token) => item._search.includes(token))
           )
-        : searchableData;
+        : featuredData;
 
       const shown = currentResults.slice(0, limit);
 
@@ -190,7 +194,7 @@
 
       count.textContent = query
         ? `${numberFormat.format(currentResults.length)} KLU ditemukan`
-        : `${numberFormat.format(DATA.length)} KLU tersedia — menampilkan ${numberFormat.format(Math.min(limit, currentResults.length))}`;
+        : `Sering dicari · ketik untuk mencari di ${numberFormat.format(DATA.length)} KLU`;
 
       more.hidden = currentResults.length <= limit;
     };
@@ -210,6 +214,14 @@
     more.addEventListener("click", () => {
       limit += 30;
       render();
+    });
+
+    document.querySelectorAll("[data-nppn-term]").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        input.value = chip.getAttribute("data-nppn-term");
+        limit = 15;
+        render();
+      });
     });
 
     body.addEventListener("click", (event) => {
