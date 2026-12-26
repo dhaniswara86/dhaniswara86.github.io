@@ -72,10 +72,10 @@
   // panduan atau alat baru yang ingin ditonjolkan.
   var FEATURED = {
     kicker: "Panduan terbaru",
-    title: "Unduh Massal PDF Faktur",
-    text: "14 langkah bergambar, dari login sampai file ZIP terunduh.",
-    href: "/hotnews/2026/12/coretax-fitur-massal-efaktur-ebupot/#panduan-visual-unduh-massal-faktur",
-    image: "/assets/unduh-massal-faktur/slide-06.webp"
+    title: "Pemindahbukuan Deposit Non-FIFO",
+    text: "Pilih sendiri deposit untuk melunasi SPT kurang bayar, dari kode billing sampai bukti Pbk terbit.",
+    href: "/hotnews/2026/12/coretax-pbk-deposit-non-fifo/#panduan-visual-pbk-deposit",
+    image: "/assets/pbk-deposit-non-fifo/slide-02.webp"
   };
 
   function iconSvg(item, size) {
