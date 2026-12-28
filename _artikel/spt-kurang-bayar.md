@@ -238,7 +238,7 @@ custom_css:
   </div>
 </section>
 
-<section class="kbr-closing" id="kesimpulan"><span class="kbr-eyebrow">Inti panduan</span><h2>Kurang bayar bukan hukuman, tetapi hasil penjumlahan.</h2><p>Semakin banyak sumber penghasilan Anda, semakin besar kemungkinan kurang bayar muncul. <strong>Cek bukti potong, pahami penyebabnya, lalu bayar lewat Bayar dan Lapor sebelum 31 Maret.</strong></p><a href="#cek-penyebab">Cari penyebab Anda ↑</a> <a href="/cek-spt-saya.html">Hitung dengan bukti potong Anda di Cek SPT Saya ↗</a></section>
+<section class="kbr-closing" id="kesimpulan"><span class="kbr-eyebrow">Inti panduan</span><h2>Kurang bayar bukan hukuman, tetapi hasil penjumlahan.</h2><p>Semakin banyak sumber penghasilan Anda, semakin besar kemungkinan kurang bayar muncul. <strong>Cek bukti potong, pahami penyebabnya, lalu bayar lewat Bayar dan Lapor sebelum 31 Maret.</strong></p><a href="#cek-penyebab">Cari penyebab Anda ↑</a> <a href="/cek-spt-saya.html">Hitung dengan bukti potong Anda di Hitung SPT Tahunan ↗</a></section>
 
 <section class="kbr-section kbr-references" id="dasar-hukum"><details><summary><strong>Dasar Hukum dan Referensi</strong><span>Buka rujukan ▾</span></summary><ol>
 <li>UU Nomor 7 Tahun 1983 tentang Pajak Penghasilan sebagaimana telah beberapa kali diubah, terakhir dengan UU Nomor 6 Tahun 2023 (UU HPP), terutama Pasal 7 (PTKP), Pasal 8 (suami-istri), dan Pasal 17 (tarif).</li>

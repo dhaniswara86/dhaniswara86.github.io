@@ -652,7 +652,7 @@ Setelah jenis kegiatan dan persentasenya diketahui, penghitungan dilakukan berta
 <div class="jk-calculation-line"><span>PPh: 5% × Rp60 juta + 15% × Rp42 juta</span><strong>Rp9.300.000</strong></div>
 <div class="jk-calculation-line"><span>Dikurangi PPh 21 dari kantor</span><strong>− Rp2.100.000</strong></div>
 <div class="jk-calculation-line"><span><strong>Kurang bayar di SPT Tahunan</strong></span><strong>Rp7.200.000</strong></div>
-<p class="nppn-example-note">Gaji dan penghasilan sampingan digabung di SPT, sehingga penghasilan sampingan ikut kena tarif 15%. Sebagai kreator konten, Rina tidak bisa memakai PPh final 0,5%. Untuk menghitung kondisi Anda sendiri, termasuk beberapa bukti potong, gunakan <a href="/cek-spt-saya.html">Cek SPT Saya</a>.</p>
+<p class="nppn-example-note">Gaji dan penghasilan sampingan digabung di SPT, sehingga penghasilan sampingan ikut kena tarif 15%. Sebagai kreator konten, Rina tidak bisa memakai PPh final 0,5%. Untuk menghitung kondisi Anda sendiri, termasuk beberapa bukti potong, gunakan <a href="/cek-spt-saya.html">Hitung SPT Tahunan</a>.</p>
 </div>
 </section>
 
