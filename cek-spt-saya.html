@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Cek SPT Saya: perkirakan apakah SPT Tahunan PPh Orang Pribadi Anda kurang bayar, nihil, atau lebih bayar, dan lihat bukti potong mana yang menjadi penyebabnya. Mendukung PPh 21 DTP, suami-istri KK/PH/MT, norma (NPPN), dan kredit pajak luar negeri.">
+  <meta name="description" content="Hitung SPT Tahunan PPh Orang Pribadi dengan pertanyaan sehari-hari: gaji dari satu atau lebih kantor, honor, usaha dengan NPPN atau pembukuan, dan penghasilan lain. Lihat perkiraan kurang bayar, nihil, atau lebih bayar beserta penyebabnya.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#ffffff">
   <script>
@@ -50,16 +50,17 @@
     });
   })();
   </script>
-  <title>Cek SPT Saya: Kenapa SPT Kurang Bayar? | Serba-Serbi Kabayan</title>
+  <title>Hitung SPT Tahunan: Kurang Bayar, Nihil, atau Lebih Bayar? | Serba-Serbi Kabayan</title>
   <link rel="canonical" href="https://dhaniswara86.id/cek-spt-saya.html">
-  <meta property="og:title" content="Cek SPT Saya | Kabayan">
-  <meta property="og:description" content="Sudah dipotong kantor, kok SPT masih kurang bayar? Masukkan bukti potong Anda dan lihat penyebabnya.">
+  <meta property="og:title" content="Hitung SPT Tahunan | Kabayan">
+  <meta property="og:description" content="Jawab beberapa pertanyaan, lihat apakah SPT Tahunan Anda kurang bayar, nihil, atau lebih bayar, dan kenapa.">
   <meta property="og:url" content="https://dhaniswara86.id/cek-spt-saya.html">
   <meta property="og:type" content="website">
   <link rel="stylesheet" href="assets/css/header.css">
   <link rel="stylesheet" href="assets/css/cek-spt-saya.css?v=20261213-3">
+  <link rel="stylesheet" href="assets/css/hitung-spt.css?v=20261228-4">
   <link rel="stylesheet" href="/assets/css/kabayan-search.css?v=20261215-1">
-  <script src="/assets/js/kabayan-search.js?v=20261226-1" defer></script>
+  <script src="/assets/js/kabayan-search.js?v=20261228-1" defer></script>
 <link rel="stylesheet" href="/assets/css/kabayan-header-a.css?v=20261226-2">
 </head>
 <body id="top">
@@ -98,147 +99,252 @@
     <a data-serba-serbi aria-current="page" href="kalkulator.html"><span>06</span>Serba-Serbi</a>
   </nav>
 
-  <main class="cs-main" id="cekSpt">
-    <div class="cs-shell">
-      <header class="cs-head">
-        <nav class="cs-crumb" aria-label="Breadcrumb"><a href="kalkulator.html">Serba-Serbi</a> / Cek SPT Saya</nav>
-        <p class="cs-eyebrow">SERBA-SERBI · SPT TAHUNAN</p>
-        <h1>Cek SPT Saya.</h1>
-        <p class="cs-lead">Sudah dipotong kantor, kok SPT masih kurang bayar? Masukkan bukti potong Anda dan lihat bagian mana yang membuat selisih.</p>
+  <main class="hs-main" id="hitungSpt">
+    <div class="hs-wrap">
+      <header class="hs-head">
+        <nav class="hs-crumb" aria-label="Breadcrumb"><a href="kalkulator.html">Serba-Serbi</a> / Hitung SPT Tahunan</nav>
+        <div class="hs-head-row">
+          <div>
+            <h1>Hitung SPT Tahunan.</h1>
+            <p class="hs-lead">Jawab beberapa pertanyaan sehari-hari. Kabayan menghitung pajak setahun Anda dan memperkirakan apakah SPT Tahunan PPh Orang Pribadi kurang bayar, nihil, atau lebih bayar.</p>
+          </div>
+          <div class="hs-head-actions">
+            <label class="hs-year">Tahun pajak
+              <select id="hsYear"><option value="2026">2026</option><option value="2025">2025</option></select>
+            </label>
+            <button class="hs-link-btn" type="button" id="hsReset">Mulai ulang</button>
+          </div>
+        </div>
+        <p class="hs-saved" id="hsSaved" aria-live="polite">Jawaban tersimpan otomatis di perangkat ini saja.</p>
       </header>
 
-      <div class="cs-modes" role="group" aria-label="Pilih cara cek">
-        <button class="cs-mode" type="button" data-mode="quick" aria-pressed="false" aria-controls="panelQuick"><small>JALUR 1 · ± 1 MENIT</small><strong>Cek Cepat</strong><span>6 pertanyaan ya/tidak untuk menebak arah dan penyebabnya.</span></button>
-        <button class="cs-mode" type="button" data-mode="calc" aria-pressed="true" aria-controls="panelCalc"><small>JALUR 2 · ANGKA SEBENARNYA</small><strong>Hitung dari Bukti Potong</strong><span>Kurang bayar, nihil, atau lebih bayar, beserta penyebabnya.</span></button>
+      <div class="hs-layout">
+        <nav class="hs-steps" aria-label="Langkah"><ol id="hsStepList"></ol></nav>
+
+        <div class="hs-panel">
+          <!-- 1. Sumber penghasilan -->
+          <section class="hs-step" data-step="sumber" aria-labelledby="t-sumber">
+            <p class="hs-kicker" data-kicker></p>
+            <h2 id="t-sumber">Penghasilan Anda tahun ini dari mana saja?</h2>
+            <p class="hs-sub">Pilih semua yang sesuai. Pertanyaan berikutnya menyesuaikan pilihan Anda.</p>
+            <div class="hs-tiles">
+              <button class="hs-tile" type="button" data-src="gaji" aria-pressed="false">
+                <span class="hs-tile-ico is-blue" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/></svg></span>
+                <span><strong>Gaji dari kantor</strong><small>Termasuk lebih dari satu kantor atau pindah kerja</small></span>
+              </button>
+              <button class="hs-tile" type="button" data-src="honor" aria-pressed="false">
+                <span class="hs-tile-ico is-blue" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span>
+                <span><strong>Honor atau kerja lepas</strong><small>Narasumber, komisi, proyek yang dipotong PPh 21</small></span>
+              </button>
+              <button class="hs-tile" type="button" data-src="usaha" aria-pressed="false">
+                <span class="hs-tile-ico is-amber" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 9h18l-2-5H5z"/><path d="M5 9v11h14V9"/><path d="M10 20v-6h4v6"/></svg></span>
+                <span><strong>Usaha atau praktik sendiri</strong><small>Dokter, pengacara, konsultan, kreator, warung, toko online</small></span>
+              </button>
+              <button class="hs-tile" type="button" data-src="lain" aria-pressed="false">
+                <span class="hs-tile-ico is-green" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V9l7-5 7 5v12"/><path d="M9 13h6"/></svg></span>
+                <span><strong>Sewa, bunga, atau lainnya</strong><small>Sewa rumah, bunga deposito, hadiah, royalti</small></span>
+              </button>
+            </div>
+            <p class="hs-error" id="srcError" hidden>Pilih minimal satu sumber penghasilan.</p>
+          </section>
+
+          <!-- 2. Keluarga -->
+          <section class="hs-step" data-step="keluarga" aria-labelledby="t-keluarga" hidden>
+            <p class="hs-kicker" data-kicker></p>
+            <h2 id="t-keluarga">Ceritakan sedikit tentang keluarga Anda</h2>
+            <fieldset class="hs-field">
+              <legend id="lblMarital">Pada 1 Januari <span data-year></span>, Anda…</legend>
+              <div class="hs-pills" data-group="marital">
+                <button type="button" data-val="tk" aria-pressed="true">Belum menikah</button>
+                <button type="button" data-val="k" aria-pressed="false">Sudah menikah</button>
+                <button type="button" data-val="hb" aria-pressed="false">Cerai / ditinggal pasangan</button>
+              </div>
+              <p class="hs-hint">Yang dihitung keadaan awal tahun. Menikah atau punya anak di tengah tahun baru berpengaruh tahun depan.</p>
+            </fieldset>
+            <div class="hs-split">
+              <div class="hs-field">
+                <label for="hsDeps">Berapa orang yang Anda tanggung sepenuhnya?</label>
+                <div class="hs-stepper">
+                  <button type="button" data-deps="-1" aria-label="Kurangi tanggungan">−</button>
+                  <input id="hsDeps" inputmode="numeric" value="0" aria-describedby="depsHint">
+                  <button type="button" data-deps="1" aria-label="Tambah tanggungan">+</button>
+                  <span>maksimal 3 orang</span>
+                </div>
+                <p class="hs-hint" id="depsHint">Anak kandung atau angkat, atau keluarga sedarah/semenda satu garis lurus (misalnya orang tua, mertua) yang tidak berpenghasilan dan biayanya Anda tanggung.</p>
+              </div>
+              <aside class="hs-help">
+                <strong>Saya tidak tahu</strong>
+                Status ini biasanya tertulis di bukti potong dari kantor, kolom <b>Status PTKP</b>, misalnya K/1. Kabayan akan mencocokkannya di langkah bukti potong.
+              </aside>
+            </div>
+            <fieldset class="hs-field" id="spouseField" hidden>
+              <legend>Bagaimana penghasilan suami/istri Anda?</legend>
+              <div class="hs-pills is-stack" data-group="spouse">
+                <button type="button" data-val="none" aria-pressed="true">Tidak berpenghasilan, atau saya istri yang ikut NPWP suami</button>
+                <button type="button" data-val="one" aria-pressed="false">Bekerja di satu kantor saja, pajaknya sudah dipotong kantor</button>
+                <button type="button" data-val="sep" aria-pressed="false">Punya usaha/penghasilan lain, atau kami lapor terpisah (PH/MT)</button>
+              </div>
+              <p class="hs-hint" id="spouseHint"></p>
+            </fieldset>
+          </section>
+
+          <!-- 3. Bukti potong pekerjaan -->
+          <section class="hs-step" data-step="pekerjaan" aria-labelledby="t-pekerjaan" hidden>
+            <p class="hs-kicker" data-kicker></p>
+            <h2 id="t-pekerjaan">Salin 2 angka dari setiap bukti potong</h2>
+            <p class="hs-sub">Bukti potong bisa diunduh di Coretax (<b>Portal Saya → Dokumen Saya</b>) atau diminta ke bagian keuangan. Satu kartu untuk setiap kantor atau pemberi honor.</p>
+            <div class="hs-guide">
+              <figure class="hs-a1" aria-label="Contoh bukti potong 1721-A1 dengan dua kotak yang ditandai">
+                <div class="hs-a1-title">BUKTI PEMOTONGAN PPh PASAL 21 · 1721-A1</div>
+                <i></i><i class="w60"></i>
+                <div class="hs-a1-row"><span>Status PTKP</span><b>K/1</b></div>
+                <i></i><i class="w90"></i>
+                <div class="hs-a1-row is-amber"><span><b>①</b> Penghasilan neto setahun</span><b>96.000.000</b></div>
+                <i class="w70"></i>
+                <div class="hs-a1-row is-blue"><span><b>②</b> PPh 21 yang dipotong</span><b>1.650.000</b></div>
+                <figcaption>Nama kolom bisa sedikit berbeda. Cari kata <b>neto</b> (atau <b>bruto</b> untuk honor) dan <b>dipotong</b>.</figcaption>
+              </figure>
+              <div class="hs-slips" id="jobSlips"></div>
+            </div>
+            <div class="hs-add">
+              <button type="button" data-add="a1">+ Bukti potong kantor (1721-A1/A2)</button>
+              <button type="button" data-add="np">+ Honor / bukan pegawai</button>
+              <button type="button" data-add="tt">+ Pegawai tidak tetap / harian</button>
+            </div>
+            <div class="hs-alerts" id="jobAlerts" aria-live="polite"></div>
+          </section>
+
+          <!-- 4a. Usaha -->
+          <section class="hs-step" data-step="usaha" aria-labelledby="t-usaha" hidden>
+            <p class="hs-kicker" data-kicker></p>
+            <h2 id="t-usaha">Ceritakan usaha atau praktik Anda</h2>
+            <div class="hs-grid3">
+              <div class="hs-field">
+                <label for="hsKegiatan">Apa pekerjaannya?</label>
+                <input id="hsKegiatan" type="search" autocomplete="off" placeholder="Contoh: dokter, warung, programmer" aria-describedby="kluPicked">
+              </div>
+              <div class="hs-field">
+                <span class="hs-label" id="lblRegion">Di mana usahanya?</span>
+                <div class="hs-pills is-small" data-group="region" role="group" aria-labelledby="lblRegion">
+                  <button type="button" data-val="r10" aria-pressed="true">10 ibu kota</button>
+                  <button type="button" data-val="rprov" aria-pressed="false">Ibu kota lain</button>
+                  <button type="button" data-val="rlain" aria-pressed="false">Daerah lain</button>
+                </div>
+                <p class="hs-hint" id="regionHint"></p>
+              </div>
+              <div class="hs-field">
+                <label for="hsOmzet">Omzet setahun</label>
+                <div class="hs-money"><span>Rp</span><input id="hsOmzet" inputmode="numeric" data-money placeholder="0"></div>
+                <p class="hs-hint">Semua penerimaan, sebelum dikurangi biaya.</p>
+              </div>
+            </div>
+            <div class="hs-klu" id="kluResults" role="listbox" aria-label="Pilih jenis kegiatan"></div>
+            <p class="hs-picked" id="kluPicked"></p>
+            <fieldset class="hs-card-field">
+              <legend>Sudahkah Anda memberitahukan pemakaian NPPN untuk tahun <span data-year></span>?</legend>
+              <p class="hs-hint">Pemberitahuan dikirim lewat Coretax paling lambat <b>31 Maret <span data-year></span></b>. Tanpa pemberitahuan, norma tidak boleh dipakai di SPT.</p>
+              <div class="hs-pills" data-group="notified">
+                <button type="button" data-val="yes" aria-pressed="false">Sudah, tercatat di Coretax</button>
+                <button type="button" data-val="no" aria-pressed="false" class="is-warn">Belum / terlambat</button>
+                <button type="button" data-val="unknown" aria-pressed="false">Tidak tahu</button>
+              </div>
+              <p class="hs-hint">Cara cek: Coretax → Portal Saya → Ikhtisar Profil Wajib Pajak → Fasilitas Aktif. Sudah tercatat bila layanan <b>AS.04</b> muncul.</p>
+            </fieldset>
+            <section class="hs-consequence" id="nppnConsequence" hidden aria-label="Akibat belum memberitahukan NPPN">
+              <strong>Akibatnya: Anda dianggap memilih pembukuan</strong>
+              <div class="hs-grid3">
+                <p><b>Neto = omzet − biaya nyata</b>Bukan lagi omzet × persentase norma. Biayanya harus ada catatan dan buktinya.</p>
+                <p><b>Tidak bisa kembali</b>Tahun-tahun berikutnya juga wajib pembukuan, tidak bisa memakai NPPN lagi.</p>
+                <p><b>Tanpa pembukuan?</b>Saat diperiksa, DJP dapat menghitung neto dengan norma. Sebaiknya konsultasikan ke KPP.</p>
+              </div>
+              <div class="hs-split is-end">
+                <div class="hs-field">
+                  <label for="hsBiaya">Biaya usaha yang tercatat setahun</label>
+                  <div class="hs-money"><span>Rp</span><input id="hsBiaya" inputmode="numeric" data-money placeholder="0"></div>
+                </div>
+                <p class="hs-hint">Contoh: sewa tempat, gaji karyawan, bahan atau barang dagangan, listrik. Tanpa catatan, isi 0.</p>
+              </div>
+              <p class="hs-compare" id="nppnCompare" aria-live="polite"></p>
+            </section>
+            <p class="hs-note">Pedagang (bukan pekerja bebas) dengan omzet sampai Rp4,8 miliar juga bisa memilih PPh final 0,5%. Jika itu yang Anda pakai, catat di langkah "Penghasilan lain" sebagai penghasilan final. <a href="nppn.html#pilih-jalur">Bedanya</a></p>
+          </section>
+
+          <!-- 4b. Potongan usaha -->
+          <section class="hs-step" data-step="usahaPotong" aria-labelledby="t-usahaPotong" hidden>
+            <p class="hs-kicker" data-kicker></p>
+            <h2 id="t-usahaPotong">Ada pihak yang sudah memotong pajak atas usaha Anda?</h2>
+            <p class="hs-sub">Rumah sakit, klinik, atau perusahaan yang membayar Anda biasanya memotong PPh 21 (bukan pegawai) atau PPh 23 dan memberi bukti potong. Potongan ini mengurangi kekurangan di SPT. Penerimaan ini sudah termasuk dalam omzet, jadi tidak dihitung dua kali.</p>
+            <div class="hs-slips" id="bizSlips"></div>
+            <div class="hs-add"><button type="button" data-add="biz">+ Tambah bukti potong</button></div>
+            <div class="hs-alerts" id="bizAlerts" aria-live="polite"></div>
+          </section>
+
+          <!-- 4c. Penghasilan lain -->
+          <section class="hs-step" data-step="lain" aria-labelledby="t-lain" hidden>
+            <p class="hs-kicker" data-kicker></p>
+            <h2 id="t-lain">Penghasilan lain</h2>
+            <p class="hs-sub">Sewa tanah/bangunan, bunga deposito, dan PPh final 0,5% sudah final: cukup dicatat, tidak dihitung ulang. Penghasilan lain yang belum final ditambahkan ke hitungan.</p>
+            <div class="hs-slips" id="otherSlips"></div>
+            <div class="hs-add">
+              <button type="button" data-add="fin">+ Penghasilan final (sewa, bunga, PPh 0,5%)</button>
+              <button type="button" data-add="oth">+ Penghasilan lain yang belum final</button>
+            </div>
+            <p class="hs-note">Punya penghasilan dari luar negeri? Gunakan <a href="cek-spt-saya-lanjutan.html">mode lanjutan</a> agar kredit pajak luar negeri ikut dihitung.</p>
+          </section>
+
+          <!-- 5. Hasil -->
+          <section class="hs-step hs-result" data-step="hasil" aria-labelledby="t-hasil" hidden>
+            <div class="hs-hero" id="resHero">
+              <p class="hs-kicker is-light" id="resKicker"></p>
+              <h2 id="t-hasil"></h2>
+              <p id="resLead"></p>
+              <div class="hs-hero-actions">
+                <a class="hs-btn is-gold" href="#hsNext">Langkah berikutnya ↓</a>
+                <a class="hs-btn is-ghost" id="resShare" href="#" target="_blank" rel="noopener">Bagikan ke WhatsApp</a>
+                <button class="hs-btn is-ghost" type="button" id="resPrint">Cetak / simpan PDF</button>
+              </div>
+            </div>
+            <div class="hs-scenario" id="resScenario" hidden>
+              <span>Bandingkan:</span>
+              <div class="hs-pills is-small" data-group="scenario">
+                <button type="button" data-val="actual" aria-pressed="true">Kondisi Anda</button>
+                <button type="button" data-val="alt" aria-pressed="false">Seandainya memakai NPPN</button>
+              </div>
+              <p id="resScenarioNote"></p>
+            </div>
+            <div class="hs-flags" id="resFlags"></div>
+            <div class="hs-res-grid">
+              <section class="hs-box"><h3>Kenapa hasilnya begini?</h3><ol class="hs-causes" id="resCauses"></ol></section>
+              <section class="hs-box"><h3>Rincian hitungan</h3><table class="hs-table" id="resTable"></table>
+                <div class="hs-field is-inline"><label for="hsZakat">Zakat/sumbangan keagamaan wajib lewat lembaga resmi</label><div class="hs-money"><span>Rp</span><input id="hsZakat" inputmode="numeric" data-money placeholder="0"></div><p class="hs-hint">Mengurangi penghasilan, bukan pajak. <a href="badan-lembaga-per4pj2026.html">Cek lembaganya</a></p></div>
+              </section>
+            </div>
+            <section class="hs-box"><h3>Di Coretax, cocokkan angka ini</h3><p class="hs-hint">Coretax mengisi bukti potong secara otomatis. Tugas Anda memeriksa bahwa angkanya sama; jika berbeda, biasanya ada bukti potong yang belum terbit atau status PTKP yang berbeda.</p><div class="hs-check" id="resCoretax"></div></section>
+            <section class="hs-box" id="hsNext"><h3>Langkah berikutnya</h3><div class="hs-next" id="resNext"></div></section>
+            <p class="hs-disclaimer">Perkiraan edukatif berdasarkan tarif Pasal 17 UU PPh s.t.d.t.d. UU HPP, PTKP PMK 101/2016, dan persentase norma Lampiran I PER-17/PJ/2015. Hasil akhir mengikuti penghitungan di Coretax DJP.</p>
+          </section>
+
+          <div class="hs-nav" id="hsNav">
+            <button class="hs-btn is-text" type="button" id="hsPrev">← Kembali</button>
+            <span class="hs-nav-info" id="hsNavInfo"></span>
+            <button class="hs-btn is-primary" type="button" id="hsNextBtn">Lanjut →</button>
+          </div>
+        </div>
+
+        <aside class="hs-summary" id="hsSummary" aria-label="Ringkasan sementara">
+          <button class="hs-sum-toggle" type="button" id="hsSumToggle" aria-expanded="false" aria-controls="hsSumBody"><span id="hsSumMini">Ringkasan</span><span aria-hidden="true">▴</span></button>
+          <div class="hs-sum-body" id="hsSumBody">
+            <p class="hs-kicker is-gold">RINGKASAN SEMENTARA</p>
+            <dl class="hs-sum-rows" id="hsSumRows"></dl>
+            <div class="hs-verdict" id="hsVerdict"><span>Perkiraan hasil SPT</span><strong>Belum dihitung</strong></div>
+          </div>
+        </aside>
       </div>
-
-      <!-- ============ JALUR 1: CEK CEPAT ============ -->
-      <section id="panelQuick" hidden aria-labelledby="quickTitle">
-        <div class="cs-grid">
-          <div class="cs-col">
-            <div>
-              <h2 id="quickTitle" style="margin:0;font-size:30px;letter-spacing:-.02em">Kenapa SPT saya kurang bayar?</h2>
-              <p class="cs-sub" style="margin:6px 0 0;color:var(--cs-ink-2)">Jawab pertanyaan berikut untuk tahun pajak yang akan Anda laporkan. Tanpa angka.</p>
-            </div>
-            <div class="cs-qs" id="quickList"></div>
-          </div>
-          <aside class="cs-aside" aria-live="polite">
-            <div class="cs-summary">
-              <p class="k">PERKIRAAN ARAH</p>
-              <p class="v" id="quickVerdict" style="font-size:28px;line-height:1.15;margin-top:10px">Jawab pertanyaannya dulu</p>
-              <p class="s" id="quickCauseLabel" hidden style="margin-top:18px">Penyebab yang terdeteksi:</p>
-              <div class="cs-causes" id="quickCauses"></div>
-              <button class="cs-btn is-yellow" type="button" id="quickToCalc" style="width:100%;margin-top:22px">Hitung angkanya →</button>
-            </div>
-            <p style="margin:0;font-size:14px;color:var(--cs-muted)">Cek Cepat hanya menebak arah. Angka pasti didapat dari Jalur 2 dengan bukti potong Anda.</p>
-          </aside>
-        </div>
-      </section>
-
-      <!-- ============ JALUR 2: HITUNG ============ -->
-      <section id="panelCalc" aria-label="Hitung dari bukti potong">
-        <div class="cs-grid">
-          <div class="cs-col">
-            <div class="cs-card">
-              <p class="cs-step">LANGKAH 1 DARI 2</p>
-              <h2>Profil Anda</h2>
-              <p class="cs-sub">Status kawin dan tanggungan mengikuti keadaan pada 1 Januari tahun pajak.</p>
-              <div class="cs-fields">
-                <div class="cs-field">
-                  <label for="taxYear">Tahun pajak</label>
-                  <select class="cs-select" id="taxYear"></select>
-                  <span class="cs-hint" id="taxYearHint">Dilaporkan paling lambat 31 Maret tahun berikutnya.</span>
-                </div>
-                <div class="cs-field">
-                  <label for="marital">Status per 1 Januari</label>
-                  <select class="cs-select" id="marital">
-                    <option value="tk">Tidak kawin</option>
-                    <option value="k">Kawin</option>
-                  </select>
-                </div>
-                <div class="cs-field">
-                  <label for="deps">Jumlah tanggungan</label>
-                  <select class="cs-select" id="deps">
-                    <option value="0">Tidak ada</option><option value="1">1 orang</option><option value="2">2 orang</option><option value="3">3 orang atau lebih</option>
-                  </select>
-                  <span class="cs-hint">Keluarga sedarah/semenda lurus yang ditanggung penuh, paling banyak 3.</span>
-                </div>
-                <div class="cs-field" id="filingField" hidden style="flex-basis:100%">
-                  <label for="filing">Cara suami-istri memenuhi kewajiban pajak</label>
-                  <select class="cs-select" id="filing">
-                    <option value="kk">Satu NPWP — suami sebagai kepala keluarga (KK)</option>
-                    <option value="ph">Pisah harta (PH) — masing-masing punya NPWP</option>
-                    <option value="mt">Istri memilih terpisah (MT) — masing-masing punya NPWP</option>
-                  </select>
-                  <span class="cs-hint">PTKP mengikuti <a href="artikel/matriks-ptkp-suami-istri/">Matriks PTKP Suami-Istri</a> (ND-383/PJ.02/2026). Masukkan bukti potong suami dan istri, lalu tandai pemiliknya.</span>
-                  <label class="cs-check" id="relatedField"><input type="checkbox" id="related"> Pekerjaan istri berhubungan dengan usaha atau pekerjaan bebas suami/anggota keluarga lain</label>
-                </div>
-                <div class="cs-field">
-                  <label for="zakat">Zakat/sumbangan keagamaan wajib <em>(opsional)</em></label>
-                  <div class="cs-money"><span>Rp</span><input class="cs-input" id="zakat" inputmode="numeric" autocomplete="off" placeholder="0" data-money></div>
-                  <span class="cs-hint">Hanya yang dibayar melalui badan/lembaga resmi. <a href="badan-lembaga-per4pj2026.html" target="_blank" rel="noopener">Cek apakah lembaga Anda terdaftar ↗</a></span>
-                </div>
-              </div>
-            </div>
-
-            <div class="cs-card">
-              <p class="cs-step">LANGKAH 2 DARI 2</p>
-              <h2>Bukti potong selama setahun</h2>
-              <p class="cs-sub">Masukkan semua, termasuk dari kantor lama dan honor. Bukti potong yang tidak dimasukkan adalah penyebab paling umum salah hitung.</p>
-              <div class="cs-slips" id="slipList"><p class="cs-empty" id="slipEmpty">Belum ada bukti potong. Pilih jenisnya di bawah.</p></div>
-              <div class="cs-add">
-                <p>+ Tambah bukti potong — pilih jenisnya</p>
-                <div class="cs-chips">
-                  <button class="cs-chip" type="button" data-add="a1">1721-A1 / A2 (pegawai tetap, PNS)</button>
-                  <button class="cs-chip" type="button" data-add="np">Bukan pegawai (honor, fee)</button>
-                  <button class="cs-chip" type="button" data-add="tt">Pegawai tidak tetap</button>
-                  <button class="cs-chip" type="button" data-add="fin">PPh final (dicatat saja)</button>
-                  <button class="cs-chip" type="button" data-add="oth">Usaha/penghasilan tanpa bukti potong</button>
-                  <button class="cs-chip" type="button" data-add="ln">Penghasilan luar negeri</button>
-                </div>
-              </div>
-            </div>
-
-            <p class="cs-error" id="calcError" role="alert" hidden></p>
-            <div class="cs-row-actions">
-              <div style="display:flex;flex-wrap:wrap;gap:10px">
-                <button class="cs-btn is-ghost is-small" type="button" data-sample="move">Contoh: pindah kerja + DTP</button>
-                <button class="cs-btn is-ghost is-small" type="button" data-sample="ph">Contoh: suami-istri PH</button>
-              </div>
-              <button class="cs-btn" type="button" id="showResult">Lihat hasil &amp; penyebabnya →</button>
-            </div>
-          </div>
-
-          <aside class="cs-aside">
-            <div class="cs-summary" aria-live="polite">
-              <p class="k">PERKIRAAN SEMENTARA</p>
-              <p class="s" id="liveLabel">Belum ada data</p>
-              <p class="v" id="liveValue">Rp 0</p>
-              <dl>
-                <div><dt>PPh terutang setahun</dt><dd id="liveTax">Rp 0</dd></div>
-                <div><dt>Sudah dibayar (dipotong + DTP)</dt><dd id="liveCredit">Rp 0</dd></div>
-                <div><dt>Bukti potong</dt><dd id="liveCount">0</dd></div>
-              </dl>
-            </div>
-            <div class="cs-tip">
-              <strong>Di mana angkanya?</strong>
-              <p>Ambil penghasilan neto dan PPh 21 dari bukti potong 1721-A1 kantor. Kalau pajak gaji Anda ditanggung pemerintah (DTP), isi bagian DTP terpisah; keduanya dihitung sebagai pajak yang sudah dibayar. Untuk honor, pakai penghasilan bruto. Bukti potong bisa dilihat di Coretax atau diminta ke bagian keuangan.</p>
-            </div>
-            <div class="cs-tip is-amber">
-              <strong>Data Anda tidak dikirim</strong>
-              <p>Semua hitungan berjalan di perangkat Anda. Tidak ada data yang disimpan Kabayan.</p>
-            </div>
-          </aside>
-        </div>
-      </section>
-
-      <!-- ============ HASIL ============ -->
-      <section class="cs-result" id="result" hidden aria-live="polite" tabindex="-1"></section>
     </div>
   </main>
 
   <footer class="site-footer">
-    <div class="footer-disclaimer"><strong>Disclaimer:</strong> Cek SPT Saya adalah alat bantu edukasi untuk memperkirakan posisi SPT Tahunan PPh Orang Pribadi berdasarkan data yang Anda masukkan. Hasil akhir tetap mengikuti penghitungan dan validasi di Coretax DJP serta ketentuan perpajakan yang berlaku. Kabayan bukan situs resmi Direktorat Jenderal Pajak.</div>
+    <div class="footer-disclaimer"><strong>Disclaimer:</strong> Hitung SPT Tahunan adalah alat bantu edukasi untuk memperkirakan posisi SPT Tahunan PPh Orang Pribadi berdasarkan data yang Anda masukkan. Hasil akhir tetap mengikuti penghitungan dan validasi di Coretax DJP serta ketentuan perpajakan yang berlaku. Kabayan bukan situs resmi Direktorat Jenderal Pajak.</div>
     <div class="footer-inner"><p>© <span id="currentYear"></span> Angga Sukma Dhaniswara.</p><div class="footer-links"><a href="index.html">Beranda</a><a href="kalkulator.html">Serba-Serbi</a><a href="#top">Kembali ke atas</a></div>
       <div class="theme-selector" role="group" aria-label="Pengaturan tema">
         <span class="theme-label">Tampilan</span>
@@ -252,7 +358,7 @@
   </footer>
 
   <noscript><p class="cs-noscript">JavaScript harus diaktifkan agar alat ini dapat digunakan.</p></noscript>
-  <script src="assets/js/cek-spt-saya.js?v=20261216-1"></script>
+  <script src="assets/js/hitung-spt.js?v=20261228-1"></script>
   <script>
   (() => {
     "use strict";

@@ -8,7 +8,7 @@
   const DATA = [
     { id: "pribadi", icon: "🧑", label: "Pribadi / Karyawan", note: "SPT tahunan, NPWP keluarga, akun Coretax", goals: [
       { label: "SPT saya kurang bayar", note: "Cari tahu penyebabnya", res: [
-        ["alat", "Cek SPT Saya", "Telusuri penyebab kurang bayar langkah demi langkah.", "cek-spt-saya.html"],
+        ["alat", "Hitung SPT Tahunan", "Jawab beberapa pertanyaan, lihat kurang bayar dan penyebabnya.", "cek-spt-saya.html"],
         ["artikel", "Kenapa SPT Saya Kurang Bayar?", "Enam penyebab paling sering dan cara mengeceknya.", "spt-kurang-bayar.html"],
         ["artikel", "Memahami PTKP", "Status tanggungan menentukan pajak Anda.", "penghasilan-tidak-kena-pajak.html"] ] },
       { label: "NPWP istri / keluarga", note: "Gabung atau pisah?", res: [
