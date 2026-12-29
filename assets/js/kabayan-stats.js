@@ -68,6 +68,28 @@
     if (!flush()) schedule();
   };
 
+  /* "X kali dibaca" pada elemen [data-kb-views] (artikel & Hot News).
+   * Memakai penghitung publik GoatCounter; tampil bila sudah ≥ MIN_VIEWS. */
+  var MIN_VIEWS = 10;
+  function showViews() {
+    var boxes = document.querySelectorAll("[data-kb-views]");
+    if (!boxes.length || !window.fetch || /^(localhost|127\.)/.test(location.hostname)) return;
+    fetch(ENDPOINT.replace(/\/count$/, "") + "/counter/" + encodeURIComponent(cleanPath) + ".json", { credentials: "omit" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        var n = d ? parseInt(String(d.count || "").replace(/[^\d]/g, ""), 10) : 0;
+        if (!n || n < MIN_VIEWS) return;
+        var text = new Intl.NumberFormat("id-ID").format(n) + " kali dibaca";
+        Array.prototype.forEach.call(boxes, function (b) {
+          var t = b.querySelector("[data-kb-views-n]") || b;
+          t.textContent = text;
+          b.hidden = false;
+        });
+      })
+      .catch(function () {});
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", showViews); else showViews();
+
   var DOWNLOAD = /\.(pdf|xlsx?|docx?|pptx?|zip|rar|csv)(?:$|[?#])/i;
   var SHARE = [
     [/(^|\.)wa\.me$|api\.whatsapp\.com$|web\.whatsapp\.com$/i, "whatsapp"],
