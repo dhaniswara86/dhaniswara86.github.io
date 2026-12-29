@@ -30,6 +30,13 @@
       icon: '<path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"></path>'
     },
     {
+      label: "Hitung SPT Tahunan",
+      href: "/cek-spt-saya.html",
+      note: "Perkiraan kurang bayar, nihil, atau lebih bayar.",
+      color: "#c2410c", tint: "#fff1e8",
+      icon: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5"></path><path d="M9 13h6M9 17h4"></path>'
+    },
+    {
       label: "Cek Lembaga Zakat/Sumbangan Keagamaan",
       href: "/badan-lembaga-per4pj2026.html",
       note: "Daftar badan atau lembaga sesuai PER-4/PJ/2026.",
