@@ -144,7 +144,7 @@
     $("#hsNextBtn").textContent = list[i + 1] === "hasil" ? "Lihat hasil →" : "Lanjut →";
     $("#hsNavInfo").textContent = step === "hasil" ? "" : `${list.length - i - 1} langkah lagi`;
     document.body.classList.toggle("hs-on-result", step === "hasil");
-    if (step === "hasil") renderResult();
+    if (step === "hasil") { renderResult(); if (window.kabayanTrack) window.kabayanTrack("alat/hitung-spt/hasil", { once: true }); }
     save();
     if (focus) {
       const h = $(`.hs-step[data-step="${step}"] h2`);
@@ -484,7 +484,7 @@
       }
       if (t.dataset.goto) { go(t.dataset.goto); return; }
     });
-    $("#hsNextBtn").addEventListener("click", () => { if (!validate(S.step)) return; const l = steps(); go(l[l.indexOf(S.step) + 1]); });
+    $("#hsNextBtn").addEventListener("click", () => { if (!validate(S.step)) return; if (S.step === "sumber" && window.kabayanTrack) window.kabayanTrack("alat/hitung-spt/mulai", { once: true }); const l = steps(); go(l[l.indexOf(S.step) + 1]); });
     $("#hsPrev").addEventListener("click", () => { const l = steps(); go(l[Math.max(0, l.indexOf(S.step) - 1)]); });
     $("#hsReset").addEventListener("click", () => { if (!confirm("Hapus semua jawaban dan mulai ulang?")) return; S = defaults(); try { localStorage.removeItem(KEY); } catch (_) {} syncForm(); renderSlips(); renderKlu(); go("sumber"); update(); });
     $("#hsYear").addEventListener("change", e => { S.year = Number(e.target.value); syncForm(); update(); });

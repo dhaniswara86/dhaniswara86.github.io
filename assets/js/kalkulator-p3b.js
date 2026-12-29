@@ -231,6 +231,7 @@
     var t = treatyRate();
     var req = requirementsMet();
     var amount = num(els.amount.value);
+    if (amount > 0 && window.kabayanTrack) window.kabayanTrack("alat/kalkulator-p3b/hitung", { once: true });
     var isBpt = type === "bpt";
     var grossUp = els.grossUp.checked && !isBpt;
     var DOM = domesticRate();
