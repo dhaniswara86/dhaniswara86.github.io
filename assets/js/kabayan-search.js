@@ -5,7 +5,7 @@
   "use strict";
   if (window.KabayanSearch) return;
   const D = document, root = D.documentElement;
-  const INDEX_URL = "/assets/js/kabayan-home-index.js?v=20261229-1";
+  const INDEX_URL = "/assets/js/kabayan-home-index.js?v=20261231-1";
   const RECENT_KEY = "kabayan-search-recent";
   const isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
 
@@ -22,6 +22,7 @@
   const POPULAR = ["Lupa password Coretax", "SPT kurang bayar", "NPWP istri gabung suami", "Kode otorisasi DJP", "PPh final 0,5%", "Lembaga zakat terdaftar", "Penghapusan sanksi"];
   const SHORTCUTS = [
     { title: "Hitung SPT Tahunan", sub: "Perkiraan KB, LB, atau Nihil", url: "/cek-spt-saya.html" },
+    { title: "Panduan Lapor SPT Coretax", sub: "Klik demi klik untuk karyawan", url: "/panduan-lapor-spt-coretax.html" },
     { title: "Pajak Instansi Pemerintah", sub: "PPN dan PPh pengadaan", url: "/pajak-instansi-satu-pintu.html" },
     { title: "Converter XML Coretax", sub: "Excel ke XML siap impor", url: "/converter-xml-coretax.html" }
   ];
