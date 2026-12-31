@@ -37,6 +37,13 @@
       icon: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5"></path><path d="M9 13h6M9 17h4"></path>'
     },
     {
+      label: "Panduan Laporan SPT Tahunan OP Coretax",
+      href: "/panduan-lapor-spt-coretax.html",
+      note: "Klik demi klik lapor SPT karyawan di Coretax.",
+      color: "#0f766e", tint: "#e6f6f3",
+      icon: '<path d="M9 11l3 3 8-8"></path><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"></path>'
+    },
+    {
       label: "Cek Lembaga Zakat/Sumbangan Keagamaan",
       href: "/badan-lembaga-per4pj2026.html",
       note: "Daftar badan atau lembaga sesuai PER-4/PJ/2026.",

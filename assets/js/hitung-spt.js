@@ -433,6 +433,7 @@
       next.push(["1 · Cocokkan", "Periksa bukti potong di Coretax", "Pastikan semua bukti potong sudah tampil.", "", ""]);
       next.push(["2 · Lapor", `Paling lambat ${due}`, "SPT nihil tidak perlu kode billing.", "", ""]);
     }
+    if (kind !== "empty") next.push(["Cara lapor", "Klik demi klik di Coretax", "Panduan tombol, jawaban Induk SPT, dan lampiran yang dibuka, mengikuti hasil ini.", `panduan-lapor-spt-coretax.html?hasil=${kind}&ptkp=${encodeURIComponent(R.status)}&tahun=${y}`, "Buka panduan lapor →"]);
     if (S.src.usaha && S.usaha.notified !== "yes") next.push(["Tahun depan", `Mau memakai NPPN untuk ${y + 1}?`, `Beritahukan lewat Coretax paling lambat 31 Maret ${y + 1}. Jika tahun ${y} sudah dianggap pembukuan, NPPN tidak bisa dipakai lagi.`, "nppn.html", "Pelajari NPPN →"]);
     $("#resNext").innerHTML = next.map(([k, h, p, href, link]) => `<div><span class="hs-kicker">${k.toUpperCase()}</span><strong>${h}</strong><p>${p}</p>${href ? `<a href="${href}">${link}</a>` : ""}</div>`).join("");
     const msg = kind === "kb" ? `Perkiraan SPT Tahunan ${y} saya: kurang bayar ${rp(R.diff)} (pajak setahun ${rp(R.tax)}, sudah dipotong ${rp(R.credit)}).` : kind === "lb" ? `Perkiraan SPT Tahunan ${y} saya: lebih bayar ${rp(-R.diff)}.` : `Perkiraan SPT Tahunan ${y} saya: nihil.`;
