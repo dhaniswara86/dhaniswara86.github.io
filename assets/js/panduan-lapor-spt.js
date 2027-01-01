@@ -22,7 +22,7 @@
   ];
 
   function defaults() {
-    return { year: "2026", ptkp: "TK/0", ko: "", konsep: "new", harta: { kas: true }, utang: "", zakat: "", hasil: "", flags: {}, done: {} };
+    return { gate: {}, year: "2026", ptkp: "TK/0", ko: "", konsep: "new", harta: { kas: true }, utang: "", zakat: "", hasil: "", flags: {}, done: {} };
   }
 
   var S = load();
@@ -55,7 +55,6 @@
   var QUESTIONS = [
     { id: "year", label: "SPT tahun pajak", type: "one", opts: [["2026", "2026"], ["2025", "2025"]] },
     { id: "ptkp", label: "Status PTKP per 1 Januari", hint: "TK = tidak kawin, K = kawin, angka = jumlah tanggungan.", type: "select", opts: PTKP.map(function (p) { return [p, p]; }) },
-    { id: "ko", label: "Sudah punya Kode Otorisasi DJP dan masih ingat passphrase-nya?", type: "one", opts: [["have", "Sudah"], ["new", "Belum / lupa"]] },
     { id: "konsep", label: "Konsep SPT Tahunan tahun ini sudah pernah dibuat?", type: "one", opts: [["new", "Belum"], ["exists", "Sudah ada"]] },
     { id: "harta", label: "Harta yang Anda miliki per 31 Desember", hint: "Pilih semua yang sesuai, termasuk yang atas nama keluarga.", type: "many", opts: HARTA },
     { id: "utang", label: "Masih punya utang per 31 Desember?", hint: "Misalnya KPR, kredit kendaraan, pinjaman bank.", type: "one", opts: [["ya", "Ya"], ["tidak", "Tidak"]] },
@@ -89,6 +88,59 @@
     el.innerHTML = items.length ? '<strong>Versi ini dibuat untuk karyawan dengan satu pemberi kerja.</strong><p>Alur dasarnya tetap bisa Anda ikuti, tetapi kondisi Anda butuh langkah tambahan yang belum dipandu di sini:</p><ul>' + items.join("") + '</ul><p>Hitung dulu dengan <a href="cek-spt-saya.html">Hitung SPT Tahunan</a> agar Anda tahu angka yang seharusnya muncul.</p>' : "";
   }
 
+
+  /* ---------------- Cek kesiapan ---------------- */
+  var GATE = [
+    { id: "login", q: "Apakah Anda sudah berhasil masuk ke laman Coretax DJP?", opts: [["ya", "Ya, sudah bisa masuk"], ["tidak", "Tidak"]], ok: "ya", done: "Sudah bisa masuk ke Coretax" },
+    { id: "tte", q: "Apakah Anda memiliki tanda tangan elektronik (Kode Otorisasi DJP)?", opts: [["ya", "Ya, punya dan aktif"], ["tidak", "Tidak punya"], ["ragu", "Ragu apakah masih aktif"]], ok: "ya", done: "Kode Otorisasi DJP aktif" },
+    { id: "bp", q: "Apakah Anda sudah mendapatkan bukti potong dari kantor?", opts: [["ya", "Ya, sudah"], ["tidak", "Tidak punya"], ["belum", "Belum dapat"]], ok: "ya", done: "Bukti potong sudah ada" }
+  ];
+
+  function gateHelp(id, v) {
+    var G = S.gate;
+    if (id === "login" && v === "tidak") {
+      var why = G.loginWhy || "";
+      var html = '<p class="pl-gq">Apa kendalanya?</p><div class="pl-chips">' + [["lupa", "Lupa password"], ["belum", "Belum terdaftar / belum aktivasi akun"]].map(function (o) {
+        return '<button type="button" class="pl-chip" data-gate="loginWhy" data-v="' + o[0] + '" aria-pressed="' + (why === o[0]) + '">' + o[1] + "</button>";
+      }).join("") + "</div>";
+      if (why === "lupa") html += '<div class="pl-help"><p>Atur ulang kata sandi lewat fitur <b>Lupa Kata Sandi</b> di halaman masuk Coretax. Tautan pengaturan ulang dikirim ke email atau nomor ponsel yang terdaftar.</p><a class="pl-go" href="lupa-password-coretax.html">Baca: Lupa Password Coretax →</a></div>';
+      if (why === "belum") html += '<div class="pl-help"><p>Bagi penduduk, NIK sudah berfungsi sebagai NPWP, tetapi akun Coretax perlu diaktivasi dulu sebelum bisa dipakai.</p><a class="pl-go" href="aktivasi-akun-wajib-pajak-coretax.html">Baca: Aktivasi Akun Wajib Pajak Coretax →</a><p class="pl-tip">Belum pernah terdaftar sebagai Wajib Pajak sama sekali? Lihat <a href="form.html?id=pendaftaran-op-wbt">Formulir Pendaftaran Wajib Pajak Orang Pribadi</a>.</p></div>';
+      return html + (why ? '<button type="button" class="pl-btn-next" data-gate="login" data-v="ya">Sudah bisa masuk, lanjut →</button>' : "");
+    }
+    if (id === "tte" && (v === "tidak" || v === "ragu")) {
+      var steps = v === "tidak"
+        ? "<ol class=\"pl-mini\"><li>" + path("Portal Saya", "Permintaan Kode Otorisasi/Sertifikat Elektronik") + ", gulir ke bawah.</li><li>Pilih " + b("Kode Otorisasi DJP") + ", buat passphrase, centang Pernyataan, klik " + b("Simpan") + ".</li><li>" + path("Portal Saya", "Profil Saya", "Nomor Identifikasi Eksternal", "Sertifikat Digital") + ", klik " + b("Periksa Status") + " bila INVALID.</li><li>Refresh browser, lalu klik " + b("Menghasilkan") + ".</li></ol><p class=\"pl-tip\">Passphrase minimal 8 karakter: huruf besar, huruf kecil, angka, dan karakter khusus. Catat di tempat aman.</p>" + fig([27, 28, 29, 30])
+        : "<p>Cek statusnya di " + path("Portal Saya", "Profil Saya", "Nomor Identifikasi Eksternal", "Sertifikat Digital") + ". Pastikan statusnya <b>VALID</b>; bila INVALID, klik " + b("Periksa Status") + ", refresh browser, lalu klik " + b("Menghasilkan") + ".</p><p class=\"pl-tip\">Lupa passphrase? Buat ulang Kode Otorisasi lewat " + path("Portal Saya", "Permintaan Kode Otorisasi/Sertifikat Elektronik") + ".</p>" + fig([29, 30, 27, 28]);
+      return '<div class="pl-help">' + steps + '<a class="pl-go" href="sertifikat-elektronik-coretax.html">Baca: Kode Otorisasi DJP, cara pengajuan dan cek masa berlaku →</a></div><button type="button" class="pl-btn-next" data-gate="tte" data-v="ya">Kode Otorisasi sudah aktif, lanjut →</button>';
+    }
+    if (id === "bp" && (v === "tidak" || v === "belum")) {
+      return '<div class="pl-help"><p>Bukti potong bisa Anda unduh sendiri di Coretax:</p><ol class="pl-mini"><li>' + path("eBUPOT", "Bukti Potong Saya") + ".</li><li>Pilih jenisnya: " + b("BP A1") + " untuk pegawai swasta/BUMN/BUMD, " + b("BP A2") + " untuk PNS, TNI, Polri, dan pejabat negara.</li><li>Pilih masa dan tahun terbit bukti potong, klik " + b("Cari") + ". Belum muncul? Klik " + b("Refresh") + ".</li><li>Klik ikon " + b("Mata") + " untuk melihat, atau " + b("PDF") + " untuk mengunduh.</li></ol>" + (v === "belum" ? '<p class="pl-tip">Tetap tidak muncul? Kemungkinan kantor belum menerbitkannya. Tanyakan ke bagian SDM atau keuangan kantor Anda.</p>' : '<p class="pl-tip">Bukti potong istri yang NPWP-nya bergabung dengan suami hanya bisa diunduh dari akun Coretax istri.</p>') + fig([32, 34, 35]) + '</div><button type="button" class="pl-btn-next" data-gate="bp" data-v="ya">Bukti potong sudah ada, lanjut →</button>';
+    }
+    return "";
+  }
+
+  function gateReady() { return GATE.every(function (g) { return S.gate[g.id] === g.ok; }); }
+
+  function renderGate() {
+    var html = "", open = true;
+    GATE.forEach(function (g, i) {
+      if (!open) return;
+      var v = S.gate[g.id];
+      if (v === g.ok) {
+        html += '<li class="pl-gate-item is-ok"><span class="pl-gate-no">✓</span><div><p class="pl-gate-done">' + g.done + '</p></div><button type="button" class="pl-link-btn" data-gate-edit="' + g.id + '">Ubah</button></li>';
+        return;
+      }
+      open = false;
+      html += '<li class="pl-gate-item is-open"><span class="pl-gate-no">' + (i + 1) + '</span><div><p class="pl-gq">' + g.q + '</p><div class="pl-chips">' + g.opts.map(function (o) {
+        return '<button type="button" class="pl-chip" data-gate="' + g.id + '" data-v="' + o[0] + '" aria-pressed="' + (v === o[0]) + '">' + o[1] + "</button>";
+      }).join("") + "</div>" + (v ? gateHelp(g.id, v) : "") + "</div></li>";
+    });
+    $("#plGateList").innerHTML = html;
+    var ready = gateReady();
+    $("#plFlow").hidden = !ready;
+    $("#plGate").classList.toggle("is-ready", ready);
+  }
+
   /* ---------------- Daftar langkah ---------------- */
   function stages() {
     var y = S.year, y1 = String(+y + 1), hasil = S.hasil || "unknown", h = S.harta || {};
@@ -96,7 +148,7 @@
     var list = [];
 
     list.push({ id: "siap", title: "Persiapan dokumen", steps: [
-      { id: "siap-bp", title: "Siapkan bukti potong dari kantor", body: "<p>Bukti potong <b>BP A1</b> (pegawai swasta/BUMN) atau <b>BP A2</b> (PNS, TNI, Polri, pejabat negara). Bisa diunduh sendiri di Coretax:</p><p>" + path("eBUPOT", "Bukti Potong Saya", "BP A1 / BP A2") + "</p><p>Pilih masa dan tahun terbit bukti potong, klik " + b("Cari") + " (pakai " + b("Refresh") + " bila belum muncul), lalu klik ikon " + b("PDF") + " untuk mengunduh.</p>", img: [32, 34], optional: true },
+      S.gate.bp === "ya" ? null : { id: "siap-bp", title: "Siapkan bukti potong dari kantor", body: "<p>Bukti potong <b>BP A1</b> (pegawai swasta/BUMN) atau <b>BP A2</b> (PNS, TNI, Polri, pejabat negara). Bisa diunduh sendiri di Coretax:</p><p>" + path("eBUPOT", "Bukti Potong Saya", "BP A1 / BP A2") + "</p><p>Pilih masa dan tahun terbit bukti potong, klik " + b("Cari") + " (pakai " + b("Refresh") + " bila belum muncul), lalu klik ikon " + b("PDF") + " untuk mengunduh.</p>", img: [32, 34], optional: true },
       { id: "siap-harta", title: "Catat harta dan utang per 31 Desember " + y, body: "<p>Siapkan nomor rekening dan saldo akhir tahun, data kendaraan, tanah/bangunan, investasi, serta sisa pokok utang per 31 Desember " + y + ".</p>", img: [23] },
       married || deps ? { id: "siap-kel", title: "Pastikan tanggungan sudah tercatat", body: "<p>Daftar anggota keluarga di SPT diambil otomatis dari <b>Data Unit Keluarga</b> yang berstatus <b>Tanggungan</b>. Periksa atau ubah lewat:</p><p>" + path("Portal Saya", "Profil Saya", "Informasi Umum", "Edit", "Unit Pajak Keluarga") + "</p>", img: [22] } : null
     ] });
@@ -105,7 +157,7 @@
       { id: "login-1", title: "Masuk ke coretaxdjp.pajak.go.id", body: "<p>Isi <b>ID Pengguna</b> dengan NIK 16 digit, isi <b>Kata Sandi</b>, centang " + b("Saya bukan robot") + ", lalu klik " + b("Masuk") + ".</p><p class=\"pl-tip\">Lupa kata sandi? Pakai fitur <a href=\"lupa-password-coretax.html\">Lupa Kata Sandi</a>.</p>", img: [26] }
     ] });
 
-    list.push({ id: "ko", title: "Kode Otorisasi DJP", steps: S.ko === "have" ? [
+    if (S.gate.tte !== "ya") list.push({ id: "ko", title: "Kode Otorisasi DJP", steps: S.ko === "have" ? [
       { id: "ko-cek", title: "Cek status sertifikat digital Anda", body: "<p>Anda sudah punya Kode Otorisasi. Pastikan statusnya <b>VALID</b> dan Anda ingat passphrase-nya:</p><p>" + path("Portal Saya", "Profil Saya", "Nomor Identifikasi Eksternal", "Sertifikat Digital") + "</p><p>Bila masih INVALID, klik " + b("Periksa Status") + ". Lupa passphrase? Ubah jawaban di atas menjadi “Belum / lupa” untuk melihat cara membuat ulang.</p>", img: [29] }
     ] : [
       { id: "ko-1", title: "Buka formulir permintaan", body: "<p>" + path("Portal Saya", "Permintaan Kode Otorisasi/Sertifikat Elektronik") + "</p><p>Gulir ke bawah sampai formulir permintaan.</p>", img: [27] },
@@ -165,7 +217,7 @@
     lapor.push({ id: "lapor-k", title: "K. Pernyataan, lalu Bayar dan Lapor", body: "<p>Gulir ke bagian <b>K. Pernyataan</b>, centang kotak persetujuan, klik " + b("Simpan Konsep") + ", lalu klik " + b("Bayar dan Lapor") + ".</p>", img: [72] });
     if (hasil === "kb") lapor.push({ id: "lapor-bayar", title: "Lunasi kekurangan pajak", body: "<p>Ikuti pilihan pembayaran yang muncul: memakai saldo deposit pajak atau membuat kode billing. Kode setorannya <b>411125-200</b> (PPh Pasal 29 Orang Pribadi). Bayar paling lambat <b>31 Maret " + y1 + "</b>.</p><p class=\"pl-tip\"><a href=\"kap-kjs-per8tahun2026.html\">Cek KAP &amp; KJS</a> · <a href=\"hotnews/2026/12/coretax-pbk-deposit-non-fifo/#panduan-visual-pbk-deposit\">Panduan Pbk deposit</a></p>" });
     lapor.push({ id: "lapor-tutup", title: "Baca dan tutup pemberitahuan", body: "<p>Baca jendela Pemberitahuan dengan saksama, lalu klik " + b("X Tutup") + ".</p>", img: [74] });
-    lapor.push({ id: "lapor-tte", title: "Tanda tangan dokumen", body: "<p>Pilih penyedia " + b("Kode Otorisasi DJP") + ", masukkan <b>passphrase</b> yang dibuat sebelumnya, lalu konfirmasi tanda tangan.</p><p class=\"pl-tip\">Lupa passphrase? Buat ulang Kode Otorisasi seperti di tahap 3.</p>", img: [75] });
+    lapor.push({ id: "lapor-tte", title: "Tanda tangan dokumen", body: "<p>Pilih penyedia " + b("Kode Otorisasi DJP") + ", masukkan <b>passphrase</b> yang dibuat sebelumnya, lalu konfirmasi tanda tangan.</p><p class=\"pl-tip\">Lupa passphrase? Buat ulang lewat <a href=\"sertifikat-elektronik-coretax.html\">panduan Kode Otorisasi DJP</a>.</p>", img: [75] });
     lapor.push({ id: "lapor-bpe", title: "Cek SPT dilaporkan dan unduh BPE", body: "<p>Halaman pindah ke " + path("SPT", "SPT Dilaporkan") + ". Dari sini Anda bisa melihat SPT, mengirim ulang atau melihat <b>Bukti Penerimaan Elektronik (BPE)</b>, dan mengunduh PDF Induk SPT. BPE juga dikirim ke email.</p>", img: [76, 77] });
     list.push({ id: "lapor", title: "TTE & Lapor SPT", note: "Batas lapor" + (hasil === "kb" ? " dan bayar" : "") + ": 31 Maret " + y1 + ".", steps: lapor });
 
@@ -212,9 +264,21 @@
     if (total && done === total && window.kabayanTrack) window.kabayanTrack("alat/panduan-lapor-spt/selesai", { once: true });
   }
 
-  function renderAll() { renderQs(); renderScope(); renderStages(); }
+  function renderAll() { renderGate(); renderQs(); renderScope(); renderStages(); }
 
   document.addEventListener("click", function (e) {
+    var gb = e.target.closest("[data-gate]");
+    if (gb) {
+      var gid = gb.dataset.gate;
+      S.gate[gid] = gb.dataset.v;
+      if (gid === "login" && gb.dataset.v === "ya") delete S.gate.loginWhy;
+      save(); var wasReady = !$("#plFlow").hidden; renderGate(); renderStages();
+      if (!wasReady && gateReady()) { var pf = $(".pl-profile"); if (pf) pf.scrollIntoView({ behavior: "smooth", block: "start" }); }
+      else { var f = document.querySelector('.pl-gate-item.is-open .pl-chip[aria-pressed="true"]') || document.querySelector(".pl-gate-item.is-open .pl-chip"); if (f) f.focus({ preventScroll: true }); }
+      return;
+    }
+    var ge = e.target.closest("[data-gate-edit]");
+    if (ge) { var k = ge.dataset.gateEdit, idx = GATE.map(function (g) { return g.id; }).indexOf(k); GATE.slice(idx).forEach(function (g) { delete S.gate[g.id]; }); if (k === "login") delete S.gate.loginWhy; save(); renderGate(); renderStages(); return; }
     var chip = e.target.closest(".pl-chip");
     if (chip) {
       var Q = QUESTIONS.filter(function (x) { return x.id === chip.dataset.q; })[0];
